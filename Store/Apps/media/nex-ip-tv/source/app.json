@@ -1,0 +1,43 @@
+{
+  "id": "com.sonerx7.nex-ip-tv",
+  "name": {
+    "en": "Nex IP TV",
+    "tr": "Nex IP TV",
+    "de": "Nex IP TV",
+    "es": "Nex IP TV",
+    "fr": "Nex IP TV",
+    "ja": "Nex IP TV",
+    "ko": "Nex IP TV",
+    "zh": "Nex IP TV"
+  },
+  "description": {
+    "en": "M3U playlists, Xtream live TV, movies and series.",
+    "tr": "M3U listeleri, Xtream canlı TV, filmler ve diziler.",
+    "de": "M3U-Listen, Xtream Live-TV, Filme und Serien.",
+    "es": "Listas M3U, TV Xtream, películas y series.",
+    "fr": "Listes M3U, TV Xtream, films et séries.",
+    "ja": "M3Uリスト、XtreamライブTV、映画とシリーズ。",
+    "ko": "M3U 목록, Xtream 실시간 TV, 영화와 시리즈.",
+    "zh": "M3U 列表、Xtream 直播、电影和剧集。"
+  },
+  "version": "1.0.0",
+  "author": "Soner Çakır (sonerx7)",
+  "homepage": "https://github.com/sonerx7/Nexvyn-OS-NX",
+  "license": "GPL-3.0-or-later",
+  "category": "media",
+  "runtime": "js",
+  "main": "main.js",
+  "minSdk": "2.0",
+  "targetSdk": "2.0",
+  "icon": "icon.png",
+  "permissions": [
+    "network"
+  ],
+  "window": {
+    "width": 1180,
+    "height": 700,
+    "minWidth": 920,
+    "minHeight": 620,
+    "resizable": true
+  }
+}

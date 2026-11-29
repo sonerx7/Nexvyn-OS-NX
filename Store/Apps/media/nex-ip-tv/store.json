@@ -1,0 +1,61 @@
+{
+  "kind": "app",
+  "features": [
+    "online",
+    "touch",
+    "controller",
+    "keyboard"
+  ],
+  "tech": "javascript",
+  "tags": [
+    "iptv",
+    "m3u",
+    "m3u8",
+    "xtream",
+    "television",
+    "video"
+  ],
+  "age": "teen",
+  "subtitle": {
+    "en": "Your playlists. Your television.",
+    "tr": "Senin listelerin. Senin televizyonun.",
+    "de": "Deine Listen. Dein Fernsehen.",
+    "es": "Tus listas. Tu televisión.",
+    "fr": "Vos listes. Votre télévision.",
+    "ja": "自分のリストでテレビを楽しむ",
+    "ko": "내 목록으로 즐기는 TV",
+    "zh": "你的列表，你的电视。"
+  },
+  "description": {
+    "en": "M3U playlists, Xtream live TV, movies and series.\n\nAdd a playlist or your provider account. Try the free HLS demo or public channel lists.\n\nOff: session only. On: addresses, playlists and passwords are stored unencrypted on this device. HTTP sends credentials without encryption. Only add sources you may access.",
+    "tr": "M3U listeleri, Xtream canlı TV, filmler ve diziler.\n\nOynatma listeni veya sağlayıcı hesabını ekle. Ücretsiz HLS örneğini ya da herkese açık kanal listelerini dene.\n\nKapalı: yalnızca bu oturum. Açık: adresler, listeler ve parolalar cihazda şifrelenmeden saklanır. HTTP, bilgileri şifrelemeden iletir. Yalnızca erişim hakkın olan kaynakları ekle.",
+    "de": "M3U-Listen, Xtream Live-TV, Filme und Serien.\n\nFüge eine Liste oder dein Anbieterkonto hinzu. Probiere die kostenlose HLS-Demo oder öffentliche Senderlisten.\n\nAus: nur diese Sitzung. Ein: Adressen, Listen und Passwörter werden unverschlüsselt gespeichert. HTTP überträgt Zugangsdaten unverschlüsselt. Nutze nur erlaubte Quellen.",
+    "es": "Listas M3U, TV Xtream, películas y series.\n\nAñade una lista o tu cuenta del proveedor. Prueba la demo HLS gratuita o las listas públicas.\n\nDesactivado: solo esta sesión. Activado: direcciones, listas y contraseñas se guardan sin cifrar. HTTP envía las credenciales sin cifrar. Usa fuentes autorizadas.",
+    "fr": "Listes M3U, TV Xtream, films et séries.\n\nAjoutez une liste ou votre compte fournisseur. Essayez la démo HLS gratuite ou les chaînes publiques.\n\nDésactivé : session uniquement. Activé : adresses, listes et mots de passe sont stockés sans chiffrement. HTTP transmet les identifiants en clair. Utilisez des sources autorisées.",
+    "ja": "M3Uリスト、XtreamライブTV、映画とシリーズ。\n\nプレイリストやプロバイダーのアカウントを追加できます。無料のHLSデモや公開チャンネルを試せます。\n\nオフでは今回のセッションのみ使用します。オンではアドレス、リスト、パスワードを端末に暗号化せず保存します。HTTPでは認証情報も暗号化されません。利用権限のあるソースのみ追加してください。",
+    "ko": "M3U 목록, Xtream 실시간 TV, 영화와 시리즈.\n\n재생 목록이나 서비스 계정을 추가하세요. 무료 HLS 데모 또는 공개 채널을 이용해 보세요.\n\n끄면 이번 세션에서만 사용합니다. 켜면 주소, 목록, 비밀번호가 기기에 암호화 없이 저장됩니다. HTTP는 인증 정보도 암호화하지 않습니다. 이용 권한이 있는 소스만 추가하세요.",
+    "zh": "M3U 列表、Xtream 直播、电影和剧集。\n\n添加播放列表或服务商账户。试用免费 HLS 演示或公开频道列表。\n\n关闭时仅本次会话有效。开启后，地址、列表和密码将以未加密形式保存在设备上。HTTP 也不会加密认证信息。请仅添加有权访问的来源。"
+  },
+  "shots": [
+    [
+      "wait 3"
+    ],
+    [
+      "wclick 0.14 0.285",
+      "wait 1"
+    ],
+    [
+      "wclick 0.48 0.22",
+      "wait 1"
+    ],
+    [
+      "wclick 0.48 0.22",
+      "wait 1",
+      "dark 1"
+    ],
+    [
+      "wclick 0.84 0.05",
+      "wait 1"
+    ]
+  ]
+}

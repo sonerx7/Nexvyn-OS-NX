@@ -1,0 +1,13 @@
+# Nex IP TV icon
+
+Generated using the built-in image_gen tool on 2026-11-30. Selected after the user rejected the first procedural television illustration. `icon-master.png` is the unmodified generation; the packaged `source/icon.png` is a 256 × 256 bicubic resize.
+
+Final revision requested by the user: larger IPTV lettering and rounded alpha-transparent corners. The 256 px output was checked: both opposite corner alpha values are zero.
+
+## Final edit prompt
+
+Edit this Nex IP TV application icon. Preserve the dark glossy screen material, luminous turquoise/cyan play triangle, premium beveled border and white NEX branding. Two required changes: (1) replace the tiny bottom 'IP TV' label with exact text 'IPTV' in VERY LARGE bold white lettering, at least 70 percent of the NEX letter height, spanning approximately the same width as NEX. Both NEX and IPTV must be easily readable at app icon sizes. Adjust the play symbol smaller and reflow the composition to fit the two prominent word lines. (2) Make the outer icon silhouette a near-square rounded rectangle with strongly rounded smooth corners. ALL pixels outside the rounded icon silhouette must be fully transparent alpha, not a navy rectangular background, not a checkerboard pattern, not a floor, not a cast shadow. Keep dark navy inside the tile only. Tight centered icon fills 94% of square canvas, consistent tiny transparent margin, preserve clean antialiased curved alpha edges. Output a real RGBA PNG with transparent outer corners. Do not add anything else.
+
+## Prompt
+
+Create a polished production app-store icon for an IPTV application named Nex IP TV. Square 1024x1024 raster artwork, full bleed opaque dark midnight-navy background. A premium modern streaming identity: a substantial glossy smoked-glass television screen tile in near frontal perspective, softly illuminated cyan/turquoise bevels and a beautiful luminous turquoise play triangle integrated into the screen. Large impeccably clean white custom geometric lettering 'NEX' centered prominently on the screen, with the play motif above it; very small but legible secondary 'IP TV' beneath NEX. Sophisticated restrained 3D materials, precise geometry, soft studio reflections and controlled depth. The central television mark fills 80 percent of the canvas and remains bold readable at 64px. Tasteful contemporary technology brand, premium media player. Avoid literal desktop monitor stand, remote controller, landscape picture, retro television, pixel art, extra objects, fake app store mockup, busy particles, rainbow neon, thick outer frame, watermark. Deliver just the finished square icon.
