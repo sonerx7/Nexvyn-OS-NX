@@ -46,7 +46,7 @@ export class Fx {
         x0: Math.floor(cam.x) - R, z0: Math.floor(cam.z) - R, N, R, cy: Math.floor(cam.y),
         tops: new Int16Array(N * N), i: 0, phase: 0, S,
         maxBeams: q >= 2 ? 64 : q === 1 ? 32 : 0, beams: [], lava: [], maxLava: q >= 2 ? 180 : 110,
-        rays: q > 0 && S[1] > 0.1, lavaOn,
+        rays: false, lavaOn,   // 3D light shafts are off: they looked wrong on the console
       };
     }
     const s = this.scan, N = s.N, v = w.v;

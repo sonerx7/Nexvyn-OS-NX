@@ -7252,13 +7252,13 @@
         "zh": "由种子生成的无尽方块世界：平原、森林、沙漠、针叶林与雪峰，遍布矿石的洞穴，还有藏着宝箱的村庄。砍下第一棵树，从木制到钻石打造工具，用熔炉冶炼矿石，种植小麦，饲养动物，建造你想象中的一切。\n\n夜幕降临，僵尸和骷髅四处游荡，喷孢菇也会从黑暗中蹦出来：这种发光的蘑菇会鼓胀起来，喷出一团让你变慢、变虚弱的孢子云。点起火把，在床上睡觉跳过夜晚，或在创造模式中带着所有方块自由飞行。\n\n• 生存与创造模式，有村庄的普通世界或平坦世界\n• 平滑光照、昼夜交替、雨、雪和雷暴\n• 工作台、熔炉、箱子、种田、繁殖、床、门、梯子和 TNT\n• 石头深处的硫磺矿石可以挖出火药\n• 会流动的水和岩浆，会蔓延的火\n• 第一人称视角与两种第三人称视角，创造模式中可调整时间\n• 支持手柄、键盘鼠标和触屏；世界保存在主机上\n\n• 带泛光和人眼适应的 HDR 光照、3D 体积光、岩浆辉光和阳光眩光；从流畅到电影级共五种画质预设\n• 带浮动摇杆和基岩版风格分离式操作的真正多点触控\n• 带建筑、装备、物品和自然标签的基岩版风格配方书",
         "ko": "시드에서 자라난 끝없는 블록 세계: 평원, 숲, 사막, 타이가, 눈 덮인 봉우리, 광석 가득한 동굴, 털어 갈 상자가 있는 마을. 첫 나무를 베고, 나무부터 다이아몬드까지 도구를 만들고, 화로에서 광석을 제련하고, 밀을 기르고, 동물을 키우며 상상하는 모든 것을 지어 보세요.\n\n밤이 오면 좀비와 스켈레톤이 돌아다니고, 어둠 속에서 퍼프캡이 통통 튀어나옵니다. 부풀어 올라 몸을 느리고 약하게 만드는 포자 구름을 뿜는 빛나는 버섯이죠. 횃불을 밝히고, 침대에서 자며 밤을 건너뛰거나, 크리에이티브 모드에서 모든 블록을 손에 들고 자유롭게 날아 보세요.\n\n• 서바이벌과 크리에이티브 모드, 마을이 있는 일반 월드 또는 평지 월드\n• 부드러운 조명, 낮과 밤, 비, 눈, 뇌우\n• 작업대, 화로, 상자, 농사, 번식, 침대, 문, 사다리, TNT\n• 돌 깊은 곳의 유황 광석에서 화약을 얻습니다\n• 흐르는 물과 용암, 번지는 불\n• 1인칭 시점과 두 가지 3인칭 카메라, 크리에이티브에서 시간대 선택\n• 컨트롤러, 키보드와 마우스, 터치 지원; 월드는 본체에 저장\n\n• 블룸과 눈 적응이 있는 HDR 조명, 3D 빛줄기, 용암 광채와 태양 눈부심; 시네마틱까지 다섯 가지 그래픽 프로필\n• 플로팅 조이스틱과 베드락 스타일 분할 컨트롤을 갖춘 진짜 멀티터치\n• 건축, 장비, 아이템, 자연 탭이 있는 베드락 스타일 레시피 북"
       },
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Soner Çakır (sonerx7)",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/blockcraft.nxvapp",
-      "size": 8055841,
-      "sha256": "e5ad9cbce03c33ae99a63f4997deab54aad6676e744bfe05f7f9083fc873e56b",
+      "size": 7034796,
+      "sha256": "a67c61a8b9d7a81a2f2791e73be73e53776e21e8082ed83c4ea975f2449afaab",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -7285,14 +7285,14 @@
         "ko": "블록 세계에서 캐고 짓고 살아남기"
       },
       "changelog": {
-        "en": "1.2.0: HDR graphics with bloom, eye adaptation, painted clouds, soft sun glare and sun rays; five graphics profiles. Minecraft-style menus and survival HUD with armor, hearts, hunger, experience level and off-hand; armor, shield and XP. 18 texture packs from modern to neon. True multitouch, Bedrock-style recipe book. Villagers with a daily routine and animals that never get stuck. Cleaner caves with ravines, richer worlds; water no longer hangs in the air after TNT. Worlds and settings are kept.",
-        "tr": "1.2.0: Bloom, göz uyumu, boyalı bulutlar, yumuşak güneş parlaması ve güneş ışınlarıyla HDR grafik; beş grafik profili. Minecraft tarzı menüler ve zırh, kalp, açlık, tecrübe seviyesi ve sol el slotlu hayatta kalma HUD'u; zırh, kalkan ve XP. Modernden neona 18 doku paketi. Gerçek çoklu dokunma, Bedrock tarzı tarif kitabı. Günlük düzeni olan köylüler ve takılmayan hayvanlar. Kanyonlu temiz mağaralar, daha zengin dünyalar; TNT sonrası su artık havada kalmıyor. Dünyalar ve ayarlar korunur.",
-        "de": "1.2.0: HDR-Grafik mit Bloom, Augenanpassung, gemalten Wolken, weicher Sonnenblendung und Sonnenstrahlen; fünf Grafikprofile. Menüs und Überlebens-HUD im Minecraft-Stil mit Rüstung, Herzen, Hunger, Erfahrungslevel und Zweithand; Rüstung, Schild und EP. 18 Texturpakete von modern bis Neon. Echtes Multitouch, Rezeptbuch im Bedrock-Stil. Dorfbewohner mit Tagesablauf und Tiere, die nie stecken bleiben. Saubere Höhlen mit Schluchten, reichere Welten; Wasser hängt nach TNT nicht mehr in der Luft. Welten und Einstellungen bleiben erhalten.",
-        "fr": "1.2.0 : graphismes HDR avec bloom, adaptation de l’œil, nuages peints, éblouissement doux et rayons du soleil ; cinq profils graphiques. Menus et ATH de survie façon Minecraft avec armure, cœurs, faim, niveau d’expérience et seconde main ; armure, bouclier et XP. 18 packs de textures, du moderne au néon. Vrai multitouch, livre de recettes façon Bedrock. Villageois avec une routine quotidienne et animaux qui ne restent plus bloqués. Grottes plus propres avec ravins, mondes plus riches ; l’eau ne reste plus suspendue après la TNT. Mondes et réglages conservés.",
-        "es": "1.2.0: gráficos HDR con resplandor, adaptación visual, nubes pintadas, destello solar suave y rayos de sol; cinco perfiles gráficos. Menús y HUD de supervivencia al estilo Minecraft con armadura, corazones, hambre, nivel de experiencia y mano secundaria; armadura, escudo y XP. 18 paquetes de texturas, de moderno a neón. Multitáctil real, recetario al estilo Bedrock. Aldeanos con rutina diaria y animales que ya no se atascan. Cuevas más limpias con barrancos, mundos más ricos; el agua ya no queda en el aire tras la TNT. Se conservan mundos y ajustes.",
-        "ja": "1.2.0: ブルーム、明暗順応、描かれた雲、やわらかな太陽のまぶしさと光の筋を備えた HDR グラフィック。5 つの画質プロファイル。防具・ハート・満腹度・経験値レベル・オフハンドを備えたマイクラ風メニューとサバイバル HUD、防具・盾・経験値。モダンからネオンまで 18 のテクスチャパック。本物のマルチタッチ、統合版スタイルのレシピブック。一日の生活がある村人と、引っかからない動物。峡谷のあるきれいな洞窟と豊かなワールド。TNT の後に水が空中に残らなくなりました。ワールドと設定はそのまま。",
-        "zh": "1.2.0：带泛光、人眼适应、手绘云层、柔和阳光眩光与光线的 HDR 画面；五种画质预设。Minecraft 风格菜单与生存 HUD：盔甲、生命、饥饿、经验等级与副手；新增盔甲、盾牌和经验。从现代到霓虹共 18 个材质包。真正的多点触控，基岩版风格配方书。有日常作息的村民和不再卡住的动物。更干净的洞穴与峡谷、更丰富的世界；TNT 之后水不再悬在空中。世界和设置均保留。",
-        "ko": "1.2.0: 블룸, 눈 적응, 그림 같은 구름, 부드러운 태양 눈부심과 햇살이 있는 HDR 그래픽; 다섯 가지 그래픽 프로필. 갑옷, 하트, 배고픔, 경험치 레벨, 보조 손이 있는 마인크래프트 스타일 메뉴와 서바이벌 HUD; 갑옷, 방패, 경험치. 모던부터 네온까지 18가지 텍스처 팩. 진짜 멀티터치, 베드락 스타일 레시피 북. 하루 일과가 있는 주민과 끼지 않는 동물. 협곡이 있는 깔끔한 동굴과 풍성한 월드; TNT 이후 물이 공중에 남지 않습니다. 월드와 설정은 유지됩니다."
+        "en": "1.2.1: Much smoother on the console: chunk decoration split over frames and up to 10x cheaper, ambience loops no longer stutter or restart, sounds warmed while loading. Real recorded block sounds (Kenney, CC0). Sun shadows rebuilt in tiles: steady (no shimmer), under trees too, and a broken block no longer leaves a dark mark. Torches light caves better, the held item is dark in the dark. Missing texts fixed. 3D light shafts removed.",
+        "tr": "1.2.1: Konsolda çok daha akıcı: chunk dekorasyonu karelere bölündü ve 10 kata kadar hafifledi, ortam sesleri artık takılmıyor ve yeniden başlamıyor, sesler yüklemede hazırlanıyor. Gerçek kayıt blok sesleri (Kenney, CC0). Güneş gölgeleri karolarla yeniden yazıldı: titremiyor, ağaç altlarında da var, kırılan blok artık koyu iz bırakmıyor. Meşaleler mağaraları daha iyi aydınlatıyor, karanlıkta eldeki eşya da karanlık. Eksik yazılar düzeltildi. 3B ışık huzmeleri kaldırıldı.",
+        "de": "1.2.1: Viel flüssiger auf der Konsole: Chunk-Dekoration über mehrere Frames verteilt und bis zu 10x günstiger, Umgebungsklänge stocken nicht mehr. Echte aufgenommene Blockgeräusche (Kenney, CC0). Sonnenschatten in Kacheln neu gebaut: ruhig, auch unter Bäumen, keine dunklen Spuren nach dem Abbauen. Fackeln erhellen Höhlen besser. Fehlende Texte behoben.",
+        "fr": "1.2.1 : bien plus fluide sur console : décoration des chunks répartie et jusqu’à 10x moins coûteuse, ambiances sans coupure. Vrais sons de blocs enregistrés (Kenney, CC0). Ombres du soleil refaites en tuiles : stables, aussi sous les arbres, plus de trace sombre après un bloc cassé. Les torches éclairent mieux. Textes manquants corrigés.",
+        "es": "1.2.1: mucho más fluido en consola: decoración de chunks repartida y hasta 10x más ligera, ambientes sin cortes. Sonidos de bloques grabados reales (Kenney, CC0). Sombras del sol rehechas en mosaicos: estables, también bajo los árboles, sin marcas oscuras al romper bloques. Las antorchas iluminan mejor. Textos que faltaban corregidos.",
+        "ja": "1.2.1: 本体でずっと滑らかに。チャンクの装飾を複数フレームに分け最大10倍軽量化、環境音の途切れを解消。実録音のブロック音（Kenney, CC0）。太陽の影をタイル方式で作り直し、ちらつきなし・木の下にも影・壊したブロックの黒い跡なし。たいまつがより明るく照らします。表示されなかった文字を修正。",
+        "zh": "1.2.1：主机上更加流畅：区块装饰分帧处理、开销最多降至十分之一，环境音不再卡顿。真实录制的方块音效（Kenney，CC0）。太阳阴影改为分块生成：不再闪烁，树下也有阴影，破坏方块后不再留下黑影。火把照明更亮。修复缺失文字。",
+        "ko": "1.2.1: 본체에서 훨씬 부드러워졌습니다. 청크 장식을 여러 프레임으로 나눠 최대 10배 가벼워졌고 환경음이 끊기지 않습니다. 실제 녹음된 블록 소리(Kenney, CC0). 태양 그림자를 타일 방식으로 다시 만들어 깜빡임 없이 나무 아래에도 생기고, 블록을 부순 자리에 검은 자국이 남지 않습니다. 횃불이 더 밝게 비춥니다. 누락된 문구를 고쳤습니다."
       },
       "kind": "game",
       "genre": "sandbox",
@@ -7307,6 +7307,10 @@
       "added": "2026-11-01",
       "updated": "2026-11-30",
       "history": [
+        {
+          "version": "1.2.1",
+          "date": "2026-11-30"
+        },
         {
           "version": "1.2.0",
           "date": "2026-11-30"

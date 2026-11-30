@@ -7,7 +7,7 @@ export const VIDEO_DEFAULTS = {
   tonemap: 0,           // 0 ACES (cinematic), 1 filmic, 2 none
   autoExposure: true,   // eye adaptation
   brightness: 0.5,      // 0 moody .. 1 bright
-  godRays: 1,           // 0 off, 1 normal, 2 high
+  godRays: 0,           // 0 off, 1 normal, 2 high
   lavaGlow: true,
   lensFlare: true,
   vignette: true,
@@ -17,7 +17,7 @@ export const VIDEO_DEFAULTS = {
   shadows: 1,           // sun shadows on the ground (fx.js): 0 off, 1 normal (24 blocks), 2 far (36 blocks)
   texturePack: "default",
   ambience: 0.7,
-  sunRays: true,        // screen-space sun rays streaking past trees and hills when looking towards the sun
+  sunRays: false,        // screen-space sun rays streaking past trees and hills when looking towards the sun
   fogDist: 1,           // fog distance multiplier (0.6 near .. 1.6 far)
   waterClarity: 0.5,    // 0 murky .. 1 crystal clear
   filmGrain: false,     // subtle animated film grain
@@ -30,10 +30,10 @@ export const VIDEO_DEFAULTS = {
 // Graphics profiles: 0 fast, 1 balanced, 2 fancy, 3 ultra, 4 cinematic. Choosing one sets every value below.
 export const PROFILES = [
   { renderDistance: 3, sunRays: false, fogDist: 0.9, waterClarity: 0.4, filmGrain: false, colorGrade: 0, entityDist: 40, shadows: 0, dynLights: false, skyClouds: false, clouds: false, waving: false, hdr: false, bloom: 0, godRays: 0, lavaGlow: false, lensFlare: false, autoExposure: false, vignette: false, particles: 0, msaa: 0 },
-  { renderDistance: 4, sunRays: true, fogDist: 1, waterClarity: 0.5, filmGrain: false, colorGrade: 0, entityDist: 56, shadows: 1, dynLights: false, skyClouds: true, clouds: false, waving: true, hdr: false, bloom: 0, godRays: 1, lavaGlow: true, lensFlare: true, autoExposure: false, vignette: true, particles: 1, msaa: 0 },
-  { renderDistance: 5, sunRays: true, fogDist: 1.1, waterClarity: 0.55, filmGrain: false, colorGrade: 0, entityDist: 64, shadows: 1, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.55, godRays: 1, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 1, msaa: 0 },
-  { renderDistance: 6, sunRays: true, fogDist: 1.25, waterClarity: 0.6, filmGrain: false, colorGrade: 3, entityDist: 80, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.7, godRays: 2, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 2 },
-  { renderDistance: 8, sunRays: true, fogDist: 1.4, waterClarity: 0.7, filmGrain: true, colorGrade: 3, entityDist: 96, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.85, godRays: 2, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 4 },
+  { renderDistance: 4, sunRays: false, fogDist: 1, waterClarity: 0.5, filmGrain: false, colorGrade: 0, entityDist: 56, shadows: 1, dynLights: false, skyClouds: true, clouds: false, waving: true, hdr: false, bloom: 0, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: false, vignette: true, particles: 1, msaa: 0 },
+  { renderDistance: 4, sunRays: false, fogDist: 1.1, waterClarity: 0.55, filmGrain: false, colorGrade: 0, entityDist: 64, shadows: 1, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.55, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 1, msaa: 0 },
+  { renderDistance: 6, sunRays: false, fogDist: 1.25, waterClarity: 0.6, filmGrain: false, colorGrade: 3, entityDist: 80, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.7, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 2 },
+  { renderDistance: 8, sunRays: false, fogDist: 1.4, waterClarity: 0.7, filmGrain: true, colorGrade: 3, entityDist: 96, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.85, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 4 },
 ];
 export function applyProfile(s, preset) {
   s.graphics = preset;

@@ -30,7 +30,7 @@ export class Weather {
     const g = this.game;
     if (g.meta.type !== "normal") return "rain";
     const b = g.world.biome(Math.floor(x), Math.floor(z));
-    const biome = b >= 0 ? b : g.column(Math.floor(x), Math.floor(z)).biome;
+    const biome = b >= 0 ? b : g.column(Math.floor(x), Math.floor(z), true).biome;
     if (biome === DESERT) return "none";
     if (biome === TAIGA || biome === PEAKS) return "snow";
     return "rain";

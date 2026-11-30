@@ -21,7 +21,7 @@ function matchesProfile(s, i) {
   return true;
 }
 
-const TAGLINES = 8, TIPS = 9, VERSION = "1.2.0";
+const TAGLINES = 8, TIPS = 9, VERSION = "1.2.1";
 const easeOut = t => 1 - (1 - t) * (1 - t) * (1 - t);
 const approach = (v, target, dt, speed) => v + (target - v) * Math.min(1, dt * speed);
 
@@ -472,7 +472,14 @@ export class Screens {
   packImage(path) {
     if (!path) return null;
     let img = this.packImg.get(path);
-    if (img === undefined) { try { img = gfx.image(path) || null; } catch (e) { img = null; } this.packImg.set(path, img); }
+    if (img === undefined) {
+      // at most one new picture per frame: loading all 18 previews at once froze the screen for a second or more
+      const f = gfx.frameIndex ? gfx.frameIndex() : Math.floor(sys.time() * 60);
+      if (this.packImgFrame === f) return null;
+      this.packImgFrame = f;
+      try { img = gfx.image(path) || null; } catch (e) { img = null; }
+      this.packImg.set(path, img);
+    }
     return img;
   }
 

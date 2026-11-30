@@ -128,6 +128,9 @@ function origin(cache, ox, oz, seed, column, spawn, avoid, version) {
 }
 
 // Carves the caves of chunk (cx, cz) into `data` (chunk bytes). Returns true when something changed.
+// height range the last carveChunk call cut through (the settle pass only looks for floating specks there)
+export const carved = { y0: 999, y1: -1 };
+
 export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, villageRects, cache, version = 1) {
   const C = carvable();
   const x0 = cx * CS, z0 = cz * CS;
@@ -142,6 +145,7 @@ export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, vil
     keep[lx + lz * CS] = k;
   }
   let changed = false;
+  carved.y0 = 999; carved.y1 = -1;
   const sphere = (sx, sy, sz, r, ry, fill) => {
     if (sx + r < x0 || sx - r >= x0 + CS || sz + r < z0 || sz - r >= z0 + CS) return;
     const xa = Math.max(x0, Math.floor(sx - r)), xb = Math.min(x0 + CS - 1, Math.floor(sx + r));
@@ -168,6 +172,8 @@ export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, vil
           if (up === water || up === lava && y > LAVA_Y) continue;
           data[i] = y <= LAVA_Y ? lava : 0;
           changed = true;
+          if (y < carved.y0) carved.y0 = y;
+          if (y > carved.y1) carved.y1 = y;
         }
       }
     }
@@ -202,26 +208,47 @@ function settleTables() {
 }
 
 export function settleChunk(data, cx, cz, height, topY, colH) {
+  // Kept cheap for the console: surface checks only in a band around each column's surface, liquid walls only below
+  // the surface, floating specks only where this module carved. Returns [wake list, changed].
   const { carve, plant, liquid, soil } = settleTables();
   const x0 = cx * CS, z0 = cz * CS;
-  const yMax = Math.min(height - 2, Math.max(8, topY + 2));
   const sand = B.sand, gravel = B.gravel, stone = B.stone, cactus = B.cactus, sandstone = B.sandstone;
   const wake = [];
-  // two rounds: removing one speck can leave its neighbour hanging
-  for (let round = 0; round < 2; round++) {
-    let changed = false;
-    for (let y = 2; y <= yMax; y++) {
+  let changed = false;
+  for (let z = 0; z < CS; z++) for (let x = 0; x < CS; x++) {
+    const l = x + z * CS, h = colH[l];
+    // 1. the surface band: plants over holes, cactus without sand, sand / gravel over a void
+    const ya = Math.max(2, h - 4), yb = Math.min(height - 2, h + 3);
+    for (let y = ya; y <= yb; y++) {
+      const i = l + y * LAYER, id = data[i];
+      if (!id) continue;
+      const below = data[i - LAYER];
+      if (plant[id]) { if (!soil[below]) { data[i] = 0; changed = true; } }
+      else if (id === cactus) { if (below !== sand && below !== cactus) { data[i] = 0; changed = true; } }
+      else if ((id === sand || id === gravel) && (below === 0 || liquid[below])) { data[i] = id === sand ? sandstone : stone; changed = true; }
+    }
+    // 2. liquid walls below the surface (cave pools, lava lakes cut open by tunnels)
+    const lt = Math.min(height - 2, h - 1);
+    for (let y = 2; y <= lt; y++) {
+      const i = l + y * LAYER;
+      if (!liquid[data[i]]) continue;
+      if (data[i - LAYER] === 0) { data[i - LAYER] = stone; changed = true; }
+      let edge = false;
+      if (x > 0) { if (data[i - 1] === 0) { data[i - 1] = stone; changed = true; } } else edge = true;
+      if (x < CS - 1) { if (data[i + 1] === 0) { data[i + 1] = stone; changed = true; } } else edge = true;
+      if (z > 0) { if (data[i - CS] === 0) { data[i - CS] = stone; changed = true; } } else edge = true;
+      if (z < CS - 1) { if (data[i + CS] === 0) { data[i + CS] = stone; changed = true; } } else edge = true;
+      if (edge && y > LAVA_Y && y < h - 2) wake.push(x0 + x, y, z0 + z);
+    }
+  }
+  // 3. floating specks in the part this module carved
+  if (carved.y1 >= 0) {
+    const ya = Math.max(2, carved.y0 - 1), yb = Math.min(height - 2, carved.y1 + 1, topY + 2);
+    for (let y = ya; y <= yb; y++) {
       const base = y * LAYER;
-      for (let z = 0; z < CS; z++) for (let x = 0; x < CS; x++) {
-        const i = base + x + z * CS;
-        const id = data[i];
-        if (!id) continue;
-        const below = data[i - LAYER];
-        if (plant[id]) { if (!soil[below]) { data[i] = 0; changed = true; } continue; }
-        if (id === cactus) { if (below !== sand && below !== cactus) { data[i] = 0; changed = true; } continue; }
-        if (!carve[id]) continue;
-        if ((id === sand || id === gravel) && (below === 0 || liquid[below])) { data[i] = id === sand ? sandstone : stone; changed = true; continue; }
-        if (below !== 0 || data[i + LAYER] !== 0 || x === 0 || z === 0 || x === CS - 1 || z === CS - 1) continue;
+      for (let z = 1; z < CS - 1; z++) for (let x = 1; x < CS - 1; x++) {
+        const i = base + x + z * CS, id = data[i];
+        if (!id || !carve[id] || data[i - LAYER] !== 0 || data[i + LAYER] !== 0) continue;
         let open = 0;
         if (data[i - 1] === 0) open++;
         if (data[i + 1] === 0) open++;
@@ -230,23 +257,6 @@ export function settleChunk(data, cx, cz, height, topY, colH) {
         if (open >= 3) { data[i] = 0; changed = true; }
       }
     }
-    if (!changed) break;
   }
-  // liquids beside or above open cave air
-  for (let y = 2; y <= yMax; y++) {
-    const base = y * LAYER;
-    for (let z = 0; z < CS; z++) for (let x = 0; x < CS; x++) {
-      const i = base + x + z * CS;
-      if (!liquid[data[i]]) continue;
-      if (data[i - LAYER] === 0) data[i - LAYER] = stone;
-      let edge = false;
-      if (x > 0) { if (data[i - 1] === 0) data[i - 1] = stone; } else edge = true;
-      if (x < CS - 1) { if (data[i + 1] === 0) data[i + 1] = stone; } else edge = true;
-      if (z > 0) { if (data[i - CS] === 0) data[i - CS] = stone; } else edge = true;
-      if (z < CS - 1) { if (data[i + CS] === 0) data[i + CS] = stone; } else edge = true;
-      // cave liquid (below the surface, above the lava layer that every chunk carves alike) at the border
-      if (edge && y > LAVA_Y && y < colH[x + z * CS] - 2) wake.push(x0 + x, y, z0 + z);
-    }
-  }
-  return wake;
+  return [wake, changed];
 }

@@ -125,7 +125,12 @@ export class Sound {
   }
 
   raw(path, v, loops) {
-    try { return audio.play(path, Math.min(1, v), loops || 0); } catch (e) { return -1; }   // missing file
+    const t0 = sys.time();
+    let ch = -1;
+    try { ch = audio.play(path, Math.min(1, v), loops || 0); } catch (e) { ch = -1; }   // missing file
+    const d = sys.time() - t0;
+    if (d > 0.03) console.log(`slow sound ${path.slice(15)} ${Math.round(d * 1000)} ms`);
+    return ch;
   }
 
   // background music (a phrase of generative piano every 1-3 minutes) and the ambience
@@ -182,7 +187,7 @@ export class Sound {
     const top = w.topY(x, z);
     let biome = w.biome(x, z);
     let surface = top;
-    if (g.column) { const c = g.column(x, z); surface = c.h; if (biome < 0) biome = c.biome; }
+    if (g.column) { const c = g.column(x, z, true); surface = c.h; if (biome < 0) biome = c.biome; }
     e.biome = biome < 0 ? 2 : biome;
     e.depth = Math.max(0, Math.min(surface, top) - y);
     // underground: little sky light and well below the ground
@@ -276,16 +281,20 @@ export class Sound {
       const lv = (this.level[name] ?? 0) + (target - (this.level[name] ?? 0)) * Math.min(1, dt * 0.7);
       this.level[name] = lv;
       const l = this.loops.get(name);
-      if (lv < 0.012 || target === 0 && lv < 0.03) { if (l) this.stopBed(name); continue; }
-      const step = Math.max(0.025, lv * 0.28);   // ~2.3 dB: sampling jitter does not restart the loop
+      // stop only after the bed has been unwanted for a while (no stutter at the edge of a forest or a cave)
+      if (target === 0) { if (l) { l.off = l.off || now; if (now - l.off > 6) this.stopBed(name); } continue; }
+      if (l) l.off = 0;
+      if (lv < 0.02 && !l) continue;
       if (!l) {
-        if (lv >= 0.02) {
+        if (lv >= 0.02 && now - (this.bedStartAt || 0) > 1.0) {   // one new loop per second: each start decodes a file
+          this.bedStartAt = now;
           const ch = this.raw(`${DIR}${name}.ogg`, lv, -1);
           this.loops.set(name, { ch, vol: lv, changedAt: now });
         }
       } else if (l.ch < 0) {
         if (now - l.changedAt > 3) this.loops.delete(name);   // no free channel earlier: try again later
-      } else if (Math.abs(lv - l.vol) >= step && now - l.changedAt > 1.2) {
+      } else if ((lv > l.vol * 2.2 || lv < l.vol * 0.4) && now - l.changedAt > 25) {
+        // a loop is never restarted for small level changes: a restart is audible and decodes the file again
         const ch = this.raw(`${DIR}${name}.ogg`, lv, -1);   // new level first, then drop the old one
         if (ch >= 0) {
           try { audio.stop(l.ch); } catch (e) { /* ignore */ }

@@ -43,6 +43,7 @@ export class GameWorld {
     if (old < 0) return false;
     if (!this.v.set(x, y, z, id)) return false;
     if (old !== id && !(opts && opts.update === false)) this.updater.onChanged(x, y, z, old, id);
+    if (old !== id) { const sh = this.game && this.game.renderer && this.game.renderer.shadows; if (sh) sh.touch(x, z); }
     return true;
   }
   collides(x, y, z) { return COLLIDE[this.getBlock(x, y, z)] === 1; }

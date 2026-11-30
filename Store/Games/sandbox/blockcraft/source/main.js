@@ -1,5 +1,6 @@
 // BlockCraft for Nexvyn OS: a voxel sandbox game. The world (chunks, generation, light, meshes, saving) runs natively
 // through g3d.voxels (SDK 1.7); the game itself - player, blocks, crafting, mobs, weather, menus - is JavaScript.
+import "./src/i18n.js";   // must stay first: TR fallback for keys the OS has not loaded yet
 import { Input } from "./src/input.js";
 import { Sound } from "./src/sound.js";
 import { Hud } from "./src/hud.js";
@@ -13,7 +14,7 @@ import * as settingsMod from "./src/settings.js";
 const DEFAULTS = {
   // new installs start on the "fancy" profile: HDR lighting, bloom, eye adaptation, god rays (settings.js PROFILES[2])
   ...settingsMod.VIDEO_DEFAULTS,
-  renderDistance: 5, graphics: 2, fov: 75, sensitivity: 1, volume: 0.8, music: true, viewBobbing: true, waving: true, clouds: false,
+  renderDistance: 4, graphics: 2, fov: 75, sensitivity: 1, volume: 0.8, music: true, viewBobbing: true, waving: true, clouds: false,
   invertY: false, rumble: true, showFps: false, uiScale: 0, autoSprint: false,
   // touch: crosshair aiming with break / place buttons (off: aim at the finger), look speed, button size and opacity
   touchCrosshair: false, touchSens: 1, touchSize: 1, touchOpacity: 0.7,
@@ -97,7 +98,9 @@ A.quitToTitle = () => {
   A.screens.stack = [];
 };
 
+const T_START = sys.time();
 app.load = () => {
+  console.log(`startup modules ${Math.round((sys.time() - T_START) * 1000)} ms`);
   const saved = store.get("settings", null);
   A.settings = settingsMod.normalizeSettings(saved, DEFAULTS);
   A.input = new Input();

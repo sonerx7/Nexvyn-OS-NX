@@ -12,6 +12,7 @@ import { clamp, lerp, smooth, lerp3, scale3, add3, hex3, mulberry32, hash2 } fro
 import { Fx } from "./fx.js";
 import { GroundShadows } from "./shadows.js";
 import { DynamicLights } from "./lights.js";
+const slowLog = (name, t0) => { const d = sys.time() - t0; if (d > 0.04) console.log(`slow ${name} ${Math.round(d * 1000)} ms`); };
 import { atlasOf, itemsOf } from "./packs.js";
 
 const CRACKS = "bundle:/textures/cracks.png";
@@ -163,7 +164,7 @@ export class Renderer {
     if (s.autoExposure) {
       const l = g.world.getLight(Math.floor(p.pos.x), Math.floor(p.eyeY), Math.floor(p.pos.z));
       const curve = v => { const c = v / (4 - 3 * v); return lerp(c, v, 0.35); };
-      const lum = Math.max(curve((l >> 4) / 15) * this.daylight, curve((l & 15) / 15) * 0.9, 0.04);
+      const lum = Math.max(curve((l >> 4) / 15) * this.daylight, curve((l & 15) / 15) * 0.35, 0.04);
       target = clamp(0.9 / (0.3 + 0.7 * lum), 0.85, 2.1);
     }
     // the eye opens slowly in the dark and closes faster in bright light
@@ -398,7 +399,7 @@ export class Renderer {
     const cp = Math.cos(cam.pitch);
     const fx = -Math.sin(cam.yaw) * cp, fy = Math.sin(cam.pitch), fz = -Math.cos(cam.yaw) * cp;
     cam.fx = fx; cam.fy = fy; cam.fz = fz;
-    if (!p.dead) { this.fx.update(dt, cam, e, s); this.shadows.update(dt, cam, e, s); this.lights.update(dt, cam, s); }
+    if (!p.dead) { let t0 = sys.time(); this.fx.update(dt, cam, e, s); slowLog("fx", t0); t0 = sys.time(); this.shadows.update(dt, cam, e, s); slowLog("shadows", t0); t0 = sys.time(); this.lights.update(dt, cam, s); slowLog("lights", t0); }
     const far = Math.max(96, s.renderDistance * 16 + 48);
     // roll: rotate the up vector around the view direction
     const rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
@@ -414,10 +415,12 @@ export class Renderer {
     const bright = s.brightness ?? 0.5;
     g.world.v.environment({
       daylight: this.daylight, skyTint: hex3(e.tint), time: g.clock, wave: s.waving, sun: sunUp ? sd : [-sd[0], -sd[1], -sd[2]],
-      skyTop: hex3(e.top), skyHorizon: hex3(e.hor), blockLight: this.pbr ? "#FFD3A0" : "#FFDBAD", minLight: 0.02 + 0.07 * bright,
+      skyTop: hex3(e.top), skyHorizon: hex3(e.hor), blockLight: this.pbr ? "#FFEBC8" : "#FFE2B8", minLight: 0.02 + 0.07 * bright,
       waterAlpha: 0.86 - 0.36 * (s.waterClarity ?? 0.5),
     });
+    let tw = sys.time();
     g.world.v.draw();
+    slowLog("voxel draw call", tw);
     this.shadows.draw(e);
     this.drawClouds(cam, e, g);
     this.fx.draw3d(e, s, g.clock);
@@ -426,7 +429,9 @@ export class Renderer {
     this.particles.draw(cam);
     this.drawHighlight();
     this.drawWeather(cam, g);
+    tw = sys.time();
     g3d.finish();
+    slowLog("g3d.finish", tw);
 
     // first-person hand in its own pass (never clips into walls)
     if (g.cameraMode === 0 && !p.dead && !p.sleeping && !g.hud.hidden) {
@@ -720,8 +725,9 @@ export class Renderer {
     const bob = g.settings.viewBobbing ? p.bobAmount : 0;
     const wb = p.walkDist * Math.PI;
     const bx = Math.sin(wb) * 0.025 * bob, by = -Math.abs(Math.cos(wb)) * 0.03 * bob;
-    const k = this.brightnessAt(p.pos.x, p.eyeY, p.pos.z);
+    const k0 = this.brightnessAt(p.pos.x, p.eyeY, p.pos.z), k = Math.pow(k0, 1.25);
     const tint = gray(k);
+    const hf = "unlit";
     const eat = g.interaction.eatProgress;
     const eatBob = eat > 0 ? Math.abs(Math.sin(eat * 18)) * 0.03 : 0;
     const lower = (1 - hd.eq) * 0.4;
@@ -730,7 +736,7 @@ export class Renderer {
       const parts = this.mobMeshes("player");
       const arm = parts.find(q => q.p.name === "arm1");
       // shoulder off screen at the bottom right, the hand reaching forward (the skin end of the arm faces away)
-      if (arm) g3d.draw(arm.mesh, 0.5 + bx - sw2 * 0.22, -0.5 + by - lower + sw * 0.12, -0.62 - sw * 0.18, 1.92 - sw * 0.7, 0.42 - sw2 * 0.3, 0.12, 1.1, 1.1, 1.1, tint);
+      if (arm) g3d.draw(arm.mesh, 0.5 + bx - sw2 * 0.22, -0.5 + by - lower + sw * 0.12, -0.62 - sw * 0.18, 1.92 - sw * 0.7, 0.42 - sw2 * 0.3, 0.12, 1.1, 1.1, 1.1, tint, hf);
       return;
     }
     const [m, cube] = this.itemMesh(id);
@@ -740,9 +746,9 @@ export class Renderer {
     const x = 0.42 + bx - sw2 * 0.28 + (eat > 0 ? -0.22 : 0);
     const y = -0.38 + by - lower + sw * 0.12 + eatBob + (eat > 0 ? 0.08 : 0);
     const z = -0.72 - sw * 0.18;
-    if (cube) g3d.draw(m, x, y, z, 0.1 - sw * 0.8, 0.75 + sw2 * 0.3, 0, 0.36, 0.36, 0.36, tint);
-    else if (tool || id === I.bow) g3d.draw(m, x + 0.02, y + 0.08, z, -0.1 - sw * 1.1, -1.35, 0.55 - sw2 * 0.4, 0.62, 0.62, 0.62, tint);
-    else g3d.draw(m, x, y + 0.05, z, -0.2 - sw * 0.9, -0.5 + sw2 * 0.3, 0.1, 0.5, 0.5, 0.5, tint);
+    if (cube) g3d.draw(m, x, y, z, 0.1 - sw * 0.8, 0.75 + sw2 * 0.3, 0, 0.36, 0.36, 0.36, tint, hf);
+    else if (tool || id === I.bow) g3d.draw(m, x + 0.02, y + 0.08, z, -0.1 - sw * 1.1, -1.35, 0.55 - sw2 * 0.4, 0.62, 0.62, 0.62, tint, hf);
+    else g3d.draw(m, x, y + 0.05, z, -0.2 - sw * 0.9, -0.5 + sw2 * 0.3, 0.1, 0.5, 0.5, 0.5, tint, hf);
   }
 
   // ---------------------------------------------------------------- highlight, cracks, weather

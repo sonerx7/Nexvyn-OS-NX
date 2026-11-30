@@ -16,6 +16,11 @@ import { saveWorld } from "./storage.js";
 import { mulberry32, angleDiff } from "./util.js";
 
 export const DAY_SECONDS = 1200;
+// blocks above the generator's ground in a fresh chunk (skipped when reading column heights from chunk bytes)
+const GROUND_SKIP = new Uint8Array(256);
+for (const d of blocks) if (d.id === 0 || d.liquid || d.leaves || d.log || d.plant || d.key === "ice" || d.key === "cactus") GROUND_SKIP[d.id] = 1;
+// slow-section log: any part of a frame over 40 ms is written to the app log with its name (finds stalls on the console)
+export function slow(name, t0) { const d = sys.time() - t0; if (d > 0.04) console.log(`slow ${name} ${Math.round(d * 1000)} ms`); }
 const TICK = 1 / 20;
 const AUTOSAVE_SECONDS = 30;
 const RUMBLE_MAX_MS = 90, RUMBLE_GAP = 0.25, RUMBLE_WATCHDOG = 0.5;
@@ -67,9 +72,10 @@ export class Game {
   }
 
   // generator height + biome of a column (cached)
-  column(x, z) {
+  column(x, z, needBiome) {
     const k = x * 2097152 + z;   // numeric key: no string per lookup (caves ask for thousands of columns)
     let c = this.columnCache.get(k);
+    if (c && c.fromChunk && needBiome) c = null;
     if (!c) {
       const r = this.world.v.terrain(x, z);
       c = { h: r[0], biome: r[1] };
@@ -83,7 +89,7 @@ export class Game {
 
   village(cx, cz) {
     const k = `${cx},${cz}`;
-    if (!this.villages.has(k)) this.villages.set(k, villagePlan(cx, cz, this.world.seed, (x, z) => this.column(x, z)));
+    if (!this.villages.has(k)) this.villages.set(k, villagePlan(cx, cz, this.world.seed, (x, z) => this.column(x, z, true)));
     return this.villages.get(k);
   }
 
@@ -115,47 +121,69 @@ export class Game {
   }
 
   // Freshly generated chunks: sulfur veins in the stone, then the villages that reach into them.
-  decorate(fresh) {
-    const seed = this.world.seed, v = this.world.v;
-    for (const [cx, cz] of fresh) {
-      const x0 = cx * CHUNK, z0 = cz * CHUNK;
-      if (this.meta.type === "normal") {
-        this.carveCaves(cx, cz);
-        this.sulfurVeins(cx, cz);
-        if ((this.meta.caveGen || 1) >= 2) this.surfaceDecor(cx, cz);
-        for (let vz = Math.floor((z0 - 64) / VILLAGE_CELL); vz <= Math.floor((z0 + 80) / VILLAGE_CELL); vz++)
-          for (let vx = Math.floor((x0 - 64) / VILLAGE_CELL); vx <= Math.floor((x0 + 80) / VILLAGE_CELL); vx++) {
-            const p = this.village(vx, vz);
-            if (p) stampVillage(p, seed, x0, z0, (x, y, z, id) => v.set(x, y, z, id), (x, z) => this.column(x, z));
-          }
-      }
+  // Decoration of one fresh chunk in four steps (one step per frame while playing, so a new chunk never costs a
+  // whole frame on the console): 0 caves, 1 settle, 2 ore veins + surface details, 3 villages. Returns true when done.
+  decorateStep(cx, cz, step) {
+    if (this.meta.type !== "normal") return true;
+    const t0 = sys.time();
+    if (step === 0) { this.carveCaves(cx, cz, 0); slow("carve", t0); return false; }
+    if (step === 1) { this.carveCaves(cx, cz, 1); slow("settle", t0); return false; }
+    if (step === 2) {
+      this.sulfurVeins(cx, cz);
+      if ((this.meta.caveGen || 1) >= 2) this.surfaceDecor(cx, cz);
+      slow("veins+surface", t0);
+      return false;
     }
+    const seed = this.world.seed, v = this.world.v, x0 = cx * CHUNK, z0 = cz * CHUNK;
+    for (let vz = Math.floor((z0 - 64) / VILLAGE_CELL); vz <= Math.floor((z0 + 80) / VILLAGE_CELL); vz++)
+      for (let vx = Math.floor((x0 - 64) / VILLAGE_CELL); vx <= Math.floor((x0 + 80) / VILLAGE_CELL); vx++) {
+        const p = this.village(vx, vz);
+        if (p) stampVillage(p, seed, x0, z0, (x, y, z, id) => v.set(x, y, z, id), (x, z) => this.column(x, z));
+      }
+    slow("villages", t0);
+    return true;
   }
+  decorate(fresh) { for (const [cx, cz] of fresh) for (let st = 0; st < 4; st++) if (this.decorateStep(cx, cz, st)) break; }
 
   // Tunnels, chambers, surface mouths and deep pools (caves.js) carved as bytes into the fresh chunk.
-  carveCaves(cx, cz) {
+  carveCaves(cx, cz, phase) {
     const v = this.world.v;
+    if (phase === 1) {
+      // second frame: settle the carved bytes and hand them back to the world
+      const c = this.carving;
+      this.carving = null;
+      if (!c || c.cx !== cx || c.cz !== cz) return;
+      const [wake, settled] = settleChunk(c.data, cx, cz, HEIGHT, Math.max(c.top, SEA_LEVEL) + 10, c.colH);
+      if (c.changed || settled) v.setChunk(cx, cz, c.data);
+      if (wake.length) this.world.updater.wake(wake);
+      return;
+    }
+    let tq = sys.time();
     const data = v.chunk(cx, cz);
+    slow("chunk copy", tq);
     if (!data) return;
     if (!this.caveCache) this.caveCache = new Map();
     const x0 = cx * CHUNK, z0 = cz * CHUNK;
-    const rects = this.villagesNear(x0 + 8, z0 + 8, 120).map(({ plan: p }) => [p.minX - 3, p.minZ - 3, p.maxX + 3, p.maxZ + 3]);
-    const avoid = (x, z) => this.villagesNear(x, z, 40).length > 0;
-    const changed = carveChunk(data, cx, cz, HEIGHT, this.world.seed, (x, z) => this.column(x, z), this.meta.caveSpawn, avoid, rects, this.caveCache, this.meta.caveGen || 1);
-    // settle: no floating specks, sand over voids, plants over holes or liquid walls left by any of the carvers
+    // column heights straight from the fresh chunk bytes (the generator's ground: trees, water and plants skipped);
+    // asking the native generator for 256 columns per chunk cost tens of milliseconds on the console
     const colH = new Int16Array(CHUNK * CHUNK);
     let top = 0;
     for (let lz = 0; lz < CHUNK; lz++) for (let lx = 0; lx < CHUNK; lx++) {
-      const h = this.column(x0 + lx, z0 + lz).h;
-      colH[lx + lz * CHUNK] = h;
-      if (h > top) top = h;
+      let y = HEIGHT - 1, i = lx + lz * CHUNK;
+      while (y > 0 && GROUND_SKIP[data[i + y * 256]]) y--;
+      colH[i] = y;
+      if (y > top) top = y;
+      const k = (x0 + lx) * 2097152 + (z0 + lz);
+      if (!this.columnCache.has(k)) this.columnCache.set(k, { h: y, biome: -1, fromChunk: true });
     }
-    const before = changed ? null : data.slice();
-    const wake = settleChunk(data, cx, cz, HEIGHT, Math.max(top, SEA_LEVEL) + 10, colH);
-    let dirty = changed;
-    if (!dirty) for (let i = 0; i < data.length; i++) if (data[i] !== before[i]) { dirty = true; break; }
-    if (dirty) v.setChunk(cx, cz, data);
-    if (wake.length) this.world.updater.wake(wake);
+    const column = (x, z) => (x >= x0 && x < x0 + CHUNK && z >= z0 && z < z0 + CHUNK ? { h: colH[(x - x0) + (z - z0) * CHUNK] } : this.column(x, z));
+    const rects = this.villagesNear(x0 + 8, z0 + 8, 120).map(({ plan: p }) => [p.minX - 3, p.minZ - 3, p.maxX + 3, p.maxZ + 3]);
+    const avoid = (x, z) => this.villagesNear(x, z, 40).length > 0;
+    tq = sys.time();
+    const changed = carveChunk(data, cx, cz, HEIGHT, this.world.seed, column, this.meta.caveSpawn, avoid, rects, this.caveCache, this.meta.caveGen || 1);
+    slow("carveChunk", tq);
+    // settle: no floating specks, sand over voids, plants over holes or liquid walls left by any of the carvers
+    this.carving = { cx, cz, data, colH, top, changed };
   }
 
   // Surface details of version 2 worlds (Minecraft-like variety on top of the native generator): flower fields of one
@@ -165,7 +193,7 @@ export class Game {
     const v = this.world.v, x0 = cx * CHUNK, z0 = cz * CHUNK;
     if (this.villagesNear(x0 + 8, z0 + 8, 56).length) return;
     const rnd = mulberry32((Math.imul(cx, 0x3C6EF35F) ^ Math.imul(cz, 0x7F4A7C15) ^ (this.world.seed * 31 + 0xDEC0)) | 0);
-    const biome = this.column(x0 + 8, z0 + 8).biome;
+    const biome = this.column(x0 + 8, z0 + 8, true).biome;
     const top = (x, z) => v.top(x, z);
     // a free spot on grass: [x, y (ground), z] or null
     const onGrass = (lx, lz) => {
@@ -321,7 +349,7 @@ export class Game {
       for (let k = 0; k < steps; k++) {
         const a = (k / steps) * Math.PI * 2;
         const x = Math.round(Math.cos(a) * r), z = Math.round(Math.sin(a) * r);
-        const c = this.column(x, z);
+        const c = this.column(x, z, true);
         if (c.h > SEA_LEVEL + 1 && c.biome !== 6) return { x: x + 0.5, y: c.h + 1, z: z + 0.5 };
       }
     }
@@ -330,6 +358,10 @@ export class Game {
 
   // Called every frame while loading; true once the area around the player is meshed.
   loadStep(dt) {
+    // warm the sounds heard first (the system decodes a sound file the first time it plays, on the main thread)
+    if (!this.warm) this.warm = ["step_grass_1", "step_stone_1", "step_wood_1", "step_sand_1", "dig_grass_1", "dig_stone_1", "dig_wood_1",
+      "break_grass_1", "break_stone_1", "break_wood_1", "place_stone_1", "place_wood_1", "place_grass_1", "pop_1", "click", "loop_wind", "loop_forest"];
+    if (this.warm.length && this.sound.raw) { const n = this.warm.shift(); try { const ch = this.sound.raw(`bundle:/sounds/${n}.ogg`, 0.001, 0); if (ch >= 0) audio.stop(ch); } catch (e) { /* missing */ } }
     const p = this.player;
     this.loadTime += dt;
     this.updateWorld();
@@ -634,8 +666,10 @@ export class Game {
     // decorate as many fresh chunks as fit in ~5 ms (at least one per frame)
     const t0 = sys.time();
     while (this.decorationQueue.length) {
-      this.decorate([this.decorationQueue.shift()]);
-      if (sys.time() - t0 > (this.state === "loading" ? 0.02 : 0.005)) break;
+      const [cx, cz] = this.decorationQueue[0];
+      if (this.decorateStep(cx, cz, this.decorStep | 0)) { this.decorationQueue.shift(); this.decorStep = 0; }
+      else this.decorStep = (this.decorStep | 0) + 1;
+      if (sys.time() - t0 > (this.state === "loading" ? 0.03 : 0.004)) break;
     }
   }
 
@@ -709,24 +743,32 @@ export class Game {
 
     this.time += dt / DAY_SECONDS;
     this.tickAcc = Math.min(this.tickAcc + dt, TICK * 6);
+    let t0 = sys.time();
     while (this.tickAcc >= TICK) { this.tick(); this.tickAcc -= TICK; }
+    slow("ticks", t0); t0 = sys.time();
     this.entities.update(dt);
+    slow("entities", t0); t0 = sys.time();
     this.spawner.update(dt);
+    slow("spawner", t0); t0 = sys.time();
     this.weather.update(dt);
     this.updateSleep();
     this.displayTick(dt);
+    slow("display", t0);
     this.renderer.particles.update(dt, this.world);
     if (this.renderer.hand.swingT < 1) this.renderer.hand.swingT = Math.min(1, this.renderer.hand.swingT + dt * 3.3);
     if (this.state !== "dead") {
       this.saveTimer += dt;
       if (this.saveTimer >= AUTOSAVE_SECONDS) { this.saveTimer = 0; this.save(); }
     }
+    t0 = sys.time();
     this.updateWorld();
+    slow("world", t0); t0 = sys.time();
     this.onChunksLoaded();
     this.updateEnv(dt);
     this.updateCamera(dt);
     this.sound.setListener(p.pos.x, p.eyeY, p.pos.z);
     this.sound.update(dt, this.state === "playing");
+    slow("sound", t0);
   }
 
   updateEnv() {
