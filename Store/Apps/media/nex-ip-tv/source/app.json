@@ -20,15 +20,15 @@
     "ko": "M3U 목록, Xtream 실시간 TV, 영화와 시리즈.",
     "zh": "M3U 列表、Xtream 直播、电影和剧集。"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7/Nexvyn-OS-NX",
   "license": "GPL-3.0-or-later",
   "category": "media",
   "runtime": "js",
   "main": "main.js",
-  "minSdk": "2.0",
-  "targetSdk": "2.0",
+  "minSdk": "1.9",
+  "targetSdk": "1.16",
   "icon": "icon.png",
   "permissions": [
     "network"

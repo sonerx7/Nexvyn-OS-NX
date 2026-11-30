@@ -5,7 +5,7 @@ A Nexvyn OS IPTV player for M3U/M3U8 URL and file playlists, direct HTTP(S) stre
 | Field | Value |
 |---|---|
 | ID | `com.sonerx7.nex-ip-tv` |
-| Runtime / SDK | JavaScript / 2.0 |
+| Runtime / SDK | JavaScript / 1.9 minimum, 1.16 target |
 | Permission | `network`: fetch user-selected playlists, provider catalogues and streams |
 | Languages | English, Turkish, German, Spanish, French, Japanese, Korean, Chinese |
 | License | GPL-3.0-or-later |
@@ -24,7 +24,7 @@ Use shared system controls with touch, mouse, keyboard or the controller cursor.
 - Playback uses Nexvyn's `media` engine: HTTP(S), HLS and supported progressive media. This is not a guarantee that every provider codec/container works. DASH, RTSP, UDP, provider-specific headers, catch-up, XMLTV/EPG, downloads and DRM are not implemented.
 - Maximum 32 sources, 20,000 entries per catalogue, 6 MB per response/playlist and 2,000 favourite identifiers. Requests time out after 25 seconds; redirects are disabled to avoid sending account query credentials to an unexpected server. Use the provider's final endpoint URL.
 - Public channel availability and regional restrictions can change. No subscription channels or accounts are supplied. Only add sources you have permission to access.
-- Screenshots must be captured on the actual Nexvyn runtime using `store.json`'s recipe. Desktop mock tests do not certify console decoding, CJK layout or controller interaction.
+- The store screenshots show Nex IP TV running in Nexvyn OS 1.4.1 on Ryujinx. Physical Switch playback, CJK layout and controller interaction require separate testing.
 
 ## Development and verification
 
@@ -49,3 +49,4 @@ Original SDK implementation, GPL-3.0-or-later (repository LICENSE). The selected
 | Version | Changes |
 |---|---|
 | 1.0.0 | Initial Nex IP TV release: M3U, Xtream live/VOD/series, public samples, favourites, player and eight languages. |
+| 1.0.1 | Redesign the home, source setup and channel browser; correct the SDK requirement; add four runtime screenshots. |

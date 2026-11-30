@@ -9,6 +9,7 @@ async function harness(saved={}) {
  globalThis.TR=k=>{assert.ok(k in strings,'translation '+k);return strings[k];};
  globalThis.theme={bg:0,text:0};
  globalThis.gfx=Object.fromEntries(['clip','unclip','clear','color','rect','text','wrap'].map(k=>[k,(...args)=>{if(k==='wrap')labels.push(args[0]);}]));
+ globalThis.gfx.image=()=>null;
  globalThis.store={get:(k,d)=>values[k]??d,set:(k,v)=>{values[k]=structuredClone(v);}};
  globalThis.fs={read:()=> '#EXTM3U\n#EXTINF:-1,Local channel\nhttps://tv.test/live.m3u8'};
  globalThis.net={request:(o,cb)=>{requests.push({o,cb});return requests.length;},cancel:id=>calls.push(['cancel',id])};

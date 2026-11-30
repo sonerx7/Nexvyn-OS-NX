@@ -1280,10 +1280,14 @@
   "com.sonerx7.nex-ip-tv": {
     "added": "2026-11-30",
     "updated": "2026-11-30",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "history": [
       {
         "version": "1.0.0",
+        "date": "2026-11-30"
+      },
+      {
+        "version": "1.0.1",
         "date": "2026-11-30"
       }
     ]

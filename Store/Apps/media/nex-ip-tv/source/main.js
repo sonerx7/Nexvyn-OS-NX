@@ -6,6 +6,7 @@ let status = 'ready', busy = false, active = true, generation = 0, requests = ne
 let player = null, playing = null, full = false, volume = 0.8, elapsed = 0, info = {};
 let form = {mode:0, name:'', url:'', username:'', password:'', save:false};
 let previousSeries = null;
+let artwork = null;
 const SAMPLE = 'https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8';
 const ERROR_KEYS = new Set(['url','credentials','empty','limit','localHLS','response','network','auth','file','playback','storage']);
 function error(e) { status = ERROR_KEYS.has(e && e.message) ? e.message : 'network'; }
@@ -125,47 +126,63 @@ function label(text,x,y,w,size=16,color=theme.text) {
     gfx.clip(x,y,w,size*2); gfx.color(color); gfx.text(text,x,y,size,'medium','left',w); gfx.unclip();
 }
 function message(x,y,w) { gfx.color(theme.text); gfx.wrap(TR(status),x,y,w,14); }
+function panel(x,y,w,h,fill=theme.window ?? theme.bg,r=14) {
+    gfx.color(fill); gfx.rect(x,y,w,h,r);
+}
+function openForm() { screen='add'; status='ready'; }
 function button(key,x,y,w,fn,style='default',enabled=true,id='') {
-    if (ui.button(TR(key)+(id?'##'+id:''),x,y,w,36,style,undefined,enabled)) fn();
+    if (ui.button(TR(key)+(id?'##'+id:''),x,y,w,42,style,undefined,enabled)) fn();
 }
 function drawHome(w,h) {
-    const [sy] = ui.beginScroll('home',16,70,w-32,h-86,Math.max(h-86,310+sources.length*52));
-    label(TR('welcome'),8,8,w-64,23);
-    gfx.color(theme.text); gfx.wrap(TR('intro'),8,44,w-64,15);
-    button('add',8,112,220,()=>{screen='add'; status='ready';},'primary');
-    button('sample',240,112,Math.max(180,w-310),()=>loadSource({id:'sample',name:TR('sample'),type:'direct',url:SAMPLE}));
-    button('publicTR',8,158,220,()=>loadSource({id:'public-tr',name:TR('publicTR'),type:'m3u',url:'https://iptv-org.github.io/iptv/countries/tr.m3u'}));
-    button('publicNews',240,158,Math.max(180,w-310),()=>loadSource({id:'public-news',name:TR('publicNews'),type:'m3u',url:'https://iptv-org.github.io/iptv/categories/news.m3u'}));
-    label(TR('sources'),8,222,w-64,18);
-    if (!sources.length) label(TR('noSources'),8,262,w-64,15);
-    const first = Math.max(0,Math.floor((sy-260)/52));
-    const last = Math.min(sources.length,Math.ceil((sy+h)/52));
+    const width=w-40, col=(width-26)/3;
+    const [sy] = ui.beginScroll('home',20,68,width,h-82,Math.max(h-82,360+sources.length*52));
+    gfx.color(11,30,44,255); gfx.rect(0,0,width,206,18);
+    const artSize=170;
+    if(artwork) gfx.draw(artwork,width-artSize-34,18,artSize,artSize);
+    gfx.color(51,224,220,255); gfx.rect(24,29,34,4,2);
+    label(TR('welcome'),24,48,width-artSize-82,28,'#33e0dc');
+    gfx.color(176,203,218,255); gfx.wrap(TR('intro'),24,92,width-artSize-82,16);
+    button('add',24,145,220,openForm,'primary');
+
+    label(TR('live'),0,226,width,20);
+    button('publicTR',0,260,col,()=>loadSource({id:'public-tr',name:TR('publicTR'),type:'m3u',url:'https://iptv-org.github.io/iptv/countries/tr.m3u'}));
+    button('publicNews',col+13,260,col,()=>loadSource({id:'public-news',name:TR('publicNews'),type:'m3u',url:'https://iptv-org.github.io/iptv/categories/news.m3u'}));
+    button('sample',2*(col+13),260,col,()=>loadSource({id:'sample',name:TR('sample'),type:'direct',url:SAMPLE}));
+    label(TR('sources'),0,326,width,20);
+    if (!sources.length) label(TR('noSources'),0,366,width,15,theme.text2 ?? theme.text);
+    const first = Math.max(0,Math.floor((sy-360)/52));
+    const last = Math.min(sources.length,Math.ceil((sy+h-350)/52));
     for (let i=first;i<last;i++) {
-        const s=sources[i], y=260+i*52;
-        if (ui.button(s.name+'##source-'+s.id,8,y,w-170,40)) loadSource(s);
-        if (ui.button(TR('remove')+'##remove-'+s.id,w-150,y,100,40,'destructive')) {
+        const s=sources[i], y=360+i*52;
+        if (ui.button(s.name+'##source-'+s.id,0,y,width-130,44)) loadSource(s);
+        if (ui.button(TR('remove')+'##remove-'+s.id,width-116,y,116,44,'destructive')) {
             sources.splice(i,1); favourites=favourites.filter(f=>!f.startsWith(s.id+':')); persist(); break;
         }
     }
     ui.endScroll();
 }
 function drawForm(w,h) {
-    ui.beginScroll('form',16,70,w-32,h-86,660);
-    const width=w-80;
-    label(TR('add'),8,8,width,23);
-    form.mode=ui.segmented('mode',[TR('m3u'),TR('xtream'),TR('direct')],form.mode,8,52,width,36);
-    label(TR('name'),8,102,width); form.name=ui.textfield('name',form.name,8,126,width,36,TR('sourceName'));
-    label(TR(form.mode===1?'server':'address'),8,178,width);
-    form.url=ui.textfield('address',form.url,8,202,width,36,'https://');
+    const total=w-40, width=Math.round(total*0.65)-40, side=width+60;
+    ui.beginScroll('form',20,68,total,h-82,480);
+    panel(0,0,width+40,470,theme.sidebar ?? theme.bg);
+    panel(side,0,total-side,300,theme.sidebar ?? theme.bg);
+    label(TR('add'),20,16,width,24);
+    form.mode=ui.segmented('mode',[TR('m3u'),TR('xtream'),TR('direct')],form.mode,20,58,width,42);
+    label(TR('name'),20,118,width); form.name=ui.textfield('name',form.name,20,142,width,42,TR('sourceName'));
+    label(TR(form.mode===1?'server':'address'),20,200,width);
+    form.url=ui.textfield('address',form.url,20,224,width,42,'https://');
     if(form.mode===1) {
-        label(TR('username'),8,254,width); form.username=ui.textfield('username',form.username,8,278,width,36,TR('username'));
-        label(TR('password'),8,330,width); form.password=ui.textfield('password',form.password,8,354,width,36,TR('password'),'password');
+        const half=(width-14)/2;
+        label(TR('username'),20,282,half); form.username=ui.textfield('username',form.username,20,306,half,42,TR('username'));
+        label(TR('password'),34+half,282,half); form.password=ui.textfield('password',form.password,34+half,306,half,42,TR('password'),'password');
     }
-    form.save=ui.checkbox(TR('save'),form.save,8,408);
-    gfx.color(theme.text); gfx.wrap(TR('privacy'),8,444,width,14);
-    button('connect',8,516,200,connect,'primary');
-    if(form.mode===0) button('import',224,516,width-224,importFile);
-    message(8,568,width); ui.endScroll();
+    form.save=ui.checkbox(TR('save'),form.save,side+18,22);
+    gfx.color(theme.text2 ?? theme.text); gfx.wrap(TR('privacy'),side+18,66,total-side-36,15);
+    const actionY=form.mode===1?372:290;
+    button('connect',20,actionY,Math.min(200,width/2),connect,'primary');
+    if(form.mode===0) button('import',234,actionY,width-214,importFile);
+    if(status!=='ready') message(20,actionY+55,width);
+    ui.endScroll();
 }
 function toggleFavourite(row) {
     const key=favKey(row), idx=favourites.indexOf(key);
@@ -173,9 +190,13 @@ function toggleFavourite(row) {
     persist(); filter();
 }
 function drawPlayer(x,y,w,h) {
-    gfx.rect(x,y,w,h,10,0x10151fff);
+    gfx.color(16,21,31,255);
+    gfx.rect(x,y,w,h,10);
     if(player!==null) media.draw(player,x,y,w,h,'contain');
-    else { gfx.color(0xe5edfaff); gfx.wrap(TR('choose'),x+24,y+h/2-24,w-48,18,'medium','center'); }
+    else {
+        if(artwork) gfx.draw(artwork,x+(w-84)/2,y+h/2-72,84,84);
+        gfx.color(205,221,234,255); gfx.wrap(TR('choose'),x+24,y+h/2+26,w-48,17,'medium','center');
+    }
 }
 function controls(x,y,w) {
     if(!playing) return;
@@ -200,40 +221,48 @@ function zap(delta) {
 }
 function drawBrowse(w,h) {
     if(full) {
-        drawPlayer(16,70,w-32,h-270); message(24,h-190,w-48); controls(16,h-126,w-32); return;
+        drawPlayer(20,70,w-40,h-225); message(24,h-149,w-48); controls(20,h-119,w-40); return;
     }
+    const top=70, left=Math.max(285,Math.min(380,Math.floor(w*0.34)));
+    const x=left+34, right=w-x-20, listX=33, listW=left-26;
+    panel(20,top,left,h-top-16,theme.sidebar ?? theme.bg);
+    panel(x,top,right,h-top-16,theme.window ?? theme.bg);
+    let listY=top+51;
+    label(source.name,listX,top+13,listW-64,17);
+    label(String(visible.length),20+left-62,top+16,56,13,theme.text2 ?? theme.text);
     if(source.type==='xtream') {
         const keys=['live','vod','series'], idx=keys.indexOf(kind);
-        const next=ui.segmented('content',keys.map(k=>TR(k)),idx,16,70,w-32,34);
+        const next=ui.segmented('content',keys.map(k=>TR(k)),idx,listX,listY,listW,38);
         if(next!==idx){loadSource(source,keys[next]);return;}
+        listY+=46;
     }
-    const top=source.type==='xtream'?116:70;
-    const left=Math.max(270,Math.floor(w*0.38)), right=w-left-48;
-    const q=ui.textfield('search',search,16,top,left,36,TR('search'),'search');
-    const g=ui.dropdown('group',[TR('all'),...groups],group,16,top+44,left,34);
-    const fav=ui.checkbox(TR('favourites'),onlyFav,16,top+86);
+    const q=ui.textfield('search',search,listX,listY,listW,40,TR('search'),'search');
+    const g=ui.dropdown('group',[TR('all'),...groups],group,listX,listY+47,listW,37);
+    const fav=ui.checkbox(TR('favourites'),onlyFav,listX,listY+94);
     if(q!==search||g!==group||fav!==onlyFav){search=q;group=g;onlyFav=fav;filter();}
-    const y=top+124, perPage=Math.max(1,Math.floor((h-y-66)/46)), pages=Math.max(1,Math.ceil(visible.length/perPage));
+    const y=listY+126, perPage=Math.max(1,Math.floor((h-y-78)/49)), pages=Math.max(1,Math.ceil(visible.length/perPage));
     page=Math.min(page,pages-1);
     for(let i=page*perPage;i<Math.min(visible.length,(page+1)*perPage);i++) {
-        const row=visible[i], ry=y+(i-page*perPage)*46;
-        if(ui.button(row.name+'##row-'+i,16,ry,left-46,40,playing===row?'primary':'default'))openRow(row);
-        if(ui.iconButton(favourites.includes(favKey(row))?'star':'star_border',left-24,ry,40,40,undefined,false,'fav-'+i))toggleFavourite(row);
+        const row=visible[i], ry=y+(i-page*perPage)*49;
+        if(ui.button(row.name+'##row-'+i,listX,ry,listW-44,44,playing===row?'primary':'default'))openRow(row);
+        if(ui.iconButton(favourites.includes(favKey(row))?'star':'star_border',listX+listW-40,ry,40,44,undefined,false,'fav-'+i))toggleFavourite(row);
     }
-    if(!visible.length) label(TR(busy?'loading':'empty'),16,y,left,16);
-    button('previous',16,h-54,90,()=>{page--;},'default',page>0);
-    label((page+1)+' / '+pages,116,h-46,left-210,14);
-    button('next',left-74,h-54,90,()=>{page++;},'default',page<pages-1);
-    const x=left+32, ph=Math.min(right*9/16,h-top-220);
-    label(playing?playing.name:source.name,x,top,right,18);
-    drawPlayer(x,top+32,right,ph); controls(x,top+ph+44,right);
-    message(x,top+ph+155,right);
-    if(previousSeries)button('backSeries',x,h-54,right,()=>{const old=previousSeries;setRows(old);status='ready';});
+    if(!visible.length) { gfx.color(theme.text2 ?? theme.text); gfx.wrap(TR(busy?'loading':'empty'),listX,y,listW,15); }
+    button('previous',listX,h-68,96,()=>{page--;},'default',page>0);
+    label((page+1)+' / '+pages,listX+107,h-54,listW-205,14);
+    button('next',listX+listW-92,h-68,92,()=>{page++;},'default',page<pages-1);
+    const playerX=x+13, playerW=right-26;
+    const videoY=top+53, ph=Math.min(playerW*9/16,h-videoY-148);
+    label(playing?playing.name:source.name,playerX,top+13,playerW,21);
+    drawPlayer(playerX,videoY,playerW,ph); controls(playerX,videoY+ph+12,playerW);
+    if(status!=='ready') message(playerX,videoY+ph+(playing?116:16),playerW);
+    if(previousSeries)button('backSeries',playerX,h-66,Math.min(220,playerW),()=>{const old=previousSeries;stopPlayer();setRows(old);status='ready';});
 }
 function pauseWork() { active=false; cancel(); if(player!==null)media.pause(player); if(status==='loading')status='cancelled'; }
 export default {
     load() {
         active=true;
+        artwork=gfx.image('bundle:/icon.png');
         const saved=store.get('sources',[]), fav=store.get('favourites',[]);
         sources=Array.isArray(saved)?saved.filter(s=>s&&s.saved&&typeof s.name==='string'&&typeof s.id==='string'&&['xtream','m3u','direct','file'].includes(s.type)).slice(0,32):[];
         favourites=Array.isArray(fav)?fav.filter(v=>typeof v==='string').slice(0,2000):[];
@@ -244,9 +273,11 @@ export default {
         if(player!==null&&elapsed>0.25){elapsed=0;info=media.info(player)||{};status=info.state==='failed'?'playback':info.buffering?'loading':info.state==='opening'?'opening':'ready';}
     },
     draw(w,h) {
-        gfx.clear(theme.bg); label('Nex IP TV',20,18,w-270,25);
-        if(screen!=='home')button('home',w-240,16,104,home);
-        if(screen==='browse')button(busy?'cancel':'refresh',w-124,16,108,()=>{if(busy){cancel();status='cancelled';}else loadSource(source,kind);});
+        gfx.clear(theme.bg); panel(0,0,w,60,theme.sidebar ?? theme.bg,0);
+        if(artwork) gfx.draw(artwork,20,12,36,36);
+        label('Nex IP TV',66,17,w-330,24);
+        if(screen!=='home')button('home',w-256,9,116,home);
+        if(screen==='browse')button(busy?'cancel':'refresh',w-132,9,112,()=>{if(busy){cancel();status='cancelled';}else loadSource(source,kind);});
         if(screen==='home')drawHome(w,h); else if(screen==='add')drawForm(w,h); else drawBrowse(w,h);
     },
     suspend:pauseWork,
