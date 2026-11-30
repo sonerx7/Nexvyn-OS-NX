@@ -1,0 +1,202 @@
+{
+  "packs": [
+    {
+      "id": "default",
+      "name": "pack.default",
+      "desc": "pack.default_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/default/icon.png",
+      "preview": "bundle:/textures/packs/default/preview.png"
+    },
+    {
+      "id": "vibrant",
+      "name": "pack.vibrant",
+      "desc": "pack.vibrant_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/vibrant/atlas.png",
+      "items": "bundle:/textures/packs/vibrant/items.png",
+      "icon": "bundle:/textures/packs/vibrant/icon.png",
+      "preview": "bundle:/textures/packs/vibrant/preview.png"
+    },
+    {
+      "id": "smooth",
+      "name": "pack.smooth",
+      "desc": "pack.smooth_desc",
+      "tiles": 16,
+      "cell": 32,
+      "atlas": "bundle:/textures/packs/smooth/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/smooth/icon.png",
+      "preview": "bundle:/textures/packs/smooth/preview.png"
+    },
+    {
+      "id": "modern",
+      "name": "pack.modern",
+      "desc": "pack.modern_desc",
+      "tiles": 16,
+      "cell": 32,
+      "atlas": "bundle:/textures/packs/modern/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/modern/icon.png",
+      "preview": "bundle:/textures/packs/modern/preview.png"
+    },
+    {
+      "id": "elite",
+      "name": "pack.elite",
+      "desc": "pack.elite_desc",
+      "tiles": 16,
+      "cell": 32,
+      "atlas": "bundle:/textures/packs/elite/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/elite/icon.png",
+      "preview": "bundle:/textures/packs/elite/preview.png"
+    },
+    {
+      "id": "retro",
+      "name": "pack.retro",
+      "desc": "pack.retro_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/retro/atlas.png",
+      "items": "bundle:/textures/packs/retro/items.png",
+      "icon": "bundle:/textures/packs/retro/icon.png",
+      "preview": "bundle:/textures/packs/retro/preview.png"
+    },
+    {
+      "id": "wild",
+      "name": "pack.wild",
+      "desc": "pack.wild_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/wild/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/wild/icon.png",
+      "preview": "bundle:/textures/packs/wild/preview.png"
+    },
+    {
+      "id": "medieval",
+      "name": "pack.medieval",
+      "desc": "pack.medieval_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/medieval/atlas.png",
+      "items": "bundle:/textures/packs/medieval/items.png",
+      "icon": "bundle:/textures/packs/medieval/icon.png",
+      "preview": "bundle:/textures/packs/medieval/preview.png"
+    },
+    {
+      "id": "toon",
+      "name": "pack.toon",
+      "desc": "pack.toon_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/toon/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/toon/icon.png",
+      "preview": "bundle:/textures/packs/toon/preview.png"
+    },
+    {
+      "id": "neon",
+      "name": "pack.neon",
+      "desc": "pack.neon_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/neon/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/neon/icon.png",
+      "preview": "bundle:/textures/packs/neon/preview.png"
+    },
+    {
+      "id": "pastel",
+      "name": "pack.pastel",
+      "desc": "pack.pastel_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/pastel/atlas.png",
+      "items": "bundle:/textures/packs/pastel/items.png",
+      "icon": "bundle:/textures/packs/pastel/icon.png",
+      "preview": "bundle:/textures/packs/pastel/preview.png"
+    },
+    {
+      "id": "autumn",
+      "name": "pack.autumn",
+      "desc": "pack.autumn_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/autumn/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/autumn/icon.png",
+      "preview": "bundle:/textures/packs/autumn/preview.png"
+    },
+    {
+      "id": "winter",
+      "name": "pack.winter",
+      "desc": "pack.winter_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/winter/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/winter/icon.png",
+      "preview": "bundle:/textures/packs/winter/preview.png"
+    },
+    {
+      "id": "noir",
+      "name": "pack.noir",
+      "desc": "pack.noir_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/noir/atlas.png",
+      "items": "bundle:/textures/packs/noir/items.png",
+      "icon": "bundle:/textures/packs/noir/icon.png",
+      "preview": "bundle:/textures/packs/noir/preview.png"
+    },
+    {
+      "id": "desert",
+      "name": "pack.desert",
+      "desc": "pack.desert_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/desert/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/desert/icon.png",
+      "preview": "bundle:/textures/packs/desert/preview.png"
+    },
+    {
+      "id": "sketch",
+      "name": "pack.sketch",
+      "desc": "pack.sketch_desc",
+      "tiles": 16,
+      "cell": 32,
+      "atlas": "bundle:/textures/packs/sketch/atlas.png",
+      "items": "bundle:/textures/packs/sketch/items.png",
+      "icon": "bundle:/textures/packs/sketch/icon.png",
+      "preview": "bundle:/textures/packs/sketch/preview.png"
+    },
+    {
+      "id": "nether",
+      "name": "pack.nether",
+      "desc": "pack.nether_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/nether/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/nether/icon.png",
+      "preview": "bundle:/textures/packs/nether/preview.png"
+    },
+    {
+      "id": "ocean",
+      "name": "pack.ocean",
+      "desc": "pack.ocean_desc",
+      "tiles": 16,
+      "cell": 16,
+      "atlas": "bundle:/textures/packs/ocean/atlas.png",
+      "items": "bundle:/textures/items.png",
+      "icon": "bundle:/textures/packs/ocean/icon.png",
+      "preview": "bundle:/textures/packs/ocean/preview.png"
+    }
+  ]
+}

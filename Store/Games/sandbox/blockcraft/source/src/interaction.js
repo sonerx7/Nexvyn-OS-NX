@@ -55,13 +55,28 @@ export class Interaction {
     this.digSound = 0;
     this.eating = null;      // { t, slot, id, sound }
     this.drawing = null;     // bow: { t, slot }
+    this.aim = null;         // touch: screen point to aim through ({ x, y }), null = crosshair
   }
 
   get reach() { return this.game.player.creative ? REACH_CREATIVE : REACH_SURVIVAL; }
 
+  // Where the player aims: the crosshair, or (touch, first person) the ray through the finger on the screen.
+  aimDir() {
+    const g = this.game, p = g.player, a = this.aim;
+    if (!a || g.cameraMode !== 0 || !g.renderer || !g.renderer.cam) return p.lookDir();
+    const inp = g.input, w = inp.w || 1280, h = inp.h || 720;
+    const tn = Math.tan(((g.renderer.cam.fov || 70) * Math.PI) / 360);   // vertical field of view
+    const nx = ((a.x - w / 2) / (h / 2)) * tn, ny = (-(a.y - h / 2) / (h / 2)) * tn;
+    const sy = Math.sin(p.yaw), cy = Math.cos(p.yaw), sp = Math.sin(p.pitch), cp = Math.cos(p.pitch);
+    // forward, right and up of the view
+    const x = -sy * cp + cy * nx + sy * sp * ny, y = sp + cp * ny, z = -cy * cp - sy * nx + cy * sp * ny;
+    const l = Math.hypot(x, y, z) || 1;
+    return { x: x / l, y: y / l, z: z / l };
+  }
+
   updateTarget() {
     const g = this.game, p = g.player;
-    const d = p.lookDir();
+    const d = this.aimDir();
     const ox = p.pos.x, oy = p.eyeY, oz = p.pos.z;
     const hit = raycastBlocks(g.world, ox, oy, oz, d.x, d.y, d.z, this.reach);
     const ent = g.entities.raycast(ox, oy, oz, d.x, d.y, d.z, 3.5, null);
@@ -73,10 +88,24 @@ export class Interaction {
   update(dt, input) {
     const g = this.game, p = g.player;
     if (p.dead || p.sleeping) { this.reset(); return; }
+    this.aim = input.touchAim || null;
     this.updateTarget();
     const t = this.target;
-    const breakPressed = input.breakPressed(), breakHeld = input.breakHeld();
-    const usePressed = input.usePressed(), useHeld = input.useHeld() || usePressed;
+    // touch: a held finger breaks, except with food or a bow in hand, where holding eats / draws (like Bedrock)
+    const held = g.inventory.held, hdef = held ? itemDef(held.id) : null;
+    const holdUse = !!hdef && (!!hdef.food || !!hdef.bow);
+    const th = !!input.touchHold, ths = !!input.touchHoldStart;
+    let breakPressed = input.breakPressed() || (ths && !holdUse);
+    const breakHeld = input.breakHeld() || (th && !holdUse);
+    let usePressed = input.usePressed() || (ths && holdUse);
+    if (input.touchTap) {
+      // a tap hits a mob, or feeds / milks / talks to it when that is what the held item does; elsewhere it uses
+      if (t && t.kind === "entity") {
+        if (t.entity.interact && t.entity.interact(p, held, hdef)) g.renderer.hand.swing();
+        else breakPressed = true;
+      } else usePressed = true;
+    }
+    const useHeld = input.useHeld() || (th && holdUse) || usePressed;
 
     // ----- attack / break -----
     if (breakPressed) {
@@ -101,6 +130,7 @@ export class Interaction {
   }
 
   reset() {
+    this.aim = null;
     this.stopBreaking();
     this.eating = null;
     this.drawing = null;
@@ -359,7 +389,7 @@ export class Interaction {
 
   useBucket(hdef) {
     const g = this.game, p = g.player, w = g.world;
-    const d = p.lookDir();
+    const d = this.aimDir();
     if (hdef.bucket === "empty") {
       const hit = raycastBlocks(w, p.pos.x, p.eyeY, p.pos.z, d.x, d.y, d.z, this.reach, "source");
       if (!hit || !hit.liquid) return;

@@ -18,6 +18,33 @@ export function panel(x, y, w, h, k = 1) {
   gfx.rect(x + 2 * k, y + 2 * k, w - 4 * k, 3 * k, 2 * k);
 }
 
+// Toggle switch (settings rows): t is the animated state 0 (off) .. 1 (on); the knob carries a check / cross.
+export function toggleSwitch(x, y, w, h, t, k = 1) {
+  const r = h / 2;
+  gfx.color("#00000050"); gfx.rect(x, y + 1.5 * k, w, h, r);
+  gfx.color("#3A404B"); gfx.rect(x, y, w, h, r);
+  if (t > 0.01) { gfx.alpha(Math.min(1, t)); gfx.gradient(x, y, w, h, "#7BD052", "#3E9230", false, r); gfx.unalpha(); }
+  gfx.color("#FFFFFF1A"); gfx.rectLine(x, y, w, h, r, Math.max(1, k));
+  const kr = r - 3 * k, kx = x + r + (w - h) * clamp(t, 0, 1), ky = y + r;
+  gfx.color("#00000060"); gfx.circle(kx, ky + 1.5 * k, kr);
+  gfx.color("#FFFFFF"); gfx.circle(kx, ky, kr);
+  gfx.icon(t > 0.5 ? "check" : "close", kx, ky, kr * 1.15, t > 0.5 ? "#3E9230" : "#8A909C");
+}
+
+// Slider track centred on cy with a green fill up to f (0..1) and a round knob; active = focused or dragged.
+export function sliderTrack(x, cy, w, f, k = 1, active = false) {
+  const th = 8 * k, ty = cy - th / 2;
+  f = clamp(f, 0, 1);
+  gfx.color("#0B0D11"); gfx.rect(x, ty, w, th, th / 2);
+  gfx.color("#FFFFFF12"); gfx.rectLine(x, ty, w, th, th / 2, Math.max(1, k));
+  gfx.gradient(x, ty, Math.max(th, w * f), th, "#8EE070", "#4FA83A", true, th / 2);
+  const kr = (active ? 12 : 10.5) * k, kx = x + w * f;
+  if (active) { gfx.color("#8EE07040"); gfx.circle(kx, cy, kr + 5 * k); }
+  gfx.color("#00000066"); gfx.circle(kx, cy + 2 * k, kr);
+  gfx.color("#FFFFFF"); gfx.circle(kx, cy, kr);
+  gfx.color("#4FA83A"); gfx.circle(kx, cy, kr * 0.38);
+}
+
 export class Menu {
   constructor() {
     this.items = [];

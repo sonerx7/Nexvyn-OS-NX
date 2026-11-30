@@ -1,12 +1,22 @@
 // Rendering: sky (gradient, round sun and moon, stars), the voxel world (g3d.voxels, SDK 1.7), clouds, entities with
 // box models and pixel-art textures, extruded item models, particles, block highlight and cracks, rain and snow,
 // lightning, and the first-person hand in its own overlay pass.
+// Graphics (BlockCraft 1.2): on the pbr renderer (SDK 1.9, NexGFX) the whole frame - voxel world included - is drawn
+// into an HDR target with ACES / filmic tone mapping and bloom, and the exposure follows the light at the player's
+// eyes (eye adaptation: caves open up, stepping outside dazzles for a moment). fx.js adds 3D god rays, lava haze, sun
+// lens flare and the vignette.
 import models from "../mobs/models.json";
 import masks from "../textures/masks.json";
 import { blocks, B, I, MODEL, MODELS, itemDef, isWater, isLava, voxelDef } from "./registry.js";
 import { clamp, lerp, smooth, lerp3, scale3, add3, hex3, mulberry32, hash2 } from "./util.js";
+import { Fx } from "./fx.js";
+import { GroundShadows } from "./shadows.js";
+import { DynamicLights } from "./lights.js";
+import { atlasOf, itemsOf } from "./packs.js";
 
-const ATLAS = "bundle:/textures/atlas.png", ITEMS = "bundle:/textures/items.png", CRACKS = "bundle:/textures/cracks.png";
+const CRACKS = "bundle:/textures/cracks.png";
+// block atlas and item sprites of the active texture pack (set when a renderer is made for a world)
+let ATLAS = "bundle:/textures/atlas.png", ITEMS = "bundle:/textures/items.png";
 const SHADOW = "bundle:/textures/shadow.png";
 const T16 = 1 / 16;
 // faces: -x, +x, -y, +y, -z, +z; corners [x, y, z, u, v] with v = 1 at the top of the tile (as the voxel mesher)
@@ -68,7 +78,19 @@ export class Renderer {
     this.sprites = new Map();    // "i<id>" / "t<tile>" -> extruded sprite mesh
     this.tileBits = new Map();   // block id -> particle mesh
     this.mobParts = new Map();   // type -> [{part, mesh}]
+    ATLAS = atlasOf(game.settings.texturePack);
+    ITEMS = itemsOf(game.settings.texturePack);
     this.particles = new Particles(this);
+    this.fx = new Fx(this);
+    this.shadows = new GroundShadows(this);
+    this.lights = new DynamicLights(this);
+    this.matDone = new Set();
+    this.pbr = false;
+    this.gfxKey = "";
+    this.exposure = 1;        // eye adaptation state
+    this.postKey = "";
+    this.envT = 0;
+    this.sunScreen = null;
     this.hand = { swingT: 1, swinging: false, eq: 0, lastId: -2, swing: (cont) => { if (cont && this.hand.swingT < 1) return; this.hand.swingT = 0; } };
     this.highlight = null;
     this.crack = null; this.crackStage = -1;
@@ -108,6 +130,67 @@ export class Renderer {
     this.unit=this.shadow=this.arrowMesh=this.clouds=null;
     this.cracks=[];this.highlight=this.crack=null;
     if (this.particles) this.particles.list.length = 0;
+    if (this.fx) this.fx.dispose();
+    if (this.shadows) this.shadows.dispose();
+    if (this.lights) this.lights.dispose();
+  }
+
+  // ---------------------------------------------------------------- graphics settings -> renderer
+  // The renderer choice and post effects belong to the app (they stay until changed), so they are only sent when a
+  // setting changed. Without a GPU that offers the pbr renderer everything falls back to the basic one.
+  applyGraphics() {
+    const s = this.game.settings;
+    const key = `${s.hdr}|${s.msaa}|${s.tonemap}|${s.shadows}`;
+    if (key === this.gfxKey) return;
+    this.gfxKey = key;
+    this.postKey = "";
+    let r = "basic";
+    try {
+      if (typeof g3d.renderer === "function") r = g3d.renderer(s.hdr ? "pbr" : "basic") || "basic";
+    } catch (e) { r = "basic"; }
+    this.pbr = r === "pbr";
+    if (this.pbr) {
+      const sh = (s.shadows | 0) >= 2;
+      try { if (typeof g3d.shadows === "function") g3d.shadows(sh ? { quality: "medium", distance: 24 } : false); } catch (e) { /* optional */ }
+    }
+  }
+
+  // Eye adaptation and post effects for this frame (pbr renderer only).
+  updatePost(dt) {
+    if (!this.pbr) return;
+    const g = this.game, s = g.settings, p = g.player;
+    let target = 1;
+    if (s.autoExposure) {
+      const l = g.world.getLight(Math.floor(p.pos.x), Math.floor(p.eyeY), Math.floor(p.pos.z));
+      const curve = v => { const c = v / (4 - 3 * v); return lerp(c, v, 0.35); };
+      const lum = Math.max(curve((l >> 4) / 15) * this.daylight, curve((l & 15) / 15) * 0.9, 0.04);
+      target = clamp(0.9 / (0.3 + 0.7 * lum), 0.85, 2.1);
+    }
+    // the eye opens slowly in the dark and closes faster in bright light
+    const rate = target > this.exposure ? 0.55 : 1.6;
+    this.exposure += (target - this.exposure) * Math.min(1, dt * rate);
+    const exp = this.exposure * (0.8 + 0.4 * (s.brightness ?? 0.5));
+    const tm = ["aces", "filmic", "none"][s.tonemap | 0] || "aces";
+    const bloom = clamp(s.bloom ?? 0, 0, 1) * 0.11;
+    const key = `${Math.round(exp * 100)}|${tm}|${Math.round(bloom * 1000)}|${s.msaa | 0}`;
+    if (key === this.postKey) return;
+    this.postKey = key;
+    try { g3d.postfx({ exposure: exp, tonemap: tm, bloom, threshold: 0.86, msaa: s.msaa | 0, hdr: true }); } catch (e) { /* older system */ }
+  }
+
+  // Hemisphere ambient and sun strength for meshes (mobs, items, hand) on the pbr renderer.
+  updatePbrEnvironment(dt, e) {
+    if (!this.pbr || typeof g3d.environment !== "function") return;
+    this.envT -= dt;
+    if (this.envT > 0) return;
+    this.envT = 0.5;
+    try {
+      // Match the voxel world's light range: a face towards the sun ends near 1.0 x its colour, faces away about 0.5
+      // (the pbr shader adds sun * N.L and the hemisphere times g3d.light's ambient x intensity x 2). Day and night
+      // darkness comes from the per-mob brightness tint, as on the basic renderer, so the light here stays steady.
+      const ambient = 0.45 + 0.25 * e.dayK;
+      g3d.environment({ sky: "#E6ECF5", ground: "#8C8274", intensity: 0.5 / (2 * ambient), sun: 0.58 });
+    } catch (err) { /* older system */ }
   }
 
   // ---------------------------------------------------------------- meshes
@@ -181,6 +264,25 @@ export class Renderer {
 
   // the mesh of an inventory item (block cube or extruded sprite) and whether it is a cube
   itemMesh(id) {
+    const r = this.itemMeshRaw(id);
+    if (r[0] && this.pbr && !this.matDone.has(id)) { this.matDone.add(id); this.itemMaterial(id, r[0]); }
+    return r;
+  }
+
+  // NexGFX materials: metal and gem items and blocks shine (metallic / roughness / clearcoat) on the pbr renderer
+  itemMaterial(id, m) {
+    if (typeof g3d.material !== "function") return;
+    const key = (itemDef(id) || {}).key || "";
+    let o = null;
+    if (key.startsWith("diamond")) o = { metallic: 0.1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 };
+    else if (key.startsWith("gold")) o = { metallic: 1, roughness: 0.28 };
+    else if (key.startsWith("iron") || key === "bucket" || key.endsWith("_bucket") || key === "shield" || key === "flint_and_steel") o = { metallic: 0.85, roughness: 0.38 };
+    else if (key === "glass" || key === "ice") o = { metallic: 0, roughness: 0.08, clearcoat: 0.8 };
+    else if (key.startsWith("stone_") || key === "cobblestone") o = { metallic: 0, roughness: 0.85 };
+    if (o) { try { g3d.material(m, o); } catch (e) { /* older system */ } }
+  }
+
+  itemMeshRaw(id) {
     if (id < 256) {
       const d = blocks[id];
       if (!d) return [null, false];
@@ -273,7 +375,8 @@ export class Renderer {
     tint = add3(scale3(tint, 1 - 0.2 * wet), scale3([0.8, 0.8, 1], flash));
     const cl = lerp3(lerp3([0.18, 0.2, 0.28], [1, 1, 1], dayK), [0.5, 0.52, 0.56], wet * 0.75);
     const rd = o.renderDistance * 16;
-    let fog = hor, near = rd * 0.55 * (1 - 0.4 * wet), far = rd * 0.92 * (1 - 0.25 * wet);
+    const fd = o.fogDist || 1;
+    let fog = hor, near = rd * 0.68 * fd * (1 - 0.4 * wet), far = rd * Math.min(1.25, fd) * (1 - 0.25 * wet);
     if (o.underwater) { const k = this.daylight; fog = [0.06 * k + 0.01, 0.16 * k + 0.02, 0.42 * k + 0.04]; near = 1; far = 18; }
     else if (o.inLava) { fog = [0.6, 0.15, 0.02]; near = 0; far = 3; }
     this.env = {
@@ -288,9 +391,14 @@ export class Renderer {
     const g = this.game, p = g.player, s = g.settings, e = this.env;
     if (!e) return;
     const cam = this.cam;
+    const dt = clamp(g.app.frameSeconds || 1 / 60, 0, 0.1);
+    this.applyGraphics();
+    this.updatePost(dt);
+    this.updatePbrEnvironment(dt, e);
     const cp = Math.cos(cam.pitch);
     const fx = -Math.sin(cam.yaw) * cp, fy = Math.sin(cam.pitch), fz = -Math.cos(cam.yaw) * cp;
     cam.fx = fx; cam.fy = fy; cam.fz = fz;
+    if (!p.dead) { this.fx.update(dt, cam, e, s); this.shadows.update(dt, cam, e, s); this.lights.update(dt, cam, s); }
     const far = Math.max(96, s.renderDistance * 16 + 48);
     // roll: rotate the up vector around the view direction
     const rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
@@ -303,12 +411,16 @@ export class Renderer {
     const sd = e.sunDir, sl = Math.hypot(sd[0], sd[1], sd[2]);
     const sunUp = e.sunH > -0.05;
     g3d.light(sunUp ? sd[0] / sl : -sd[0] / sl, Math.abs(sd[1]) / sl + 0.2, sd[2] / sl, 0.45 + 0.25 * e.dayK, "#FFFFFF");
+    const bright = s.brightness ?? 0.5;
     g.world.v.environment({
       daylight: this.daylight, skyTint: hex3(e.tint), time: g.clock, wave: s.waving, sun: sunUp ? sd : [-sd[0], -sd[1], -sd[2]],
-      skyTop: hex3(e.top), skyHorizon: hex3(e.hor), blockLight: "#FFDBAD", minLight: 0.035,
+      skyTop: hex3(e.top), skyHorizon: hex3(e.hor), blockLight: this.pbr ? "#FFD3A0" : "#FFDBAD", minLight: 0.02 + 0.07 * bright,
+      waterAlpha: 0.86 - 0.36 * (s.waterClarity ?? 0.5),
     });
     g.world.v.draw();
+    this.shadows.draw(e);
     this.drawClouds(cam, e, g);
+    this.fx.draw3d(e, s, g.clock);
     g.entities.draw(this);
     if (g.cameraMode !== 0 && !p.dead) this.drawPlayer();
     this.particles.draw(cam);
@@ -324,6 +436,8 @@ export class Renderer {
       this.drawHand();
       g3d.finish();
     }
+    this.fx.draw2d(w, h, cam, e, s, dt, this.sunScreen);
+    this.drawGrade(w, h, s, e);
     // screen tints
     if (e.near < 2 && e.far < 20) { gfx.color(e.far < 5 ? "#C83A0A88" : "#1A3A8A55"); gfx.rect(0, 0, w, h); }
     if (p.hurtTime > 0) { gfx.alpha(clamp(p.hurtTime / 0.35, 0, 1) * 0.35); gfx.color("#C00000"); gfx.rect(0, 0, w, h); gfx.unalpha(); }
@@ -335,6 +449,29 @@ export class Renderer {
       const e = Math.min(w, h) * 0.08;
       gfx.rect(0, 0, w, e); gfx.rect(0, h - e, w, e); gfx.rect(0, e, e, h - 2 * e); gfx.rect(w - e, e, e, h - 2 * e);
       gfx.unalpha();
+    }
+  }
+
+  // Colour grading and film grain: light 2D layers over the finished 3D picture.
+  drawGrade(w, h, s, e) {
+    const cg = s.colorGrade | 0;
+    if (cg === 1) { gfx.alpha(0.07); gfx.color("#FFB060"); gfx.rect(0, 0, w, h); gfx.unalpha(); }
+    else if (cg === 2) { gfx.alpha(0.07); gfx.color("#5C9CFF"); gfx.rect(0, 0, w, h); gfx.unalpha(); }
+    else if (cg === 3) {
+      // teal shadows above, warm light below: the classic film look
+      gfx.alpha(0.1); gfx.gradient(0, 0, w, h, "#1F6F86", "#FF9A4A"); gfx.unalpha();
+    } else if (cg === 4) {
+      gfx.alpha(0.08); gfx.gradient(0, 0, w, h, "#FFE6F2", "#FFF4DC"); gfx.unalpha();
+    }
+    if (s.filmGrain) {
+      if (this.grainImg === undefined) this.grainImg = gfx.image("bundle:/textures/grain.png") || null;
+      const im = this.grainImg;
+      if (im) {
+        const t = Math.floor(this.game.clock * 24), ox = (t * 73) % 128, oy = (t * 151) % 128;
+        gfx.alpha(0.07 + 0.03 * (1 - (e ? e.dayK : 1)));
+        for (let y = -oy; y < h; y += 256) for (let x = -ox; x < w; x += 256) gfx.draw(im, x, y, 256, 256);
+        gfx.unalpha();
+      }
     }
   }
 
@@ -355,7 +492,7 @@ export class Renderer {
   }
 
   brightnessAt(x, y, z) {
-    x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);const key=`${x},${y},${z}`;
+    x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);const key=((x&1023)<<17)|((z&1023)<<7)|(y&127);
     if (this.lightFrame.has(key)) return this.lightFrame.get(key);
     const l = this.game.world.getLight(x,y,z);
     const curve = v => { const c = v / (4 - 3 * v); return lerp(c, v, 0.35); };
@@ -377,6 +514,7 @@ export class Renderer {
     // dusk glow around the sun on the horizon
     const sd = e.sunDir;
     const sp = g3d.project(cam.x + sd[0] * 300, cam.y + sd[1] * 300, cam.z + sd[2] * 300);
+    this.sunScreen = sp;
     if (e.glow > 0.05) {
       const gx = sp ? sp[0] : null;
       if (gx !== null) {
@@ -404,10 +542,9 @@ export class Renderer {
     const wet = 1 - e.wet;
     if (sp && sd[1] > -0.1 && wet > 0.05) {
       const r = h * 0.045;
-      gfx.color("#FFE9A8");
-      gfx.alpha(wet * 0.12); gfx.circle(sp[0], sp[1], r * 3.2); gfx.unalpha();
-      gfx.alpha(wet * 0.22); gfx.circle(sp[0], sp[1], r * 1.9); gfx.unalpha();
-      gfx.alpha(wet); gfx.color("#FFF8DC"); gfx.circle(sp[0], sp[1], r); gfx.unalpha();
+      // the soft glow around it comes from fx.js (glare texture); here only a crisp disc with a thin soft rim
+      gfx.alpha(wet * 0.35); gfx.color("#FFF4D0"); gfx.circle(sp[0], sp[1], r * 1.18); gfx.unalpha();
+      gfx.alpha(wet); gfx.color("#FFFBEA"); gfx.circle(sp[0], sp[1], r); gfx.unalpha();
     }
     const mp = g3d.project(cam.x - sd[0] * 300, cam.y - sd[1] * 300, cam.z - sd[2] * 300);
     if (mp && -sd[1] > -0.1 && wet > 0.05) {
@@ -418,6 +555,40 @@ export class Renderer {
       gfx.circle(mp[0] + r * 0.15, mp[1] - r * 0.45, r * 0.13);
       gfx.unalpha();
     }
+    if (this.game.settings.skyClouds) this.drawCloudBand(w, h, cam, yOf);
+  }
+
+  // Painted clouds: a 360 degree panorama (textures/sky_day.png, sky_dusk.png) between the horizon and about 45 degrees
+  // up, turned with the camera and drifting slowly; one or two image draws per frame.
+  drawCloudBand(w, h, cam, yOf) {
+    const e = this.env;
+    if (this.skyImg === undefined) {
+      this.skyImg = gfx.image("bundle:/textures/sky_day.png") || null;
+      this.skyDusk = gfx.image("bundle:/textures/sky_dusk.png") || null;
+    }
+    const img = this.skyImg;
+    if (!img) return;
+    const IW = img.width, IH = img.height;
+    const y0 = yOf(0.78), y1 = yOf(0);
+    if (y1 <= 0 || y0 >= h) return;
+    const hfov = 2 * Math.atan(Math.tan((cam.fov * Math.PI) / 360) * (w / h));
+    const sw = (hfov / (Math.PI * 2)) * IW;
+    let u = (((-cam.yaw / (Math.PI * 2)) % 1) + 1) % 1 * IW + this.game.clock * 1.6;
+    u = ((u - sw / 2) % IW + IW) % IW;
+    const band = (im, a) => {
+      if (!im || a < 0.02) return;
+      gfx.alpha(a);
+      if (u + sw <= IW) gfx.drawRegion(im, u, 0, sw, IH, 0, y0, w, y1 - y0);
+      else {
+        const first = IW - u, wa = (first / sw) * w;
+        gfx.drawRegion(im, u, 0, first, IH, 0, y0, wa, y1 - y0);
+        gfx.drawRegion(im, 0, 0, sw - first, IH, wa, y0, w - wa, y1 - y0);
+      }
+      gfx.unalpha();
+    };
+    const day = e.dayK, dusk = clamp(e.dusk * 1.4, 0, 1);
+    band(img, clamp(0.12 + 0.88 * day, 0, 1) * (1 - 0.6 * dusk) * (1 - 0.25 * e.wet));
+    band(this.skyDusk, dusk * 0.95);
   }
 
   drawClouds(cam, e, g) {
@@ -460,7 +631,18 @@ export class Renderer {
     if (gy < 0) return;
     const a = alpha * clamp(1 - (y - gy) / 4, 0, 1) * (0.4 + 0.6 * this.daylight);
     if (a < 0.03) return;
-    g3d.draw(this.shadow, x, gy + 0.015, z, 0, 0, 0, r * 2, 1, r * 2, "#000000" + Math.round(a * 140).toString(16).padStart(2, "0"), "unlit");
+    // in sunlight the shadow stretches away from the sun (long in the morning and evening, short at noon)
+    const e = this.env;
+    let sx = 0, sz = 0, stretch = 1, ry = 0;
+    if (e && e.dayK > 0.2 && e.sunH > 0.05 && e.wet < 0.6) {
+      const hl = Math.hypot(e.sunDir[0], e.sunDir[2]) || 1;
+      sx = e.sunDir[0] / hl; sz = e.sunDir[2] / hl;
+      stretch = clamp(0.55 / Math.max(e.sunH, 0.18), 1, 2.6);
+      ry = Math.atan2(sx, sz);
+    }
+    const off = (stretch - 1) * r;
+    const al = a / Math.sqrt(stretch);
+    g3d.draw(this.shadow, x - sx * off, gy + 0.015, z - sz * off, 0, ry, 0, r * 2, 1, r * 2 * stretch, "#000000" + Math.round(al * 140).toString(16).padStart(2, "0"), "unlit");
   }
 
   drawMob(mob) {
@@ -595,8 +777,8 @@ export class Renderer {
         x = nx; y = ny; z = nz;
       }
     }
-    if (wth.rain < 0.05) return;
-    const n = Math.round([48,96,160][g.settings.graphics ?? 1] * wth.rain);
+    if (wth.rain < 0.05 || g.settings.weatherFx === false) return;
+    const n = Math.round([48, 110, 190][g.settings.particles ?? 1] * wth.rain);
     const t = g.clock;
     const snow = wth.precipitationAt(cam.x, cam.z) === "snow";
     const dry = wth.precipitationAt(cam.x, cam.z) === "none";
@@ -629,7 +811,7 @@ class Particles {
     this.r = r;
     this.list = [];
   }
-  add(p) { if (this.list.length < ([64,128,240][this.r.game.settings.graphics??1])) this.list.push(p); }
+  add(p) { if (this.list.length < [64, 150, 300][this.r.game.settings.particles ?? 1]) this.list.push(p); }
   blockBreak(x, y, z, def) {
     const id = def ? def.id : B.stone;
     for (let i = 0; i < 18; i++) {

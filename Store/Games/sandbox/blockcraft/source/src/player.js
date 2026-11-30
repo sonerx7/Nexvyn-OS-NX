@@ -1,5 +1,10 @@
-// The player: input -> movement, survival stats, burning, spores and sleeping (riding is not part of this version).
-import { blocks, B } from "./registry.js";
+// The player: input -> movement, survival stats, burning, spores, sleeping and experience (riding is not part of this
+// version). Experience follows Minecraft: points fill the bar, levels cost 2L+7 / 5L-38 / 9L-158 points, all of it is
+// lost on death. The items the player has ever held (recipe unlocks) and the advancements are saved with the player.
+// Armor (inventory slots 36-39) softens hits with Minecraft's formula and wears down; a raised shield (sneaking, or
+// holding use with a shield in either hand) blocks hits from the front.
+import { blocks, B, itemDef } from "./registry.js";
+import { OFFHAND } from "./inventory.js";
 import { moveBoxStep, hasGround, liquidContact, touchesHurtful, touchingIds, boxBlocked } from "./physics.js";
 
 export const GRAVITY = 32, JUMP_VELOCITY = 9, WALK_SPEED = 4.3, SPRINT_SPEED = 5.6, SNEAK_SPEED = 1.3, FLY_SPEED = 11;
@@ -7,6 +12,17 @@ export const TERMINAL_VELOCITY = 60, PLAYER_WIDTH = 0.6, PLAYER_HEIGHT = 1.8, EY
 export const MAX_HEALTH = 20, MAX_FOOD = 20, MAX_AIR = 10;
 const STEP_HEIGHT = 0.6;
 const LADDER_UP = 2.4, LADDER_DOWN = 3;
+const MAX_LEVEL = 9999;
+// damage armor does not soften (Minecraft: starvation, drowning, the void, burning, falling, magic)
+const ARMOR_BYPASS = new Set(["starve", "drown", "void", "fire", "fall", "spores"]);
+const SHIELD_DELAY = 0.25;   // a shield blocks once it has been up this long (Minecraft: 5 ticks)
+const ARMOR_TMP = { points: 0, toughness: 0 };
+
+// points needed to go from `level` to the next one (Minecraft's curve)
+export function xpForLevel(level) {
+  return level >= 31 ? 9 * level - 158 : level >= 16 ? 5 * level - 38 : 2 * level + 7;
+}
+let levelSound = null;   // a dedicated level-up sound when the bundle has one, else the pickup pop
 
 export class Player {
   constructor(game) {
@@ -33,7 +49,99 @@ export class Player {
     this.spawn = { x: 0, y: 80, z: 0 };
     this.bed = null;
     this.sleeping = null;
+    this.xp = 0;           // points into the current level
+    this.level = 0;
+    this.xpTotal = 0;      // all points since the last death (the death screen's score)
+    this.score = 0;        // xpTotal at the last death
+    this.xpGainT = 0;      // seconds since points were last gained (HUD shimmer)
+    this.levelUpT = 9;     // seconds since the last level up (HUD pop)
+    this.seen = new Set(); // item ids the player has held (recipe unlocks)
+    this.seenReady = true; // false: an old save without the list; the HUD fills it quietly once
+    this.adv = new Set();  // advancement keys
+    this.blocking = false; // shield raised
+    this.blockT = 0;       // seconds the shield has been up
+    this.blockFlash = 0;   // a hit was just blocked (HUD / hand feedback)
   }
+
+  // armor points (0..20) and toughness of what is worn
+  get armorPoints() { return this.game.inventory.armorStats(ARMOR_TMP).points; }
+  armorStats() { return this.game.inventory.armorStats(ARMOR_TMP); }
+
+  // the inventory slot of a shield in the main hand or the off-hand, else -1
+  shieldSlot() {
+    const inv = this.game.inventory, h = inv.held;
+    if (h && itemDef(h.id)?.shield) return inv.selected;
+    const o = inv.slots[OFFHAND];
+    return o && itemDef(o.id)?.shield ? OFFHAND : -1;
+  }
+
+  // Equipment controls, once per frame: use with armor in hand puts it on (like Minecraft), X swaps the hands, and
+  // the shield goes up while sneaking or while use is held (with an empty hand, a tool or the shield in the main hand).
+  updateEquipment(dt, input) {
+    const g = this.game, inv = g.inventory, it = g.interaction;
+    const held = inv.held, hdef = held ? itemDef(held.id) : null;
+    if (typeof input.swapPressed === "function" && input.swapPressed()) {
+      inv.swapOffhand();
+      g.sound.play("click", { volume: 0.4 });
+    }
+    if (hdef && hdef.armor) {
+      const t = it ? it.target : null;
+      const tap = !!input.touchTap && !(t && t.kind === "entity");
+      // using a workbench, chest, door or bed still works with armor in hand
+      const blockUse = t && t.kind === "block" && !this.sneaking && (blocks[t.id].use || blocks[t.id].door || blocks[t.id].bed);
+      if ((input.usePressed() || tap) && !blockUse && inv.equipHeld()) {
+        g.sound.play(hdef.armor.tier === 0 ? "step:wool" : "step:stone", { volume: 0.9 });
+        if (g.renderer && g.renderer.hand) g.renderer.hand.swing();
+      }
+    }
+    const ss = this.shieldSlot();
+    let up = false;
+    if (ss >= 0 && !this.flying && !this.sleeping) {
+      const busy = it && (it.eating || it.drawing);
+      const freeHand = !hdef || !!hdef.tool || !!hdef.shield;
+      up = this.sneaking || (input.useHeld() && freeHand && !busy);
+    }
+    this.blocking = up;
+    this.blockT = up ? this.blockT + dt : 0;
+    if (this.blockFlash > 0) this.blockFlash -= dt;
+  }
+
+  // true when the shield is up and the hit comes from in front of the player
+  shieldBlocks(source, cause) {
+    if (!this.blocking || this.blockT < SHIELD_DELAY || !source || ARMOR_BYPASS.has(cause)) return false;
+    let dx, dz;
+    if (source.vel && (cause === "arrow" || cause === "skeleton") && (source.vel.x || source.vel.z)) { dx = -source.vel.x; dz = -source.vel.z; }
+    else if (source.pos) { dx = source.pos.x - this.pos.x; dz = source.pos.z - this.pos.z; }
+    else return false;
+    // facing: (-sin yaw, -cos yaw); the front half blocks
+    return -Math.sin(this.yaw) * dx - Math.cos(this.yaw) * dz > 0;
+  }
+
+  // 0..1 fill of the experience bar
+  get xpProgress() { return Math.max(0, Math.min(1, this.xp / xpForLevel(this.level))); }
+
+  // Experience points (mob kills, ores, smelting...). Several levels at once are fine.
+  addXp(n) {
+    n = Math.floor(n);
+    if (!(n > 0) || this.dead) return;
+    this.xp += n; this.xpTotal += n;
+    this.xpGainT = 0;
+    let up = 0;
+    while (this.xp >= xpForLevel(this.level) && this.level < MAX_LEVEL) { this.xp -= xpForLevel(this.level); this.level++; up++; }
+    const snd = this.game.sound;
+    if (up) {
+      if (levelSound === null) {
+        try { levelSound = fs.exists("bundle:/sounds/levelup.ogg") ? "levelup" : "pop"; } catch (e) { levelSound = "pop"; }
+      }
+      this.levelUpT = 0;
+      snd.play(levelSound, { volume: this.level % 5 === 0 ? 1 : 0.75 });
+      const hud = this.game.hud;
+      if (hud && typeof hud.onLevelUp === "function") hud.onLevelUp(this);
+    } else snd.play("click", { volume: 0.22 });
+  }
+
+  // all experience is gone (death)
+  clearXp() { this.xp = 0; this.level = 0; this.xpTotal = 0; }
 
   get creative() { return this.game.mode === "creative"; }
   get eyeY() { return this.pos.y + this.eye; }
@@ -47,23 +155,29 @@ export class Player {
     if (this.dead) return;
     const world = this.game.world;
     if (this.sleeping) { this.sleeping.t += dt; return; }
-    const [dyaw, dpitch] = input.look(dt, settings.sensitivity * (1 - this.game.interaction.bowProgress * 0.5));
+    const zoom = 1 - this.game.interaction.bowProgress * 0.5;
+    const [dyaw, dpitch] = input.look(dt, settings.sensitivity * zoom, (settings.touchSens ?? 1) * zoom);
     this.yaw += dyaw;
     this.pitch = Math.max(-Math.PI / 2 + 0.001, Math.min(Math.PI / 2 - 0.001, this.pitch + (settings.invertY ? -dpitch : dpitch)));
 
     const [strafe, fwd] = input.move();
     const jumpPressed = input.jumpPressed();
     const jump = input.jumpHeld();
-    const shift = input.sneakHeld();
+    let shift = input.sneakHeld();
 
     if (this.creative) {
-      if (jumpPressed && input.doubleJump) { this.flying = !this.flying; this.vel.y = 0; input.doubleJump = false; }
+      if (jumpPressed && input.doubleJump) {
+        this.flying = !this.flying; this.vel.y = 0; input.doubleJump = false;
+        if (this.flying) { input.sneakToggle = false; shift = input.key("shift") || input.key("lshift"); }   // a sneak left on would pull the flight down
+      }
     } else this.flying = false;
     this.sneaking = shift && !this.flying;
+    this.updateEquipment(dt, input);
 
-    const canSprint = fwd > 0.5 && !this.sneaking && (this.creative || this.food > 6) && this.spores <= 0;
+    const canSprint = fwd > 0.5 && !this.sneaking && !this.blocking && (this.creative || this.food > 6) && this.spores <= 0;
     if (canSprint && input.sprintPressed()) this.sprinting = !this.sprinting;
     if (canSprint && settings.autoSprint && fwd > 0.97) this.sprinting = true;
+    if (canSprint && input.touchSprint) this.sprinting = true;   // touch stick pushed past the top of its ring
     if (!canSprint || (this.collidedH && !this.flying)) this.sprinting = false;
 
     const liq = liquidContact(world, this, this.eyeY);
@@ -81,7 +195,7 @@ export class Player {
     let speed;
     if (this.flying) speed = FLY_SPEED * (this.sprinting ? 2 : 1);
     else if (liquid) speed = this.inLava ? 1.2 : this.sprinting ? 3 : 2.2;
-    else if (this.sneaking) speed = SNEAK_SPEED;
+    else if (this.sneaking || this.blocking) speed = SNEAK_SPEED;
     else if (this.sprinting) speed = SPRINT_SPEED;
     else speed = WALK_SPEED;
     if (this.spores > 0 && !this.flying) speed *= 0.55;
@@ -91,7 +205,7 @@ export class Player {
     this.vel.z += (dz * speed - this.vel.z) * a;
 
     if (this.flying) {
-      const vy = (jump ? 1 : 0) - (shift ? 1 : 0);
+      const vy = (jump ? 1 : 0) - (shift || input.descendHeld() ? 1 : 0);
       this.vel.y += (vy * FLY_SPEED * 0.75 - this.vel.y) * (1 - Math.exp(-12 * dt));
     } else if (liquid) {
       this.vel.y -= (this.inLava ? 5 : 7) * dt;
@@ -170,6 +284,8 @@ export class Player {
 
   updateCommon(dt, world) {
     if (this.creative) this.spores = 0;
+    if (this.xpGainT < 9) this.xpGainT += dt;
+    if (this.levelUpT < 9) this.levelUpT += dt;
     const zoom = this.game.interaction.bowProgress;
     const fovTarget = (this.sprinting ? 1.12 : 1) * (1 - zoom * 0.15);
     this.fov += (fovTarget - this.fov) * Math.min(1, dt * 8);
@@ -257,13 +373,39 @@ export class Player {
   damage(amount, cause, source = null, bypass = false) {
     if (this.dead || (this.creative && cause !== "void") || amount <= 0) return false;
     if (this.invuln > 0 && !bypass) return false;
+    const g = this.game, inv = g.inventory;
+    // a raised shield takes the hit instead (and wears: 1 + damage for hits of 3 or more, as in Minecraft)
+    if (this.shieldBlocks(source, cause)) {
+      const ss = this.shieldSlot();
+      if (amount >= 3 && ss >= 0 && inv.damageSlot(ss, 1 + Math.floor(amount))) { g.sound.play("tool_break"); this.blocking = false; this.blockT = 0; }
+      g.sound.play("dig:wood", { volume: 1 });
+      this.blockFlash = 0.3;
+      this.invuln = Math.max(this.invuln, 0.25);
+      // a blocked melee attacker is pushed back
+      if (source.vel && !source.shooter && source.pos) {
+        const kx = source.pos.x - this.pos.x, kz = source.pos.z - this.pos.z, l = Math.hypot(kx, kz) || 1;
+        source.vel.x += (kx / l) * 5; source.vel.z += (kz / l) * 5;
+      }
+      g.rumble(0.25, 50);
+      return false;
+    }
+    // armor: Minecraft's damage formula with points and toughness; every worn piece wears by max(1, damage / 4)
+    if (!ARMOR_BYPASS.has(cause)) {
+      const a = inv.armorStats(ARMOR_TMP);
+      if (a.points > 0) {
+        const f = Math.min(20, Math.max(a.points / 5, a.points - 4 * amount / (a.toughness + 8)));
+        const wear = Math.max(1, Math.floor(amount / 4));
+        amount *= 1 - f / 25;
+        if (inv.damageArmor(wear) > 0) g.sound.play("tool_break");
+      }
+    }
     if (this.sleeping) this.game.wakeUp();
     this.health -= amount;
     this.invuln = 0.5;
     this.hurtTime = 0.35;
     this.hurtTilt = Math.random() < 0.5 ? -1 : 1;
     this.exhaustion += 0.1;
-    if (source && source.pos) {
+    if (source && source.pos && !source.noKnock) {
       const kx = this.pos.x - source.pos.x, kz = this.pos.z - source.pos.z;
       const l = Math.hypot(kx, kz) || 1;
       this.vel.x += (kx / l) * 6; this.vel.z += (kz / l) * 6;
@@ -283,6 +425,8 @@ export class Player {
     this.sprinting = false;
     this.fireTime = 0;
     this.spores = 0;
+    this.score = this.xpTotal;
+    this.clearXp();
     this.game.sound.play("death");
     this.game.onPlayerDeath(cause);
   }
@@ -314,6 +458,7 @@ export class Player {
       health: this.health, food: this.food, saturation: this.saturation, exhaustion: this.exhaustion,
       air: this.air, flying: this.flying, spawn: [this.spawn.x, this.spawn.y, this.spawn.z], dead: this.dead,
       bed: this.bed ? [this.bed.x, this.bed.y, this.bed.z] : null, fire: this.fireTime,
+      xp: this.xp, level: this.level, xpTotal: this.xpTotal, seen: [...this.seen], adv: [...this.adv],
     };
   }
 
@@ -327,6 +472,14 @@ export class Player {
     this.saturation = d.saturation ?? 5; this.exhaustion = d.exhaustion || 0;
     this.air = d.air ?? MAX_AIR; this.flying = !!d.flying;
     this.fireTime = d.fire || 0;
-    if (d.dead || this.health <= 0) this.respawn();
+    this.level = Math.max(0, Math.min(MAX_LEVEL, Math.floor(+d.level || 0)));
+    this.xp = Math.max(0, Math.min(xpForLevel(this.level) - 1, Math.floor(+d.xp || 0)));
+    this.xpTotal = Math.max(this.xp, Math.floor(+d.xpTotal || 0));
+    this.seen.clear();
+    if (Array.isArray(d.seen)) { for (const id of d.seen) if (typeof id === "number") this.seen.add(id); this.seenReady = true; }
+    else this.seenReady = false;
+    this.adv.clear();
+    if (Array.isArray(d.adv)) for (const a of d.adv) if (typeof a === "string") this.adv.add(a);
+    if (d.dead || this.health <= 0) { this.clearXp(); this.respawn(); }
   }
 }

@@ -1,5 +1,8 @@
-// Caves on top of the native terrain generator: winding "worm" tunnels with large chambers, mouths that open at the
-// surface, and water or lava pools at the deep ends. Carved into each freshly generated chunk (one chunk() copy,
+// Caves on top of the native terrain generator. The native generator already carves Minecraft 1.18 style spaghetti
+// tunnels and cheese caverns (lava below y 10). Version 1 worlds (made before BlockCraft 1.2) add winding "worm"
+// tunnels with chambers everywhere; version 2 worlds only add what the native caves lack: cave mouths that open at
+// the surface, deep ravines and pools. Every chunk then gets a settle pass (settleChunk) that removes what carving
+// leaves behind: floating stone specks, sand and gravel over a void, plants over holes, water and lava walls. Carved into each freshly generated chunk (one chunk() copy,
 // edited as bytes, one setChunk(), so the chunk stays "unmodified" and is generated again identically when it
 // reloads). Every worm comes from a seed of its origin chunk, so neighbouring chunks carve matching halves.
 import { B } from "./registry.js";
@@ -20,7 +23,7 @@ function carvable() {
 }
 
 // The worms that start in origin chunk (ox, oz). `spawn` (block x/z) forces a surface cave mouth near the spawn.
-function wormsOf(ox, oz, seed, column, spawn, avoid) {
+function wormsOf(ox, oz, seed, column, spawn, avoid, version) {
   const rnd = mulberry32((Math.imul(ox, 0x2C1B3C6D) ^ Math.imul(oz, 0x297A2D39) ^ Math.imul(seed | 0, 0x1B873593) ^ 0x5CA7E) | 0);
   const list = [];
   let n = rnd() < 0.55 ? 1 : 0;
@@ -33,7 +36,19 @@ function wormsOf(ox, oz, seed, column, spawn, avoid) {
     let ok = true;
     if (surface && (h < 63 || avoid(x, z))) ok = false;  // no mouths in the sea or in villages
     const wseed = (rnd() * 4294967296) | 0;
-    if (ok) list.push({ x, y, z, surface, wseed });
+    // version 2: underground worms are left to the native spaghetti caves; only the mouths stay
+    if (ok && (version < 2 || surface)) list.push({ x, y, z, surface, wseed });
+  }
+  // version 2: ravines, deep narrow canyons (about one in 28 chunks), some of them open at the surface
+  if (version >= 2) {
+    const r2 = mulberry32((Math.imul(ox, 0x51ED27) ^ Math.imul(oz, 0x2F6B91) ^ Math.imul(seed | 0, 0x3C6EF3) ^ 0x7A11E) | 0);
+    if (r2() < 0.036) {
+      const x = ox * CS + r2() * CS, z = oz * CS + r2() * CS;
+      const h = column(Math.floor(x), Math.floor(z)).h;
+      const open = r2() < 0.5 && h >= 64 && !avoid(x, z);
+      const y = open ? h - 12 - r2() * 6 : 22 + r2() * Math.max(4, Math.min(26, h - 40));
+      if (h >= 60) list.push({ x, y, z, ravine: true, wseed: (r2() * 4294967296) | 0 });
+    }
   }
   if (spawn && Math.floor(spawn.x / CS) === ox && Math.floor(spawn.z / CS) === oz) {
     // a cave mouth 10 to 30 blocks from the spawn point, away from villages
@@ -55,6 +70,22 @@ function wormsOf(ox, oz, seed, column, spawn, avoid) {
 function walk(w, ox, oz, sphere) {
   const rnd = mulberry32(w.wseed);
   let x = w.x, y = w.y, z = w.z;
+  if (w.ravine) {
+    // a ravine: a long, almost level path of tall thin ellipsoids, deepest in the middle
+    let yaw = rnd() * Math.PI * 2, dyaw = 0;
+    const len = 70 + ((rnd() * 50) | 0), depth = 9 + rnd() * 7, width = 1.6 + rnd() * 1.2;
+    const cxm = ox * CS + 8, czm = oz * CS + 8;
+    for (let i = 0; i < len; i++) {
+      const k = Math.sin((i / len) * Math.PI);
+      const r = width * (0.45 + 0.75 * k) * (0.85 + rnd() * 0.3);
+      sphere(x, y, z, r, depth * (0.35 + 0.65 * k));
+      x += Math.sin(yaw); z += Math.cos(yaw);
+      y += (rnd() - 0.5) * 0.3;
+      yaw += dyaw * 0.05; dyaw = dyaw * 0.9 + (rnd() - 0.5) * 1.4;
+      if (Math.hypot(x - cxm, z - czm) > MAX_DIST) break;
+    }
+    return { x, y, z, deep: false, pool: 1 };
+  }
   let yaw = rnd() * Math.PI * 2, pitch = w.surface ? -0.55 - rnd() * 0.25 : (rnd() - 0.5) * 0.4;
   let dyaw = 0, dpitch = 0;
   const len = (w.big ? 110 : 70) + ((rnd() * 70) | 0);
@@ -81,12 +112,12 @@ function walk(w, ox, oz, sphere) {
 }
 
 // The worms of one origin chunk walked once: [x, y, z, r, ry, ...] spheres plus pools [x, y, z, fill, ...].
-function origin(cache, ox, oz, seed, column, spawn, avoid) {
-  const key = ox * 100003 + oz;
+function origin(cache, ox, oz, seed, column, spawn, avoid, version) {
+  const key = (ox * 100003 + oz) * 4 + (version | 0);
   let o = cache.get(key);
   if (o) return o;
   const sph = [], pools = [];
-  for (const w of wormsOf(ox, oz, seed, column, spawn, avoid)) {
+  for (const w of wormsOf(ox, oz, seed, column, spawn, avoid, version)) {
     const end = walk(w, ox, oz, (x, y, z, r, ry) => sph.push(x, y, z, r, ry));
     if (end.deep && end.pool < 0.45) pools.push(end.x, end.y, end.z, end.pool < 0.15 ? B.lava : B.water);
   }
@@ -97,7 +128,7 @@ function origin(cache, ox, oz, seed, column, spawn, avoid) {
 }
 
 // Carves the caves of chunk (cx, cz) into `data` (chunk bytes). Returns true when something changed.
-export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, villageRects, cache) {
+export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, villageRects, cache, version = 1) {
   const C = carvable();
   const x0 = cx * CS, z0 = cz * CS;
   const water = B.water, lava = B.lava;
@@ -142,9 +173,80 @@ export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, vil
     }
   };
   const origins = [];
-  for (let oz = cz - REACH; oz <= cz + REACH; oz++) for (let ox = cx - REACH; ox <= cx + REACH; ox++) origins.push(origin(cache, ox, oz, seed, column, spawn, avoid));
+  for (let oz = cz - REACH; oz <= cz + REACH; oz++) for (let ox = cx - REACH; ox <= cx + REACH; ox++) origins.push(origin(cache, ox, oz, seed, column, spawn, avoid, version));
   for (const o of origins) { const a = o.sph; for (let i = 0; i < a.length; i += 5) sphere(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], 0); }
   // deep ends: a water pool (or lava near the bottom), after all tunnels so none cuts through it
   for (const o of origins) { const q = o.pools; for (let i = 0; i < q.length; i += 4) sphere(q[i], q[i + 1], q[i + 2], 3.2, 2.4, q[i + 3]); }
   return changed;
+}
+
+// ---------------------------------------------------------------- settle pass
+// Cleans up a freshly carved chunk (bytes, index x + z * 16 + y * 256) so it looks like a Minecraft chunk:
+//  - stone, dirt and ore specks left floating in a cave (open above and below and on three or four sides) go,
+//  - sand over a void becomes sandstone and gravel becomes stone (Minecraft puts sandstone under sand too),
+//  - plants whose soil was carved away go,
+//  - water and lava that would stand as a wall next to a cave are sealed with stone; the ones at the chunk border
+//    (their neighbour is in another chunk) are returned as [x, y, z, ...] so the game can give them a flow update.
+// Deterministic: a chunk that is generated again gets exactly the same result.
+let SETTLE = null;
+function settleTables() {
+  if (SETTLE) return SETTLE;
+  const carve = carvable(), plant = new Uint8Array(256), liquid = new Uint8Array(256), soil = new Uint8Array(256);
+  for (const k of ["tall_grass", "dandelion", "poppy", "dead_bush", "sapling_oak", "sapling_birch", "sapling_spruce"]) if (B[k] !== undefined) plant[B[k]] = 1;
+  for (const k of ["grass", "dirt", "snowy_grass", "farmland", "sand"]) if (B[k] !== undefined) soil[B[k]] = 1;
+  for (const k of ["water", "lava"]) liquid[B[k]] = 1;
+  for (let l = 1; l <= 7; l++) if (B["water_" + l] !== undefined) liquid[B["water_" + l]] = 1;
+  for (let l = 1; l <= 3; l++) if (B["lava_" + l] !== undefined) liquid[B["lava_" + l]] = 1;
+  SETTLE = { carve, plant, liquid, soil };
+  return SETTLE;
+}
+
+export function settleChunk(data, cx, cz, height, topY, colH) {
+  const { carve, plant, liquid, soil } = settleTables();
+  const x0 = cx * CS, z0 = cz * CS;
+  const yMax = Math.min(height - 2, Math.max(8, topY + 2));
+  const sand = B.sand, gravel = B.gravel, stone = B.stone, cactus = B.cactus, sandstone = B.sandstone;
+  const wake = [];
+  // two rounds: removing one speck can leave its neighbour hanging
+  for (let round = 0; round < 2; round++) {
+    let changed = false;
+    for (let y = 2; y <= yMax; y++) {
+      const base = y * LAYER;
+      for (let z = 0; z < CS; z++) for (let x = 0; x < CS; x++) {
+        const i = base + x + z * CS;
+        const id = data[i];
+        if (!id) continue;
+        const below = data[i - LAYER];
+        if (plant[id]) { if (!soil[below]) { data[i] = 0; changed = true; } continue; }
+        if (id === cactus) { if (below !== sand && below !== cactus) { data[i] = 0; changed = true; } continue; }
+        if (!carve[id]) continue;
+        if ((id === sand || id === gravel) && (below === 0 || liquid[below])) { data[i] = id === sand ? sandstone : stone; changed = true; continue; }
+        if (below !== 0 || data[i + LAYER] !== 0 || x === 0 || z === 0 || x === CS - 1 || z === CS - 1) continue;
+        let open = 0;
+        if (data[i - 1] === 0) open++;
+        if (data[i + 1] === 0) open++;
+        if (data[i - CS] === 0) open++;
+        if (data[i + CS] === 0) open++;
+        if (open >= 3) { data[i] = 0; changed = true; }
+      }
+    }
+    if (!changed) break;
+  }
+  // liquids beside or above open cave air
+  for (let y = 2; y <= yMax; y++) {
+    const base = y * LAYER;
+    for (let z = 0; z < CS; z++) for (let x = 0; x < CS; x++) {
+      const i = base + x + z * CS;
+      if (!liquid[data[i]]) continue;
+      if (data[i - LAYER] === 0) data[i - LAYER] = stone;
+      let edge = false;
+      if (x > 0) { if (data[i - 1] === 0) data[i - 1] = stone; } else edge = true;
+      if (x < CS - 1) { if (data[i + 1] === 0) data[i + 1] = stone; } else edge = true;
+      if (z > 0) { if (data[i - CS] === 0) data[i - CS] = stone; } else edge = true;
+      if (z < CS - 1) { if (data[i + CS] === 0) data[i + CS] = stone; } else edge = true;
+      // cave liquid (below the surface, above the lava layer that every chunk carves alike) at the border
+      if (edge && y > LAVA_Y && y < colH[x + z * CS] - 2) wake.push(x0 + x, y, z0 + z);
+    }
+  }
+  return wake;
 }

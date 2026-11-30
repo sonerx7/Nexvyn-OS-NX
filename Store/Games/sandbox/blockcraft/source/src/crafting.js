@@ -1,9 +1,42 @@
 // Crafting recipes, grid matching, smelting and fuels (no vehicle or saddle recipes: vehicles and horses are not
-// part of this version).
-import { B, I, TOOL_TIERS, itemDef } from "./registry.js";
+// part of this version). Every recipe and every creative item has a Bedrock category (Construction, Equipment,
+// Items, Nature): the recipe book and the creative inventory are sorted into those tabs.
+import { B, I, TOOL_TIERS, ARMOR_TIERS, itemDef } from "./registry.js";
 
 const LOGS = [B.oak_log, B.birch_log, B.spruce_log];
 const RECIPES = [];
+
+// ---------- Bedrock categories ----------
+export const CAT_CONSTRUCTION = 0, CAT_EQUIPMENT = 1, CAT_ITEMS = 2, CAT_NATURE = 3;
+export const CATEGORY_KEYS = ["craft.cat_construction", "craft.cat_equipment", "craft.cat_items", "craft.cat_nature"];
+// explicit placements where the default rule below would be wrong (Bedrock's own creative tabs)
+const CAT_BY_KEY = {
+  // Items: workstations, light, explosives, materials, buckets, beds, spawn eggs
+  crafting_table: CAT_ITEMS, furnace: CAT_ITEMS, chest: CAT_ITEMS, torch: CAT_ITEMS, tnt: CAT_ITEMS, lamp: CAT_ITEMS,
+  bookshelf: CAT_CONSTRUCTION, ladder: CAT_ITEMS, oak_door: CAT_CONSTRUCTION, bed: CAT_ITEMS,
+  // Nature: everything that grows or lies around in the world
+  grass: CAT_NATURE, dirt: CAT_NATURE, sand: CAT_NATURE, gravel: CAT_NATURE, bedrock: CAT_NATURE, snow: CAT_NATURE,
+  snowy_grass: CAT_NATURE, ice: CAT_NATURE, cactus: CAT_NATURE, obsidian: CAT_NATURE, farmland: CAT_NATURE,
+  grass_path: CAT_NATURE, hay_bale: CAT_NATURE, wheat_seeds: CAT_NATURE, apple: CAT_EQUIPMENT,
+  // Equipment: tools, weapons and food (Bedrock keeps food in Equipment)
+  flint_and_steel: CAT_EQUIPMENT, bow: CAT_EQUIPMENT, arrow: CAT_EQUIPMENT, milk_bucket: CAT_ITEMS,
+};
+const CAT_CACHE = new Map();
+export function categoryOf(id) {
+  let c = CAT_CACHE.get(id);
+  if (c !== undefined) return c;
+  const d = itemDef(id);
+  if (!d) c = CAT_ITEMS;
+  else {
+    const b = d.block, key = b ? b.nk : d.key;
+    if (CAT_BY_KEY[key] !== undefined) c = CAT_BY_KEY[key];
+    else if (b) c = b.log || b.leaves || b.plant || b.sapling || /_ore$/.test(key) ? CAT_NATURE : CAT_CONSTRUCTION;
+    else if (d.tool || d.armor || d.shield || d.food && !d.bucket) c = CAT_EQUIPMENT;
+    else c = CAT_ITEMS;
+  }
+  CAT_CACHE.set(id, c);
+  return c;
+}
 
 function shaped(pattern, key, id, count = 1) {
   const k = {};
@@ -58,6 +91,20 @@ shapeless([B.wool_red, B.wool_blue], B.wool_purple, 2);
 shapeless([B.wool_blue, B.wool], B.wool_light_blue, 2);
 shapeless([B.wool_black, B.wool], B.wool_gray, 2);
 
+// ---- city blocks (BlockCraft additions for existing blocks; bone meal is the white dye, as in Bedrock)
+shapeless([B.sand, B.sand, B.sand, B.sand, B.gravel, B.gravel, B.gravel, B.gravel], B.concrete, 8);
+shaped(["CCC", "CDC", "CCC"], { C: B.concrete, D: I.coal }, B.concrete_gray, 8);
+shaped(["GGG", "GDG", "GGG"], { G: B.gravel, D: I.coal }, B.asphalt, 8);
+shapeless([B.asphalt, I.bone_meal], B.road_line_x);
+shapeless([B.road_line_x], B.road_line_z);
+shapeless([B.road_line_z], B.road_line_x);
+shaped(["CC", "CC"], { C: B.concrete_gray }, B.sidewalk, 4);
+shaped(["WG", "GW"], { W: B.concrete, G: B.concrete_gray }, B.checker, 4);
+shapeless([B.concrete, B.poppy], B.curb_red);
+shapeless([B.concrete, I.bone_meal], B.curb_white);
+shaped(["GG", "GG"], { G: B.glass }, B.window, 4);
+shapeless([B.window, B.torch], B.window_lit);
+
 const MATERIALS = [B.planks, B.cobblestone, I.iron_ingot, I.diamond];
 TOOL_TIERS.forEach((tier, t) => {
   const M = MATERIALS[t], S = I.stick;
@@ -67,6 +114,22 @@ TOOL_TIERS.forEach((tier, t) => {
   shaped(["M", "M", "S"], { M, S }, I[`${tier.key}_sword`]);
   shaped(["MM", " S", " S"], { M, S }, I[`${tier.key}_hoe`]);
 });
+
+// ---- armor (Minecraft shapes) and the shield: six planks and an iron ingot in a Y
+const ARMOR_MATERIALS = { leather: I.leather, iron: I.iron_ingot, gold: I.gold_ingot, diamond: I.diamond };
+for (const tier of ARMOR_TIERS) {
+  const M = ARMOR_MATERIALS[tier.key];
+  shaped(["MMM", "M M"], { M }, I[`${tier.key}_helmet`]);
+  shaped(["M M", "MMM", "MMM"], { M }, I[`${tier.key}_chestplate`]);
+  shaped(["MMM", "M M", "M M"], { M }, I[`${tier.key}_leggings`]);
+  shaped(["M M", "M M"], { M }, I[`${tier.key}_boots`]);
+}
+shaped(["PIP", "PPP", " P "], { P: B.planks, I: I.iron_ingot }, I.shield);
+
+for (const r of RECIPES) {
+  r.cat = categoryOf(r.result.id);
+  r.small = r.shapeless ? r.shapeless.length <= 4 : r.w <= 2 && r.h <= 2; // fits the 2x2 inventory grid
+}
 
 // grid: array of stacks (or null), size w*w. Returns { id, count } or null.
 export function matchRecipe(grid, w) {
@@ -138,6 +201,17 @@ export function recipesForGrid(width) {
     list.push({index,id:r.result.id,count:r.result.count,cells});
   });
   BOOK_CACHE.set(width,list);return list;
+}
+
+// The recipe book's list: every recipe laid out on a 3x3 grid, with its category and whether it fits 2x2.
+// small2 is the same recipe laid out for the 2x2 grid (null when it needs a crafting table).
+let BOOK_ALL = null;
+export function recipeBookList() {
+  if (BOOK_ALL) return BOOK_ALL;
+  const two = new Map();
+  for (const r of recipesForGrid(2)) two.set(r.index, r);
+  BOOK_ALL = recipesForGrid(3).map(r => ({ ...r, cat: RECIPES[r.index].cat, small: RECIPES[r.index].small, small2: two.get(r.index) || null }));
+  return BOOK_ALL;
 }
 
 // Transactional ingredient allocation. Alternatives use backtracking, so a

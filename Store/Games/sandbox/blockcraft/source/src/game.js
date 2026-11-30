@@ -9,8 +9,8 @@ import { Mob, MobSpawner } from "./mobs.js";
 import { Weather } from "./weather.js";
 import { Interaction, raycastBlocks } from "./interaction.js";
 import { smeltResult, fuelSeconds, SMELT_SECONDS, newFurnace, newChest } from "./crafting.js";
-import { villagePlan, stampVillage, VILLAGE_CELL } from "./structures.js";
-import { carveChunk } from "./caves.js";
+import { villagePlan, stampVillage, VILLAGE_CELL, treeBlocks } from "./structures.js";
+import { carveChunk, settleChunk } from "./caves.js";
 import { Renderer } from "./render.js";
 import { saveWorld } from "./storage.js";
 import { mulberry32, angleDiff } from "./util.js";
@@ -68,7 +68,7 @@ export class Game {
 
   // generator height + biome of a column (cached)
   column(x, z) {
-    const k = `${x},${z}`;
+    const k = x * 2097152 + z;   // numeric key: no string per lookup (caves ask for thousands of columns)
     let c = this.columnCache.get(k);
     if (!c) {
       const r = this.world.v.terrain(x, z);
@@ -122,6 +122,7 @@ export class Game {
       if (this.meta.type === "normal") {
         this.carveCaves(cx, cz);
         this.sulfurVeins(cx, cz);
+        if ((this.meta.caveGen || 1) >= 2) this.surfaceDecor(cx, cz);
         for (let vz = Math.floor((z0 - 64) / VILLAGE_CELL); vz <= Math.floor((z0 + 80) / VILLAGE_CELL); vz++)
           for (let vx = Math.floor((x0 - 64) / VILLAGE_CELL); vx <= Math.floor((x0 + 80) / VILLAGE_CELL); vx++) {
             const p = this.village(vx, vz);
@@ -140,8 +141,117 @@ export class Game {
     const x0 = cx * CHUNK, z0 = cz * CHUNK;
     const rects = this.villagesNear(x0 + 8, z0 + 8, 120).map(({ plan: p }) => [p.minX - 3, p.minZ - 3, p.maxX + 3, p.maxZ + 3]);
     const avoid = (x, z) => this.villagesNear(x, z, 40).length > 0;
-    if (carveChunk(data, cx, cz, HEIGHT, this.world.seed, (x, z) => this.column(x, z), this.meta.caveSpawn, avoid, rects, this.caveCache))
-      v.setChunk(cx, cz, data);
+    const changed = carveChunk(data, cx, cz, HEIGHT, this.world.seed, (x, z) => this.column(x, z), this.meta.caveSpawn, avoid, rects, this.caveCache, this.meta.caveGen || 1);
+    // settle: no floating specks, sand over voids, plants over holes or liquid walls left by any of the carvers
+    const colH = new Int16Array(CHUNK * CHUNK);
+    let top = 0;
+    for (let lz = 0; lz < CHUNK; lz++) for (let lx = 0; lx < CHUNK; lx++) {
+      const h = this.column(x0 + lx, z0 + lz).h;
+      colH[lx + lz * CHUNK] = h;
+      if (h > top) top = h;
+    }
+    const before = changed ? null : data.slice();
+    const wake = settleChunk(data, cx, cz, HEIGHT, Math.max(top, SEA_LEVEL) + 10, colH);
+    let dirty = changed;
+    if (!dirty) for (let i = 0; i < data.length; i++) if (data[i] !== before[i]) { dirty = true; break; }
+    if (dirty) v.setChunk(cx, cz, data);
+    if (wake.length) this.world.updater.wake(wake);
+  }
+
+  // Surface details of version 2 worlds (Minecraft-like variety on top of the native generator): flower fields of one
+  // kind, denser forests with bushes, boulders in the taiga and on the peaks, small ponds in flat plains and more
+  // grass. Everything stays inside the chunk and comes from the chunk's seed, so a chunk generated again is the same.
+  surfaceDecor(cx, cz) {
+    const v = this.world.v, x0 = cx * CHUNK, z0 = cz * CHUNK;
+    if (this.villagesNear(x0 + 8, z0 + 8, 56).length) return;
+    const rnd = mulberry32((Math.imul(cx, 0x3C6EF35F) ^ Math.imul(cz, 0x7F4A7C15) ^ (this.world.seed * 31 + 0xDEC0)) | 0);
+    const biome = this.column(x0 + 8, z0 + 8).biome;
+    const top = (x, z) => v.top(x, z);
+    // a free spot on grass: [x, y (ground), z] or null
+    const onGrass = (lx, lz) => {
+      const x = x0 + lx, z = z0 + lz, y = top(x, z);
+      if (y < SEA_LEVEL || y > HEIGHT - 12) return null;
+      const g = v.get(x, y, z);
+      if (g !== B.grass && g !== B.snowy_grass) return null;
+      return [x, y, z];
+    };
+    const plant = (lx, lz, id) => {
+      const p = onGrass(lx, lz);
+      if (p && v.get(p[0], p[1] + 1, p[2]) === B.air) v.set(p[0], p[1] + 1, p[2], id);
+    };
+    const plains = biome === 2, forest = biome === 3, taiga = biome === 5, peaks = biome === 6;
+    // flower fields: one kind per patch, as in Minecraft
+    const patches = plains ? (rnd() < 0.5 ? 2 : 1) : forest ? (rnd() < 0.4 ? 1 : 0) : 0;
+    for (let k = 0; k < patches; k++) {
+      const fx = 3 + Math.floor(rnd() * 10), fz = 3 + Math.floor(rnd() * 10), kind = rnd() < 0.5 ? B.dandelion : B.poppy;
+      for (let i = 0; i < 14; i++) plant(Math.max(0, Math.min(15, fx + Math.floor((rnd() - 0.5) * 7))), Math.max(0, Math.min(15, fz + Math.floor((rnd() - 0.5) * 7))), kind);
+    }
+    if (plains || forest) for (let i = 0; i < (plains ? 22 : 10); i++) plant(Math.floor(rnd() * 16), Math.floor(rnd() * 16), B.tall_grass);
+    // denser forests: a couple more oak / birch trees and low bushes
+    if (forest) {
+      const n = 1 + Math.floor(rnd() * 2);
+      for (let k = 0; k < n; k++) {
+        const p = onGrass(3 + Math.floor(rnd() * 10), 3 + Math.floor(rnd() * 10));
+        if (!p) continue;
+        let free = true;
+        for (let dy = 1; dy <= 6 && free; dy++) if (v.get(p[0], p[1] + dy, p[2]) !== B.air) free = false;
+        if (!free) continue;
+        for (const [tx, ty, tz, tid, trunk] of treeBlocks(rnd() < 0.3 ? "birch" : "oak", p[0], p[1], p[2], (rnd() * 1e9) | 0)) {
+          if (tx < x0 || tz < z0 || tx >= x0 + CHUNK || tz >= z0 + CHUNK || ty >= HEIGHT) continue;
+          const cur = v.get(tx, ty, tz);
+          if (trunk || cur === B.air || cur === B.tall_grass) v.set(tx, ty, tz, tid);
+        }
+      }
+      const bushes = Math.floor(rnd() * 3);
+      for (let k = 0; k < bushes; k++) {
+        const p = onGrass(2 + Math.floor(rnd() * 12), 2 + Math.floor(rnd() * 12));
+        if (!p) continue;
+        const [x, y, z] = p;
+        if (v.get(x, y + 1, z) !== B.air && v.get(x, y + 1, z) !== B.tall_grass) continue;
+        v.set(x, y + 1, z, B.oak_log);
+        for (let dy = 1; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
+          if (dx * dx + dz * dz + (dy - 1) * (dy - 1) * 2 > 4.5 - rnd()) continue;
+          const id = v.get(x + dx, y + dy, z + dz);
+          if (id === B.air || id === B.tall_grass) v.set(x + dx, y + dy, z + dz, B.oak_leaves);
+        }
+      }
+    }
+    // boulders of cobblestone and stone in the taiga and on the peaks
+    if ((taiga && rnd() < 0.3) || (peaks && rnd() < 0.2) || (plains && rnd() < 0.04)) {
+      const lx = 3 + Math.floor(rnd() * 10), lz = 3 + Math.floor(rnd() * 10);
+      const x = x0 + lx, z = z0 + lz, y = top(x, z);
+      if (y >= SEA_LEVEL && y < HEIGHT - 6) {
+        const r = 1.3 + rnd() * 0.8;
+        for (let dy = -1; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
+          if (dx * dx + dz * dz + dy * dy * 1.4 > r * r + rnd() * 0.8) continue;
+          const id = v.get(x + dx, y + dy, z + dz);
+          if (id === B.air || id === B.tall_grass || id === B.snow || blocks[id]?.plant || dy <= 0) v.set(x + dx, y + dy, z + dz, rnd() < 0.7 ? B.cobblestone : B.stone);
+        }
+      }
+    }
+    // a small pond in flat plains or forest clearings: water sits level with the ground and is held by it on every side
+    if ((plains || forest) && rnd() < 0.09) {
+      const cxp = 5 + Math.floor(rnd() * 6), czp = 5 + Math.floor(rnd() * 6), rx = 2 + rnd() * 2, rz = 2 + rnd() * 2;
+      const y = top(x0 + cxp, z0 + czp);
+      let flat = y >= SEA_LEVEL;
+      for (let dz = -4; dz <= 4 && flat; dz++) for (let dx = -4; dx <= 4 && flat; dx++) {
+        const lx = cxp + dx, lz = czp + dz;
+        if (lx < 0 || lz < 0 || lx > 15 || lz > 15) continue;
+        const t = top(x0 + lx, z0 + lz), id = v.get(x0 + lx, t, z0 + lz);
+        if (t < y || (t > y && !(blocks[id]?.plant || blocks[id]?.leaves || t - y <= 1)) || isLiquid(id)) flat = false;
+      }
+      if (flat) {
+        for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
+          const d = (dx * dx) / (rx * rx) + (dz * dz) / (rz * rz);
+          if (d >= 1) continue;
+          const x = x0 + cxp + dx, z = z0 + czp + dz;
+          for (let up = 1; up <= 2; up++) { const a = v.get(x, y + up, z); if (a && (blocks[a].plant || a === B.snow)) v.set(x, y + up, z, B.air); }
+          v.set(x, y, z, B.water);
+          if (d < 0.45) { v.set(x, y - 1, z, B.water); v.set(x, y - 2, z, rnd() < 0.5 ? B.sand : B.gravel); }
+          else v.set(x, y - 1, z, B.sand);
+        }
+      }
+    }
   }
 
   // Two to four small veins of sulfur ore per chunk between y 6 and 48, only inside stone. The same seed always
@@ -189,6 +299,7 @@ export class Game {
       this.inventory.load(m.inventory);
     }
     // the world spawn that guarantees a cave mouth nearby (kept so the caves stay the same in this world)
+    if (this.fresh && !m.caveGen) m.caveGen = 2;
     if (!m.caveSpawn) m.caveSpawn = { x: Math.floor(p.spawn ? p.spawn.x : p.pos.x), z: Math.floor(p.spawn ? p.spawn.z : p.pos.z) };
     this.planVillages(p.pos.x, p.pos.z);
   }
@@ -429,6 +540,9 @@ export class Game {
     }
     if (id === B.tall_grass) { if (Math.random() < 0.125) drop1(I.wheat_seeds); return; }
     if (id === B.gravel && Math.random() < 0.1) { drop1(I.flint); return; }
+    // experience for ores that drop items directly, as in Minecraft (coal 0-2, diamond 3-7, sulfur 1-3)
+    const xp = id === B.coal_ore ? Math.floor(Math.random() * 3) : id === B.diamond_ore ? 3 + Math.floor(Math.random() * 5) : id === B.sulfur_ore ? 1 + Math.floor(Math.random() * 3) : 0;
+    if (xp && this.player.addXp && !this.player.creative) this.player.addXp(xp);
     const [lo, hi] = def.dropCount || [1, 1];
     drop1(def.drop, lo + Math.floor(Math.random() * (hi - lo + 1)));
   }
@@ -517,7 +631,12 @@ export class Game {
       if (this.plannedAt!==key) { this.planVillages(p.pos.x,p.pos.z);this.plannedAt=key; }
       this.decorationQueue=this.world.update(p.pos.x,p.pos.z).slice();
     }
-    if (this.decorationQueue.length) this.decorate([this.decorationQueue.shift()]);
+    // decorate as many fresh chunks as fit in ~5 ms (at least one per frame)
+    const t0 = sys.time();
+    while (this.decorationQueue.length) {
+      this.decorate([this.decorationQueue.shift()]);
+      if (sys.time() - t0 > (this.state === "loading" ? 0.02 : 0.005)) break;
+    }
   }
 
   // ---------- frame ----------
@@ -528,8 +647,14 @@ export class Game {
     this.fpsAcc += this.app.frameSeconds || dt; this.fpsFrames++;
     if (this.fpsAcc >= 0.5) { this.fps = Math.round(this.fpsFrames / this.fpsAcc); this.fpsAcc = 0; this.fpsFrames = 0; }
     if (this.state === "playing" && this.clock > 20) {
-      this.slowT = this.fps < 25 ? (this.slowT || 0) + dt : 0;
-      if (this.slowT > 12 && this.settings.renderDistance > 3) {
+      this.slowT = this.fps < 28 ? (this.slowT || 0) + dt : 0;
+      const s = this.settings;
+      if (this.slowT > 6 && (s.msaa > 0 || s.godRays > 1 || s.particles > 1)) {
+        // first the costly effects (anti-aliasing, high god rays, many particles), then the view distance
+        this.slowT = 0;
+        if (s.msaa > 0) s.msaa = 0; else if (s.godRays > 1) s.godRays = 1; else s.particles = 1;
+        this.app.saveSettings();
+      } else if (this.slowT > 12 && this.settings.renderDistance > 3) {
         this.slowT = 0;
         this.settings.renderDistance--;
         this.world.renderDistance = this.settings.renderDistance;
@@ -553,7 +678,7 @@ export class Game {
     if (this.perfT >= 5 && this.state !== "loading" && (this.clock < 90 || this.hud.debug)) {
       this.perfT = 0;
       const s = this.world.v.stats();
-      console.log(`perf fps=${this.fps} rd=${this.settings.renderDistance} chunks=${s.chunks} meshed=${s.meshed} visible=${s.visible} quads=${s.quads} draws=${s.drawCalls} gen=${s.genMs.toFixed(1)}ms mesh=${s.meshMs.toFixed(1)}ms entities=${this.entities.list.length}`);
+      console.log(`perf fps=${this.fps} rd=${this.settings.renderDistance} chunks=${s.chunks} meshed=${s.meshed} visible=${s.visible} quads=${s.quads} draws=${s.drawCalls} gen=${s.genMs.toFixed(1)}ms mesh=${s.meshMs.toFixed(1)}ms entities=${this.entities.list.length} pbr=${this.renderer.pbr} rays=${this.renderer.fx.beams} shadow=${this.renderer.shadows.mesh ? 1 : 0} exp=${this.renderer.exposure.toFixed(2)}`);
     }
     if (this.state === "loading") { this.loadStep(dt); this.updateEnv(dt); this.updateCamera(dt); return; }
 
@@ -566,6 +691,12 @@ export class Game {
       if (input.keyPressed("f3")) this.hud.debug = !this.hud.debug;
       if (input.keyPressed("f1")) this.hud.hidden = !this.hud.hidden;
       if (input.keyPressed("t") && this.mode === "creative") this.nextDayPhase();
+      // photo helper (keyboard): F7 turns the view towards the sun (just below it, so the land stays in the picture)
+      if (input.keyPressed("f7") && this.renderer.env) {
+        const d = this.renderer.env.sunDir, l = Math.hypot(d[0], d[1], d[2]) || 1;
+        p.yaw = Math.atan2(-d[0], -d[2]);
+        p.pitch = Math.max(-0.2, Math.asin(d[1] / l) - 0.12);
+      }
       if (input.cameraPressed()) this.cycleCamera();
       if (p.sleeping && (input.sneakHeld() || input.jumpPressed())) this.wakeUp();
       if (this.state === "playing") {
@@ -602,7 +733,7 @@ export class Game {
     const p = this.player, w = this.weather;
     const eyeBlock = this.world.getBlock(Math.floor(p.pos.x), Math.floor(p.eyeY), Math.floor(p.pos.z));
     this.renderer.updateEnvironment(this.time % 1, {
-      renderDistance: this.settings.renderDistance, underwater: isWater(eyeBlock), inLava: isLava(eyeBlock),
+      renderDistance: this.settings.renderDistance, fogDist: this.settings.fogDist, underwater: isWater(eyeBlock), inLava: isLava(eyeBlock),
       rain: w.rain, thunder: w.thunder, flash: w.flash,
     });
     this.daylight = this.renderer.daylight;

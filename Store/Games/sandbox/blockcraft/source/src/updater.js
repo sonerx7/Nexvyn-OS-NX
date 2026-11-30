@@ -12,8 +12,9 @@ const HEIGHT = 128;
 
 const WATER_DELAY = 5;   // ticks (0.25 s)
 const LAVA_DELAY = 30;   // ticks (1.5 s): lava creeps much slower than water
-const MAX_PER_TICK = 256;
-const MAX_SCHEDULED = 12000;
+const MAX_PER_TICK = 640;     // updates per tick at most (the rest waits for the next tick, nothing is lost)
+const TICK_BUDGET = 0.004;    // seconds of script time per tick for scheduled updates
+const MAX_SCHEDULED = 16000;  // past this, new updates wait in the backlog instead of being dropped
 const LEAF_R = 4;        // leaves farther than this from any log decay
 const RANDOM_PER_CHUNK = 6;  // samples per chunk column per ambient-tick round
 const RANDOM_BOOST = 8;      // rounds run every other tick with a quarter of the samples: growth odds x8
@@ -42,6 +43,13 @@ for (let l = 1; l <= 3; l++) RANDOM[B[`lava_${l}`]] = RT.LAVA;
 RANDOM[B.fire] = RT.PENDING;
 for (let l = 1; l <= 7; l++) RANDOM[B[`water_${l}`]] = RT.PENDING;
 
+// Blocks that react to a neighbour change. Everything else (stone, air, planks...) is never queued: an explosion that
+// removes hundreds of blocks only wakes the water, sand and plants around it instead of flooding the queue.
+const NEEDS = new Uint8Array(256);
+for (const d of blocks) {
+  if (d.liquid || d.gravity || d.needsSupport || d.door || d.bed || d.id === B.fire || d.id === B.farmland) NEEDS[d.id] = 1;
+}
+
 export class BlockUpdater {
   constructor(world) {
     this.world = world;
@@ -52,13 +60,18 @@ export class BlockUpdater {
     this.raining = false;       // set by the weather
     this.randomRadius = 4;      // chunks around the player that get ambient ticks
     this.round = 0;
+    this.backlog = new Map();   // "x,y,z" -> [x, y, z, delay]: updates that did not fit into the queue yet
   }
 
   schedule(x, y, z, delay) {
     if (y < 0 || y >= HEIGHT) return;
     const k = `${x},${y},${z}`;
-    // a flood into a big cave must not grow the queue without end: past MAX_SCHEDULED the spreading pauses
-    if (this.scheduled.size >= MAX_SCHEDULED && !this.scheduled.has(k)) return;
+    // a flood into a big cave must not grow the queue without end: past MAX_SCHEDULED new updates wait in the
+    // backlog (they used to be dropped, which left water hanging in the air after a few TNT blasts)
+    if (this.scheduled.size >= MAX_SCHEDULED && !this.scheduled.has(k)) {
+      if (!this.backlog.has(k)) this.backlog.set(k, [x, y, z, delay]);
+      return;
+    }
     const at = this.now + Math.max(1, delay);
     const prev = this.scheduled.get(k);
     if (prev !== undefined && prev <= at) return;
@@ -81,13 +94,15 @@ export class BlockUpdater {
     const k = `${x},${y},${z}`;
     if (id === B.fire) { if (!this.fireAge.has(k)) this.fireAge.set(k, 0); }
     else if (old === B.fire) this.fireAge.delete(k);
-    this.schedule(x, y, z, this.delayFor(x, y, z));
+    if (NEEDS[id]) this.schedule(x, y, z, this.delayFor(x, y, z));
     const w = this.world;
     const wet = isWater(id);
     for (const [dx, dy, dz] of N6) {
       const nx = x + dx, ny = y + dy, nz = z + dz;
+      const n = w.getBlock(nx, ny, nz);
+      if (!NEEDS[n]) continue;
       // water arriving next to lava hardens it right away (on the neighbour change, not on the next tick)
-      if (wet && isLava(w.getBlock(nx, ny, nz))) this.schedule(nx, ny, nz, 1);
+      if (wet && isLava(n)) this.schedule(nx, ny, nz, 1);
       else this.schedule(nx, ny, nz, this.delayFor(nx, ny, nz));
     }
     // a log disappeared: nearby leaves re-check whether they are still attached to a tree
@@ -109,19 +124,36 @@ export class BlockUpdater {
   tick() {
     this.now++;
     const list = this.due.get(this.now);
-    if (!list) return;
-    this.due.delete(this.now);
-    let processed = 0;
-    for (let i = 0; i < list.length; i++) {
-      const [x, y, z] = list[i];
-      const k = `${x},${y},${z}`;
-      if (this.scheduled.get(k) !== this.now) continue;
-      this.scheduled.delete(k);
-      if (processed++ >= MAX_PER_TICK) { this.schedule(x, y, z, 1); continue; }
-      if (!this.world.isLoaded(x, z)) continue;
-      this.update(x, y, z);
+    if (list) {
+      this.due.delete(this.now);
+      const t0 = sys.time();
+      let processed = 0, over = false;
+      for (let i = 0; i < list.length; i++) {
+        const [x, y, z] = list[i];
+        const k = `${x},${y},${z}`;
+        if (this.scheduled.get(k) !== this.now) continue;
+        this.scheduled.delete(k);
+        if (!over && (processed >= MAX_PER_TICK || ((processed & 31) === 31 && sys.time() - t0 > TICK_BUDGET))) over = true;
+        if (over) { this.schedule(x, y, z, 1); continue; }
+        processed++;
+        if (!this.world.isLoaded(x, z)) continue;
+        this.update(x, y, z);
+      }
+    }
+    // the backlog moves into the queue as soon as there is room again
+    if (this.backlog.size && this.scheduled.size < MAX_SCHEDULED * 0.75) {
+      let n = 0;
+      for (const [k, b] of this.backlog) {
+        this.backlog.delete(k);
+        this.schedule(b[0], b[1], b[2], b[3]);
+        if (++n >= 512 || this.scheduled.size >= MAX_SCHEDULED) break;
+      }
     }
   }
+
+  // Liquids, sand and plants of a freshly generated or loaded area that touch air get one update (cave walls cut
+  // by the generator must not leave water standing in the air).
+  wake(list) { for (let i = 0; i + 2 < list.length; i += 3) this.ensureScheduled(list[i], list[i + 1], list[i + 2]); }
 
   // ---------------------------------------------------------------- scheduled updates
   update(x, y, z) {
@@ -215,6 +247,15 @@ export class BlockUpdater {
 
   fall(x, y, z, id) {
     const w = this.world;
+    const below0 = y > 0 ? w.getBlock(x, y - 1, z) : B.bedrock;
+    if (!(below0 === B.air || isWater(below0) || this.passable(below0))) return;
+    // in play the block falls as an entity (it lands and becomes a block again); while loading it moves at once
+    const g = w.game;
+    if (g && g.entities && g.state !== "loading" && g.entities.spawnFalling) {
+      w.setBlock(x, y, z, B.air);
+      g.entities.spawnFalling(x, y, z, id);
+      return;
+    }
     let ty = y;
     while (ty > 0) {
       const below = w.getBlock(x, ty - 1, z);

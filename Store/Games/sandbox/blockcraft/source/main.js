@@ -4,16 +4,35 @@ import { Input } from "./src/input.js";
 import { Sound } from "./src/sound.js";
 import { Hud } from "./src/hud.js";
 import { InvUI } from "./src/invui.js";
-import { Screens } from "./src/screens.js";
+import * as screensMod from "./src/screens.js";
 import { Game } from "./src/game.js";
 import { clamp } from "./src/util.js";
 
-import { normalizeSettings } from "./src/settings.js";
+import * as settingsMod from "./src/settings.js";
 
 const DEFAULTS = {
-  renderDistance: 4, graphics: 1, fov: 75, sensitivity: 1, volume: 0.8, music: true, viewBobbing: true, waving: true, clouds: false,
+  // new installs start on the "fancy" profile: HDR lighting, bloom, eye adaptation, god rays (settings.js PROFILES[2])
+  ...settingsMod.VIDEO_DEFAULTS,
+  renderDistance: 5, graphics: 2, fov: 75, sensitivity: 1, volume: 0.8, music: true, viewBobbing: true, waving: true, clouds: false,
   invertY: false, rumble: true, showFps: false, uiScale: 0, autoSprint: false,
+  // touch: crosshair aiming with break / place buttons (off: aim at the finger), look speed, button size and opacity
+  touchCrosshair: false, touchSens: 1, touchSize: 1, touchOpacity: 0.7,
+  mouseLook: true,   // a USB mouse looks around with relative mouse motion while playing
 };
+// Touch settings: their ranges for normalizeSettings and their rows in the settings screen's Touch tab
+// (both through the hooks settings.js / screens.js offer; entries already listed there are not added twice).
+const TOUCH_LIMITS = { touchSens: [0.2, 3], touchSize: [0.6, 1.6], touchOpacity: [0.2, 1] };
+const TOUCH_ROWS = [
+  { key: "touchCrosshair", label: "touch.set_crosshair", values: [false, true], names: ["ui.off", "ui.on"] },
+  { key: "touchSens", label: "touch.set_sensitivity", min: 0.2, max: 3, step: 0.1, fmt: v => v.toFixed(1) },
+  { key: "touchSize", label: "touch.set_size", min: 0.6, max: 1.6, step: 0.1 },
+  { key: "touchOpacity", label: "touch.set_opacity", min: 0.2, max: 1, step: 0.05 },
+  { key: "mouseLook", label: "touch.set_mouse_look", values: [false, true], names: ["ui.off", "ui.on"] },
+];
+if (typeof settingsMod.addLimits === "function") settingsMod.addLimits(TOUCH_LIMITS);
+if (Array.isArray(screensMod.TOUCH_SETTINGS)) {
+  for (const r of TOUCH_ROWS) if (!screensMod.TOUCH_SETTINGS.some(t => t.key === r.key)) screensMod.TOUCH_SETTINGS.push(r);
+}
 
 const A = globalThis.__blockcraft = {
   settings: { ...DEFAULTS },
@@ -70,6 +89,7 @@ A.pause = () => {
   g.save();
 };
 A.quitToTitle = () => {
+  if (A.input) A.input.releaseMouse();
   if (A.game) A.game.stopRumble();
   if (A.game) { A.game.save(); A.game.dispose(); A.game = null; }
   A.state = "menu";
@@ -79,24 +99,33 @@ A.quitToTitle = () => {
 
 app.load = () => {
   const saved = store.get("settings", null);
-  A.settings = normalizeSettings(saved, DEFAULTS);
+  A.settings = settingsMod.normalizeSettings(saved, DEFAULTS);
   A.input = new Input();
   A.sound = new Sound(A.settings);
   A.hud = new Hud(A);
   A.invui = new InvUI(A);
-  A.screens = new Screens(A);
+  A.screens = new screensMod.Screens(A);
   // Capability checks must not call the native world constructor during startup.
   A.noGpu = typeof g3d === "undefined" || typeof g3d.gpu !== "function";
   A.gpuChecked=false;
   A.noVoxels = typeof g3d === "undefined" || typeof g3d.voxels !== "function";
+  // build the pbr shaders now (about half a second, SDK: "call it in app.load") instead of in the frame that starts a world
+  // (deferred a moment so the app starts at once; the title screen is up while they build)
+  if (A.settings.hdr && !A.noGpu && typeof g3d.renderer === "function") timer.after(1.5, () => { if (!A.game) { try { g3d.renderer("pbr"); } catch (e) { /* basic renderer */ } } });
 };
 
 app.update = (dt) => {
+  let idle = false;
   A.frameSeconds = dt;
   dt = Math.min(dt, 0.05);
   const g = A.game;
-  A.input.w = A.w; A.input.h = A.h;
-  A.input.updateTouch();
+  // touch roles (stick, look, buttons) and relative mouse are only live in play, never under a menu
+  const playing = !!g && g.state === "playing" && !A.screens.screen;
+  A.input.updateTouch({ active: playing, w: A.w, h: A.h, k: A.uiScale(A.w, A.h), settings: A.settings, flying: playing && g.player.flying });
+  if (playing && A.input.touchMode && !A.touchHinted) {
+    A.touchHinted = true;
+    if (!store.get("touchHint", false)) { store.set("touchHint", true); A.hud.message(TR("touch.hint")); A.hud.message(TR("touch.hint_drop")); }
+  }
   if (g) {
     const sc = A.screens.screen;
     if (g.state === "loading") {
@@ -110,13 +139,19 @@ app.update = (dt) => {
       g.rumbleWatch(dt);
       g.updateEnv(0);
       g.updateCamera(0);
+      // SDK 1.16 frame pacing: a paused game that nobody touches stops redrawing (input or a stick wakes it)
+      const [lx, ly] = input.stick("left"), [rx, ry] = input.stick("right");
+      const busy = Math.abs(lx) + Math.abs(ly) + Math.abs(rx) + Math.abs(ry) > 0.25 || g.rumbleStop > 0;
+      idle = !busy && sys.time() - (A.lastInput || 0) > 1.0;
     } else {
-      if (A.input.pausePressed()) A.pause();
+      // an open inventory closes itself on Esc / B / +; only the game view pauses (as in Minecraft)
+      if (A.input.pausePressed()) { if (g.state === "screen") g.closeScreen(); else A.pause(); }
       else if (A.input.helpPressed() && g.state === "playing") { A.pause(); A.screens.go("help"); }
       else g.frame(dt);
     }
   }
   A.input.endFrame();
+  if (idle) return false;
 };
 
 app.draw = (w, h) => {
@@ -132,7 +167,7 @@ app.draw = (w, h) => {
   if (g && g.state !== "loading") {
     gfx.clear("#000000");
     g.renderer.draw(w, h);
-    if (g.state === "screen") A.invui.draw(w, h, dt);
+    if (g.state === "screen") { A.invui.draw(w, h, dt); if (A.hud.drawOverlay) A.hud.drawOverlay(g, w, h, dt); }
     else A.hud.draw(g, w, h, dt);
   } else if (!A.screens.screen) {
     gfx.clear("#000000");
@@ -141,6 +176,7 @@ app.draw = (w, h) => {
 };
 
 app.event = (e) => {
+  A.lastInput = sys.time();
   // the inventory screen takes finger input itself (tap, drag, hold, swipe)
   if (A.invui && A.invui.isOpen && (e.type === "mousedown" || e.type === "mousemove" || e.type === "mouseup") && A.invui.pointer(e)) {
     if (A.input) A.input.touchMode = true;
@@ -150,12 +186,14 @@ app.event = (e) => {
 };
 
 app.suspend = () => {
+  if (A.input) A.input.releaseMouse();
   if (A.game) A.game.stopRumble();
   if (A.game && A.game.state !== "loading") A.pause();
 };
 app.autosave = () => { if (A.game && A.game.state !== "loading") A.game.save(); };
 app.unsaved = () => false;
 app.close = () => {
+  if (A.input) A.input.releaseMouse();
   try { sys.vibrate(0, 0); } catch (e) { /* no rumble */ }
   if (A.game) { A.game.save(); A.game.dispose(); A.game = null; }
   return true;

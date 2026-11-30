@@ -3,6 +3,7 @@
 import { blocks, B, COLLIDE, SOLID, voxelDef } from "./registry.js";
 import { BlockUpdater } from "./updater.js";
 import { chunkDir } from "./storage.js";
+import { atlasOf } from "./packs.js";
 
 export const CHUNK = 16, HEIGHT = 128, SEA_LEVEL = 62, FLAT_Y = 3;
 
@@ -12,7 +13,7 @@ export class GameWorld {
     this.seed = meta.seed | 0;
     this.renderDistance = settings.renderDistance;
     this.v = g3d.voxels({
-      atlas: "bundle:/textures/atlas.png", tiles: 16, height: HEIGHT, seed: this.seed, sea: SEA_LEVEL, flatY: FLAT_Y,
+      atlas: atlasOf(settings.texturePack), tiles: 16, height: HEIGHT, seed: this.seed, sea: SEA_LEVEL, flatY: FLAT_Y,
       generator: meta.type === "flat" ? "flat" : "terrain", save: meta.id ? chunkDir(meta.id) : "", threads: 2,
       blocks: {
         stone: B.stone, grass: B.grass, dirt: B.dirt, sand: B.sand, sandstone: B.sandstone, gravel: B.gravel, bedrock: B.bedrock,

@@ -298,6 +298,27 @@ for (const [k, n] of [["pig", "Domuz"], ["cow", "İnek"], ["sheep", "Koyun"], ["
   item(`${k}_egg`, `${n} Yumurtası`, { stack: 16, spawnMob: k });
 }
 
+// ---------------------------------------------------------------- armor and shield (append only)
+// armor.slot: 0 head, 1 chest, 2 legs, 3 feet (Inventory slots 36..39); points / toughness / durability as in
+// Minecraft. The shield goes into the off-hand (slot 40) and blocks frontal hits while raised.
+export const ARMOR_PIECES = ["helmet", "chestplate", "leggings", "boots"];
+export const ARMOR_TIERS = [
+  { key: "leather", name: "Deri",  durability: [55, 80, 75, 65],     points: [1, 3, 2, 1], toughness: 0 },
+  { key: "iron",    name: "Demir", durability: [165, 240, 225, 195], points: [2, 6, 5, 2], toughness: 0 },
+  { key: "gold",    name: "Altın", durability: [77, 112, 105, 91],   points: [2, 5, 3, 1], toughness: 0 },
+  { key: "diamond", name: "Elmas", durability: [363, 528, 495, 429], points: [3, 8, 6, 3], toughness: 2 },
+];
+for (let t = 0; t < ARMOR_TIERS.length; t++) {
+  const tier = ARMOR_TIERS[t];
+  ARMOR_PIECES.forEach((piece, slot) => {
+    item(`${tier.key}_${piece}`, `${tier.name} ${piece}`, {
+      stack: 1, durability: tier.durability[slot],
+      armor: { slot, points: tier.points[slot], toughness: tier.toughness, tier: t },
+    });
+  });
+}
+item("shield", "Kalkan", { stack: 1, durability: 336, shield: true, fuel: 15 });
+
 // Resolve string drops now that every key exists.
 for (const d of blocks) {
   if (typeof d.drop === "string") d.drop = B[d.drop] ?? I[d.drop];

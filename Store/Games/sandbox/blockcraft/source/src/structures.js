@@ -165,7 +165,8 @@ function buildPiece(p, st, seed) {
     const f = bx === x0 + 1 ? 1 : bx === x1 - 1 ? 3 : bz === z0 + 1 ? 2 : 0;
     const [hx, hz] = FDIR[f];
     const footX = bx - hx, footZ = bz - hz;
-    if (footX > x0 && footX < x1 && footZ > z0 && footZ < z1) {
+    // never right behind the door: a villager standing on the bed would hit the lintel
+    if (footX > x0 && footX < x1 && footZ > z0 && footZ < z1 && Math.abs(footX - doorX) + Math.abs(footZ - doorZ) > 1) {
       put(footX, y + 1, footZ, B[`bed_foot_${f}`]);
       put(bx, y + 1, bz, B[`bed_head_${f}`]);
     }

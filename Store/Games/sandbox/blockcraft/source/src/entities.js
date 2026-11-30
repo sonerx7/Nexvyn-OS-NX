@@ -7,6 +7,21 @@ import { stack, canStack } from "./inventory.js";
 let nextId = 1;
 const MAX_EXPLOSIONS_PER_FRAME = 1, MAX_PRIMED_TNT = 24, MAX_ENTITIES = 500;
 
+// Blast resistance (Minecraft's explosion model): every block a ray passes takes (resistance + 0.3) * 0.3 from it.
+// Liquids absorb blasts, obsidian and bedrock stop them.
+const RESIST = new Float32Array(256);
+for (const d of blocks) {
+  RESIST[d.id] = d.resistance !== undefined ? d.resistance : d.hardness === Infinity ? 3600000 : d.hardness >= 50 ? 1200 : d.hardness * 2.5;
+  if (d.liquid) RESIST[d.id] = 100;
+}
+// unit directions to the surface cells of a 10 x 10 x 10 cube (488 rays, as Minecraft's 16^3 grid but cheaper)
+const RAYS = [];
+for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) for (let k = 0; k < 10; k++) {
+  if (i !== 0 && i !== 9 && j !== 0 && j !== 9 && k !== 0 && k !== 9) continue;
+  const x = i / 9 * 2 - 1, y = j / 9 * 2 - 1, z = k / 9 * 2 - 1, l = Math.hypot(x, y, z);
+  RAYS.push(x / l, y / l, z / l);
+}
+
 export class Entity {
   constructor(game, x, y, z) {
     this.id = nextId++;
@@ -150,6 +165,33 @@ export class Arrow extends Entity {
   draw(r) { r.drawArrow(this.pos.x, this.pos.y, this.pos.z, this.ryaw, this.rpitch); }
 }
 
+// ---------------------------------------------------------------- falling sand and gravel
+// As in Minecraft a block without support turns into an entity that falls and lands as a block again (or drops as an
+// item when it lands somewhere it cannot be placed).
+export class FallingBlock extends Entity {
+  constructor(game, x, y, z, id) {
+    super(game, x + 0.5, y, z + 0.5);
+    this.block = id;
+    this.hw = 0.49; this.h = 0.98;
+  }
+  update(dt) {
+    const g = this.game;
+    this.age += dt;
+    this.vel.y = Math.max(this.vel.y - 32 * dt, -40);
+    moveBox(g.world, this, 0, this.vel.y * dt, 0);
+    if (!this.onGround && this.age < 15 && this.pos.y > 0) return;
+    const x = Math.floor(this.pos.x), y = Math.floor(this.pos.y + 0.3), z = Math.floor(this.pos.z);
+    const w = g.world, cur = w.getBlock(x, y, z), d = blocks[cur];
+    this.remove();
+    if (cur === 0 || isLiquid(cur) || (d && !d.collide && (d.replaceable || d.needsSupport))) {
+      if (cur && !isLiquid(cur)) g.spawnBlockDrops(x, y, z, cur);
+      w.setBlock(x, y, z, this.block);
+      g.sound.play(`place:${blocks[this.block].sound}`, { x: x + 0.5, y: y + 0.5, z: z + 0.5, volume: 0.8 });
+    } else g.entities.spawnItem(this.pos.x, this.pos.y + 0.3, this.pos.z, stack(this.block, 1));
+  }
+  draw(r) { r.drawBlockCube(this.block, this.pos.x, this.pos.y + 0.49, this.pos.z, 0.98); }
+}
+
 // ---------------------------------------------------------------- TNT
 export class PrimedTNT extends Entity {
   constructor(game, x, y, z, fuse) {
@@ -228,14 +270,32 @@ export function explode(game, x, y, z, power, maxDamage, radius) {
   const ri = Math.ceil(r);
   let drops = 0;
   const bx = Math.floor(x), by = Math.floor(y), bz = Math.floor(z);
-  for (let dy = -ri; dy <= ri; dy++) for (let dz = -ri; dz <= ri; dz++) for (let dx = -ri; dx <= ri; dx++) {
-    const d = Math.hypot(dx, dy, dz);
-    if (d > r * (0.7 + 0.3 * Math.random())) continue;
-    const X = bx + dx, Y = by + dy, Z = bz + dz;
+  // as in Minecraft: TNT that goes off in water or lava hurts entities but leaves the blocks alone
+  const wet = isLiquid(w.getBlock(bx, by, bz)) || isLiquid(w.getBlock(bx, Math.floor(y - 0.5), bz));
+  // Minecraft's model: rays go out in every direction with a random strength; each block they pass weakens them by
+  // its blast resistance, and a block is destroyed when a ray still has strength left inside it. Craters follow the
+  // material: dirt opens wide, stone less, obsidian and water stop the blast.
+  const hit = new Map();
+  if (!wet) for (let k = 0; k < RAYS.length; k += 3) {
+    const dx = RAYS[k] * 0.3, dy = RAYS[k + 1] * 0.3, dz = RAYS[k + 2] * 0.3;
+    let px = x, py = y, pz = z, strength = power * (0.7 + Math.random() * 0.6);
+    while (strength > 0) {
+      const X = Math.floor(px), Y = Math.floor(py), Z = Math.floor(pz);
+      if (Y < 0 || Y >= 128) break;
+      const id = w.getBlock(X, Y, Z);
+      if (id) {
+        strength -= (RESIST[id] + 0.3) * 0.3;
+        if (strength > 0 && !isLiquid(id) && blocks[id].hardness !== Infinity) hit.set(`${X},${Y},${Z}`, [X, Y, Z, id]);
+      }
+      px += dx; py += dy; pz += dz;
+      strength -= 0.225;
+    }
+  }
+  void r; void ri; void bx; void by; void bz;
+  for (const [X, Y, Z, id0] of hit.values()) {
     const id = w.getBlock(X, Y, Z);
-    if (!id || isLiquid(id)) continue;
+    if (!id || id !== id0 && !blocks[id].tnt) continue;
     const def = blocks[id];
-    if (def.hardness === Infinity) continue;
     if (def.tnt) {
       // chain reaction, capped: past MAX_PRIMED_TNT live charges the block simply stays
       if (game.entities.primedCount() >= MAX_PRIMED_TNT) continue;
@@ -264,7 +324,7 @@ export function explode(game, x, y, z, power, maxDamage, radius) {
   }
   const hp = hurtAt(p.pos.x, p.pos.y + 0.9, p.pos.z);
   if (hp && !p.dead) {
-    p.damage(Math.round(hp.impact * maxDamage), "explosion", null, true);
+    p.damage(Math.round(hp.impact * maxDamage), "explosion", { pos: { x, y, z }, noKnock: true }, true);
     if (!p.creative) { p.vel.x += hp.nx * hp.impact * 14; p.vel.y += hp.impact * 8; p.vel.z += hp.nz * hp.impact * 14; }
   }
 }
@@ -288,6 +348,7 @@ export class EntityManager {
   primedCount() { let n = 0; for (const e of this.list) if (!e.dead && e instanceof PrimedTNT) n++; return n; }
   spawnItem(x, y, z, s, vel) { return this.add(new ItemEntity(this.game, x, y, z, s, vel)); }
   spawnTNT(x, y, z, fuse) { return this.add(new PrimedTNT(this.game, x, y, z, fuse)); }
+  spawnFalling(x, y, z, id) { return this.add(new FallingBlock(this.game, x, y, z, id)); }
   spawnSpores(x, y, z, radius, life) {
     this.game.renderer.particles.sporeBurst(x, y, z, radius);
     return this.add(new SporeCloud(this.game, x, y, z, radius, life));
@@ -312,7 +373,7 @@ export class EntityManager {
     this.list.length = j;
   }
   draw(r) {
-    const c = r.cam, maxD = Math.min(64, this.game.settings.renderDistance * 16) ** 2;
+    const c = r.cam, maxD = Math.min(this.game.settings.entityDist || 64, this.game.settings.renderDistance * 16) ** 2;
     for (const e of this.list) {
       if (e.dead) continue;
       const dx = e.pos.x - c.x, dy = e.pos.y + e.h * 0.5 - c.y, dz = e.pos.z - c.z;
