@@ -39,7 +39,7 @@ export const NAV = {
 // Node expansions per frame shared by all mobs, and at most MAX_SEARCHES searches per frame.
 // (QuickJS on the Switch: roughly 15-25 us per expansion, so a worst-case frame costs a few milliseconds and a typical
 // one far less; unreachable goals are what use a search's whole allowance.)
-const NODE_BUDGET = 180, MAX_SEARCHES = 2;
+const NODE_BUDGET = 140, MAX_SEARCHES = 2;   // kept small: the console's script engine is slow
 let budget = NODE_BUDGET, searches = MAX_SEARCHES;
 export function resetPathBudget() { budget = NODE_BUDGET; searches = MAX_SEARCHES; }
 export function canSearch(nodes) { return searches > 0 && budget >= Math.min(nodes, NODE_BUDGET); }

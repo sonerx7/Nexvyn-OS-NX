@@ -14,12 +14,14 @@ import * as settingsMod from "./src/settings.js";
 const DEFAULTS = {
   // new installs start on the "fancy" profile: HDR lighting, bloom, eye adaptation, god rays (settings.js PROFILES[2])
   ...settingsMod.VIDEO_DEFAULTS,
-  renderDistance: 4, graphics: 2, fov: 75, sensitivity: 1, volume: 0.8, music: true, viewBobbing: true, waving: true, clouds: false,
+  renderDistance: 4, graphics: 1, fov: 75, sensitivity: 1, volume: 0.8, music: true, viewBobbing: true, waving: true, clouds: false,
   invertY: false, rumble: true, showFps: false, uiScale: 0, autoSprint: false,
   // touch: crosshair aiming with break / place buttons (off: aim at the finger), look speed, button size and opacity
   touchCrosshair: false, touchSens: 1, touchSize: 1, touchOpacity: 0.7,
   mouseLook: true,   // a USB mouse looks around with relative mouse motion while playing
 };
+// new installs start on the Switch-optimized profile (settings.js PROFILES[1])
+Object.assign(DEFAULTS, settingsMod.PROFILES[1], { graphics: 1 });
 // Touch settings: their ranges for normalizeSettings and their rows in the settings screen's Touch tab
 // (both through the hooks settings.js / screens.js offer; entries already listed there are not added twice).
 const TOUCH_LIMITS = { touchSens: [0.2, 3], touchSize: [0.6, 1.6], touchOpacity: [0.2, 1] };

@@ -52,11 +52,13 @@ TILES = [
     "sapling_spruce", "wool_black", "wool_red", "wool_blue", "wool_yellow", "wool_green", "wool_orange", "wool_gray",
     "wool_light_blue", "wool_purple", "obsidian",
     "sulfur_ore",
+    "mega_tnt_side", "mega_tnt_top", "mega_tnt_bottom", "plasma_tnt_side", "plasma_tnt_top", "plasma_tnt_bottom",
 ]
 T = {n: i for i, n in enumerate(TILES)}
 NT = len(TILES)
 
-EMISSIVE = {"torch", "lava", "fire", "lamp", "window_lit", "furnace_front_on", "boost_pad"}
+EMISSIVE = {"torch", "lava", "fire", "lamp", "window_lit", "furnace_front_on", "boost_pad",
+            "plasma_tnt_side", "plasma_tnt_top"}
 NATURAL = {"grass_top", "dirt", "sand", "gravel", "water", "lava", "snow", "ice", "farmland",
            "path_top", "oak_leaves", "birch_leaves", "spruce_leaves", "grass_side", "snowy_grass_side",
            "path_side", "stone", "bedrock", "hay_top", "obsidian", "asphalt"}
@@ -716,7 +718,7 @@ def toon_tile(i, n, t):
     a = t[..., 3] >= 0.5
     src = dilate(t)[..., :3]
     sm = blur(src, 0.7, not cut)
-    k = 4 if n in ORES or category(n) in ("wood", "emissive") or n in ("tnt_side", "tnt_top", "bookshelf", "furnace_front", "furnace_front_on", "crafting_front", "crafting_top") else 3
+    k = 4 if n in ORES or category(n) in ("wood", "emissive") or n in ("tnt_side", "tnt_top", "mega_tnt_side", "mega_tnt_top", "bookshelf", "furnace_front", "furnace_front_on", "crafting_front", "crafting_top") else 3
     lab, cent = kmeans(sm[a] if a.any() else sm.reshape(-1, 3), k)
     full = ((sm.reshape(-1, 3)[:, None] - cent[None]) ** 2).sum(-1).argmin(1).reshape(16, 16)
     cent = np.clip(saturate(cent, 1.45) * 1.10 + 0.02, 0, 1)
@@ -1081,7 +1083,7 @@ def gradient_pack(D, ramps, extra=None, gain=1.6):
             om = ore_mask16(D_GLOBAL, n)
             oc = ramps.get("_ore_fn", lambda c: np.clip(saturate(c, 1.6) * 1.1, 0, 1))(src)
             rgb[om] = oc[om]
-        if cat == "wool" or n in ("checker", "curb_red", "curb_white", "tnt_side", "tnt_top", "bookshelf"):
+        if cat == "wool" or n in ("checker", "curb_red", "curb_white", "tnt_side", "tnt_top", "mega_tnt_side", "mega_tnt_top", "bookshelf"):
             rgb = rgb * 0.5 + ramps.get("_keep", lambda c: c)(src) * 0.5
         if extra:
             rgb = extra(i, n, t, rgb)

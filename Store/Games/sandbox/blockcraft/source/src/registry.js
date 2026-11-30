@@ -21,6 +21,8 @@ export const TILES = [
   "wool_light_blue", "wool_purple", "obsidian",
   // 1.0 (BlockCraft)
   "sulfur_ore",
+  // explosives
+  "mega_tnt_side", "mega_tnt_top", "mega_tnt_bottom", "plasma_tnt_side", "plasma_tnt_top", "plasma_tnt_bottom",
 ];
 export const TILE = Object.fromEntries(TILES.map((n, i) => [n, i]));
 export const ATLAS_COLS = 16;
@@ -134,7 +136,7 @@ def("poppy", "Gelincik", { tex: "poppy", model: "cross", solid: false, collide: 
 def("dead_bush", "Kuru Çalı", { tex: "dead_bush", model: "cross", solid: false, collide: false, opacity: 0, hardness: 0, sound: "grass", replaceable: true, needsSupport: true, drop: 0, plant: true, fire: [60, 100] });
 def("bricks", "Tuğla", { tex: "bricks", hardness: 2, tool: "pickaxe", tier: 0 });
 def("wool", "Yün", { tex: "wool", hardness: 0.8, sound: "wool", fire: [30, 60] });
-def("tnt", "TNT", { tex: { top: "tnt_top", bottom: "tnt_bottom", side: "tnt_side" }, hardness: 0, sound: "grass", tnt: true, fire: [15, 100] });
+def("tnt", "TNT", { tex: { top: "tnt_top", bottom: "tnt_bottom", side: "tnt_side" }, hardness: 0, sound: "grass", tnt: { power: 4, fuse: 4, kind: 0 }, fire: [15, 100] });
 def("stone_bricks", "Taş Tuğla", { tex: "stone_bricks", hardness: 1.5, tool: "pickaxe", tier: 0 });
 
 // ---------------------------------------------------------------- 1.2 (append only: ids are stored in saves)
@@ -196,6 +198,10 @@ for (let l = 1; l <= 3; l++) {
 }
 // sulfur ore: small veins deep in the stone (game.js decorate); mined with any pickaxe, it gives 1-2 gunpowder
 def("sulfur_ore", "Kükürt Cevheri", { tex: "sulfur_ore", hardness: 3, tool: "pickaxe", tier: 0, drop: "gunpowder", dropCount: [1, 2] });
+// stronger explosives: tnt = { power (blast strength, TNT 4), fuse (seconds when lit), kind (look of the lit charge
+// and of its blast: 0 TNT, 1 Mega, 2 Plasma) }
+def("mega_tnt", "Mega TNT", { tex: { top: "mega_tnt_top", bottom: "mega_tnt_bottom", side: "mega_tnt_side" }, hardness: 0, sound: "grass", tnt: { power: 6.5, fuse: 4, kind: 1 }, fire: [15, 100] });
+def("plasma_tnt", "Plazma TNT", { tex: { top: "plasma_tnt_top", bottom: "plasma_tnt_bottom", side: "plasma_tnt_side" }, hardness: 0, sound: "glass", emit: 9, fxGlow: true, tnt: { power: 10, fuse: 5.5, kind: 2 }, fire: [5, 100] });
 
 export const BLOCK_COUNT = blocks.length;
 
@@ -318,6 +324,8 @@ for (let t = 0; t < ARMOR_TIERS.length; t++) {
   });
 }
 item("shield", "Kalkan", { stack: 1, durability: 336, shield: true, fuel: 15 });
+// flamethrower: hold Use to spray fire (interaction.js updateFlamethrower); 1 durability per 0.1 s of spraying
+item("flamethrower", "Alev Silahı", { stack: 1, durability: 400, flamethrower: true });
 
 // Resolve string drops now that every key exists.
 for (const d of blocks) {

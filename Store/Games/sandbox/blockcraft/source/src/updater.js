@@ -58,7 +58,7 @@ export class BlockUpdater {
     this.scheduled = new Map(); // "x,y,z" -> due tick
     this.fireAge = new Map();   // "x,y,z" -> 0..15: how long a fire has burned (old fires go out)
     this.raining = false;       // set by the weather
-    this.randomRadius = 4;      // chunks around the player that get ambient ticks
+    this.randomRadius = 3;      // chunks around the player that get ambient ticks
     this.round = 0;
     this.backlog = new Map();   // "x,y,z" -> [x, y, z, delay]: updates that did not fit into the queue yet
   }
@@ -404,7 +404,7 @@ export class BlockUpdater {
     if (!BURN[id] || rand(chance) >= BURN[id]) return;
     if (rand(age + 10) < 5 && !this.rainingAt(x, y, z)) this.placeFire(x, y, z, age + (rand(5) >> 2));
     else w.setBlock(x, y, z, B.air);
-    if (blocks[id].tnt) w.game?.entities?.spawnTNT(x + 0.5, y, z + 0.5, 4);
+    if (blocks[id].tnt) w.game?.entities?.spawnTNT(x + 0.5, y, z + 0.5, blocks[id].tnt.fuse || 4, id);
   }
 
   // ---------------------------------------------------------------- ambient ticks

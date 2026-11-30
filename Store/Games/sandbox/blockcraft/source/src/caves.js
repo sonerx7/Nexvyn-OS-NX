@@ -121,7 +121,18 @@ function origin(cache, ox, oz, seed, column, spawn, avoid, version) {
     const end = walk(w, ox, oz, (x, y, z, r, ry) => sph.push(x, y, z, r, ry));
     if (end.deep && end.pool < 0.45) pools.push(end.x, end.y, end.z, end.pool < 0.15 ? B.lava : B.water);
   }
-  o = { sph: new Float32Array(sph), pools };
+  // bounding box of everything this origin carves: chunks it does not touch skip it at once
+  let bx0 = 1e9, bx1 = -1e9, bz0 = 1e9, bz1 = -1e9;
+  for (let i = 0; i < sph.length; i += 5) {
+    const r = sph[i + 3];
+    if (sph[i] - r < bx0) bx0 = sph[i] - r; if (sph[i] + r > bx1) bx1 = sph[i] + r;
+    if (sph[i + 2] - r < bz0) bz0 = sph[i + 2] - r; if (sph[i + 2] + r > bz1) bz1 = sph[i + 2] + r;
+  }
+  for (let i = 0; i < pools.length; i += 4) {
+    if (pools[i] - 4 < bx0) bx0 = pools[i] - 4; if (pools[i] + 4 > bx1) bx1 = pools[i] + 4;
+    if (pools[i + 2] - 4 < bz0) bz0 = pools[i + 2] - 4; if (pools[i + 2] + 4 > bz1) bz1 = pools[i + 2] + 4;
+  }
+  o = { sph: new Float32Array(sph), pools, bx0, bx1, bz0, bz1 };
   if (cache.size > 700) cache.clear();
   cache.set(key, o);
   return o;
@@ -136,6 +147,7 @@ export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, vil
   const x0 = cx * CS, z0 = cz * CS;
   const water = B.water, lava = B.lava;
   // surface height of each column: no carving right under the sea floor or inside villages near the surface
+  const T0 = sys.time();
   const colH = new Int16Array(LAYER), keep = new Int16Array(LAYER);
   for (let lz = 0; lz < CS; lz++) for (let lx = 0; lx < CS; lx++) {
     const h = column(x0 + lx, z0 + lz).h;
@@ -178,11 +190,24 @@ export function carveChunk(data, cx, cz, height, seed, column, spawn, avoid, vil
       }
     }
   };
+  const T1 = sys.time();
   const origins = [];
   for (let oz = cz - REACH; oz <= cz + REACH; oz++) for (let ox = cx - REACH; ox <= cx + REACH; ox++) origins.push(origin(cache, ox, oz, seed, column, spawn, avoid, version));
-  for (const o of origins) { const a = o.sph; for (let i = 0; i < a.length; i += 5) sphere(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], 0); }
+  const T2 = sys.time();
+  const xe = x0 + CS, ze = z0 + CS;
+  for (const o of origins) {
+    if (o.bx1 < x0 || o.bx0 >= xe || o.bz1 < z0 || o.bz0 >= ze) continue;
+    const a = o.sph;
+    for (let i = 0; i < a.length; i += 5) {
+      const sx = a[i], sz = a[i + 2], r = a[i + 3];
+      if (sx + r < x0 || sx - r >= xe || sz + r < z0 || sz - r >= ze) continue;
+      sphere(sx, a[i + 1], sz, r, a[i + 4], 0);
+    }
+  }
   // deep ends: a water pool (or lava near the bottom), after all tunnels so none cuts through it
-  for (const o of origins) { const q = o.pools; for (let i = 0; i < q.length; i += 4) sphere(q[i], q[i + 1], q[i + 2], 3.2, 2.4, q[i + 3]); }
+  for (const o of origins) { if (o.bx1 < x0 || o.bx0 >= xe || o.bz1 < z0 || o.bz0 >= ze) continue; const q = o.pools; for (let i = 0; i < q.length; i += 4) sphere(q[i], q[i + 1], q[i + 2], 3.2, 2.4, q[i + 3]); }
+  const T3 = sys.time();
+  if (T3 - T0 > 0.03) console.log(`carve parts cols ${Math.round((T1 - T0) * 1000)} origins ${Math.round((T2 - T1) * 1000)} spheres ${Math.round((T3 - T2) * 1000)} ms`);
   return changed;
 }
 

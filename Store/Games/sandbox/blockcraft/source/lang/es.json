@@ -300,7 +300,7 @@
   "book.hint": "Select with arrows. R / B closes.",
   "set.graphics": "Graphics profile",
   "set.fast": "Fast",
-  "set.balanced": "Balanced",
+  "set.balanced": "Switch · 60 FPS",
   "set.fancy": "Fancy",
   "set.profile_hint": "Presets adjust distance, clouds and particles.",
   "book.clear": "Clear grid · L",
@@ -521,5 +521,12 @@
   "set.film_grain": "Grano de película",
   "set.d_film_grain": "Grano sutil en movimiento, como una cámara",
   "set.water_clarity": "Claridad del agua",
-  "set.d_water_clarity": "De turbia a cristalina"
+  "set.d_water_clarity": "De turbia a cristalina",
+  "set.tab_display": "Pantalla",
+  "set.tab_light": "Luz y sombra",
+  "set.tab_sky": "Cielo y clima",
+  "set.tab_camera": "Cámara y efectos",
+  "n.mega_tnt": "Megadinamita",
+  "n.plasma_tnt": "Dinamita de plasma",
+  "n.flamethrower": "Lanzallamas"
 }

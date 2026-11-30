@@ -12,14 +12,14 @@ export const CATEGORY_KEYS = ["craft.cat_construction", "craft.cat_equipment", "
 // explicit placements where the default rule below would be wrong (Bedrock's own creative tabs)
 const CAT_BY_KEY = {
   // Items: workstations, light, explosives, materials, buckets, beds, spawn eggs
-  crafting_table: CAT_ITEMS, furnace: CAT_ITEMS, chest: CAT_ITEMS, torch: CAT_ITEMS, tnt: CAT_ITEMS, lamp: CAT_ITEMS,
+  crafting_table: CAT_ITEMS, furnace: CAT_ITEMS, chest: CAT_ITEMS, torch: CAT_ITEMS, tnt: CAT_ITEMS, mega_tnt: CAT_ITEMS, plasma_tnt: CAT_ITEMS, lamp: CAT_ITEMS,
   bookshelf: CAT_CONSTRUCTION, ladder: CAT_ITEMS, oak_door: CAT_CONSTRUCTION, bed: CAT_ITEMS,
   // Nature: everything that grows or lies around in the world
   grass: CAT_NATURE, dirt: CAT_NATURE, sand: CAT_NATURE, gravel: CAT_NATURE, bedrock: CAT_NATURE, snow: CAT_NATURE,
   snowy_grass: CAT_NATURE, ice: CAT_NATURE, cactus: CAT_NATURE, obsidian: CAT_NATURE, farmland: CAT_NATURE,
   grass_path: CAT_NATURE, hay_bale: CAT_NATURE, wheat_seeds: CAT_NATURE, apple: CAT_EQUIPMENT,
   // Equipment: tools, weapons and food (Bedrock keeps food in Equipment)
-  flint_and_steel: CAT_EQUIPMENT, bow: CAT_EQUIPMENT, arrow: CAT_EQUIPMENT, milk_bucket: CAT_ITEMS,
+  flint_and_steel: CAT_EQUIPMENT, flamethrower: CAT_EQUIPMENT, bow: CAT_EQUIPMENT, arrow: CAT_EQUIPMENT, milk_bucket: CAT_ITEMS,
 };
 const CAT_CACHE = new Map();
 export function categoryOf(id) {
@@ -125,6 +125,12 @@ for (const tier of ARMOR_TIERS) {
   shaped(["M M", "M M"], { M }, I[`${tier.key}_boots`]);
 }
 shaped(["PIP", "PPP", " P "], { P: B.planks, I: I.iron_ingot }, I.shield);
+
+// ---- explosives and the flamethrower: Mega TNT = four TNT checkered with five gunpowder; Plasma TNT = a
+// Mega TNT wrapped in diamonds and gunpowder; the flamethrower = an iron body with a lava tank and a flint and steel
+shaped(["GTG", "TGT", "GTG"], { G: I.gunpowder, T: B.tnt }, B.mega_tnt);
+shaped(["GDG", "GMG", "GDG"], { G: I.gunpowder, D: I.diamond, M: B.mega_tnt }, B.plasma_tnt);
+shaped(["II ", "ILF", " I "], { I: I.iron_ingot, L: I.lava_bucket, F: I.flint_and_steel }, I.flamethrower);
 
 for (const r of RECIPES) {
   r.cat = categoryOf(r.result.id);

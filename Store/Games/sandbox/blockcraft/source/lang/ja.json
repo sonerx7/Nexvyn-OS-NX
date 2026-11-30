@@ -300,7 +300,7 @@
   "book.hint": "Select with arrows. R / B closes.",
   "set.graphics": "Graphics profile",
   "set.fast": "Fast",
-  "set.balanced": "Balanced",
+  "set.balanced": "Switch · 60 FPS",
   "set.fancy": "Fancy",
   "set.profile_hint": "Presets adjust distance, clouds and particles.",
   "book.clear": "Clear grid · L",
@@ -521,5 +521,12 @@
   "set.film_grain": "フィルムグレイン",
   "set.d_film_grain": "カメラのような控えめな粒子",
   "set.water_clarity": "水の透明度",
-  "set.d_water_clarity": "濁りから透き通るまで"
+  "set.d_water_clarity": "濁りから透き通るまで",
+  "set.tab_display": "表示",
+  "set.tab_light": "光と影",
+  "set.tab_sky": "空と天気",
+  "set.tab_camera": "カメラと効果",
+  "n.mega_tnt": "メガTNT",
+  "n.plasma_tnt": "プラズマTNT",
+  "n.flamethrower": "火炎放射器"
 }

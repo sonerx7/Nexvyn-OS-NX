@@ -574,7 +574,7 @@ export class Renderer {
     const img = this.skyImg;
     if (!img) return;
     const IW = img.width, IH = img.height;
-    const y0 = yOf(0.78), y1 = yOf(0);
+    const y0 = yOf(1.0), y1 = yOf(0);
     if (y1 <= 0 || y0 >= h) return;
     const hfov = 2 * Math.atan(Math.tan((cam.fov * Math.PI) / 360) * (w / h));
     const sw = (hfov / (Math.PI * 2)) * IW;
@@ -621,6 +621,18 @@ export class Renderer {
   drawBlockCube(id, x, y, z, size, flashColor) {
     const k = this.brightnessAt(x, y, z);
     g3d.draw(this.blockCube(id), x, y, z, 0, 0, 0, size, size, size, flashColor || gray(k), flashColor ? "unlit" : undefined);
+  }
+
+  // A lit TNT charge (entities.js PrimedTNT): its own block cube, the flash colour while blinking; the plasma kind
+  // also wears a pulsing additive glow shell.
+  drawPrimedTNT(id, x, y, z, size, flashColor, kind, fuse) {
+    this.drawBlockCube(id, x, y, z, size, flashColor);
+    if (kind === 2) {
+      const pulse = 0.5 + 0.5 * Math.sin(fuse * (8 + Math.max(0, 6 - fuse) * 3));
+      const a = Math.round(60 + pulse * 110);
+      const g = size * (1.06 + pulse * 0.08);
+      g3d.draw(this.unit, x, y, z, 0, 0, 0, g, g, g, "#6FC8FF" + a.toString(16).padStart(2, "0"), "unlit glow");
+    }
   }
 
   drawArrow(x, y, z, yaw, pitch) {
@@ -817,7 +829,8 @@ class Particles {
     this.r = r;
     this.list = [];
   }
-  add(p) { if (this.list.length < [64, 150, 300][this.r.game.settings.particles ?? 1]) this.list.push(p); }
+  cap() { return [64, 150, 300][this.r.game.settings.particles ?? 1] || 150; }
+  add(p) { if (this.list.length < this.cap()) this.list.push(p); }
   blockBreak(x, y, z, def) {
     const id = def ? def.id : B.stone;
     for (let i = 0; i < 18; i++) {
@@ -846,7 +859,45 @@ class Particles {
   sporeBurst(x, y, z, r) { for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2; this.spore(x + Math.cos(a) * 0.3, y + Math.random() * 0.4, z + Math.sin(a) * 0.3, true); } void r; }
   sparkle(x, y, z) { for (let i = 0; i < 10; i++) this.add({ x: x + (Math.random() - 0.5), y: y + Math.random() * 0.6, z: z + (Math.random() - 0.5), vx: 0, vy: 0.6, vz: 0, life: 0.9, size: 0.07, color: "#8CFF8C", glow: true, g: -0.3 }); }
   itemCrumbs(x, y, z, id) { const blk = id < 256 ? id : B.dirt; for (let i = 0; i < 3; i++) this.add({ x, y, z, vx: (Math.random() - 0.5) * 2, vy: 1.5, vz: (Math.random() - 0.5) * 2, life: 0.5, size: 0.06, block: id < 256 ? blk : 0, color: id >= 256 ? "#C8955A" : undefined, g: 16 }); }
-  explosion(x, y, z, power) {
+  // Mega TNT fuse: bright sparks that jump off the fuse
+  fuseSpark(x, y, z) {
+    this.add({ x, y, z, vx: (Math.random() - 0.5) * 2.4, vy: 1.5 + Math.random() * 1.5, vz: (Math.random() - 0.5) * 2.4, life: 0.35 + Math.random() * 0.2, size: 0.09, color: Math.random() < 0.5 ? "#FFE070" : "#FF9A30", glow: true, g: 9 });
+  }
+  // Plasma TNT: blue / violet motes rising around the charge
+  plasmaMote(x, y, z) {
+    const a = Math.random() * Math.PI * 2;
+    this.add({ x: x + Math.cos(a) * 0.6, y: y + (Math.random() - 0.5) * 0.8, z: z + Math.sin(a) * 0.6, vx: -Math.cos(a) * 0.4, vy: 0.6, vz: -Math.sin(a) * 0.4, life: 0.6, size: 0.08, color: Math.random() < 0.6 ? "#7FE8FF" : "#B48CFF", glow: true, g: -0.3 });
+  }
+  // Flamethrower jet: one glowing flame puff (kept under 70 % of the cap, so a long spray never starves the rest)
+  flameJet(x, y, z, vx, vy, vz) {
+    if (this.list.length >= this.cap() * 0.7) return;
+    const c = Math.random();
+    this.list.push({ x, y, z, vx, vy, vz, life: 0.3 + Math.random() * 0.2, size: 0.08 + Math.random() * 0.05, color: c < 0.35 ? "#FFE890" : c < 0.75 ? "#FFA030" : "#FF5A18", glow: true, grow: 1.1, g: -2.5, drag: 2.2 });
+  }
+  explosion(x, y, z, power, kind = 0) {
+    if (kind === 2) {
+      // plasma: a white-blue flash, then a horizontal shockwave ring and a slower violet ring above it
+      this.add({ x, y, z, vx: 0, vy: 0, vz: 0, life: 0.3, size: 4, color: "#E8F8FF", glow: true, grow: 6, g: 0 });
+      for (let i = 0; i < 40; i++) {
+        const a = (i / 40) * Math.PI * 2, sp = 16 + Math.random() * 3;
+        this.add({ x, y, z, vx: Math.cos(a) * sp, vy: (Math.random() - 0.5) * 0.6, vz: Math.sin(a) * sp, life: 0.7, size: 0.35, color: "#7FD8FF", glow: true, grow: 0.8, g: 0, drag: 2 });
+      }
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2, sp = 8 + Math.random() * 2;
+        this.add({ x, y: y + 1, z, vx: Math.cos(a) * sp, vy: 1.5, vz: Math.sin(a) * sp, life: 0.8, size: 0.3, color: "#B48CFF", glow: true, grow: 0.5, g: 0, drag: 1.8 });
+      }
+      for (let i = 0; i < 14; i++) this.add({ x: x + (Math.random() - 0.5) * 3, y: y + (Math.random() - 0.5) * 3, z: z + (Math.random() - 0.5) * 3, vx: 0, vy: 0.8, vz: 0, life: 0.45, size: 0.9, color: Math.random() < 0.5 ? "#9FE8FF" : "#C8A0FF", glow: true, g: 0 });
+      for (let i = 0; i < 40; i++) {
+        const a = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1, r = Math.sqrt(1 - u * u), sp = 2 + Math.random() * power * 1.6;
+        this.add({ x, y, z, vx: Math.cos(a) * r * sp, vy: u * sp, vz: Math.sin(a) * r * sp, life: 1 + Math.random() * 1.2, size: 0.5 + Math.random() * 0.5, color: Math.random() < 0.5 ? "#5A4A70" : "#8A80A0", grow: 0.9, g: -0.6, drag: 2.5 });
+      }
+      return;
+    }
+    if (kind === 1) {
+      // mega: an orange fireball core and sparks under the smoke
+      for (let i = 0; i < 18; i++) this.add({ x: x + (Math.random() - 0.5) * 3, y: y + (Math.random() - 0.5) * 2.5, z: z + (Math.random() - 0.5) * 3, vx: 0, vy: 1, vz: 0, life: 0.45, size: 0.8, color: Math.random() < 0.5 ? "#FFB040" : "#FF6A20", glow: true, g: 0 });
+      this.crit(x, y, z, 14);
+    }
     for (let i = 0; i < 30 + power * 6; i++) {
       const a = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1, r = Math.sqrt(1 - u * u), sp = 2 + Math.random() * power * 2;
       this.add({ x, y, z, vx: Math.cos(a) * r * sp, vy: u * sp, vz: Math.sin(a) * r * sp, life: 0.6 + Math.random() * 0.8, size: 0.25 + Math.random() * 0.3, color: Math.random() < 0.5 ? "#E8E8E8" : "#9A9A9A", grow: 0.6, g: -0.5, drag: 3 });

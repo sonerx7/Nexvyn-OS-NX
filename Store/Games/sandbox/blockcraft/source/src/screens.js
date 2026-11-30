@@ -21,7 +21,7 @@ function matchesProfile(s, i) {
   return true;
 }
 
-const TAGLINES = 8, TIPS = 9, VERSION = "1.2.2";
+const TAGLINES = 8, TIPS = 9, VERSION = "1.2.3";
 const easeOut = t => 1 - (1 - t) * (1 - t) * (1 - t);
 const approach = (v, target, dt, speed) => v + (target - v) * Math.min(1, dt * speed);
 
@@ -92,9 +92,18 @@ const TOUCH_DESC = { touchCrosshair: "touch.set_crosshair_hint" };
 export const TOUCH_SETTINGS = [];
 
 // sections: [label key, icon, rows]; rows null = the About page
+// graphics rows regrouped by what they change
+const GFX_ROWS = [...VIDEO_ROWS, ...EFFECT_ROWS];
+const rowsOf = keys => keys.map(k => (k === "#hdrnote" ? GFX_ROWS.find(r => r.kind === K_HDRNOTE) : GFX_ROWS.find(r => r.key === k))).filter(Boolean);
+const DISPLAY_ROWS = rowsOf(["graphics", "renderDistance", "entityDist", "fov", "brightness", "uiScale", "showFps"]);
+const LIGHT_ROWS = rowsOf(["hdr", "tonemap", "autoExposure", "bloom", "shadows", "dynLights", "lavaGlow", "#hdrnote"]);
+const SKY_ROWS = rowsOf(["skyClouds", "clouds", "sunRays", "lensFlare", "fogDist", "weatherFx", "waterClarity"]);
+const CAMERA_ROWS = rowsOf(["particles", "msaa", "waving", "viewBobbing", "vignette", "colorGrade", "filmGrain"]);
 const SECTIONS = [
-  ["set.tab_video", "tv", VIDEO_ROWS],
-  ["set.tab_effects", "auto_awesome", EFFECT_ROWS],
+  ["set.tab_display", "tv", DISPLAY_ROWS],
+  ["set.tab_light", "light_mode", LIGHT_ROWS],
+  ["set.tab_sky", "cloud", SKY_ROWS],
+  ["set.tab_camera", "photo_camera", CAMERA_ROWS],
   ["set.tab_audio", "volume_up", AUDIO_SETTINGS],
   ["ui.controls", "sports_esports", CONTROL_ROWS],
   ["set.tab_touch", "touch_app", TOUCH_SETTINGS],

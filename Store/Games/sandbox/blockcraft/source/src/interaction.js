@@ -12,6 +12,8 @@ const PLACE_REPEAT = 0.2;
 const BREAK_DELAY = 0.25;
 const BOW_FULL = 1.0;
 const ARROW_SPEED = 55;
+// flamethrower: reach of the fire (blocks), one durability point and one world/mob tick per FLAME_TICK seconds
+const FLAME_RANGE = 5, FLAME_TICK = 0.1, FLAME_JET_RATE = 70, FLAME_SPEED = 13;
 const SLAB_FULL = { [B.slab_stone]: B.stone, [B.slab_planks]: B.planks, [B.slab_cobble]: B.cobblestone };
 const TILLABLE = new Set([B.grass, B.dirt, B.grass_path, B.snowy_grass]);
 const rand = n => (Math.random() * n) | 0;
@@ -55,6 +57,7 @@ export class Interaction {
     this.digSound = 0;
     this.eating = null;      // { t, slot, id, sound }
     this.drawing = null;     // bow: { t, slot }
+    this.flame = { on: false, tick: 0, jet: 0, sound: 0 };   // flamethrower spray state
     this.aim = null;         // touch: screen point to aim through ({ x, y }), null = crosshair
   }
 
@@ -93,7 +96,7 @@ export class Interaction {
     const t = this.target;
     // touch: a held finger breaks, except with food or a bow in hand, where holding eats / draws (like Bedrock)
     const held = g.inventory.held, hdef = held ? itemDef(held.id) : null;
-    const holdUse = !!hdef && (!!hdef.food || !!hdef.bow);
+    const holdUse = !!hdef && (!!hdef.food || !!hdef.bow || !!hdef.flamethrower);
     const th = !!input.touchHold, ths = !!input.touchHoldStart;
     let breakPressed = input.breakPressed() || (ths && !holdUse);
     const breakHeld = input.breakHeld() || (th && !holdUse);
@@ -124,6 +127,7 @@ export class Interaction {
     }
     this.updateEating(dt, useHeld);
     this.updateBow(dt, useHeld);
+    this.updateFlamethrower(dt, useHeld);
     if (input.dropPressed()) this.dropHeld(input.sneakToggle || input.key("shift"));
 
     g.renderer.setHighlight(t && t.kind === "block" ? t : null);
@@ -134,6 +138,7 @@ export class Interaction {
     this.stopBreaking();
     this.eating = null;
     this.drawing = null;
+    this.flame.on = false;
     this.target = null;
     this.game.renderer.setHighlight(null);
   }
@@ -235,7 +240,7 @@ export class Interaction {
       }
       if (bdef.tnt && hdef?.igniter && !repeat) {
         w.setBlock(t.x, t.y, t.z, B.air);
-        g.entities.spawnTNT(t.x + 0.5, t.y, t.z + 0.5, 4);
+        g.entities.spawnTNT(t.x + 0.5, t.y, t.z + 0.5, bdef.tnt.fuse || 4, t.id);
         g.sound.play("ignite", { x: t.x + 0.5, y: t.y + 0.5, z: t.z + 0.5 });
         g.renderer.hand.swing();
         if (!p.creative && inv.damageHeld(1)) g.sound.play("tool_break");
@@ -243,6 +248,7 @@ export class Interaction {
       }
     }
     if (!hdef) return;
+    if (hdef.flamethrower) return;   // sprays while Use is held (updateFlamethrower)
     if (hdef.bucket) { if (!repeat) this.useBucket(hdef); return; }
     if (hdef.food) {
       if (!this.eating && (p.food < 20 || p.creative || hdef.food.drink)) {
@@ -514,6 +520,95 @@ export class Interaction {
       if (i >= 0) inv.take(i, 1);
       if (inv.damageHeld(1)) g.sound.play("tool_break");
     }
+  }
+
+  // ---------- flamethrower ----------
+  // While Use is held: a jet of flame particles every frame; every FLAME_TICK a few rays through the cone set
+  // flammable blocks (and the tops of blocks) on fire, light TNT, and burn the mobs in front. No fire under water.
+  updateFlamethrower(dt, holding) {
+    const f = this.flame;
+    const g = this.game, p = g.player, inv = g.inventory;
+    const held = inv.held, hdef = held ? itemDef(held.id) : null;
+    if (!holding || !hdef || !hdef.flamethrower || this.eating || this.drawing) {
+      if (f.on) g.sound.play("extinguish", { volume: 0.25 });
+      f.on = false; f.tick = 0; f.sound = 0;
+      return;
+    }
+    const d = this.aimDir();
+    const P = g.renderer.particles;
+    // muzzle: in front of the eye, a little right and down (where the item is held)
+    const rx = Math.cos(p.yaw), rz = -Math.sin(p.yaw);
+    const mx = p.pos.x + d.x * 0.7 + rx * 0.22, my = p.eyeY - 0.22 + d.y * 0.7, mz = p.pos.z + d.z * 0.7 + rz * 0.22;
+    if (p.eyeInWater) {
+      // under water: only bubbles of smoke and a hiss now and then
+      f.sound -= dt;
+      if (f.sound <= 0) { f.sound = 0.6; g.sound.play("fizz", { volume: 0.4 }); P.smoke(mx, my, mz, 2); }
+      f.on = false;
+      return;
+    }
+    if (!f.on) { f.on = true; f.tick = 0; g.sound.play("ignite", { volume: 0.8 }); }
+    f.sound -= dt;
+    if (f.sound <= 0) { f.sound = 0.32; g.sound.play("fire", { volume: 0.8 }); }
+    f.jet += dt * FLAME_JET_RATE;
+    while (f.jet >= 1) {
+      f.jet -= 1;
+      const sp = FLAME_SPEED * (0.8 + Math.random() * 0.4);
+      P.flameJet(mx, my, mz, d.x * sp + (Math.random() - 0.5) * 2.2 + p.vel.x, d.y * sp + (Math.random() - 0.5) * 2.2, d.z * sp + (Math.random() - 0.5) * 2.2 + p.vel.z);
+    }
+    f.tick -= dt;
+    if (f.tick > 0) return;
+    f.tick += FLAME_TICK;
+    if (f.tick < 0) f.tick = 0;
+    if (!p.creative && inv.damageHeld(1)) { g.sound.play("tool_break"); f.on = false; return; }
+    // the blocks: the centre ray plus one random ray through the cone
+    const stop = this.flameRay(p.pos.x, p.eyeY, p.pos.z, d.x, d.y, d.z);
+    const jx = d.x + (Math.random() - 0.5) * 0.35, jy = d.y + (Math.random() - 0.5) * 0.35, jz = d.z + (Math.random() - 0.5) * 0.35;
+    const jl = Math.hypot(jx, jy, jz) || 1;
+    this.flameRay(p.pos.x, p.eyeY, p.pos.z, jx / jl, jy / jl, jz / jl);
+    // the mobs in the cone in front of the first wall
+    for (const e of g.entities.list) {
+      if (e.dead || !e.hurt || e.fireTime === undefined) continue;
+      const ex = e.pos.x - p.pos.x, ey = e.pos.y + e.h * 0.5 - p.eyeY, ez = e.pos.z - p.pos.z;
+      const dist = Math.hypot(ex, ey, ez);
+      if (dist > stop + 0.6 || dist < 0.01) continue;
+      if ((ex * d.x + ey * d.y + ez * d.z) / dist < 0.82) continue;
+      e.fireTime = Math.max(e.fireTime, 6);
+      e.hurt(2, p.pos, 0.15, "player");
+    }
+  }
+
+  // March one flame ray FLAME_RANGE blocks; returns the distance it reached. A TNT block it touches is lit, a
+  // flammable block catches fire on the side facing the ray, any other block gets fire on top now and then.
+  flameRay(ox, oy, oz, dx, dy, dz) {
+    const g = this.game, w = g.world, up = w.updater;
+    let lx = Math.floor(ox), ly = Math.floor(oy), lz = Math.floor(oz);
+    for (let s = 0.5; s <= FLAME_RANGE; s += 0.5) {
+      const x = Math.floor(ox + dx * s), y = Math.floor(oy + dy * s), z = Math.floor(oz + dz * s);
+      if (x === lx && y === ly && z === lz) continue;
+      if (y <= 0 || y >= HEIGHT || !w.isLoaded(x, z)) return s;
+      const id = w.getBlock(x, y, z);
+      if (isWater(id)) return s;
+      const def = blocks[id];
+      if (id !== B.air && id !== B.fire && !def.replaceable || isLava(id)) {
+        if (def.tnt) {
+          if (g.entities.primedCount() < 24) {
+            w.setBlock(x, y, z, B.air);
+            g.entities.spawnTNT(x + 0.5, y, z + 0.5, def.tnt.fuse || 4, id);
+            g.sound.play("ignite", { x: x + 0.5, y: y + 0.5, z: z + 0.5 });
+          }
+          return s;
+        }
+        if (!COLLIDE[id] && !def.fire) { lx = x; ly = y; lz = z; continue; }   // torches, flowers... the jet passes
+        // fire goes into the air cell the ray came from (beside a flammable block), or on top of a solid one
+        const la = w.getBlock(lx, ly, lz);
+        const free = la === B.air || blocks[la].replaceable && !isLiquid(la) && la !== B.fire;
+        if (free && (def.fire ? Math.random() < 0.6 : Math.random() < 0.25) && up.fireCanSurvive(lx, ly, lz)) up.placeFire(lx, ly, lz, 0);
+        else if (w.getBlock(x, y + 1, z) === B.air && Math.random() < 0.2 && up.fireCanSurvive(x, y + 1, z)) up.placeFire(x, y + 1, z, 0);
+        return s;
+      }
+      lx = x; ly = y; lz = z;
+    }
+    return FLAME_RANGE;
   }
 
   get bowProgress() { return this.drawing ? Math.min(1, this.drawing.t / BOW_FULL) : 0; }

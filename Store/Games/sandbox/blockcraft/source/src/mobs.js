@@ -1076,7 +1076,8 @@ export class Mob extends Entity {
   navTo(t, speed, dt) {
     const hd = Math.hypot(t.pos.x - this.pos.x, t.pos.z - this.pos.z), dy = t.pos.y - this.pos.y;
     const n = this.nav;
-    if (hd < 5 && Math.abs(dy) < 1.2 && this.sees) { if (n.active) this.navStop(); this.steer(t.pos.x, t.pos.z, speed, dt, false); return; }
+    // in sight on level ground: run straight at it
+    if (hd < 14 && Math.abs(dy) < 1.2 && this.sees) { if (n.active) this.navStop(); this.steer(t.pos.x, t.pos.z, speed, dt, false); return; }
     this.pathT = (this.pathT || 0) - dt;
     if (this.pathT <= 0 && (!n.active || Math.abs(n.x - Math.floor(t.pos.x)) + Math.abs(n.z - Math.floor(t.pos.z)) > 1)) {
       this.pathT = 0.9 + Math.random() * 0.5;

@@ -21,6 +21,19 @@ for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) for (let k = 0; k < 10
   const x = i / 9 * 2 - 1, y = j / 9 * 2 - 1, z = k / 9 * 2 - 1, l = Math.hypot(x, y, z);
   RAYS.push(x / l, y / l, z / l);
 }
+// a denser set (16^3 surface, 1352 rays) for the big charges, whose craters would show gaps between 488 rays
+const RAYS_BIG = [];
+for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) for (let k = 0; k < 16; k++) {
+  if (i !== 0 && i !== 15 && j !== 0 && j !== 15 && k !== 0 && k !== 15) continue;
+  const x = i / 15 * 2 - 1, y = j / 15 * 2 - 1, z = k / 15 * 2 - 1, l = Math.hypot(x, y, z);
+  RAYS_BIG.push(x / l, y / l, z / l);
+}
+// blocks one blast breaks in its own frame; the rest of a big crater is cleared over the next frames
+const BLAST_BLOCKS_PER_FRAME = 450;
+const TNT_DEFAULT = { power: 4, fuse: 4, kind: 0 };
+const tntSpec = id => (blocks[id] && typeof blocks[id].tnt === "object" ? blocks[id].tnt : TNT_DEFAULT);
+// flash colour of a lit charge per kind (0 TNT, 1 Mega, 2 Plasma)
+const TNT_FLASH = ["#FFFFFF", "#FFD27A", "#A8E4FF"];
 
 export class Entity {
   constructor(game, x, y, z) {
@@ -194,10 +207,12 @@ export class FallingBlock extends Entity {
 
 // ---------------------------------------------------------------- TNT
 export class PrimedTNT extends Entity {
-  constructor(game, x, y, z, fuse) {
+  constructor(game, x, y, z, fuse, block = B.tnt) {
     super(game, x, y, z);
     this.hw = 0.49; this.h = 0.98;
     this.fuse = fuse;
+    this.block = block;
+    this.spec = tntSpec(block);
     this.vel.y = 3;
     const a = Math.random() * Math.PI * 2;
     this.vel.x = Math.cos(a) * 0.4; this.vel.z = Math.sin(a) * 0.4;
@@ -214,15 +229,22 @@ export class PrimedTNT extends Entity {
       if (g.entities.explosions >= MAX_EXPLOSIONS_PER_FRAME) return;
       g.entities.explosions++;
       this.remove();
-      explode(g, this.pos.x, this.pos.y + 0.5, this.pos.z, 4, 28, 8);
+      const pw = this.spec.power;
+      // damage and reach grow with the power (TNT: 28 damage within 8 blocks)
+      explode(g, this.pos.x, this.pos.y + 0.5, this.pos.z, pw, pw * 7, pw * 2, this.spec.kind);
       return;
     }
-    if (Math.random() < dt * 20) g.renderer.particles.smoke(this.pos.x, this.pos.y + 1.05, this.pos.z, 1);
+    const kind = this.spec.kind, P = g.renderer.particles;
+    if (Math.random() < dt * 20) P.smoke(this.pos.x, this.pos.y + 1.05, this.pos.z, 1);
+    if (kind === 1 && Math.random() < dt * 14) P.fuseSpark(this.pos.x, this.pos.y + 1.05, this.pos.z);
+    if (kind === 2 && Math.random() < dt * 18) P.plasmaMote(this.pos.x, this.pos.y + 0.5, this.pos.z);
   }
   draw(r) {
     const s = this.fuse < 0.4 ? 1 + (0.4 - this.fuse) * 0.6 : 1;
-    const flash = Math.floor(this.fuse * 5) % 2 === 0;
-    r.drawBlockCube(B.tnt, this.pos.x, this.pos.y + 0.49, this.pos.z, 0.98 * s, flash ? "#FFFFFF" : null);
+    // the plasma charge pulses faster as its fuse runs down
+    const rate = this.spec.kind === 2 ? 3 + Math.max(0, 6 - this.fuse) * 1.5 : 5;
+    const flash = Math.floor(this.fuse * rate) % 2 === 0;
+    r.drawPrimedTNT(this.block, this.pos.x, this.pos.y + 0.49, this.pos.z, 0.98 * s, flash ? TNT_FLASH[this.spec.kind] || "#FFFFFF" : null, this.spec.kind, this.fuse);
   }
 }
 
@@ -258,14 +280,18 @@ export class SporeCloud extends Entity {
 }
 
 // ---------------------------------------------------------------- explosion
-export function explode(game, x, y, z, power, maxDamage, radius) {
+export function explode(game, x, y, z, power, maxDamage, radius, kind = 0) {
   const w = game.world;
   game.sound.play("explode", { x, y, z });
-  game.renderer.particles.explosion(x, y, z, power);
+  if (kind) game.sound.play("explode", { x, y, z, volume: 0.6 });   // a second, layered boom for the big ones
+  game.renderer.particles.explosion(x, y, z, power, kind);
   const p = game.player;
   const pd = Math.hypot(p.pos.x - x, p.pos.y + 0.9 - y, p.pos.z - z);
-  game.shake = Math.max(game.shake, Math.max(0, 1 - pd / (radius * 2)) * 0.9);
-  if (pd < radius * 3) game.rumble(Math.max(0.2, 1 - pd / (radius * 2)), 90);
+  const near = Math.max(0, 1 - pd / (radius * 2));
+  game.shake = Math.max(game.shake, near * Math.min(1.6, 0.9 * power / 4));
+  if (pd < radius * 3) game.rumble(Math.min(1, Math.max(0.2, near * (0.8 + power * 0.05))), Math.round(90 + (power - 4) * 25));
+  // the plasma blast lights up the sky like lightning (weather.flash fades by itself)
+  if (kind === 2 && game.weather && pd < radius * 4) game.weather.flash = Math.max(game.weather.flash || 0, 0.35 + near * 0.6);
   const r = power * 1.4;
   const ri = Math.ceil(r);
   let drops = 0;
@@ -276,37 +302,38 @@ export function explode(game, x, y, z, power, maxDamage, radius) {
   // its blast resistance, and a block is destroyed when a ray still has strength left inside it. Craters follow the
   // material: dirt opens wide, stone less, obsidian and water stop the blast.
   const hit = new Map();
-  if (!wet) for (let k = 0; k < RAYS.length; k += 3) {
-    const dx = RAYS[k] * 0.3, dy = RAYS[k + 1] * 0.3, dz = RAYS[k + 2] * 0.3;
+  // Cost control: the step grows with the power (TNT keeps Minecraft's 0.3), so every charge takes about the same
+  // number of steps per ray; resistance and decay scale with the step so craters keep their size and shape.
+  const step = 0.3 * Math.max(1, power / 4), loss = 0.75 * step;
+  const rays = power > 5 ? RAYS_BIG : RAYS;
+  if (!wet) for (let k = 0; k < rays.length; k += 3) {
+    const dx = rays[k] * step, dy = rays[k + 1] * step, dz = rays[k + 2] * step;
     let px = x, py = y, pz = z, strength = power * (0.7 + Math.random() * 0.6);
     while (strength > 0) {
       const X = Math.floor(px), Y = Math.floor(py), Z = Math.floor(pz);
       if (Y < 0 || Y >= 128) break;
       const id = w.getBlock(X, Y, Z);
       if (id) {
-        strength -= (RESIST[id] + 0.3) * 0.3;
-        if (strength > 0 && !isLiquid(id) && blocks[id].hardness !== Infinity) hit.set(`${X},${Y},${Z}`, [X, Y, Z, id]);
+        strength -= (RESIST[id] + 0.3) * step;
+        if (strength > 0 && !isLiquid(id) && blocks[id].hardness !== Infinity) {
+          const key = ((X + 1048576) * 2097152 + (Z + 1048576)) * 128 + Y;
+          if (!hit.has(key)) hit.set(key, [X, Y, Z, id]);
+        }
       }
       px += dx; py += dy; pz += dz;
-      strength -= 0.225;
+      strength -= loss;
     }
   }
   void r; void ri; void bx; void by; void bz;
-  for (const [X, Y, Z, id0] of hit.values()) {
-    const id = w.getBlock(X, Y, Z);
-    if (!id || id !== id0 && !blocks[id].tnt) continue;
-    const def = blocks[id];
-    if (def.tnt) {
-      // chain reaction, capped: past MAX_PRIMED_TNT live charges the block simply stays
-      if (game.entities.primedCount() >= MAX_PRIMED_TNT) continue;
-      w.setBlock(X, Y, Z, B.air);
-      game.entities.spawnTNT(X + 0.5, Y, Z + 0.5, 0.5 + Math.random());
-      continue;
-    }
-    const withDrops = drops < 40 && Math.random() < 1 / power;
-    if (withDrops) drops++;
-    game.breakBlock(X, Y, Z, { drops: withDrops, byPlayer: false, quiet: true });
+  const list = Array.from(hit.values());
+  // nearest first, so the part cleared now is the heart of the crater and the rest follows outwards
+  if (list.length > BLAST_BLOCKS_PER_FRAME) {
+    for (const h of list) h.push((h[0] + 0.5 - x) ** 2 + (h[1] + 0.5 - y) ** 2 + (h[2] + 0.5 - z) ** 2);
+    list.sort((a, b) => a[4] - b[4]);
   }
+  const blast = { list, i: 0, power, drops };
+  game.entities.runBlast(blast, BLAST_BLOCKS_PER_FRAME);
+  if (blast.i < list.length) game.entities.blasts.push(blast);
   const hurtAt = (ex, ey, ez) => {
     const d = Math.hypot(ex - x, ey - y, ez - z);
     if (d >= radius) return null;
@@ -329,12 +356,36 @@ export function explode(game, x, y, z, power, maxDamage, radius) {
   }
 }
 
+// Breaks up to n blocks of a blast's hit list (TNT inside starts a chain reaction of its own kind).
+function runBlastBlocks(game, blast, n) {
+  const w = game.world, list = blast.list, power = blast.power;
+  const end = Math.min(list.length, blast.i + n);
+  for (; blast.i < end; blast.i++) {
+    const h = list[blast.i];
+    const X = h[0], Y = h[1], Z = h[2];
+    const id = w.getBlock(X, Y, Z);
+    if (!id || id !== h[3] && !blocks[id].tnt) continue;
+    if (blocks[id].tnt) {
+      // chain reaction, capped: past MAX_PRIMED_TNT live charges the block simply stays
+      if (game.entities.primedCount() >= MAX_PRIMED_TNT) continue;
+      w.setBlock(X, Y, Z, B.air);
+      game.entities.spawnTNT(X + 0.5, Y, Z + 0.5, 0.5 + Math.random(), id);
+      continue;
+    }
+    const withDrops = blast.drops < 40 && Math.random() < 1 / power;
+    if (withDrops) blast.drops++;
+    game.breakBlock(X, Y, Z, { drops: withDrops, byPlayer: false, quiet: true });
+  }
+}
+
 // ---------------------------------------------------------------- manager
 export class EntityManager {
   constructor(game) {
     this.game = game;
     this.list = [];
+    this.blasts = [];        // big craters still being cleared (explode: BLAST_BLOCKS_PER_FRAME per frame)
   }
+  runBlast(blast, n) { runBlastBlocks(this.game, blast, n); }
   add(e) {
     // hard cap: past MAX_ENTITIES the oldest dropped item goes (mobs and TNT have their own caps)
     if (this.list.length >= MAX_ENTITIES) {
@@ -347,7 +398,7 @@ export class EntityManager {
   }
   primedCount() { let n = 0; for (const e of this.list) if (!e.dead && e instanceof PrimedTNT) n++; return n; }
   spawnItem(x, y, z, s, vel) { return this.add(new ItemEntity(this.game, x, y, z, s, vel)); }
-  spawnTNT(x, y, z, fuse) { return this.add(new PrimedTNT(this.game, x, y, z, fuse)); }
+  spawnTNT(x, y, z, fuse, block = B.tnt) { return this.add(new PrimedTNT(this.game, x, y, z, fuse, block)); }
   spawnFalling(x, y, z, id) { return this.add(new FallingBlock(this.game, x, y, z, id)); }
   spawnSpores(x, y, z, radius, life) {
     this.game.renderer.particles.sporeBurst(x, y, z, radius);
@@ -360,6 +411,11 @@ export class EntityManager {
   update(dt) {
     const p = this.game.player;
     this.explosions = 0;
+    if (this.blasts.length) {
+      const b = this.blasts[0];
+      runBlastBlocks(this.game, b, BLAST_BLOCKS_PER_FRAME);
+      if (b.i >= b.list.length) this.blasts.shift();
+    }
     for (let i = 0; i < this.list.length; i++) {
       const e = this.list[i];
       if (e.dead) continue;
@@ -403,5 +459,5 @@ export class EntityManager {
     }
     return best;
   }
-  clear() { this.list = []; }
+  clear() { this.list = []; this.blasts = []; }
 }

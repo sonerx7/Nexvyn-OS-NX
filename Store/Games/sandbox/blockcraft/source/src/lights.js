@@ -50,7 +50,7 @@ export class DynamicLights {
     }
     if (this.scan) {
       const s = this.scan, side = BOX * 2 + 1, hy = BOXY * 2 + 1, total = side * side * hy;
-      for (let n = 0; n < 900 && s.i < total; n++) {
+      for (let n = 0; n < 300 && s.i < total; n++) {
         const i = s.i++;
         const x = s.x0 + (i % side), z = s.z0 + (((i / side) | 0) % side), y = s.y0 + ((i / (side * side)) | 0);
         const id = v.get(x, y, z);

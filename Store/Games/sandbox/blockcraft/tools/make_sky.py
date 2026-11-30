@@ -51,6 +51,9 @@ def make():
     shade = np.roll(d, 3, axis=0) - d
     light = np.clip(0.86 + 0.14 * (1 - y) - shade * 1.6, 0.55, 1.0)
     alpha = np.clip(d * 1.05, 0, 0.94)
+    # fade out over the top third: no hard edge when looking up
+    top = np.clip(y / 0.38, 0, 1)
+    alpha *= top * top * (3 - 2 * top)
     return light, alpha, d
 
 

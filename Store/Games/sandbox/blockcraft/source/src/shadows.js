@@ -57,7 +57,7 @@ export class GroundShadows {
     const q = settings.shadows | 0;
     const S = this.sun(env);
     if (!q || env.dayK < 0.05 || env.wet > 0.9 || S[1] < 0.07) { if (this.tiles.size) this.dispose(); return; }
-    const R = q >= 2 ? 4 : 3;       // tiles around the player's tile
+    const R = q >= 2 ? 3 : 2;       // tiles around the player's tile
     const ctx = Math.floor(cam.x / T), ctz = Math.floor(cam.z / T);
     for (const [k, t] of this.tiles) {
       const c = k.indexOf(","), tx = +k.slice(0, c), tz = +k.slice(c + 1);
@@ -78,7 +78,7 @@ export class GroundShadows {
         this.tiles.set(k, { mesh, sx: w.S[0], sy: w.S[1], sz: w.S[2], dirty: 0 });
         this.work = null;
       }
-      if (sys.time() - t0 > 0.005) return;   // about 3 ms of script time per frame
+      if (sys.time() - t0 > 0.0035) return;   // about 3 ms of script time per frame
     }
   }
 
@@ -109,7 +109,7 @@ export class GroundShadows {
         w.tops[i] = id > 0 && SOLID[id] ? t : -1;
       } else w.tops[i] = -1;
       if (w.i >= W * W) { w.phase = 1; w.i = 0; w.g = new Float32Array(G * G).fill(-1); }
-      if ((w.i & 15) === 0 && sys.time() - t0 > 0.005) return false;
+      if ((w.i & 15) === 0 && sys.time() - t0 > 0.0035) return false;
     }
     // phase 1: 3 x 3 shadow samples on the top face of every column (the border columns too, for smooth tile edges)
     while (w.phase === 1) {
@@ -120,7 +120,7 @@ export class GroundShadows {
           w.g[(lx * 3 + sx) + (lz * 3 + sz) * G] = this.blocked(v, w.S, w.max, x + (sx + 0.5) / 3, t + 1.02, z + (sz + 0.5) / 3) ? 1 : 0;
       }
       if (w.i >= W * W) { w.phase = 2; w.i = 0; }
-      if ((w.i & 3) === 0 && sys.time() - t0 > 0.005) return false;
+      if ((w.i & 3) === 0 && sys.time() - t0 > 0.0035) return false;
     }
     // phase 2: the layer: every sample cell is a small quad whose corners average the cells around them, so shadow
     // edges are smooth lines instead of block steps

@@ -21,14 +21,14 @@
     "ko": "시드에서 자라난 끝없는 블록 세계: 평원, 숲, 사막, 타이가, 눈 덮인 봉우리, 광석 가득한 동굴, 털어 갈 상자가 있는 마을. 첫 나무를 베고, 나무부터 다이아몬드까지 도구를 만들고, 화로에서 광석을 제련하고, 밀을 기르고, 동물을 키우며 상상하는 모든 것을 지어 보세요.\n\n밤이 오면 좀비와 스켈레톤이 돌아다니고, 어둠 속에서 퍼프캡이 통통 튀어나옵니다. 부풀어 올라 몸을 느리고 약하게 만드는 포자 구름을 뿜는 빛나는 버섯이죠. 횃불을 밝히고, 침대에서 자며 밤을 건너뛰거나, 크리에이티브 모드에서 모든 블록을 손에 들고 자유롭게 날아 보세요.\n\n• 서바이벌과 크리에이티브 모드, 마을이 있는 일반 월드 또는 평지 월드\n• 부드러운 조명, 낮과 밤, 비, 눈, 뇌우\n• 작업대, 화로, 상자, 농사, 번식, 침대, 문, 사다리, TNT\n• 돌 깊은 곳의 유황 광석에서 화약을 얻습니다\n• 흐르는 물과 용암, 번지는 불\n• 1인칭 시점과 두 가지 3인칭 카메라, 크리에이티브에서 시간대 선택\n• 컨트롤러, 키보드와 마우스, 터치 지원; 월드는 본체에 저장\n\n• 블룸과 눈 적응이 있는 HDR 조명, 3D 빛줄기, 용암 광채와 태양 눈부심; 시네마틱까지 다섯 가지 그래픽 프로필\n• 플로팅 조이스틱과 베드락 스타일 분할 컨트롤을 갖춘 진짜 멀티터치\n• 건축, 장비, 아이템, 자연 탭이 있는 베드락 스타일 레시피 북"
   },
   "changelog": {
-    "en": "1.2.2: Smooth, flat sun shadows with soft edges (no more block steps). Stone digging and breaking no longer sound metallic. Chunks decorate faster. Creative starts with flint and steel and TNT in slots 1 and 2.",
-    "tr": "1.2.2: Yumuşak kenarlı, düz güneş gölgeleri (artık blok blok basamak yok). Taş kazma ve kırma artık metal gibi ses çıkarmıyor. Chunk'lar daha hızlı hazırlanıyor. Yaratıcı mod 1. ve 2. slotta çakmak ve TNT ile başlıyor.",
-    "de": "1.2.2: Glatte, flache Sonnenschatten mit weichen Kanten. Stein abbauen klingt nicht mehr metallisch. Chunks werden schneller vorbereitet. Kreativ startet mit Feuerzeug und TNT in Platz 1 und 2.",
-    "fr": "1.2.2 : ombres du soleil lisses aux bords doux. Miner la pierre ne sonne plus métallique. Chunks préparés plus vite. Le mode Créatif commence avec briquet et TNT dans les cases 1 et 2.",
-    "es": "1.2.2: sombras del sol lisas con bordes suaves. Picar piedra ya no suena metálico. Los chunks se preparan más rápido. Creativo empieza con mechero y TNT en las casillas 1 y 2.",
-    "ja": "1.2.2: 縁がやわらかい、なめらかな太陽の影。石を掘る音が金属音でなくなりました。チャンクの準備が速くなりました。クリエイティブは1・2番に火打石と打ち金とTNTを持って始まります。",
-    "zh": "1.2.2：边缘柔和、平滑的太阳阴影。挖掘石头不再是金属声。区块准备更快。创造模式开局第 1、2 格为打火石和 TNT。",
-    "ko": "1.2.2: 가장자리가 부드러운 매끈한 태양 그림자. 돌을 캘 때 더 이상 금속 소리가 나지 않습니다. 청크 준비가 빨라졌습니다. 크리에이티브는 1, 2번 칸에 부싯돌과 부시, TNT를 들고 시작합니다."
+    "en": "1.2.3: New Mega TNT and Plasma TNT, and a flamethrower. A Switch-optimized default profile (60 fps target) and graphics settings in four clear sections. Smoother exploring: lighter background work and faster cave generation. Sky no longer cut off when looking up. Zombies chase you in sight. Creative starts with flint and steel, TNTs and the flamethrower.",
+    "tr": "1.2.3: Yeni Mega TNT, Plazma TNT ve alev tabancası. Switch için optimize varsayılan profil (60 FPS hedefi) ve dört net bölümlü grafik ayarları. Daha akıcı keşif: arka plan işleri hafifletildi, mağara üretimi hızlandı. Yukarı bakınca gökyüzü artık kesik değil. Zombiler görünce kovalıyor. Yaratıcı mod çakmak, TNT'ler ve alev tabancasıyla başlıyor.",
+    "de": "1.2.3: Neues Mega-TNT, Plasma-TNT und ein Flammenwerfer. Ein für die Switch optimiertes Standardprofil (Ziel 60 fps) und Grafikeinstellungen in vier klaren Bereichen. Flüssigeres Erkunden. Der Himmel ist beim Hochschauen nicht mehr abgeschnitten. Zombies verfolgen dich in Sichtweite.",
+    "fr": "1.2.3 : nouvelles TNT Méga et Plasma, et un lance-flammes. Profil par défaut optimisé pour la Switch (objectif 60 i/s) et réglages graphiques en quatre sections claires. Exploration plus fluide. Le ciel n’est plus coupé en levant les yeux. Les zombies vous poursuivent à vue.",
+    "es": "1.2.3: nuevas TNT Mega y Plasma, y un lanzallamas. Perfil por defecto optimizado para Switch (objetivo 60 fps) y ajustes gráficos en cuatro secciones claras. Exploración más fluida. El cielo ya no se corta al mirar arriba. Los zombis te persiguen al verte.",
+    "ja": "1.2.3: 新しいメガTNT、プラズマTNT、火炎放射器。Switch向けに最適化した標準プロファイル（目標60fps）と、4つに整理した画質設定。探索がより滑らかに。見上げても空が途切れなくなりました。ゾンビは見つけると追ってきます。",
+    "zh": "1.2.3：新增超级 TNT、等离子 TNT 和火焰喷射器。为 Switch 优化的默认预设（目标 60 帧）和分为四个清晰分区的画面设置。探索更流畅。抬头时天空不再被截断。僵尸看到你就会追来。",
+    "ko": "1.2.3: 새 메가 TNT, 플라스마 TNT, 화염방사기. Switch에 최적화된 기본 프로필(목표 60fps)과 네 구역으로 정리한 그래픽 설정. 더 부드러운 탐험. 위를 봐도 하늘이 잘리지 않습니다. 좀비가 보이면 쫓아옵니다."
   },
   "shots": [
     [

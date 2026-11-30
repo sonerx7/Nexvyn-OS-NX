@@ -50,7 +50,7 @@ export class Fx {
       };
     }
     const s = this.scan, N = s.N, v = w.v;
-    const budget = s.phase === 0 ? 520 : 260;
+    const budget = s.phase === 0 ? 260 : 130;
     let n = 0;
     if (s.phase === 0) {
       while (s.i < N * N && n++ < budget) {
@@ -68,7 +68,7 @@ export class Fx {
     if (s.phase === 2 && s.lavaOn) {
       // lava under ceilings (caves): a coarse 3D box around the player, every other cell
       const box = 13, H = 9, side = box * 2 + 1, total = side * side * (H * 2 + 1);
-      while (s.i < total && n++ < budget * 6) {
+      while (s.i < total && n++ < budget * 3) {
         const i = s.i++;
         const lx = i % side, lz = ((i / side) | 0) % side, ly = ((i / (side * side)) | 0);
         const x = Math.floor(cam.x) - box + lx, z = Math.floor(cam.z) - box + lz, y = s.cy - H + ly;

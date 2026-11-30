@@ -2,4 +2,4 @@
 
 | | Item | Version | Description |
 |---|---|---|---|
-| <img src="blockcraft/icon.png" width="32"> | [BlockCraft](blockcraft/) | 1.2.2 | Mine, build and survive in a block world |
+| <img src="blockcraft/icon.png" width="32"> | [BlockCraft](blockcraft/) | 1.2.3 | Mine, build and survive in a block world |

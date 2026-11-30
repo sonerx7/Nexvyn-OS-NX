@@ -24,7 +24,7 @@ export function slow(name, t0) { const d = sys.time() - t0; if (d > 0.04) consol
 const TICK = 1 / 20;
 const AUTOSAVE_SECONDS = 30;
 const RUMBLE_MAX_MS = 90, RUMBLE_GAP = 0.25, RUMBLE_WATCHDOG = 0.5;
-const CREATIVE_HOTBAR = [I.flint_and_steel, B.tnt, B.grass, B.stone, B.cobblestone, B.planks, B.oak_log, B.glass, B.torch];
+const CREATIVE_HOTBAR = [I.flint_and_steel, B.tnt, B.mega_tnt, B.plasma_tnt, I.flamethrower, B.grass, B.stone, B.planks, B.torch];
 const LOOT = [
   [I.bread, 1, 4, 0.6], [I.apple, 1, 3, 0.45], [I.wheat, 2, 8, 0.4], [I.wheat_seeds, 2, 6, 0.4], [I.iron_ingot, 1, 4, 0.35],
   [I.coal, 2, 6, 0.4], [B.torch, 2, 8, 0.3], [B.sapling_oak, 1, 3, 0.3], [I.gold_ingot, 1, 2, 0.15],
@@ -627,7 +627,7 @@ export class Game {
     this.fireSoundT = (this.fireSoundT || 0) - dt;
     this.lavaSoundT = (this.lavaSoundT || 0) - dt;
     const bx = Math.floor(p.pos.x), by = Math.floor(p.pos.y), bz = Math.floor(p.pos.z);
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < 48; i++) {
       const x = bx + ((Math.random() * 25) | 0) - 12, y = by + ((Math.random() * 17) | 0) - 8, z = bz + ((Math.random() * 25) | 0) - 12;
       const id = w.getBlock(x, y, z);
       if (!id) continue;

@@ -17,6 +17,7 @@ export const VIDEO_DEFAULTS = {
   shadows: 1,           // sun shadows on the ground (fx.js): 0 off, 1 normal (24 blocks), 2 far (36 blocks)
   texturePack: "default",
   ambience: 0.7,
+  perfV: 2,             // settings migration stamp: 2 = moved once to the Switch-optimized profile (1.2.3)
   sunRays: false,        // screen-space sun rays streaking past trees and hills when looking towards the sun
   fogDist: 1,           // fog distance multiplier (0.6 near .. 1.6 far)
   waterClarity: 0.5,    // 0 murky .. 1 crystal clear
@@ -30,7 +31,7 @@ export const VIDEO_DEFAULTS = {
 // Graphics profiles: 0 fast, 1 balanced, 2 fancy, 3 ultra, 4 cinematic. Choosing one sets every value below.
 export const PROFILES = [
   { renderDistance: 3, sunRays: false, fogDist: 0.9, waterClarity: 0.4, filmGrain: false, colorGrade: 0, entityDist: 40, shadows: 0, dynLights: false, skyClouds: false, clouds: false, waving: false, hdr: false, bloom: 0, godRays: 0, lavaGlow: false, lensFlare: false, autoExposure: false, vignette: false, particles: 0, msaa: 0 },
-  { renderDistance: 4, sunRays: false, fogDist: 1, waterClarity: 0.5, filmGrain: false, colorGrade: 0, entityDist: 56, shadows: 1, dynLights: false, skyClouds: true, clouds: false, waving: true, hdr: false, bloom: 0, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: false, vignette: true, particles: 1, msaa: 0 },
+  { renderDistance: 4, sunRays: false, fogDist: 1, waterClarity: 0.5, filmGrain: false, colorGrade: 0, entityDist: 48, shadows: 1, dynLights: false, skyClouds: true, clouds: false, waving: true, hdr: false, bloom: 0, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: false, vignette: true, particles: 1, msaa: 0 },   // Switch: 60 fps
   { renderDistance: 4, sunRays: false, fogDist: 1.1, waterClarity: 0.55, filmGrain: false, colorGrade: 0, entityDist: 64, shadows: 1, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.55, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 1, msaa: 0 },
   { renderDistance: 6, sunRays: false, fogDist: 1.25, waterClarity: 0.6, filmGrain: false, colorGrade: 3, entityDist: 80, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.7, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 2 },
   { renderDistance: 8, sunRays: false, fogDist: 1.4, waterClarity: 0.7, filmGrain: true, colorGrade: 3, entityDist: 96, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.85, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 4 },
@@ -42,9 +43,9 @@ export function applyProfile(s, preset) {
 
 const LIMITS = {
   renderDistance: [3, 10], graphics: [0, 4], fov: [50, 110], sensitivity: [0.1, 3], volume: [0, 1], uiScale: [0, 3],
-  bloom: [0, 1], tonemap: [0, 2], shadows: [0, 2], ambience: [0, 1], fogDist: [0.6, 1.6], waterClarity: [0, 1], colorGrade: [0, 4], entityDist: [24, 128], brightness: [0, 1], godRays: [0, 2], particles: [0, 2], msaa: [0, 4],
+  bloom: [0, 1], tonemap: [0, 2], shadows: [0, 2], ambience: [0, 1], perfV: [0, 9], fogDist: [0.6, 1.6], waterClarity: [0, 1], colorGrade: [0, 4], entityDist: [24, 128], brightness: [0, 1], godRays: [0, 2], particles: [0, 2], msaa: [0, 4],
 };
-const INTEGER = new Set(["renderDistance", "graphics", "tonemap", "godRays", "particles", "msaa", "shadows", "colorGrade", "entityDist"]);
+const INTEGER = new Set(["renderDistance", "graphics", "tonemap", "godRays", "particles", "msaa", "shadows", "colorGrade", "entityDist", "perfV"]);
 // numeric settings other modules add (main.js touch controls): [min, max, integer]
 export function addLimits(more) {
   for (const k of Object.keys(more)) { LIMITS[k] = [more[k][0], more[k][1]]; if (more[k][2]) INTEGER.add(k); }
@@ -75,6 +76,13 @@ export function normalizeSettings(saved, defaults) {
     const keep = { renderDistance: result.renderDistance, clouds: result.clouds, waving: result.waving };
     applyProfile(result, result.graphics);
     Object.assign(result, keep);
+  }
+  // 1.2.3: everyone starts once on the Switch-optimized profile (60 fps, no stalls); later choices are kept
+  if ('perfV' in defaults && saved.perfV !== 2) {
+    const keep = { fov: result.fov, brightness: result.brightness, texturePack: result.texturePack };
+    applyProfile(result, 1);
+    Object.assign(result, keep);
+    result.perfV = 2;
   }
   return result;
 }

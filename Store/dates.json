@@ -390,7 +390,7 @@
   "com.sonerx7.blockcraft": {
     "added": "2026-11-01",
     "updated": "2026-11-30",
-    "version": "1.2.2",
+    "version": "1.2.3",
     "history": [
       {
         "version": "1.0.0",
@@ -422,6 +422,10 @@
       },
       {
         "version": "1.2.2",
+        "date": "2026-11-30"
+      },
+      {
+        "version": "1.2.3",
         "date": "2026-11-30"
       }
     ]
