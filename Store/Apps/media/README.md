@@ -12,7 +12,7 @@
 | <img src="iptv/icon.png" width="32"> | [Live TV](iptv/) · ships with Nexvyn OS | 1.0 | Free TV channels and your M3U playlists |
 | <img src="sequencer/icon.png" width="32"> | [Melody Studio](sequencer/) | 1.1.0 | Compose melodies on a piano roll |
 | <img src="metronome/icon.png" width="32"> | [Metronome](metronome/) | 1.1.0 | Keep perfect time with a swinging pendulum |
-| <img src="nex-ip-tv/icon.png" width="32"> | [Nex IP TV](nex-ip-tv/) | 1.0.1 | Your playlists. Your television. |
+| <img src="nex-ip-tv/icon.png" width="32"> | [Nex IP TV](nex-ip-tv/) | 1.0.2 | Your playlists. Your television. |
 | <img src="paint/icon.png" width="32"> | [Paint](paint/) · ships with Nexvyn OS | 1.0 | Draw, sketch and edit images |
 | <img src="piano/icon.png" width="32"> | [Piano](piano/) | 1.1.0 | Play, record and learn songs key by key |
 | <img src="pixelart/icon.png" width="32"> | [Pixel Art](pixelart/) | 1.1.0 | Sprites up to 64×64, exported as PNG |

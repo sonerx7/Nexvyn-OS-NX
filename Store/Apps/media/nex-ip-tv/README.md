@@ -18,6 +18,8 @@ Select **Add source**, then M3U/M3U8, Xtream Codes or Stream URL. Xtream accepts
 
 Use shared system controls with touch, mouse, keyboard or the controller cursor. Search and group filtering apply to the current catalogue. Star buttons toggle favourites. Previous/Next below the list change pages; player controls change streams. Film/episode seeking is available when the system player reports a finite duration. Losing focus pauses playback; suspend cancels requests and pauses playback. Resume never starts sound automatically.
 
+Use the source selector above the search field to switch playlists from the browser. The home screen lists the last 12 channels or films that started playing. Select an entry to open it from the current provider catalogue. Recent entries for temporary sources stay in the session. Saved history contains display names and identifiers for public and explicitly remembered sources.
+
 ## Scope and limits
 
 - Xtream live, VOD, series catalogues and episode playback. M3U metadata/group titles and relative HTTP(S) links.
@@ -50,3 +52,4 @@ Original SDK implementation, GPL-3.0-or-later (repository LICENSE). The selected
 |---|---|
 | 1.0.0 | Initial Nex IP TV release: M3U, Xtream live/VOD/series, public samples, favourites, player and eight languages. |
 | 1.0.1 | Redesign the home, source setup and channel browser; correct the SDK requirement; add four runtime screenshots. |
+| 1.0.2 | Add recently watched, in-player source switching, and channel rows with group details. Refresh the store screenshots in light and dark mode. |

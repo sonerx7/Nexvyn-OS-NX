@@ -17,9 +17,17 @@ async function harness(saved={}) {
  function clicked(label){labels.push(label);if(click===label){click='';return true;}return false;}
  globalThis.ui={button:clicked,iconButton:()=>false,beginScroll:()=>[0,0],endScroll:()=>{},textfield:(id,text)=>fields[id]??text,segmented:(_id,_items,selected)=>_id==='mode'?mode:_id==='content'?content:selected,dropdown:(_id,_items,v)=>v,checkbox:(_label,v)=>_label===strings.save?remember:v,slider:(_id,v)=>v,openFile:cb=>cb('picked.m3u')};
  const app=(await import('../../Store/Apps/media/nex-ip-tv/source/main.js?test='+serial++)).default;
+ globalThis.ui.row=clicked;
  app.load();
  return {app,values,requests,players,calls,labels,content:v=>{content=v;},draw:()=>app.draw(1180,700),click:(v)=>{click=v;app.draw(1180,700);},form:(v,m=0,s=false)=>{fields=v;mode=m;remember=s;},flush:async()=>{for(let i=0;i<12;i++)await Promise.resolve();}};
 }
+test('recent streams reopen and temporary sources are not written to history',async()=>{
+ const h=await harness();h.click(strings.sample);await h.flush();h.click('Free HLS demo##row-0');h.app.update(1);
+ assert.equal(h.values.history[0].sourceId,'sample');assert.ok(!JSON.stringify(h.values.history).includes('https://'));
+ h.click(strings.home);h.click('recent-0');await h.flush();assert.equal(h.players.length,2);
+ h.click(strings.home);h.click(strings.add);h.form({name:'Private',address:'https://tv.test/live?token=private'},2);h.click(strings.connect);
+ await h.flush();h.click('Private##row-0');h.app.update(1);assert.equal(h.values.history.length,1);h.app.close();
+});
 test('demo opens through media API; focus pauses and close releases it',async()=>{
  const h=await harness();h.click(strings.sample);await h.flush();h.click('Free HLS demo##row-0');
  assert.equal(h.players.length,1);assert.match(h.players[0].url,/test-streams.mux.dev/);

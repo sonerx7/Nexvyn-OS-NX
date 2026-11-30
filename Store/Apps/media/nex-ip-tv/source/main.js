@@ -7,7 +7,15 @@ let player = null, playing = null, full = false, volume = 0.8, elapsed = 0, info
 let form = {mode:0, name:'', url:'', username:'', password:'', save:false};
 let previousSeries = null;
 let artwork = null;
+let history = [];
+let recorded = null;
 const SAMPLE = 'https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8';
+const publicSources = [
+    {id:'public-tr', title:'publicTR', type:'m3u', url:'https://iptv-org.github.io/iptv/countries/tr.m3u'},
+    {id:'public-news', title:'publicNews', type:'m3u', url:'https://iptv-org.github.io/iptv/categories/news.m3u'},
+    {id:'sample', title:'sample', type:'direct', url:SAMPLE}
+];
+const sourceLabel = s => s.title ? TR(s.title) : s.name;
 const ERROR_KEYS = new Set(['url','credentials','empty','limit','localHLS','response','network','auth','file','playback','storage']);
 function error(e) { status = ERROR_KEYS.has(e && e.message) ? e.message : 'network'; }
 function persist() {
@@ -21,7 +29,7 @@ function cancel() {
 }
 function stopPlayer() {
     if (player !== null) { media.close(player); player = null; }
-    playing = null; full = false; info = {};
+    playing = null; full = false; info = {}; recorded = null;
 }
 // Credentials and URLs are never displayed in errors or logged.
 function request(url, token, json = false) {
@@ -47,7 +55,7 @@ function setRows(next) {
     rows = next; groups = [...new Set(rows.map(r => r.group).filter(Boolean))].sort();
     group = 0; search = ''; previousSeries = null; filter();
 }
-async function loadSource(s, nextKind = 'live') {
+async function loadSource(s, nextKind = 'live', resumeKey = '') {
     cancel(); stopPlayer(); source = s; kind = nextKind; screen = 'browse';
     rows = []; visible = []; groups = []; group = 0; page = 0; previousSeries = null;
     status = 'loading'; busy = true; const token = generation;
@@ -65,7 +73,7 @@ async function loadSource(s, nextKind = 'live') {
             const data = await request(apiURL(s.account,action),token,true);
             if (token !== generation || !active) return;
             next = mapStreams(data,s.account,kind,categories);
-        } else if (s.type === 'direct') next = [{name:s.name,url:httpURL(s.url),group:'',id:'',kind:'live'}];
+        } else if (s.type === 'direct') next = [{name:sourceLabel(s),url:httpURL(s.url),group:'',id:'',kind:'live'}];
         else {
             const text = s.type === 'file' ? s.text : await request(s.url,token);
             if (token !== generation || !active) return;
@@ -73,6 +81,11 @@ async function loadSource(s, nextKind = 'live') {
         }
         if (token !== generation || !active) return;
         setRows(next); status = next.length ? 'ready' : 'empty';
+        if (resumeKey) {
+            const match = next.find(row => favKey(row) === resumeKey);
+            if (match) openRow(match);
+            else status = 'empty';
+        }
     } catch (e) { if (token === generation && active) error(e); }
     finally { if (token === generation) busy = false; }
 }
@@ -122,6 +135,26 @@ function importFile() {
     },['.m3u','.m3u8'],TR('import'));
 }
 function home() { cancel(); stopPlayer(); screen = 'home'; status = 'ready'; }
+function rememberPlayback() {
+    if (!playing || recorded === playing || previousSeries) return;
+    recorded = playing;
+    const key = favKey(playing);
+    history = [{ key, sourceId:source.id, kind, name:playing.name }, ...history.filter(item=>item.key!==key)].slice(0,12);
+    saveHistory();
+}
+function saveHistory() {
+    const savedIds = new Set([...publicSources, ...sources.filter(s=>s.saved)].map(s=>s.id));
+    try { store.set('history',history.filter(item=>savedIds.has(item.sourceId))); }
+    catch (_) { status = 'storage'; }
+}
+function channelRow(id,name,detail,x,y,w,selected=false) {
+    const clicked = ui.row(id,x,y,w,47,selected);
+    panel(x+7,y+7,33,33,theme.control ?? theme.bg,8);
+    label([...name].slice(0,2).join('').toUpperCase(),x+12,y+15,25,13);
+    label(name,x+51,y+(detail?4:12),w-57,16);
+    if(detail) label(detail,x+51,y+26,w-58,12,theme.text2 ?? theme.text);
+    return clicked;
+}
 function label(text,x,y,w,size=16,color=theme.text) {
     gfx.clip(x,y,w,size*2); gfx.color(color); gfx.text(text,x,y,size,'medium','left',w); gfx.unclip();
 }
@@ -134,30 +167,40 @@ function button(key,x,y,w,fn,style='default',enabled=true,id='') {
     if (ui.button(TR(key)+(id?'##'+id:''),x,y,w,42,style,undefined,enabled)) fn();
 }
 function drawHome(w,h) {
-    const width=w-40, col=(width-26)/3;
-    const [sy] = ui.beginScroll('home',20,68,width,h-82,Math.max(h-82,360+sources.length*52));
-    gfx.color(11,30,44,255); gfx.rect(0,0,width,206,18);
-    const artSize=170;
-    if(artwork) gfx.draw(artwork,width-artSize-34,18,artSize,artSize);
-    gfx.color(51,224,220,255); gfx.rect(24,29,34,4,2);
-    label(TR('welcome'),24,48,width-artSize-82,28,'#33e0dc');
-    gfx.color(176,203,218,255); gfx.wrap(TR('intro'),24,92,width-artSize-82,16);
-    button('add',24,145,220,openForm,'primary');
-
-    label(TR('live'),0,226,width,20);
-    button('publicTR',0,260,col,()=>loadSource({id:'public-tr',name:TR('publicTR'),type:'m3u',url:'https://iptv-org.github.io/iptv/countries/tr.m3u'}));
-    button('publicNews',col+13,260,col,()=>loadSource({id:'public-news',name:TR('publicNews'),type:'m3u',url:'https://iptv-org.github.io/iptv/categories/news.m3u'}));
-    button('sample',2*(col+13),260,col,()=>loadSource({id:'sample',name:TR('sample'),type:'direct',url:SAMPLE}));
-    label(TR('sources'),0,326,width,20);
-    if (!sources.length) label(TR('noSources'),0,366,width,15,theme.text2 ?? theme.text);
-    const first = Math.max(0,Math.floor((sy-360)/52));
-    const last = Math.min(sources.length,Math.ceil((sy+h-350)/52));
+    const width=w-40, right=Math.floor(width*.59), left=right-14, rightW=width-right;
+    const contentH=Math.max(h-82, 379+Math.max(sources.length,history.length)*52);
+    const [sy] = ui.beginScroll('home',20,68,width,h-82,contentH);
+    gfx.color('#0b2532'); gfx.rect(0,0,left,192,16);
+    if(artwork) gfx.draw(artwork,left-141,25,122,122);
+    label(TR('welcome'),20,24,left-162,23,'#5cf0ec');
+    gfx.color('#b3cbd8'); gfx.wrap(TR('intro'),20,65,left-173,14);
+    button('add',20,135,Math.min(250,left-40),openForm,'primary');
+    panel(right,0,rightW,192,theme.sidebar ?? theme.bg);
+    label(TR('live'),right+15,12,rightW-30,18);
+    for(let i=0;i<publicSources.length;i++) {
+        const s=publicSources[i];
+        if(ui.button(TR(s.title),right+15,42+i*47,rightW-30,41,i===0?'primary':'default')) loadSource(s);
+    }
+    panel(0,208,left,contentH-218,theme.sidebar ?? theme.bg);
+    panel(right,208,rightW,contentH-218,theme.sidebar ?? theme.bg);
+    label(TR('sources'),15,221,left-30,19);
+    label(TR('recent'),right+15,221,rightW-30,19);
+    if(!sources.length) label(TR('noSources'),15,260,left-30,15,theme.text2 ?? theme.text);
+    if(!history.length) label(TR('noRecent'),right+15,260,rightW-30,15,theme.text2 ?? theme.text);
+    const first = Math.max(0,Math.floor((sy-252)/52));
+    const last = Math.min(sources.length,Math.ceil((sy+h-252)/52));
     for (let i=first;i<last;i++) {
-        const s=sources[i], y=360+i*52;
-        if (ui.button(s.name+'##source-'+s.id,0,y,width-130,44)) loadSource(s);
-        if (ui.button(TR('remove')+'##remove-'+s.id,width-116,y,116,44,'destructive')) {
-            sources.splice(i,1); favourites=favourites.filter(f=>!f.startsWith(s.id+':')); persist(); break;
+        const s=sources[i], y=252+i*52;
+        if(channelRow(s.name+'##source-'+s.id,s.name,'',13,y,left-145)) loadSource(s);
+        if (ui.button(TR('remove')+'##remove-'+s.id,left-117,y+3,103,42,'destructive')) {
+            sources.splice(i,1); favourites=favourites.filter(f=>!f.startsWith(s.id+':'));
+            history=history.filter(item=>item.sourceId!==s.id); saveHistory(); persist(); break;
         }
+    }
+    const available = [...publicSources,...sources];
+    for(let i=first;i<Math.min(history.length,Math.ceil((sy+h-252)/52));i++) {
+        const item=history[i], saved=available.find(s=>s.id===item.sourceId);
+        if(saved && channelRow('recent-'+i,item.name,sourceLabel(saved),right+13,252+i*52,rightW-26)) loadSource(saved,item.kind,item.key);
     }
     ui.endScroll();
 }
@@ -228,8 +271,10 @@ function drawBrowse(w,h) {
     panel(20,top,left,h-top-16,theme.sidebar ?? theme.bg);
     panel(x,top,right,h-top-16,theme.window ?? theme.bg);
     let listY=top+51;
-    label(source.name,listX,top+13,listW-64,17);
-    label(String(visible.length),20+left-62,top+16,56,13,theme.text2 ?? theme.text);
+    const options=[...publicSources,...sources];
+    const current=options.findIndex(s=>s.id===source.id);
+    const chosen=ui.dropdown('sources',options.map(sourceLabel),current,listX,top+9,listW,38);
+    if(chosen!==current && options[chosen]) { loadSource(options[chosen]); return; }
     if(source.type==='xtream') {
         const keys=['live','vod','series'], idx=keys.indexOf(kind);
         const next=ui.segmented('content',keys.map(k=>TR(k)),idx,listX,listY,listW,38);
@@ -244,16 +289,17 @@ function drawBrowse(w,h) {
     page=Math.min(page,pages-1);
     for(let i=page*perPage;i<Math.min(visible.length,(page+1)*perPage);i++) {
         const row=visible[i], ry=y+(i-page*perPage)*49;
-        if(ui.button(row.name+'##row-'+i,listX,ry,listW-44,44,playing===row?'primary':'default'))openRow(row);
+        if(channelRow(row.name+'##row-'+i,row.name,row.group,listX,ry,listW-44,playing===row))openRow(row);
         if(ui.iconButton(favourites.includes(favKey(row))?'star':'star_border',listX+listW-40,ry,40,44,undefined,false,'fav-'+i))toggleFavourite(row);
     }
     if(!visible.length) { gfx.color(theme.text2 ?? theme.text); gfx.wrap(TR(busy?'loading':'empty'),listX,y,listW,15); }
     button('previous',listX,h-68,96,()=>{page--;},'default',page>0);
-    label((page+1)+' / '+pages,listX+107,h-54,listW-205,14);
+    label((page+1)+'/'+pages,listX+104,h-54,listW-201,14);
     button('next',listX+listW-92,h-68,92,()=>{page++;},'default',page<pages-1);
     const playerX=x+13, playerW=right-26;
     const videoY=top+53, ph=Math.min(playerW*9/16,h-videoY-148);
-    label(playing?playing.name:source.name,playerX,top+13,playerW,21);
+    label(playing?playing.name:sourceLabel(source),playerX,top+13,playerW-65,21);
+    label(String(visible.length)+' / '+rows.length,playerX+playerW-63,top+17,63,13,theme.text2 ?? theme.text);
     drawPlayer(playerX,videoY,playerW,ph); controls(playerX,videoY+ph+12,playerW);
     if(status!=='ready') message(playerX,videoY+ph+(playing?116:16),playerW);
     if(previousSeries)button('backSeries',playerX,h-66,Math.min(220,playerW),()=>{const old=previousSeries;stopPlayer();setRows(old);status='ready';});
@@ -263,14 +309,20 @@ export default {
     load() {
         active=true;
         artwork=gfx.image('bundle:/icon.png');
-        const saved=store.get('sources',[]), fav=store.get('favourites',[]);
+        const saved=store.get('sources',[]), fav=store.get('favourites',[]), recent=store.get('history',[]);
         sources=Array.isArray(saved)?saved.filter(s=>s&&s.saved&&typeof s.name==='string'&&typeof s.id==='string'&&['xtream','m3u','direct','file'].includes(s.type)).slice(0,32):[];
         favourites=Array.isArray(fav)?fav.filter(v=>typeof v==='string').slice(0,2000):[];
+        const validIds=new Set([...publicSources,...sources].map(s=>s.id));
+        history=Array.isArray(recent)?recent.filter(item=>item && validIds.has(item.sourceId) && typeof item.name==='string' && typeof item.key==='string' && ['live','vod','series'].includes(item.kind)).slice(0,12):[];
         volume=Math.max(0,Math.min(1,Number(store.get('volume',0.8))||0));
     },
     update(dt) {
         elapsed+=dt;
-        if(player!==null&&elapsed>0.25){elapsed=0;info=media.info(player)||{};status=info.state==='failed'?'playback':info.buffering?'loading':info.state==='opening'?'opening':'ready';}
+        if(player!==null&&elapsed>0.25){
+            elapsed=0; info=media.info(player)||{};
+            status=info.state==='failed'?'playback':info.buffering?'loading':info.state==='opening'?'opening':'ready';
+            if(info.state==='playing' && !info.buffering) rememberPlayback();
+        }
     },
     draw(w,h) {
         gfx.clear(theme.bg); panel(0,0,w,60,theme.sidebar ?? theme.bg,0);

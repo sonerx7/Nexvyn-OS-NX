@@ -1,4 +1,6 @@
 {
+  "recent": "Recently watched",
+  "noRecent": "Watched channels will appear here.",
   "ready": "Ready",
   "loading": "Loading…",
   "opening": "Opening stream…",
