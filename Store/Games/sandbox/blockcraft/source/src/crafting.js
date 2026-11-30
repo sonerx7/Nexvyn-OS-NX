@@ -20,6 +20,9 @@ const CAT_BY_KEY = {
   grass_path: CAT_NATURE, hay_bale: CAT_NATURE, wheat_seeds: CAT_NATURE, apple: CAT_EQUIPMENT,
   // Equipment: tools, weapons and food (Bedrock keeps food in Equipment)
   flint_and_steel: CAT_EQUIPMENT, flamethrower: CAT_EQUIPMENT, bow: CAT_EQUIPMENT, arrow: CAT_EQUIPMENT, milk_bucket: CAT_ITEMS,
+  // world content: rails, carts and circuit parts are Items (as Bedrock's redstone), Fire Realm blocks are Nature
+  rail: CAT_ITEMS, minecart: CAT_ITEMS, lever: CAT_ITEMS, button: CAT_ITEMS, pressure_plate: CAT_ITEMS, circuit_lamp: CAT_ITEMS,
+  piston: CAT_ITEMS, cobweb: CAT_NATURE, embersstone: CAT_NATURE, ash_soil: CAT_NATURE, soul_sand: CAT_NATURE, emberglow: CAT_NATURE,
 };
 const CAT_CACHE = new Map();
 export function categoryOf(id) {
@@ -130,6 +133,15 @@ shaped(["PIP", "PPP", " P "], { P: B.planks, I: I.iron_ingot }, I.shield);
 // Mega TNT wrapped in diamonds and gunpowder; the flamethrower = an iron body with a lava tank and a flint and steel
 shaped(["GTG", "TGT", "GTG"], { G: I.gunpowder, T: B.tnt }, B.mega_tnt);
 shaped(["GDG", "GMG", "GDG"], { G: I.gunpowder, D: I.diamond, M: B.mega_tnt }, B.plasma_tnt);
+// ---- world content: rails and a decorative minecart, mossy cobblestone, circuit parts
+shaped(["I I", "ISI", "I I"], { I: I.iron_ingot, S: I.stick }, B.rail, 16);
+shaped(["I I", "III"], { I: I.iron_ingot }, B.minecart);
+shapeless([B.cobblestone, [B.oak_leaves, B.birch_leaves, B.spruce_leaves]], B.mossy_cobblestone);
+shaped(["S", "C"], { S: I.stick, C: B.cobblestone }, B.lever);
+shapeless([B.stone], B.button);
+shaped(["SS"], { S: B.stone }, B.pressure_plate);
+shaped([" G ", "GTG", " G "], { G: B.glass, T: B.torch }, B.circuit_lamp);
+shaped(["PPP", "CIC", "CLC"], { P: B.planks, C: B.cobblestone, I: I.iron_ingot, L: B.lever }, B.piston);
 shaped(["II ", "ILF", " I "], { I: I.iron_ingot, L: I.lava_bucket, F: I.flint_and_steel }, I.flamethrower);
 
 for (const r of RECIPES) {

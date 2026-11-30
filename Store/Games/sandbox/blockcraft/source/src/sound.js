@@ -19,7 +19,9 @@ const VARIANTS = {
   amb_bird: 8, amb_owl: 2, amb_drip: 5, amb_cave: 6, amb_gust: 3, amb_leaves: 3,
 };
 for (const m of ["grass", "gravel", "sand", "snow", "stone", "wood", "wool", "glass"]) {
-  VARIANTS[`step_${m}`] = 5; VARIANTS[`dig_${m}`] = 4; VARIANTS[`place_${m}`] = 4; VARIANTS[`break_${m}`] = 4;
+  // few variants: the system decodes every sound file on its first play (a short stall each), so 2 step variants
+  // and 1 of the rest, all warmed during loading
+  VARIANTS[`step_${m}`] = 2; VARIANTS[`dig_${m}`] = 1; VARIANTS[`place_${m}`] = 1; VARIANTS[`break_${m}`] = 1;
 }
 
 // minimum seconds between two plays of the same sound (stacked identical sounds would only get louder)

@@ -8,6 +8,7 @@ import {
   blocks, B, COLLIDE, SOLID, OPACITY, isWater, isLava, isLiquid, waterLevel, waterId, lavaLevel, lavaId, DIR4,
 } from "./registry.js";
 import { treeBlocks } from "./structures.js";
+import { collapsePortal } from "./dimension.js";
 const HEIGHT = 128;
 
 const WATER_DELAY = 5;   // ticks (0.25 s)
@@ -42,6 +43,7 @@ for (let l = 1; l <= 3; l++) RANDOM[B[`lava_${l}`]] = RT.LAVA;
 // blocks loaded from a save may have lost their pending update: an ambient tick re-schedules them
 RANDOM[B.fire] = RT.PENDING;
 for (let l = 1; l <= 7; l++) RANDOM[B[`water_${l}`]] = RT.PENDING;
+RANDOM[B.button_on] = RT.PENDING; RANDOM[B.pressure_plate_on] = RT.PENDING;
 
 // Blocks that react to a neighbour change. Everything else (stone, air, planks...) is never queued: an explosion that
 // removes hundreds of blocks only wakes the water, sand and plants around it instead of flooding the queue.
@@ -87,6 +89,7 @@ export class BlockUpdater {
     if (isLava(id)) return LAVA_DELAY;
     if (id === B.fire) return 30 + rand(10);
     if (blocks[id].gravity) return 2;
+    if (blocks[id].pulse) return blocks[id].pulse;
     return 1;
   }
 
@@ -96,6 +99,9 @@ export class BlockUpdater {
     else if (old === B.fire) this.fireAge.delete(k);
     if (NEEDS[id]) this.schedule(x, y, z, this.delayFor(x, y, z));
     const w = this.world;
+    if (w.game && w.game.circuits) w.game.circuits.changed(x, y, z, old, id);
+    // a portal frame or portal block went away: the whole portal goes out
+    if (old !== undefined && (old === B.obsidian || blocks[old].portal !== undefined) && blocks[id].portal === undefined) collapsePortal(w, x, y, z);
     const wet = isWater(id);
     for (const [dx, dy, dz] of N6) {
       const nx = x + dx, ny = y + dy, nz = z + dz;
@@ -172,6 +178,11 @@ export class BlockUpdater {
       }
       return;
     }
+    if (def.pulse) {
+      if (!this.supported(x, y, z, id)) return this.breakNaturally(x, y, z, id);
+      if (w.game && w.game.circuits) w.game.circuits.pulse(x, y, z, id);
+      return;
+    }
     if (def.door) return this.checkDoor(x, y, z, def.door);
     if (def.bed) return this.checkBed(x, y, z, def.bed);
     if (def.needsSupport && !this.supported(x, y, z, id)) return this.breakNaturally(x, y, z, id);
@@ -221,7 +232,8 @@ export class BlockUpdater {
       for (const [dx, dz] of SIDES) if (SOLID[w.getBlock(x + dx, y, z + dz)]) return false; // a cactus cannot grow next to a solid block
       return true;
     }
-    if (id === B.dead_bush) return below === B.sand || below === B.dirt;
+    if (id === B.dead_bush) return below === B.sand || below === B.dirt || below === B.ash_soil || below === B.soul_sand;
+    if (def.circuit === "src") return SOLID[below] === 1;
     if (def.crop !== undefined) return below === B.farmland;
     if (def.plant) return PLANT_SOIL.has(below);
     return COLLIDE[below] === 1;

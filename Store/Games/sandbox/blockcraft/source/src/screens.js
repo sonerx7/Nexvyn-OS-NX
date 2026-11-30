@@ -8,8 +8,8 @@ import { Menu, shadowText, toggleSwitch, sliderTrack } from "./widgets.js";
 import { C, panel as cardPanel, scrollbar, button as themeButton } from "./ui_theme.js";
 import { drawIcon } from "./hud.js";
 import { packList } from "./packs.js";
-import { B } from "./registry.js";
-import { listWorlds, newWorldId, deleteWorld, loadWorld } from "./storage.js";
+import { B, I } from "./registry.js";
+import { listWorlds, newWorldId, deleteWorld, loadWorld, globalAdvancements } from "./storage.js";
 import { seedFromString, clamp } from "./util.js";
 import { PROFILES, applyProfile } from "./settings.js";
 
@@ -21,7 +21,7 @@ function matchesProfile(s, i) {
   return true;
 }
 
-const TAGLINES = 8, TIPS = 9, VERSION = "1.2.3";
+const TAGLINES = 8, TIPS = 9, VERSION = "1.3.0";
 const easeOut = t => 1 - (1 - t) * (1 - t) * (1 - t);
 const approach = (v, target, dt, speed) => v + (target - v) * Math.min(1, dt * speed);
 
@@ -60,6 +60,8 @@ const EFFECT_ROWS = [
   { kind: K_TOGGLE, key: "autoExposure", label: "set.auto_exposure", desc: "set.d_auto_exposure" },
   { kind: K_CHOICE, key: "godRays", label: "set.god_rays", desc: "set.d_god_rays", values: [0, 1, 2], names: ["ui.off", "set.normal", "set.high"] },
   { kind: K_TOGGLE, key: "sunRays", label: "set.sun_rays", desc: "set.d_sun_rays" },
+  { kind: K_TOGGLE, key: "shadowTint", label: "set.shadow_tint", desc: "set.d_shadow_tint" },
+  { kind: K_TOGGLE, key: "atmosphere", label: "set.atmosphere", desc: "set.d_atmosphere" },
   { kind: K_CHOICE, key: "shadows", label: "set.shadows", desc: "set.d_shadows", values: [0, 1, 2], names: ["ui.off", "set.normal", "set.far"] },
   { kind: K_TOGGLE, key: "dynLights", label: "set.dyn_lights", desc: "set.d_dyn_lights" },
   { kind: K_TOGGLE, key: "lavaGlow", label: "set.lava_glow" },
@@ -96,8 +98,8 @@ export const TOUCH_SETTINGS = [];
 const GFX_ROWS = [...VIDEO_ROWS, ...EFFECT_ROWS];
 const rowsOf = keys => keys.map(k => (k === "#hdrnote" ? GFX_ROWS.find(r => r.kind === K_HDRNOTE) : GFX_ROWS.find(r => r.key === k))).filter(Boolean);
 const DISPLAY_ROWS = rowsOf(["graphics", "renderDistance", "entityDist", "fov", "brightness", "uiScale", "showFps"]);
-const LIGHT_ROWS = rowsOf(["hdr", "tonemap", "autoExposure", "bloom", "shadows", "dynLights", "lavaGlow", "#hdrnote"]);
-const SKY_ROWS = rowsOf(["skyClouds", "clouds", "sunRays", "lensFlare", "fogDist", "weatherFx", "waterClarity"]);
+const LIGHT_ROWS = rowsOf(["hdr", "tonemap", "autoExposure", "bloom", "shadows", "shadowTint", "dynLights", "lavaGlow", "#hdrnote"]);
+const SKY_ROWS = rowsOf(["skyClouds", "atmosphere", "clouds", "sunRays", "lensFlare", "fogDist", "weatherFx", "waterClarity"]);
 const CAMERA_ROWS = rowsOf(["particles", "msaa", "waving", "viewBobbing", "vignette", "colorGrade", "filmGrain"]);
 const SECTIONS = [
   ["set.tab_display", "tv", DISPLAY_ROWS],
@@ -125,7 +127,21 @@ function countRows(rows, s, touch) {
 }
 
 // create world
-const TYPE_IDS = ["cw:t0", "cw:t1"], TYPE_ICONS = ["landscape", "grid_on"], MODE_IDS = ["cw:m0", "cw:m1"];
+// New World form: world types (meta.type), Superflat presets, game modes and difficulties
+const WT = ["normal", "flat", "islands", "skyblock", "caves_plus"], WT_ICONS = ["landscape", "grid_on", "waves", "cloud", "terrain"];
+const WT_KEYS = ["ui.type_default", "ui.type_flat", "ui.type_islands", "ui.type_skyblock", "ui.type_caves"];
+const FLAT_P = ["classic", "desert", "snowy", "water"], FLAT_ICONS = ["grass", "wb_sunny", "ac_unit", "pool"];
+const FLAT_KEYS = ["ui.flat_classic", "ui.flat_desert", "ui.flat_snowy", "ui.flat_water"];
+const GM = ["survival", "creative", "hardcore"], GM_ICONS = ["favorite", "auto_awesome", "whatshot"];
+const GM_KEYS = ["ui.survival_mode", "ui.creative_mode", "ui.hardcore_mode"];
+const DIFF = ["peaceful", "easy", "normal", "hard"], DIFF_ICONS = ["spa", "sentiment_satisfied", "shield", "whatshot"];
+const DIFF_KEYS = ["ui.diff_peaceful", "ui.diff_easy", "ui.diff_normal", "ui.diff_hard"];
+// world card: thumbnail block and type name
+const WT_BLOCK = { flat: B.sand, islands: B.sandstone, skyblock: B.dirt, caves_plus: B.stone };
+const WT_NAME = { normal: "ui.type_default", flat: "ui.type_flat", islands: "ui.type_islands", skyblock: "ui.type_skyblock", caves_plus: "ui.type_caves", imported: "imp.type" };
+// advancements of hud.js (key, icon item or -1) for the Achievements screen
+const ADV_LIST = [["wood", B.oak_log], ["bench", B.crafting_table], ["pickaxe", I.wood_pickaxe], ["stone", I.stone_pickaxe], ["furnace", B.furnace],
+  ["iron", I.iron_ingot], ["bread", I.bread], ["diamond", I.diamond], ["armor", I.iron_chestplate], ["night", I.bed], ["level", -1]];
 
 // floating motes over the title panorama (positions 0..1, speed, size, phase)
 const MOTES = 26;
@@ -141,8 +157,8 @@ export class Screens {
     this.wFirst = 0;
     this.wIds = [];
     this.wCount = "";
-    this.form = { name: "", seed: "", type: "normal", mode: "survival" };
-    this.typeNames = ["", ""];
+    this.segIds = {};
+    this.form = null; this.cl = null;     // New World form, made when the screen opens (newForm)
     this.tagline = (Math.random() * TAGLINES) | 0;
     this.t = 0;
     this.enterT = 0;          // seconds since the current screen opened (fade and slide in)
@@ -174,6 +190,7 @@ export class Screens {
   go(s) {
     this.stack.push(this.screen); this.screen = s; this.menu.focus = 0;
     if (s === "worlds") this.refresh();
+    if (s === "achievements") this.advDone = null;
     if (s === "settings") { this.setZone = 0; this.tabFocus = this.setTab; this.sScroll = this.sTarget = 0; this.tabY = undefined; }
   }
   backTo() { this.screen = this.stack.pop() || "title"; this.menu.focus = 0; }
@@ -183,7 +200,9 @@ export class Screens {
     this.wCount = String(this.worlds.length);
     // the card texts are made once here, not every frame
     for (const wd of this.worlds) {
-      wd._l2 = `${TR(wd.mode === "creative" ? "ui.creative_mode" : "ui.survival_mode")}  ·  ${TR(wd.type === "flat" ? "ui.type_flat" : "ui.type_normal")}`;
+      const mode = wd.hardcore ? (wd.hardcoreOver ? "ui.hardcore_over" : "ui.hardcore_mode") : wd.mode === "creative" ? "ui.creative_mode" : "ui.survival_mode";
+      const tn = WT_NAME[wd.type] ? TR(WT_NAME[wd.type]) : TR("ui.type_default");
+      wd._l2 = `${TR(mode)}  ·  ${tn}${wd.difficulty && wd.mode !== "creative" ? "  ·  " + TR("ui.diff_" + wd.difficulty) : ""}`;
       let date = "";
       if (wd.lastPlayed) {
         const sec = Math.floor(wd.lastPlayed / 1000);
@@ -267,6 +286,8 @@ export class Screens {
       case "title": this.title(w, h, k, dt); break;
       case "worlds": this.drawBackground(w, h); this.worldList(w, h, k, dt); break;
       case "create": this.drawBackground(w, h); this.create(w, h, k, dt); break;
+      case "achievements": this.drawBackground(w, h); this.achievements(w, h, k, dt); break;
+      case "credits": this.drawBackground(w, h); this.credits(w, h, k, dt); break;
       case "settings": if (!this.app.game) this.drawBackground(w, h); this.settings(w, h, k, dt); break;
       case "help": if (!this.app.game) this.drawBackground(w, h); this.help(w, h, k); break;
       case "packs": if (!this.app.game) this.drawBackground(w, h); this.packs(w, h, k, dt); break;
@@ -459,12 +480,15 @@ export class Screens {
     let y = Math.max(lb + 30 * k, Math.min(lb + 56 * k, tipY - 14 * k - total));
     if (this.btn("play", TR("ui.play"), bx, y, bw, bhP, k, dt, { primary: true, icon: "play_arrow", row: 0, e: this.enter(1) })) this.go("worlds");
     y += bhP + gap;
-    if (this.btn("packs", TR("pack.title"), bx, y, bw, bh, k, dt, { icon: "palette", row: 1, e: this.enter(2) })) this.go("packs");
+    const half = (bw - gap) / 2;
+    if (this.btn("packs", TR("pack.title"), bx, y, half, bh, k, dt, { icon: "palette", row: 1, e: this.enter(2) })) this.go("packs");
+    if (this.btn("achv", TR("ui.achievements"), bx + half + gap, y, half, bh, k, dt, { icon: "emoji_events", row: 1, e: this.enter(2) })) this.go("achievements");
     y += bh + gap;
-    const third = (bw - gap * 2) / 3;
-    if (this.btn("settings", TR("ui.settings"), bx, y, third, tileH, k, dt, { icon: "settings", tile: true, row: 2, e: this.enter(3) })) this.go("settings");
-    if (this.btn("help", TR("ui.controls"), bx + third + gap, y, third, tileH, k, dt, { icon: "sports_esports", tile: true, row: 2, e: this.enter(3) })) this.go("help");
-    if (this.btn("quit", TR("ui.quit"), bx + (third + gap) * 2, y, third, tileH, k, dt, { icon: "logout", tile: true, row: 2, e: this.enter(4) })) { sys.exit(); }
+    const quarter = (bw - gap * 3) / 4;
+    if (this.btn("settings", TR("ui.settings"), bx, y, quarter, tileH, k, dt, { icon: "settings", tile: true, row: 2, e: this.enter(3) })) this.go("settings");
+    if (this.btn("help", TR("ui.controls"), bx + quarter + gap, y, quarter, tileH, k, dt, { icon: "sports_esports", tile: true, row: 2, e: this.enter(3) })) this.go("help");
+    if (this.btn("credits", TR("ui.credits"), bx + (quarter + gap) * 2, y, quarter, tileH, k, dt, { icon: "info", tile: true, row: 2, e: this.enter(4) })) this.go("credits");
+    if (this.btn("quit", TR("ui.quit"), bx + (quarter + gap) * 3, y, quarter, tileH, k, dt, { icon: "logout", tile: true, row: 2, e: this.enter(4) })) { sys.exit(); }
     y += tileH;
     this.rowNav();
     // tips, then the version and credit in the corners
@@ -657,11 +681,11 @@ export class Screens {
       gfx.color("#FFFFFF10"); gfx.rect(lx + 10 * k, y + 1.5 * k, lw - 20 * k, 1.5 * k, k);
       // thumbnail: the world's block on a sky tile, mode badge in its corner
       const ts = ch - 18 * k, tx = lx + 9 * k, ty = y + 9 * k, cre = wd.mode === "creative";
-      gfx.gradient(tx, ty, ts, ts, wd.type === "flat" ? "#8FC7FF" : "#5E98EE", "#D4E9FF", false, 8 * k);
+      gfx.gradient(tx, ty, ts, ts, wd.type === "skyblock" ? "#9FD0FF" : wd.type === "flat" ? "#8FC7FF" : "#5E98EE", "#D4E9FF", false, 8 * k);
       gfx.color("#FFFFFF30"); gfx.rect(tx + 8 * k, ty + ts * 0.22, ts * 0.3, 5 * k, 2.5 * k);
-      drawIcon(wd.type === "flat" ? B.sand : B.grass, tx + ts * 0.17, ty + ts * 0.17 - a * 2 * k, ts * 0.66);
+      drawIcon(WT_BLOCK[wd.type] || B.grass, tx + ts * 0.17, ty + ts * 0.17 - a * 2 * k, ts * 0.66);
       gfx.color("#000000B0"); gfx.circle(tx + ts - 8 * k, ty + ts - 8 * k, 11 * k);
-      gfx.icon(cre ? "auto_awesome" : "favorite", tx + ts - 8 * k, ty + ts - 8 * k, 13 * k, cre ? C.gold : "#FF6B6B");
+      gfx.icon(wd.hardcore ? "whatshot" : cre ? "auto_awesome" : "favorite", tx + ts - 8 * k, ty + ts - 8 * k, 13 * k, wd.hardcore ? "#FF7A3C" : cre ? C.gold : "#FF6B6B");
       // name, mode and type, last played and seed
       const x2 = tx + ts + 14 * k, room = lx + lw - x2 - (on ? 64 : 16) * k;
       this.fitText(wd.name || "?", x2, y + 11 * k, 18 * k, room, on ? "#FFFFFF" : C.text, "bold", true);
@@ -701,15 +725,20 @@ export class Screens {
         if (ui.hit("wl:down", ax - 20 * k, ly + sh - 30 * k, 40 * k, 36 * k).clicked) { this.wFirst++; this.selected = Math.max(this.selected, this.wFirst); }
       }
     }
-    const bgap = 10 * k, bw = (pw - 40 * k - bgap * 3) / 4, sel = ws[this.selected];
+    const bgap = 10 * k, bw = (pw - 40 * k - bgap * 4) / 5, sel = ws[this.selected];
     if (this.btn("playw", TR("ui.play_world"), lx, by, bw, bh, k, dt, { primary: true, icon: "play_arrow", enabled: !!sel })) { this.play(sel); return; }
     if (this.btn("new", TR("ui.new_world"), lx + (bw + bgap), by, bw, bh, k, dt, { icon: "add" })) {
-      this.form = { name: TR("ui.default_world_name", ws.length + 1), seed: "", type: "normal", mode: "survival" };
+      this.newForm(TR("ui.default_world_name", ws.length + 1));
       this.go("create");
       return;
     }
-    if (this.btn("del", TR("ui.delete"), lx + (bw + bgap) * 2, by, bw, bh, k, dt, { icon: "delete", danger: true, enabled: !!sel }) || (sel && input.pressed("x"))) this.confirmDelete(sel);
-    if (this.btn("back", TR("ui.back"), lx + (bw + bgap) * 3, by, bw, bh, k, dt, { icon: "arrow_back" }) || m.back()) this.backTo();
+    if (this.btn("mcimport", TR("imp.button"), lx + (bw + bgap) * 2, by, bw, bh, k, dt, { icon: "folder" })) {
+      // the Minecraft import code loads only when it is used (keeps the app's start fast)
+      import("./import/index.js").then(mod => mod.startImport(this.app), err => ui.alert(TR("ui.error"), String(err), [TR("ui.ok")]));
+      return;
+    }
+    if (this.btn("del", TR("ui.delete"), lx + (bw + bgap) * 3, by, bw, bh, k, dt, { icon: "delete", danger: true, enabled: !!sel }) || (sel && input.pressed("x"))) this.confirmDelete(sel);
+    if (this.btn("back", TR("ui.back"), lx + (bw + bgap) * 4, by, bw, bh, k, dt, { icon: "arrow_back" }) || m.back()) this.backTo();
   }
 
   confirmDelete(wd) {
@@ -774,89 +803,241 @@ export class Screens {
     return clicked;
   }
 
-  // New world: name and seed fields (OS text dialog), world type (segmented), game mode (two cards), Create.
+  // a fresh New World form (labels made once here, not every frame)
+  newForm(name) {
+    this.form = { name, seed: "", type: "normal", mode: "survival", flatPreset: "classic", difficulty: "normal", structures: true, bonus: false };
+    this.cScroll = 0; this.cTarget = 0;
+    const L = keys => keys.map(s => TR(s));
+    this.cl = {
+      types: L(WT_KEYS), presets: L(FLAT_KEYS), modes: L(GM_KEYS), diffs: L(DIFF_KEYS),
+      typeDesc: WT.map(t => TR("ui.wt_desc_" + t)), modeDesc: L(["ui.survival_desc", "ui.creative_desc", "ui.hardcore_desc"]),
+      diffDesc: DIFF.map(d => TR("ui.diff_desc_" + d)),
+    };
+  }
+
+  // a segmented option row of the New World form: registers the focusable row, left / right or A change it;
+  // returns the new index or -1
+  optSeg(key, x, y, w, h, k, dt, side, labels, icons, idx, locked) {
+    const m = this.menu, i = this.item("cw:" + key, x, y, w, h), n = labels.length;
+    const ids = this.segIds[key] || (this.segIds[key] = labels.map((_, j) => `cw:${key}${j}`));
+    if (locked) gfx.alpha(0.45);
+    let nv = this.segment(ids, x, y, w, h, k, n, idx, "cw:" + key + "A", labels, icons, dt);
+    if (locked) gfx.unalpha();
+    if (m.focus === i && side) { m.usePad = true; nv = clamp(idx + side, 0, n - 1); }
+    if (m.focus === i && input.pressed("a")) nv = (idx + 1) % n;
+    if (this.iPad) { this.ring(x, y, w, h, k, 10 * k); this.cFocus = [y, y + h]; }
+    if (locked || nv < 0 || nv === idx) return -1;
+    audio.play("click", 0.4);
+    return nv;
+  }
+
+  // an on / off card of the New World form (icon, label, switch); returns the new value
+  optToggle(key, x, y, w, h, k, dt, side, label, icon, val) {
+    const m = this.menu, i = this.item("cw:" + key, x, y, w, h), r = 10 * k;
+    const a = this.hov["cw:" + key] = approach(this.hov["cw:" + key] === undefined ? (val ? 1 : 0) : this.hov["cw:" + key], val ? 1 : 0, dt, 14);
+    gfx.color(C.field); gfx.rect(x, y, w, h, r);
+    gfx.color(val ? C.accent : C.fieldEdge); gfx.rectLine(x, y, w, h, r, val ? 2 * k : Math.max(1, k));
+    gfx.icon(icon, x + 22 * k, y + h / 2, 20 * k, val ? C.accentHi : C.text2);
+    const sw = 44 * k, shh = 24 * k;
+    this.fitText(label, x + 40 * k, y + (h - 15 * k * 1.25) / 2, 15 * k, w - sw - 60 * k, val ? C.text : C.text2, "bold");
+    toggleSwitch(x + w - sw - 12 * k, y + (h - shh) / 2, sw, shh, a, k);
+    if (this.iPad) { this.ring(x, y, w, h, k, r); this.cFocus = [y, y + h]; }
+    let nv = val;
+    if (this.iHit.clicked || (m.focus === i && input.pressed("a"))) nv = !val;
+    if (m.focus === i && side) { m.usePad = true; nv = side > 0; }
+    if (nv !== val) audio.play("click", 0.4);
+    return nv;
+  }
+
+  // a short grey description under a control
+  note(text, x, y, w, k) {
+    gfx.clip(x, y - 2 * k, Math.max(0, w), 18 * k);
+    gfx.color(C.text3); gfx.text(text, x + 2 * k, y, 12 * k, "sans");
+    gfx.unclip();
+  }
+
+  // New world (Minecraft-like): name and seed (OS text dialog), world type (+ Superflat preset), game mode
+  // (Survival / Creative / Hardcore), difficulty, structures and bonus chest. Two columns on wide screens, one
+  // scrolled column on narrow ones (wheel, controller focus).
   create(w, h, k, dt) {
-    const m = this.menu, f = this.form;
+    if (!this.cl) this.newForm(TR("ui.default_world_name", 1));
+    const m = this.menu, f = this.form, cl = this.cl;
     k = Math.min(k, (h - 20) / 560);
-    const pw = Math.min(w - 32 * k, 660 * k), ph = Math.min(h - 20 * k, 540 * k), px = (w - pw) / 2;
+    const wide = (w - 32 * k) / k >= 860;
+    const pw = Math.min(w - 32 * k, (wide ? 960 : 660) * k), ph = Math.min(h - 20 * k, 560 * k), px = (w - pw) / 2;
     const e = this.enter(0), py = (h - ph) / 2 + (1 - e) * 12 * k;
     gfx.alpha(e);
     cardPanel(px, py, pw, ph, k);
     this.header(px, py, pw, k, "add_circle", TR("ui.new_world"));
     gfx.unalpha();
-    const side = m.side(), x = px + 26 * k, cw = pw - 52 * k, fh = 46 * k;
-    let y = py + 78 * k, i;
+    const side = m.side(), x0 = px + 26 * k, cwAll = pw - 52 * k, colGap = 24 * k;
+    const cw = wide ? (cwAll - colGap) / 2 : cwAll, fh = 44 * k, sh = 42 * k, cap = 20 * k, rg = 12 * k;
+    const bh = 48 * k, by = py + ph - bh - 18 * k, vy = py + 70 * k, vh = by - 8 * k - vy;
+    this.cFocus = null;
+    gfx.clip(px, vy, pw, vh);
+    let x = x0, y = vy + 4 * k - this.cScroll, i;
     // name
-    this.caption(TR("ui.world_name"), x, y, k); y += 20 * k;
+    this.caption(TR("ui.world_name"), x, y, k); y += cap;
     i = this.item("cw:name", x, y, cw, fh);
     this.field(x, y, cw, fh, k, f.name, "", "edit", this.iOn);
-    if (this.iPad) this.ring(x, y, cw, fh, k, 10 * k);
+    if (this.iPad) { this.ring(x, y, cw, fh, k, 10 * k); this.cFocus = [y, y + fh]; }
     if (this.iHit.clicked || (m.focus === i && input.pressed("a"))) {
       audio.play("click", 0.5);
       // Nexvyn OS text dialog with the OS keyboard (ui.keyboard would open the console's blocking system keyboard)
       ui.prompt(TR("ui.world_name"), "", f.name, (t) => { if (t) f.name = String(t).slice(0, 32); });
     }
-    y += fh + 14 * k;
+    y += fh + rg;
     // seed
-    this.caption(TR("ui.seed"), x, y, k); y += 20 * k;
+    this.caption(TR("ui.seed"), x, y, k); y += cap;
     i = this.item("cw:seed", x, y, cw, fh);
     this.field(x, y, cw, fh, k, f.seed, TR("ui.random"), "casino", this.iOn);
-    if (this.iPad) this.ring(x, y, cw, fh, k, 10 * k);
+    if (this.iPad) { this.ring(x, y, cw, fh, k, 10 * k); this.cFocus = [y, y + fh]; }
     if (this.iHit.clicked || (m.focus === i && input.pressed("a"))) {
       audio.play("click", 0.5);
       ui.prompt(TR("ui.seed"), "", f.seed, (t) => { if (t !== null && t !== undefined) f.seed = String(t).slice(0, 32); });
     }
-    y += fh + 14 * k;
+    y += fh + rg;
     // world type
-    this.caption(TR("ui.world_type"), x, y, k); y += 20 * k;
-    const sh = 42 * k;
-    i = this.item("cw:type", x, y, cw, sh);
-    const ti = f.type === "flat" ? 1 : 0;
-    this.typeNames[0] = TR("ui.type_normal"); this.typeNames[1] = TR("ui.type_flat");
-    let nt = this.segment(TYPE_IDS, x, y, cw, sh, k, 2, ti, "cw:typeA", this.typeNames, TYPE_ICONS, dt);
-    if (m.focus === i && side) { m.usePad = true; nt = clamp(ti + side, 0, 1); }
-    if (m.focus === i && input.pressed("a")) nt = 1 - ti;
-    if (this.iPad) this.ring(x, y, cw, sh, k, 10 * k);
-    if (nt >= 0 && nt !== ti) { f.type = nt ? "flat" : "normal"; audio.play("click", 0.4); }
-    y += sh + 14 * k;
-    // game mode: two cards
-    this.caption(TR("ui.game_mode"), x, y, k); y += 20 * k;
-    const cardH = 76 * k, gap = 12 * k, cardW = (cw - gap) / 2;
-    i = this.item("cw:mode", x, y, cw, cardH);
-    const mi = f.mode === "creative" ? 1 : 0;
-    let nm = -1;
-    for (let j = 0; j < 2; j++) {
-      const cx = x + j * (cardW + gap), sel = j === mi, hit = ui.hit(MODE_IDS[j], cx, y, cardW, cardH);
-      if (hit.clicked) nm = j;
-      const a = this.hov[MODE_IDS[j]] = approach(this.hov[MODE_IDS[j]] || 0, sel ? 1 : 0, dt, 14);
-      gfx.gradient(cx, y, cardW, cardH, sel ? "#3A5A31" : "#282D36", sel ? "#253A20" : "#1E222A", false, 11 * k);
-      if (hit.hovered && !sel && !input.touch()) { gfx.color("#FFFFFF0C"); gfx.rect(cx, y, cardW, cardH, 11 * k); }
-      gfx.color(sel ? C.accent : "#FFFFFF16"); gfx.rectLine(cx, y, cardW, cardH, 11 * k, sel ? 2.5 * k : Math.max(1, k));
-      const icx = cx + 32 * k, icy = y + cardH / 2;
-      gfx.color(sel ? "#62C24A40" : "#FFFFFF10"); gfx.circle(icx, icy, (19 + a * 2) * k);
-      gfx.icon(j ? "auto_awesome" : "favorite", icx, icy, 22 * k, j ? C.gold : "#FF6B6B");
-      const tx = cx + 60 * k, tw = cardW - 72 * k - (sel ? 18 * k : 0);
-      this.fitText(TR(j ? "ui.creative_mode" : "ui.survival_mode"), tx, y + 12 * k, 17 * k, tw, sel ? "#FFFFFF" : C.text, "bold", sel);
-      gfx.clip(tx, y + 34 * k, Math.max(0, cardW - 70 * k), cardH - 38 * k);
-      gfx.color(sel ? "#D2E8C8" : C.text2); gfx.wrap(TR(j ? "ui.creative_desc" : "ui.survival_desc"), tx, y + 36 * k, cardW - 70 * k, 12 * k, "sans");
-      gfx.unclip();
-      if (sel) gfx.icon("check_circle", cx + cardW - 16 * k, y + 16 * k, 18 * k, C.accentHi);
+    const ti = Math.max(0, WT.indexOf(f.type));
+    this.caption(TR("ui.world_type"), x, y, k); y += cap;
+    const nt = this.optSeg("type", x, y, cw, sh, k, dt, side, cl.types, WT_ICONS, ti);
+    if (nt >= 0) f.type = WT[nt];
+    y += sh + 4 * k;
+    this.note(cl.typeDesc[Math.max(0, WT.indexOf(f.type))], x, y, cw, k);
+    y += 16 * k + rg;
+    // Superflat preset
+    if (f.type === "flat") {
+      const fi = Math.max(0, FLAT_P.indexOf(f.flatPreset));
+      this.caption(TR("ui.flat_preset"), x, y, k); y += cap;
+      const nf = this.optSeg("flat", x, y, cw, sh, k, dt, side, cl.presets, FLAT_ICONS, fi);
+      if (nf >= 0) f.flatPreset = FLAT_P[nf];
+      y += sh + rg;
     }
-    if (m.focus === i && side) { m.usePad = true; nm = clamp(mi + side, 0, 1); }
-    if (m.focus === i && input.pressed("a")) nm = 1 - mi;
-    if (this.iPad) this.ring(x, y, cw, cardH, k, 11 * k);
-    if (nm >= 0 && nm !== mi) { f.mode = nm ? "creative" : "survival"; audio.play("click", 0.4); }
+    const leftEnd = y;
+    if (wide) { x = x0 + cw + colGap; y = vy + 4 * k - this.cScroll; }
+    // game mode
+    const mi = Math.max(0, GM.indexOf(f.mode));
+    this.caption(TR("ui.game_mode"), x, y, k); y += cap;
+    const nm = this.optSeg("mode", x, y, cw, sh, k, dt, side, cl.modes, GM_ICONS, mi);
+    if (nm >= 0) { f.mode = GM[nm]; if (f.mode === "hardcore") f.difficulty = "hard"; }
+    y += sh + 4 * k;
+    this.note(cl.modeDesc[Math.max(0, GM.indexOf(f.mode))], x, y, cw, k);
+    y += 16 * k + rg;
+    // difficulty (Hardcore is always Hard)
+    const hc = f.mode === "hardcore", di = Math.max(0, DIFF.indexOf(f.difficulty));
+    this.caption(TR("ui.difficulty"), x, y, k); y += cap;
+    const nd = this.optSeg("diff", x, y, cw, sh, k, dt, side, cl.diffs, DIFF_ICONS, di, hc);
+    if (nd >= 0) f.difficulty = DIFF[nd];
+    y += sh + 4 * k;
+    this.note(cl.diffDesc[Math.max(0, DIFF.indexOf(f.difficulty))], x, y, cw, k);
+    y += 16 * k + rg;
+    // structures and bonus chest
+    this.caption(TR("ui.world_options"), x, y, k); y += cap;
+    const tw = (cw - 10 * k) / 2;
+    f.structures = this.optToggle("struct", x, y, tw, sh, k, dt, side, TR("ui.gen_structures"), "account_balance", f.structures);
+    f.bonus = this.optToggle("bonus", x + tw + 10 * k, y, tw, sh, k, dt, side, TR("ui.bonus_chest"), "card_giftcard", f.bonus);
+    y += sh + rg;
+    gfx.unclip();
+    // scrolling (only when the form is taller than the panel): wheel, and the controller focus kept in view
+    const contentH = Math.max(leftEnd, y) + this.cScroll - vy, maxS = Math.max(0, contentH - vh);
+    const inp = this.app.input;
+    if (inp && inp.wheel) { this.cTarget += inp.wheel * 60 * k; inp.wheel = 0; }
+    if (this.cFocus) {
+      const [t0, t1] = this.cFocus;
+      if (t0 < vy + 4 * k) this.cTarget = this.cScroll - (vy + 4 * k - t0);
+      else if (t1 > vy + vh - 4 * k) this.cTarget = this.cScroll + (t1 - (vy + vh - 4 * k));
+    }
+    this.cTarget = clamp(this.cTarget, 0, maxS);
+    this.cScroll = clamp(approach(this.cScroll, this.cTarget, dt, 14), 0, maxS);
+    if (maxS > 1) scrollbar(px + pw - 12 * k, vy + 6 * k, vh - 12 * k, k, this.cScroll / maxS, vh / contentH);
     // create / cancel
-    const bh = 48 * k, by = py + ph - bh - 18 * k, bw = (cw - gap) / 2;
-    if (this.btn("create", TR("ui.create"), x, by, bw, bh, k, dt, { primary: true, icon: "check", row: 4 })) {
+    const bw = (cwAll - 12 * k) / 2;
+    if (this.btn("create", TR("ui.create"), x0, by, bw, bh, k, dt, { primary: true, icon: "check", row: 9 })) {
       const now = Date.now();
-      const meta = { id: newWorldId(), name: f.name || TR("ui.default_world_name", 1), seed: seedFromString(f.seed), type: f.type, mode: f.mode, created: now, lastPlayed: now };
+      const meta = { id: newWorldId(), name: f.name || TR("ui.default_world_name", 1), seed: seedFromString(f.seed), type: f.type,
+        mode: f.mode === "creative" ? "creative" : "survival", difficulty: hc ? "hard" : f.difficulty, created: now, lastPlayed: now };
+      if (hc) meta.hardcore = true;
+      if (f.type === "flat" && f.flatPreset !== "classic") meta.flatPreset = f.flatPreset;
+      if (!f.structures) meta.noStructures = true;
+      if (f.bonus) meta.bonusChest = true;
       this.screen = "title"; this.stack = [];
       this.app.startGame(meta);
       return;
     }
-    if (this.btn("cancel", TR("ui.cancel"), x + bw + gap, by, bw, bh, k, dt, { icon: "close", row: 4 }) || m.back()) { this.backTo(); return; }
+    if (this.btn("cancel", TR("ui.cancel"), x0 + bw + 12 * k, by, bw, bh, k, dt, { icon: "close", row: 9 }) || m.back()) { this.backTo(); return; }
     this.rowNav(side);
+  }
+
+  // ---------- achievements and credits (title screen) ----------
+  // Advancements earned in any world (recorded when a world saves), done or locked.
+  achievements(w, h, k, dt) {
+    k = Math.min(k, (h - 20) / 560);
+    const m = this.menu, done = this.advDone || (this.advDone = globalAdvancements());
+    const pw = Math.min(w - 32 * k, 860 * k), ph = Math.min(h - 20 * k, 560 * k), px = (w - pw) / 2;
+    const e = this.enter(0), py = (h - ph) / 2 + (1 - e) * 12 * k;
+    gfx.alpha(e);
+    cardPanel(px, py, pw, ph, k);
+    this.header(px, py, pw, k, "emoji_events", TR("ui.achievements"));
+    let n = 0;
+    for (const [key] of ADV_LIST) if (done[key]) n++;
+    const chip = `${n} / ${ADV_LIST.length}`, cs = 13 * k, chw = gfx.textWidth(chip, cs, "bold") + 40 * k, chx = px + pw - 24 * k - chw;
+    gfx.color("#FFFFFF14"); gfx.rect(chx, py + 21 * k, chw, 26 * k, 13 * k);
+    gfx.icon("emoji_events", chx + 14 * k, py + 34 * k, 14 * k, C.gold);
+    gfx.color(C.text); gfx.text(chip, chx + 26 * k, py + 34 * k - cs * 0.65, cs, "bold");
+    gfx.unalpha();
+    const bh = 48 * k, by = py + ph - bh - 18 * k, x0 = px + 20 * k, y0 = py + 76 * k, aw = pw - 40 * k;
+    const cols = aw / k >= 700 ? 3 : 2, gap = 8 * k, cwd = (aw - gap * (cols - 1)) / cols;
+    const rows = Math.ceil(ADV_LIST.length / cols), chh = Math.min(58 * k, (by - 30 * k - y0 - gap * (rows - 1)) / rows);
+    for (let j = 0; j < ADV_LIST.length; j++) {
+      const [key, icon] = ADV_LIST[j], ok = !!done[key];
+      const cx = x0 + (j % cols) * (cwd + gap), cy = y0 + Math.floor(j / cols) * (chh + gap);
+      gfx.alpha(this.enter(1 + (j >> 1)));
+      gfx.gradient(cx, cy, cwd, chh, ok ? "#3A5A31" : "#282D36", ok ? "#253A20" : "#1E222A", false, 10 * k);
+      gfx.color(ok ? C.accent : "#FFFFFF14"); gfx.rectLine(cx, cy, cwd, chh, 10 * k, ok ? 2 * k : Math.max(1, k));
+      const is = chh * 0.6, ix = cx + 10 * k, iy = cy + (chh - is) / 2;
+      if (!ok) gfx.alpha(0.35);
+      if (icon >= 0) drawIcon(icon, ix, iy, is); else gfx.icon(icon === -2 ? "bedtime" : "auto_awesome", ix + is / 2, iy + is / 2, is * 0.8, C.gold);
+      if (!ok) gfx.unalpha();
+      this.fitText(TR("adv." + key), ix + is + 10 * k, cy + chh / 2 - 15 * k * 0.65, 15 * k, cwd - is - 56 * k, ok ? "#FFFFFF" : C.text2, "bold", ok);
+      gfx.icon(ok ? "check_circle" : "lock", cx + cwd - 18 * k, cy + chh / 2, 18 * k, ok ? C.accentHi : C.text3);
+      gfx.unalpha();
+    }
+    shadowText(TR("ui.achievements_note"), px, by - 22 * k, 12 * k, C.text3, "center", pw, "sans");
+    const bw = Math.min(260 * k, aw);
+    if (this.btn("back", TR("ui.back"), px + (pw - bw) / 2, by, bw, bh, k, dt, { icon: "arrow_back" }) || m.back()) this.backTo();
+  }
+
+  credits(w, h, k, dt) {
+    k = Math.min(k, (h - 20) / 560);
+    const m = this.menu;
+    const pw = Math.min(w - 32 * k, 640 * k), ph = Math.min(h - 20 * k, 520 * k), px = (w - pw) / 2;
+    const e = this.enter(0), py = (h - ph) / 2 + (1 - e) * 12 * k;
+    gfx.alpha(e);
+    cardPanel(px, py, pw, ph, k);
+    this.header(px, py, pw, k, "info", TR("ui.credits"));
+    gfx.unalpha();
+    const bh = 48 * k, by = py + ph - bh - 18 * k, x0 = px + 28 * k, aw = pw - 56 * k;
+    const lines = this.creditLines || (this.creditLines = [
+      ["person", TR("ui.cr_game"), "Soner Çakır (sonerx7)"],
+      ["memory", TR("ui.cr_platform"), "Nexvyn OS · SDK " + sys.sdkVersion()],
+      ["music_note", TR("ui.cr_sounds"), "Kenney (kenney.nl) · CC0"],
+      ["palette", TR("ui.cr_textures"), TR("ui.cr_textures_v")],
+      ["favorite", TR("ui.cr_thanks"), TR("ui.cr_thanks_v")],
+    ]);
+    const rh = Math.min(62 * k, (by - 20 * k - (py + 80 * k)) / lines.length);
+    let y = py + 80 * k;
+    for (let j = 0; j < lines.length; j++) {
+      const [icon, label, value] = lines[j];
+      gfx.alpha(this.enter(1 + j));
+      gfx.color("#62C24A26"); gfx.circle(x0 + 18 * k, y + rh / 2, 17 * k);
+      gfx.icon(icon, x0 + 18 * k, y + rh / 2, 20 * k, C.accentHi);
+      this.fitText(label, x0 + 48 * k, y + rh / 2 - 19 * k, 13 * k, aw - 50 * k, C.text2, "bold");
+      this.fitText(value, x0 + 48 * k, y + rh / 2 + 1 * k, 16 * k, aw - 50 * k, C.text, "semibold", true);
+      gfx.unalpha();
+      y += rh;
+    }
+    const bw = Math.min(260 * k, aw);
+    if (this.btn("back", TR("ui.back"), px + (pw - bw) / 2, by, bw, bh, k, dt, { icon: "arrow_back" }) || m.back()) this.backTo();
   }
 
 
@@ -1384,7 +1565,8 @@ export class Screens {
     gfx.alpha(e);
     gfx.gradient(0, 0, w, h, "#7A0000A0", "#200000D8");
     this.vignette(w, h, 1);
-    shadowText(TR("ui.you_died"), 0, h * 0.2, 50 * k, "#FFFFFF", "center", w);
+    const hc = !!(g.meta && g.meta.hardcore);
+    shadowText(TR(hc ? "ui.game_over" : "ui.you_died"), 0, h * 0.2, 50 * k, "#FFFFFF", "center", w);
     shadowText(g.deathMessage || "", 0, h * 0.2 + 66 * k, 18 * k, "#FFD0D0", "center", w, "semibold");
     if (g.mode !== "creative") {
       const sc = TR("ui.score", (g.player && g.player.score) | 0);
@@ -1394,6 +1576,22 @@ export class Screens {
     const bw = Math.min(w - 48 * k, 400 * k), bh = Math.max(40, 46 * k), bx = (w - bw) / 2, y = h * 0.48;
     // a short pause before the buttons work, so a held button does not respawn by accident
     const ready = this.enterT > 0.8;
+    if (hc) {
+      // Hardcore: the life is spent; look around the world in Creative, delete it, or leave
+      shadowText(TR("ui.hardcore_dead"), 0, h * 0.2 + 122 * k, 14 * k, "#FFD0D0", "center", w, "sans");
+      if (this.btn("spectate", TR("ui.spectate"), bx, y, bw, bh, k, dt, { primary: true, icon: "visibility", enabled: ready, e: this.enter(3) })) {
+        g.respawn(); g.mode = "creative"; g.meta.mode = "creative"; g.player.flying = true; this.app.resume(); return;
+      }
+      if (this.btn("hcdel", TR("ui.delete_world"), bx, y + bh + 12 * k, bw, bh, k, dt, { danger: true, icon: "delete", enabled: ready, e: this.enter(4) })) {
+        const id = g.meta.id, name = g.meta.name;
+        ui.alert(TR("ui.delete_title"), TR("ui.delete_msg", name), [TR("ui.delete"), TR("ui.cancel")], (i) => {
+          if (i === 0 && this.app.game === g) { this.app.quitToTitle(); deleteWorld(id); }
+        });
+        return;
+      }
+      if (this.btn("title", TR("ui.title_screen"), bx, y + (bh + 12 * k) * 2, bw, bh, k, dt, { icon: "home", enabled: ready, e: this.enter(5) })) this.app.quitToTitle();
+      return;
+    }
     if (this.btn("respawn", TR("ui.respawn"), bx, y, bw, bh, k, dt, { primary: true, icon: "refresh", enabled: ready, e: this.enter(3) })) { g.respawn(); this.app.resume(); return; }
     if (this.btn("title", TR("ui.title_screen"), bx, y + bh + 12 * k, bw, bh, k, dt, { icon: "home", enabled: ready, e: this.enter(4) })) this.app.quitToTitle();
   }

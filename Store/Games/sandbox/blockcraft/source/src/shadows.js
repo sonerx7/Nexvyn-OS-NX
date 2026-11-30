@@ -37,7 +37,7 @@ export class GroundShadows {
   // sun direction snapped to 2 degree steps of the day angle: shadows stay perfectly still and change in small calm
   // steps (every few seconds of game time) instead of shimmering while the sun moves
   sun(env) {
-    const step = Math.PI / 90, a = Math.round((env.t * Math.PI * 2) / step) * step;
+    const step = Math.PI / 30, a = Math.round((env.t * Math.PI * 2) / step) * step;
     const x = Math.cos(a), y = Math.sin(a), z = 0.18, l = Math.hypot(x, y, z) || 1;
     return [x / l, y / l, z / l];
   }
@@ -141,14 +141,14 @@ export class GroundShadows {
     for (let lz = 1; lz <= T; lz++) for (let lx = 1; lx <= T; lx++) {
       const t = w.tops[lx + lz * W];
       if (t < 0) continue;
-      const y = t + 1.012, bx = x0 + lx, bz = z0 + lz;
+      const y = t + 1.03, bx = x0 + lx, bz = z0 + lz;   // high enough above the ground: no depth fighting far away
       for (let sz = 0; sz < 3; sz++) for (let sx = 0; sx < 3; sx++) {
         const gx = lx * 3 + sx, gz = lz * 3 + sz;
         const a = corner(gx, gz, t), b = corner(gx + 1, gz, t), c = corner(gx, gz + 1, t), d = corner(gx + 1, gz + 1, t);
         if (a + b + c + d === 0) continue;
         const px = bx + sx / 3, pz = bz + sz / 3, q = 1 / 3, p = w.pos, base = p.length / 3;
         p.push(px, y, pz, px, y, pz + q, px + q, y, pz + q, px + q, y, pz);
-        w.col.push([0, 0, 0, a], [0, 0, 0, c], [0, 0, 0, d], [0, 0, 0, b]);
+        w.col.push([255, 255, 255, a], [255, 255, 255, c], [255, 255, 255, d], [255, 255, 255, b]);
         // split along the diagonal that keeps the shading even
         if (Math.abs(a - d) <= Math.abs(b - c)) w.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
         else w.idx.push(base, base + 1, base + 3, base + 1, base + 2, base + 3);
@@ -170,12 +170,14 @@ export class GroundShadows {
     return false;
   }
 
-  draw(env) {
+  draw(env, settings) {
     if (!this.tiles.size) return;
     const up = clamp((env.sunH - 0.04) / 0.18, 0, 1);
     const k = clamp(up * (1 - env.wet * 0.8) * (0.5 + 0.08 * (1 - env.dusk)), 0, 0.58);
     if (k < 0.02) return;
-    const tint = "#FFFFFF" + Math.round(k * 255).toString(16).padStart(2, "0");
+    // coloured shadows: the shade is filled by blue sky light (warm at dusk), not plain black
+    const col = settings && settings.shadowTint === false ? "#000000" : env.dusk > 0.35 ? "#2A1E3A" : "#13213A";
+    const tint = col + Math.round(k * 255).toString(16).padStart(2, "0");
     for (const t of this.tiles.values()) if (t.mesh) g3d.draw(t.mesh, 0, 0, 0, 0, 0, 0, 1, 1, 1, tint, "unlit nocull");
   }
 

@@ -5,6 +5,7 @@ import { doorId, bedId } from "./updater.js";
 import { raycastBlocks } from "./physics.js";
 import { newFurnace, newChest } from "./crafting.js";
 import { stack } from "./inventory.js";
+import { lightPortal } from "./dimension.js";
 
 const REACH_SURVIVAL = 5, REACH_CREATIVE = 6, HEIGHT = 128;
 const EAT_TIME = 1.6;
@@ -236,6 +237,7 @@ export class Interaction {
       if (!p.sneaking && !repeat) {
         if (bdef.use) { g.openBlockScreen(bdef.use, t.x, t.y, t.z); return; }
         if (bdef.door) { this.toggleDoor(t); return; }
+        if (bdef.lever || bdef.button) { g.circuits.use(t); return; }
         if (bdef.bed) { g.trySleep(t.x, t.y, t.z); return; }
       }
       if (bdef.tnt && hdef?.igniter && !repeat) {
@@ -318,6 +320,8 @@ export class Interaction {
       else if (face[1] === 0) placeId = B.wall_torch_0 + DIR4.findIndex(([ax, az]) => ax === -face[0] && az === -face[2]);
       else return;
     }
+    // rails run away from the player (along z or along x)
+    if (def.rail !== undefined) placeId = facingFromYaw(p.yaw) % 2 === 0 ? B.rail : B.rail_x;
     if (def.climbable) {
       // ladders hang on the wall that was clicked (or, from the top/bottom, the wall the player faces)
       const a = face[1] === 0 ? DIR4.findIndex(([ax, az]) => ax === -face[0] && az === -face[2]) : lookFacing(p.yaw);
@@ -386,6 +390,13 @@ export class Interaction {
     if (y <= 0 || y >= HEIGHT || !w.isLoaded(x, z)) return;
     const cur = w.getBlock(x, y, z);
     if (cur !== B.air && !(blocks[cur].replaceable && !isLiquid(cur) && cur !== B.fire)) return;
+    // an obsidian frame around this cell becomes a portal to the Fire Realm (or back)
+    if (lightPortal(g, x, y, z)) {
+      g.sound.play("ignite", { x: x + 0.5, y: y + 0.5, z: z + 0.5 });
+      g.renderer.hand.swing();
+      if (!p.creative && inv.damageHeld(1)) g.sound.play("tool_break");
+      return;
+    }
     if (!w.updater.fireCanSurvive(x, y, z)) return;
     w.setBlock(x, y, z, B.fire);
     g.sound.play("ignite", { x: x + 0.5, y: y + 0.5, z: z + 0.5 });

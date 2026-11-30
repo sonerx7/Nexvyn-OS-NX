@@ -26,11 +26,14 @@ function carvable() {
 function wormsOf(ox, oz, seed, column, spawn, avoid, version) {
   const rnd = mulberry32((Math.imul(ox, 0x2C1B3C6D) ^ Math.imul(oz, 0x297A2D39) ^ Math.imul(seed | 0, 0x1B873593) ^ 0x5CA7E) | 0);
   const list = [];
+  // version 3 ("Caves+" worlds): more worms, more of them open at the surface, three times the ravines
+  const plus = version >= 3;
   let n = rnd() < 0.55 ? 1 : 0;
   if (rnd() < 0.25) n++;
+  if (plus && rnd() < 0.6) n++;
   for (let k = 0; k < n; k++) {
     const x = ox * CS + rnd() * CS, z = oz * CS + rnd() * CS;
-    const surface = rnd() < 0.3;
+    const surface = rnd() < (plus ? 0.55 : 0.3);
     const h = column(Math.floor(x), Math.floor(z)).h;
     let y = surface ? h + 1 : 8 + rnd() * Math.max(10, Math.min(52, h - 12));
     let ok = true;
@@ -42,7 +45,7 @@ function wormsOf(ox, oz, seed, column, spawn, avoid, version) {
   // version 2: ravines, deep narrow canyons (about one in 28 chunks), some of them open at the surface
   if (version >= 2) {
     const r2 = mulberry32((Math.imul(ox, 0x51ED27) ^ Math.imul(oz, 0x2F6B91) ^ Math.imul(seed | 0, 0x3C6EF3) ^ 0x7A11E) | 0);
-    if (r2() < 0.036) {
+    if (r2() < (version >= 3 ? 0.11 : 0.036)) {
       const x = ox * CS + r2() * CS, z = oz * CS + r2() * CS;
       const h = column(Math.floor(x), Math.floor(z)).h;
       const open = r2() < 0.5 && h >= 64 && !avoid(x, z);

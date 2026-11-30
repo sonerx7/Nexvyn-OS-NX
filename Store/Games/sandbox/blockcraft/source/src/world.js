@@ -5,16 +5,40 @@ import { BlockUpdater } from "./updater.js";
 import { chunkDir } from "./storage.js";
 import { atlasOf } from "./packs.js";
 
-export const CHUNK = 16, HEIGHT = 128, SEA_LEVEL = 62, FLAT_Y = 3;
+export const CHUNK = 16, HEIGHT = 128, SEA_LEVEL = 62, FLAT_Y = 3, FIRE_SEA = 40;
+// world types: "normal" | "flat" | "islands" (higher sea: an archipelago) | "skyblock" (void) | "caves_plus" | "imported"
+export const ISLAND_SEA = 74;
+export function seaOf(meta) { return meta && meta.type === "islands" && meta.dim !== "fire" ? ISLAND_SEA : SEA_LEVEL; }
+function generatorOf(type) { return type === "flat" ? "flat" : type === "skyblock" ? "none" : "terrain"; }
 
 export class GameWorld {
   constructor(meta, settings) {
     this.meta = meta;
     this.seed = meta.seed | 0;
     this.renderDistance = settings.renderDistance;
+    // the Fire Realm (dimension.js): the same terrain generator with its own seed, a lava sea and remapped blocks
+    this.fire = meta.dim === "fire";
+    if (this.fire) {
+      let save = "";
+      if (meta.id) { try { fs.mkdir(`worlds/${meta.id}`); fs.mkdir(`worlds/${meta.id}/fire`); } catch (e) { /* exists */ } save = `worlds/${meta.id}/fire/chunks`; }
+      this.v = g3d.voxels({
+        atlas: atlasOf(settings.texturePack), tiles: 16, height: HEIGHT, seed: (this.seed ^ 0x2F1E3A) | 0, sea: FIRE_SEA, flatY: FLAT_Y,
+        generator: "terrain", save, threads: 2,
+        blocks: {
+          stone: B.embersstone, grass: B.ash_soil, dirt: B.embersstone, sand: B.soul_sand, sandstone: B.embersstone, gravel: B.gravel,
+          bedrock: B.bedrock, water: B.lava, lava: B.lava, ice: B.obsidian, snow: B.ash_soil, snowyGrass: B.ash_soil,
+          coalOre: B.sulfur_ore, ironOre: B.embersstone, goldOre: B.gold_ore, diamondOre: B.emberglow,
+          oakLog: B.embersstone, oakLeaves: B.emberglow, birchLog: B.embersstone, birchLeaves: B.emberglow,
+          spruceLog: B.embersstone, spruceLeaves: B.emberglow, cactus: B.embersstone,
+          tallGrass: B.dead_bush, dandelion: B.dead_bush, poppy: B.dead_bush, deadBush: B.dead_bush,
+        },
+      });
+      // no trees anywhere in the realm
+      if (this.v) try { this.v.clearArea(-30000000, -30000000, 30000000, 30000000); } catch (e) { /* older SDK */ }
+    } else
     this.v = g3d.voxels({
-      atlas: atlasOf(settings.texturePack), tiles: 16, height: HEIGHT, seed: this.seed, sea: SEA_LEVEL, flatY: FLAT_Y,
-      generator: meta.type === "flat" ? "flat" : "terrain", save: meta.id ? chunkDir(meta.id) : "", threads: 2,
+      atlas: atlasOf(settings.texturePack), tiles: 16, height: HEIGHT, seed: this.seed, sea: seaOf(meta), flatY: FLAT_Y,
+      generator: generatorOf(meta.type), save: meta.id ? chunkDir(meta.id) : "", threads: 2,
       blocks: {
         stone: B.stone, grass: B.grass, dirt: B.dirt, sand: B.sand, sandstone: B.sandstone, gravel: B.gravel, bedrock: B.bedrock,
         water: B.water, lava: B.lava, ice: B.ice, snow: B.snow, snowyGrass: B.snowy_grass, coalOre: B.coal_ore,

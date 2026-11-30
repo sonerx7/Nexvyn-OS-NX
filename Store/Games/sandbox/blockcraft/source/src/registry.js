@@ -23,6 +23,9 @@ export const TILES = [
   "sulfur_ore",
   // explosives
   "mega_tnt_side", "mega_tnt_top", "mega_tnt_bottom", "plasma_tnt_side", "plasma_tnt_top", "plasma_tnt_bottom",
+  // world content: structures, the Fire Realm, circuits (tools/make_world_tiles.py)
+  "rail", "mossy_cobblestone", "cobweb", "minecart_side", "minecart_top", "embersstone", "ash_soil", "soul_sand",
+  "emberglow", "portal", "lever_off", "lever_on", "lamp_off", "piston_side", "piston_front", "piston_back",
 ];
 export const TILE = Object.fromEntries(TILES.map((n, i) => [n, i]));
 export const ATLAS_COLS = 16;
@@ -203,7 +206,43 @@ def("sulfur_ore", "Kükürt Cevheri", { tex: "sulfur_ore", hardness: 3, tool: "p
 def("mega_tnt", "Mega TNT", { tex: { top: "mega_tnt_top", bottom: "mega_tnt_bottom", side: "mega_tnt_side" }, hardness: 0, sound: "grass", tnt: { power: 6.5, fuse: 4, kind: 1 }, fire: [15, 100] });
 def("plasma_tnt", "Plazma TNT", { tex: { top: "plasma_tnt_top", bottom: "plasma_tnt_bottom", side: "plasma_tnt_side" }, hardness: 0, sound: "glass", emit: 9, fxGlow: true, tnt: { power: 10, fuse: 5.5, kind: 2 }, fire: [5, 100] });
 
+// ---------------------------------------------------------------- world content (append only)
+// Structures (dungeons.js): rails, mossy cobblestone, cobwebs (slow everything inside), a decorative minecart.
+// box: [x0, y0, z0, x1, y1, z1]; boxFaces: tile per face (-x, +x, -y, +y, -z, +z; 255 = no face); flatItem: held and
+// dropped as a flat sprite of the side tile.
+def("mossy_cobblestone", "Yosunlu Kırık Taş", { tex: "mossy_cobblestone", hardness: 2, tool: "pickaxe", tier: 0 });
+def("cobweb", "Örümcek Ağı", { tex: "cobweb", model: "cross", solid: false, collide: false, opacity: 1, hardness: 4, sound: "wool", drop: 0, web: true, noWave: true });
+def("rail", "Ray", { tex: "rail", model: "box", box: [0, 0, 0, 1, 1 / 16, 1], topOnly: true, solid: false, collide: false, opacity: 0, hardness: 0.7, tool: "pickaxe", needsSupport: true, flatItem: true, rail: 0 });
+def("rail_x", "Ray", { nk: "rail", base: B.rail, tex: "rail", model: "box", box: [0, 0, 0, 1, 1 / 16, 1], topOnly: true, rotate: 1, solid: false, collide: false, opacity: 0, hardness: 0.7, tool: "pickaxe", needsSupport: true, flatItem: true, rail: 1, creative: false, drop: "rail" });
+def("minecart", "Maden Arabası", { tex: { top: "minecart_top", bottom: "minecart_side", side: "minecart_side" }, model: "box", box: [0.06, 0, 0.16, 0.94, 0.62, 0.84], solid: false, opacity: 0, hardness: 1.5, tool: "pickaxe", tier: 0 });
+// Fire Realm (dimension.js): its stone, soil, sand, glowing blocks and the portal (x: the portal plane runs along x)
+def("embersstone", "Kor Taşı", { tex: "embersstone", hardness: 0.4, tool: "pickaxe", tier: 0 });
+def("ash_soil", "Kül Toprağı", { tex: "ash_soil", hardness: 0.5, tool: "shovel", sound: "gravel" });
+def("soul_sand", "Ruh Kumu", { tex: "soul_sand", hardness: 0.5, tool: "shovel", sound: "sand", slow: 0.55 });
+def("emberglow", "Kor Işığı", { tex: "emberglow", hardness: 0.3, sound: "glass", emit: 15, fxEmit: true });
+def("portal_x", "Ateş Geçidi", { tex: "portal", model: "box", box: [0, 0, 0.375, 1, 1, 0.625], solid: false, collide: false, opacity: 0, emit: 11, fxEmit: true, hardness: Infinity, selectable: false, creative: false, drop: 0, portal: 0 });
+def("portal_z", "Ateş Geçidi", { nk: "portal_x", tex: "portal", model: "box", box: [0.375, 0, 0, 0.625, 1, 1], solid: false, collide: false, opacity: 0, emit: 11, fxEmit: true, hardness: Infinity, selectable: false, creative: false, drop: 0, portal: 1 });
+// Circuits (circuits.js): power sources (power: 1 while on) and the blocks they drive. pulse = ticks until the
+// scheduled update turns the pressed button / plate off again.
+const SRC = { solid: false, collide: false, opacity: 0, needsSupport: true, sound: "wood", circuit: "src" };
+def("lever", "Şalter", { ...SRC, tex: "lever_off", model: "cross", noWave: true, sel: [0.25, 0, 0.25, 0.75, 0.62, 0.75], hardness: 0.5, lever: true });
+def("lever_on", "Şalter", { ...SRC, nk: "lever", base: B.lever, tex: "lever_on", model: "cross", noWave: true, sel: [0.25, 0, 0.25, 0.75, 0.62, 0.75], hardness: 0.5, lever: true, power: 1, creative: false, drop: "lever" });
+def("button", "Düğme", { ...SRC, tex: "stone", model: "box", box: [0.3125, 0, 0.375, 0.6875, 0.125, 0.625], hardness: 0.5, sound: "stone", button: true });
+def("button_on", "Düğme", { ...SRC, nk: "button", base: B.button, tex: "stone", model: "box", box: [0.3125, 0, 0.375, 0.6875, 0.0625, 0.625], hardness: 0.5, sound: "stone", button: true, power: 1, pulse: 20, creative: false, drop: "button" });
+def("pressure_plate", "Basınç Plakası", { ...SRC, tex: "stone", model: "box", box: [0.0625, 0, 0.0625, 0.9375, 0.0625, 0.9375], hardness: 0.5, sound: "stone", plate: true });
+def("pressure_plate_on", "Basınç Plakası", { ...SRC, nk: "pressure_plate", base: B.pressure_plate, tex: "stone", model: "box", box: [0.0625, 0, 0.0625, 0.9375, 0.03125, 0.9375], hardness: 0.5, sound: "stone", plate: true, power: 1, pulse: 10, creative: false, drop: "pressure_plate" });
+def("circuit_lamp", "Devre Lambası", { tex: "lamp_off", hardness: 0.3, sound: "glass", circuit: "lamp" });
+def("circuit_lamp_on", "Devre Lambası", { nk: "circuit_lamp", base: B.circuit_lamp, tex: "lamp", hardness: 0.3, sound: "glass", emit: 15, fxEmit: true, circuit: "lamp", lit: true, creative: false, drop: "circuit_lamp" });
+// piston: front (facing 0:+z 1:-x 2:-z 3:+x, towards the player who placed it) pushes one block when powered
+defOriented("piston", "Piston", { tex: { top: "piston_side", bottom: "piston_side", side: "piston_side", front: "piston_front" }, hardness: 1.5, sound: "stone", circuit: "piston", piston: { ext: false } });
+defOriented("piston_on", "Piston", { tex: { top: "piston_side", bottom: "piston_side", side: "piston_side", front: "piston_back" }, hardness: 1.5, sound: "stone", circuit: "piston", piston: { ext: true }, creative: false, dropKey: "piston" });
+for (let f = 0; f < 4; f++) {
+  const t = 0.25, box = [[0, 0, 1 - t, 1, 1, 1], [0, 0, 0, t, 1, 1], [0, 0, 0, 1, 1, t], [1 - t, 0, 0, 1, 1, 1]][f];
+  def(`piston_head_${f}`, "Piston", { nk: "piston", tex: { top: "piston_side", bottom: "piston_side", side: "piston_side", front: "piston_front" }, model: "box", box, headFacing: f, solid: false, opacity: 0, hardness: 1.5, sound: "stone", circuit: "head", creative: false, drop: 0, base: B.piston });
+}
+
 export const BLOCK_COUNT = blocks.length;
+if (BLOCK_COUNT > 256) throw new Error("too many block ids");
 
 // Fast lookup tables (used heavily by mesher/physics).
 export const SOLID = new Uint8Array(256);
@@ -211,7 +250,7 @@ export const COLLIDE = new Uint8Array(256);
 export const OPACITY = new Uint8Array(256);
 export const EMIT = new Uint8Array(256);
 export const MODEL = new Uint8Array(256);
-export const MODELS = { none: 0, cube: 1, cutout: 2, cross: 3, torch: 4, cactus: 5, liquid: 6, fire: 7, crop: 8, fence: 9, door: 10, ladder: 11, bed: 12, slab: 13 };
+export const MODELS = { none: 0, cube: 1, cutout: 2, cross: 3, torch: 4, cactus: 5, liquid: 6, fire: 7, crop: 8, fence: 9, door: 10, ladder: 11, bed: 12, slab: 13, box: 14 };
 for (const d of blocks) {
   SOLID[d.id] = d.solid ? 1 : 0;
   COLLIDE[d.id] = d.collide ? 1 : 0;
@@ -395,7 +434,7 @@ export function voxelDef(d) {
     case "none": return { model: "none", collide: false, select: false, opacity: 0 };
     case "cube": return { model: "cube", ...o };
     case "cutout": return { model: "cutout", ...o, solid: false, leaves: !!d.leaves, cullSame: !d.leaves };
-    case "cross": return { model: "cross", ...o, tex: t.side, wave: true };
+    case "cross": { const c = { model: "cross", ...o, tex: t.side, wave: !d.noWave }; if (d.sel) c.selection = d.sel; return c; }
     case "torch": return { model: "torch", ...o, tex: t.side, attach: d.attach ?? -1 };
     case "cactus": return { model: "cactus", ...o, collision: [0, 0, 0, 1, 1, 1] };
     case "liquid": return { model: "liquid", ...o, tex: t.side, liquid: d.liquid, level: d.liquid === "lava" ? Math.min(8, d.level * 2) : d.level };
@@ -403,6 +442,13 @@ export function voxelDef(d) {
     case "crop": return { model: "crop", ...o, tex: t.side, selection: [0, 0, 0, 1, 0.25 + d.crop * 0.2, 1] };
     case "fence": return { model: "fence", ...o, tex: t.side };
     case "slab": return { model: "box", ...o, box: d.box };
+    case "box": {
+      const b = { model: "box", ...o, box: d.box };
+      if (d.topOnly) b.tex = [255, 255, 255, t.top, 255, 255];
+      if (d.headFacing !== undefined) { b.tex = [t.side, t.side, t.side, t.side, t.side, t.side]; b.tex[FRONT_FACE[d.headFacing]] = t.front; }
+      if (d.rotate) b.rotate = d.rotate;
+      return b;
+    }
     case "door": {
       const box = doorBox(d.door.facing, d.door.open), tx = t.side;
       const ftex = [tx, tx, d.door.half ? 255 : tx, d.door.half ? tx : 255, tx, tx];

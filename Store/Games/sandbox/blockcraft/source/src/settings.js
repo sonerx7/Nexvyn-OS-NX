@@ -14,10 +14,12 @@ export const VIDEO_DEFAULTS = {
   particles: 1,         // 0 few, 1 normal, 2 many
   msaa: 0,              // 0, 2, 4
   skyClouds: true,      // soft painted cloud sky (a panorama drawn behind the world)
-  shadows: 1,           // sun shadows on the ground (fx.js): 0 off, 1 normal (24 blocks), 2 far (36 blocks)
+  shadows: 0,           // sun shadows on the ground (fx.js): 0 off, 1 normal (24 blocks), 2 far (36 blocks)
   texturePack: "default",
   ambience: 0.7,
-  perfV: 2,             // settings migration stamp: 2 = moved once to the Switch-optimized profile (1.2.3)
+  shadowTint: true,     // shadows lit by blue sky light instead of black
+  atmosphere: true,     // aerial perspective haze near the horizon
+  perfV: 3,             // settings migration stamp: 2 = moved once to the Switch-optimized profile (1.2.3)
   sunRays: false,        // screen-space sun rays streaking past trees and hills when looking towards the sun
   fogDist: 1,           // fog distance multiplier (0.6 near .. 1.6 far)
   waterClarity: 0.5,    // 0 murky .. 1 crystal clear
@@ -31,8 +33,8 @@ export const VIDEO_DEFAULTS = {
 // Graphics profiles: 0 fast, 1 balanced, 2 fancy, 3 ultra, 4 cinematic. Choosing one sets every value below.
 export const PROFILES = [
   { renderDistance: 3, sunRays: false, fogDist: 0.9, waterClarity: 0.4, filmGrain: false, colorGrade: 0, entityDist: 40, shadows: 0, dynLights: false, skyClouds: false, clouds: false, waving: false, hdr: false, bloom: 0, godRays: 0, lavaGlow: false, lensFlare: false, autoExposure: false, vignette: false, particles: 0, msaa: 0 },
-  { renderDistance: 4, sunRays: false, fogDist: 1, waterClarity: 0.5, filmGrain: false, colorGrade: 0, entityDist: 48, shadows: 1, dynLights: false, skyClouds: true, clouds: false, waving: true, hdr: false, bloom: 0, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: false, vignette: true, particles: 1, msaa: 0 },   // Switch: 60 fps
-  { renderDistance: 4, sunRays: false, fogDist: 1.1, waterClarity: 0.55, filmGrain: false, colorGrade: 0, entityDist: 64, shadows: 1, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.55, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 1, msaa: 0 },
+  { renderDistance: 4, sunRays: false, fogDist: 1, waterClarity: 0.5, filmGrain: false, colorGrade: 0, entityDist: 48, shadows: 0, dynLights: false, skyClouds: true, clouds: false, waving: true, hdr: false, bloom: 0, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: false, vignette: true, particles: 1, msaa: 0 },   // Switch: 60 fps
+  { renderDistance: 4, sunRays: false, fogDist: 1.1, waterClarity: 0.55, filmGrain: false, colorGrade: 0, entityDist: 64, shadows: 0, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.55, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 1, msaa: 0 },
   { renderDistance: 6, sunRays: false, fogDist: 1.25, waterClarity: 0.6, filmGrain: false, colorGrade: 3, entityDist: 80, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.7, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 2 },
   { renderDistance: 8, sunRays: false, fogDist: 1.4, waterClarity: 0.7, filmGrain: true, colorGrade: 3, entityDist: 96, shadows: 2, dynLights: true, skyClouds: true, clouds: false, waving: true, hdr: true, bloom: 0.85, godRays: 0, lavaGlow: true, lensFlare: true, autoExposure: true, vignette: true, particles: 2, msaa: 4 },
 ];
@@ -78,11 +80,11 @@ export function normalizeSettings(saved, defaults) {
     Object.assign(result, keep);
   }
   // 1.2.3: everyone starts once on the Switch-optimized profile (60 fps, no stalls); later choices are kept
-  if ('perfV' in defaults && saved.perfV !== 2) {
+  if ('perfV' in defaults && saved.perfV !== 3) {
     const keep = { fov: result.fov, brightness: result.brightness, texturePack: result.texturePack };
     applyProfile(result, 1);
     Object.assign(result, keep);
-    result.perfV = 2;
+    result.perfV = 3;
   }
   return result;
 }

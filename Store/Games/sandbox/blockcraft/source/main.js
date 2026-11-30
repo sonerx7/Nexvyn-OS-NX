@@ -155,6 +155,12 @@ app.update = (dt) => {
       else g.frame(dt);
     }
   }
+  // a portal trip (game.switchDimension): the save is written, now the other dimension's world starts
+  if (A.game && A.game.switchTo) {
+    const m = A.game.switchTo;
+    A.startGame(m);
+    if (!A.game) A.quitToTitle();
+  }
   A.input.endFrame();
   if (idle) return false;
 };

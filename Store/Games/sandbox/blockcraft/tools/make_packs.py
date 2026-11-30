@@ -53,12 +53,14 @@ TILES = [
     "wool_light_blue", "wool_purple", "obsidian",
     "sulfur_ore",
     "mega_tnt_side", "mega_tnt_top", "mega_tnt_bottom", "plasma_tnt_side", "plasma_tnt_top", "plasma_tnt_bottom",
+    "rail", "mossy_cobblestone", "cobweb", "minecart_side", "minecart_top", "embersstone", "ash_soil", "soul_sand",
+    "emberglow", "portal", "lever_off", "lever_on", "lamp_off", "piston_side", "piston_front", "piston_back",
 ]
 T = {n: i for i, n in enumerate(TILES)}
 NT = len(TILES)
 
 EMISSIVE = {"torch", "lava", "fire", "lamp", "window_lit", "furnace_front_on", "boost_pad",
-            "plasma_tnt_side", "plasma_tnt_top"}
+            "plasma_tnt_side", "plasma_tnt_top", "emberglow", "portal"}
 NATURAL = {"grass_top", "dirt", "sand", "gravel", "water", "lava", "snow", "ice", "farmland",
            "path_top", "oak_leaves", "birch_leaves", "spruce_leaves", "grass_side", "snowy_grass_side",
            "path_side", "stone", "bedrock", "hay_top", "obsidian", "asphalt"}
@@ -619,7 +621,7 @@ WOODS = {"planks", "oak_log", "log_top", "birch_log", "birch_log_top", "spruce_l
 LEAVES = {"oak_leaves", "birch_leaves", "spruce_leaves"}
 PLANTS = {"tall_grass", "dandelion", "poppy", "dead_bush", "sapling_oak", "sapling_birch", "sapling_spruce",
           "wheat_0", "wheat_1", "wheat_2", "wheat_3", "cactus_side", "cactus_top"}
-SANDS = {"sand", "sandstone_side", "sandstone_top", "sandstone_bottom"}
+SANDS = {"sand", "sandstone_side", "sandstone_top", "sandstone_bottom", "soul_sand"}
 ORES = {"coal_ore", "iron_ore", "gold_ore", "diamond_ore", "sulfur_ore"}
 
 

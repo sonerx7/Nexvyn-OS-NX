@@ -7252,13 +7252,13 @@
         "zh": "由种子生成的无尽方块世界：平原、森林、沙漠、针叶林与雪峰，遍布矿石的洞穴，还有藏着宝箱的村庄。砍下第一棵树，从木制到钻石打造工具，用熔炉冶炼矿石，种植小麦，饲养动物，建造你想象中的一切。\n\n夜幕降临，僵尸和骷髅四处游荡，喷孢菇也会从黑暗中蹦出来：这种发光的蘑菇会鼓胀起来，喷出一团让你变慢、变虚弱的孢子云。点起火把，在床上睡觉跳过夜晚，或在创造模式中带着所有方块自由飞行。\n\n• 生存与创造模式，有村庄的普通世界或平坦世界\n• 平滑光照、昼夜交替、雨、雪和雷暴\n• 工作台、熔炉、箱子、种田、繁殖、床、门、梯子和 TNT\n• 石头深处的硫磺矿石可以挖出火药\n• 会流动的水和岩浆，会蔓延的火\n• 第一人称视角与两种第三人称视角，创造模式中可调整时间\n• 支持手柄、键盘鼠标和触屏；世界保存在主机上\n\n• 带泛光和人眼适应的 HDR 光照、3D 体积光、岩浆辉光和阳光眩光；从流畅到电影级共五种画质预设\n• 带浮动摇杆和基岩版风格分离式操作的真正多点触控\n• 带建筑、装备、物品和自然标签的基岩版风格配方书",
         "ko": "시드에서 자라난 끝없는 블록 세계: 평원, 숲, 사막, 타이가, 눈 덮인 봉우리, 광석 가득한 동굴, 털어 갈 상자가 있는 마을. 첫 나무를 베고, 나무부터 다이아몬드까지 도구를 만들고, 화로에서 광석을 제련하고, 밀을 기르고, 동물을 키우며 상상하는 모든 것을 지어 보세요.\n\n밤이 오면 좀비와 스켈레톤이 돌아다니고, 어둠 속에서 퍼프캡이 통통 튀어나옵니다. 부풀어 올라 몸을 느리고 약하게 만드는 포자 구름을 뿜는 빛나는 버섯이죠. 횃불을 밝히고, 침대에서 자며 밤을 건너뛰거나, 크리에이티브 모드에서 모든 블록을 손에 들고 자유롭게 날아 보세요.\n\n• 서바이벌과 크리에이티브 모드, 마을이 있는 일반 월드 또는 평지 월드\n• 부드러운 조명, 낮과 밤, 비, 눈, 뇌우\n• 작업대, 화로, 상자, 농사, 번식, 침대, 문, 사다리, TNT\n• 돌 깊은 곳의 유황 광석에서 화약을 얻습니다\n• 흐르는 물과 용암, 번지는 불\n• 1인칭 시점과 두 가지 3인칭 카메라, 크리에이티브에서 시간대 선택\n• 컨트롤러, 키보드와 마우스, 터치 지원; 월드는 본체에 저장\n\n• 블룸과 눈 적응이 있는 HDR 조명, 3D 빛줄기, 용암 광채와 태양 눈부심; 시네마틱까지 다섯 가지 그래픽 프로필\n• 플로팅 조이스틱과 베드락 스타일 분할 컨트롤을 갖춘 진짜 멀티터치\n• 건축, 장비, 아이템, 자연 탭이 있는 베드락 스타일 레시피 북"
       },
-      "version": "1.2.3",
+      "version": "1.3.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/blockcraft.nxvapp",
-      "size": 7101042,
-      "sha256": "8ca8ad5962844eb9fa44b8b5c4d4fef1a250c8180692e744aad72f2fa4ed8246",
+      "size": 7539634,
+      "sha256": "b9096f9d5fa689f0e8625abd1d5930217152080ea87bda95707e1aa61f32b0bb",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -7285,14 +7285,14 @@
         "ko": "블록 세계에서 캐고 짓고 살아남기"
       },
       "changelog": {
-        "en": "1.2.3: New Mega TNT and Plasma TNT, and a flamethrower. A Switch-optimized default profile (60 fps target) and graphics settings in four clear sections. Smoother exploring: lighter background work and faster cave generation. Sky no longer cut off when looking up. Zombies chase you in sight. Creative starts with flint and steel, TNTs and the flamethrower.",
-        "tr": "1.2.3: Yeni Mega TNT, Plazma TNT ve alev tabancası. Switch için optimize varsayılan profil (60 FPS hedefi) ve dört net bölümlü grafik ayarları. Daha akıcı keşif: arka plan işleri hafifletildi, mağara üretimi hızlandı. Yukarı bakınca gökyüzü artık kesik değil. Zombiler görünce kovalıyor. Yaratıcı mod çakmak, TNT'ler ve alev tabancasıyla başlıyor.",
-        "de": "1.2.3: Neues Mega-TNT, Plasma-TNT und ein Flammenwerfer. Ein für die Switch optimiertes Standardprofil (Ziel 60 fps) und Grafikeinstellungen in vier klaren Bereichen. Flüssigeres Erkunden. Der Himmel ist beim Hochschauen nicht mehr abgeschnitten. Zombies verfolgen dich in Sichtweite.",
-        "fr": "1.2.3 : nouvelles TNT Méga et Plasma, et un lance-flammes. Profil par défaut optimisé pour la Switch (objectif 60 i/s) et réglages graphiques en quatre sections claires. Exploration plus fluide. Le ciel n’est plus coupé en levant les yeux. Les zombies vous poursuivent à vue.",
-        "es": "1.2.3: nuevas TNT Mega y Plasma, y un lanzallamas. Perfil por defecto optimizado para Switch (objetivo 60 fps) y ajustes gráficos en cuatro secciones claras. Exploración más fluida. El cielo ya no se corta al mirar arriba. Los zombis te persiguen al verte.",
-        "ja": "1.2.3: 新しいメガTNT、プラズマTNT、火炎放射器。Switch向けに最適化した標準プロファイル（目標60fps）と、4つに整理した画質設定。探索がより滑らかに。見上げても空が途切れなくなりました。ゾンビは見つけると追ってきます。",
-        "zh": "1.2.3：新增超级 TNT、等离子 TNT 和火焰喷射器。为 Switch 优化的默认预设（目标 60 帧）和分为四个清晰分区的画面设置。探索更流畅。抬头时天空不再被截断。僵尸看到你就会追来。",
-        "ko": "1.2.3: 새 메가 TNT, 플라스마 TNT, 화염방사기. Switch에 최적화된 기본 프로필(목표 60fps)과 네 구역으로 정리한 그래픽 설정. 더 부드러운 탐험. 위를 봐도 하늘이 잘리지 않습니다. 좀비가 보이면 쫓아옵니다."
+        "en": "1.3.0: World types (Default, Flat with presets, Islands, Skyblock, Caves+), Minecraft-like create options (Hardcore, difficulty, structures, bonus chest). New finds: dungeons, mineshafts with rails and minecarts, buried stations, desert pyramids with traps, igloos. The Fire Realm through obsidian portals. Levers, buttons, pressure plates, lamps and pistons. Import Minecraft Java worlds. Achievements and credits screens. Full 360 sky, coloured shadows and atmosphere options, smoother play.",
+        "tr": "1.3.0: Dünya tipleri (Varsayılan, hazır ayarlı Düz, Adalar, Skyblock, Mağara+), Minecraft gibi oluşturma seçenekleri (Hardcore, zorluk, yapılar, bonus sandık). Yeni keşifler: zindanlar, raylı ve vagonlu madenler, gömülü istasyonlar, tuzaklı çöl piramitleri, igloolar. Obsidyen portallarla Ateş Diyarı. Kol, buton, basınç plakası, lamba ve piston. Minecraft Java dünyalarını içe aktarma. Başarımlar ve emeği geçenler ekranları. 360° gökyüzü, renkli gölge ve atmosfer seçenekleri, daha akıcı oynanış.",
+        "de": "1.3.0: Welttypen (Standard, Flach mit Vorlagen, Inseln, Skyblock, Höhlen+), Erstellungsoptionen wie in Minecraft (Hardcore, Schwierigkeit, Bauwerke, Bonustruhe). Neu: Verliese, Minen mit Schienen und Loren, verschüttete Stationen, Wüstenpyramiden mit Fallen, Iglus. Das Feuerreich über Obsidianportale. Hebel, Knöpfe, Druckplatten, Lampen und Kolben. Minecraft-Java-Welten importieren. Erfolge und Mitwirkende. 360°-Himmel, mehr Grafikoptionen, flüssigeres Spiel.",
+        "fr": "1.3.0 : types de monde (Par défaut, Plat avec préréglages, Îles, Skyblock, Grottes+), options de création façon Minecraft (Hardcore, difficulté, structures, coffre bonus). Nouveautés : donjons, mines avec rails et wagonnets, stations enfouies, pyramides piégées, igloos. Le Royaume de feu via des portails d’obsidienne. Leviers, boutons, plaques de pression, lampes et pistons. Import de mondes Minecraft Java. Succès et crédits. Ciel à 360°, plus d’options graphiques, jeu plus fluide.",
+        "es": "1.3.0: tipos de mundo (Predeterminado, Plano con plantillas, Islas, Skyblock, Cuevas+), opciones de creación como en Minecraft (Extremo, dificultad, estructuras, cofre extra). Novedades: mazmorras, minas con raíles y vagonetas, estaciones enterradas, pirámides con trampas, iglús. El Reino de fuego mediante portales de obsidiana. Palancas, botones, placas de presión, lámparas y pistones. Importar mundos de Minecraft Java. Logros y créditos. Cielo de 360°, más opciones gráficas, juego más fluido.",
+        "ja": "1.3.0: ワールドタイプ（標準、プリセット付きフラット、島、スカイブロック、洞窟+）、マイクラのような作成オプション（ハードコア、難易度、構造物、ボーナスチェスト）。新要素：ダンジョン、レールとトロッコのある廃坑、埋もれた駅、罠のある砂漠のピラミッド、イグルー。黒曜石のポータルから行く炎の世界。レバー、ボタン、感圧板、ランプ、ピストン。Minecraft Java版ワールドの取り込み。実績とクレジット。360度の空、画質オプション追加、よりなめらかに。",
+        "zh": "1.3.0：世界类型（默认、带预设的平坦、群岛、空岛、洞穴+），类似 Minecraft 的创建选项（极限、难度、结构、奖励箱）。新内容：地牢、带铁轨和矿车的废弃矿井、埋藏车站、带陷阱的沙漠金字塔、冰屋。通过黑曜石传送门前往火焰领域。拉杆、按钮、压力板、灯和活塞。导入 Minecraft Java 版世界。成就和制作人员界面。360° 天空、更多画面选项、更流畅。",
+        "ko": "1.3.0: 월드 유형(기본, 프리셋 평지, 섬, 스카이블록, 동굴+), 마인크래프트 같은 생성 옵션(하드코어, 난이도, 구조물, 보너스 상자). 새로운 발견: 던전, 레일과 광산 수레가 있는 폐광, 매몰된 역, 함정이 있는 사막 피라미드, 이글루. 흑요석 포털로 가는 불의 왕국. 레버, 버튼, 압력판, 램프, 피스톤. 마인크래프트 Java 월드 가져오기. 업적과 제작진 화면. 360° 하늘, 그래픽 옵션 추가, 더 부드러운 플레이."
       },
       "kind": "game",
       "genre": "sandbox",
@@ -7307,6 +7307,10 @@
       "added": "2026-11-01",
       "updated": "2026-11-30",
       "history": [
+        {
+          "version": "1.3.0",
+          "date": "2026-11-30"
+        },
         {
           "version": "1.2.3",
           "date": "2026-11-30"

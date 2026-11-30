@@ -74,6 +74,7 @@ Worlds and settings from earlier versions are kept; caves in existing worlds sta
 
 | Version | Changes |
 |---|---|
+| 1.3.0 | World types and create options, dungeons/mineshafts/stations/pyramids/igloos, Fire Realm, circuits, Minecraft Java import, achievements, 360 sky |
 | 1.2.3 | Mega TNT, Plasma TNT, flamethrower, Switch-optimized default profile, regrouped graphics settings, smoother exploring |
 | 1.2.2 | Smooth flat sun shadows, stone sounds no longer metallic, faster chunks, flint and steel and TNT in Creative |
 | 1.2.1 | Smoother on the console, steady tiled sun shadows, recorded block sounds (Kenney CC0), better torch light, missing texts fixed |

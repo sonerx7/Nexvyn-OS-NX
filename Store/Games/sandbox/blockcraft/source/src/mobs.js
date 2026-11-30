@@ -1175,6 +1175,7 @@ export class Mob extends Entity {
 }
 
 // ---------------------------------------------------------------- spawning
+const HOSTILE_CAP = { peaceful: 0, easy: 14, normal: 25, hard: 34 };
 export class MobSpawner {
   constructor(game) {
     this.game = game;
@@ -1219,6 +1220,7 @@ export class MobSpawner {
     }
     // despawn (persistent mobs - villagers, tamed, bred or fed animals - never despawn)
     for (const m of mobs) {
+      if (m.def.hostile && g.difficulty === "peaceful") { m.remove(); continue; }
       if (m.persistent) continue;
       const d = Math.hypot(m.pos.x - p.pos.x, m.pos.z - p.pos.z);
       if (m.def.hostile) {
@@ -1227,7 +1229,9 @@ export class MobSpawner {
     }
     if (this.hostileTimer <= 0) {
       this.hostileTimer = 1;
-      if (hostiles < 25) this.trySpawnHostile();
+      // difficulty (meta.difficulty): no hostile mobs in Peaceful, fewer in Easy, more in Hard
+      const cap = HOSTILE_CAP[g.difficulty] ?? 25;
+      if (hostiles < cap) this.trySpawnHostile();
     }
     if (this.passiveTimer <= 0) {
       this.passiveTimer = this.boost > 0 ? 0.3 : 4;

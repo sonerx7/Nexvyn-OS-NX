@@ -287,7 +287,7 @@ export class Renderer {
     if (id < 256) {
       const d = blocks[id];
       if (!d) return [null, false];
-      if (FLAT_MODELS.has(MODEL[id]) || d.model === "bed") {
+      if (FLAT_MODELS.has(MODEL[id]) || d.model === "bed" || d.flatItem) {
         const tile = d.t.side;
         return [this.spriteMesh("t" + tile, ATLAS, tile % 16, Math.floor(tile / 16), masks.tiles[tile]), false];
       }
@@ -384,6 +384,16 @@ export class Renderer {
       t, sunH, dayK, dusk, top, hor, tint, cloud: lerp3(cl, [1, 0.8, 0.7], dusk * 0.4), fog, near, far, wet,
       sunDir: [Math.cos(a), sunH, 0.18], stars: (1 - dayK) * (1 - wet), glow: dusk,
     };
+    this.fireDim = !!o.fire;
+    if (o.fire) {
+      // Fire Realm: no day and night, a dark red sky, thick red haze, warm dim light; no sun, moon, stars or clouds
+      const e = this.env;
+      this.daylight = 0.34 + flash * 0.3;
+      e.sunH = 0.8; e.dayK = 0.35; e.dusk = 0; e.glow = 0; e.stars = 0; e.wet = 1;
+      e.sunDir = [0.35, 0.8, 0.18];
+      e.top = [0.16, 0.02, 0.015]; e.hor = [0.42, 0.09, 0.03]; e.tint = [1.0, 0.62, 0.48]; e.cloud = [0.3, 0.08, 0.04];
+      if (!o.underwater && !o.inLava) { e.fog = [0.36, 0.07, 0.025]; e.near = rd * 0.25 * fd; e.far = rd * 0.9 * Math.min(1.25, fd); }
+    }
   }
 
   // ---------------------------------------------------------------- frame
@@ -421,7 +431,7 @@ export class Renderer {
     let tw = sys.time();
     g.world.v.draw();
     slowLog("voxel draw call", tw);
-    this.shadows.draw(e);
+    this.shadows.draw(e, s);
     this.drawClouds(cam, e, g);
     this.fx.draw3d(e, s, g.clock);
     g.entities.draw(this);
@@ -442,9 +452,12 @@ export class Renderer {
       g3d.finish();
     }
     this.fx.draw2d(w, h, cam, e, s, dt, this.sunScreen);
+    this.drawAtmosphere(w, h, s, e, cam);
     this.drawGrade(w, h, s, e);
     // screen tints
     if (e.near < 2 && e.far < 20) { gfx.color(e.far < 5 ? "#C83A0A88" : "#1A3A8A55"); gfx.rect(0, 0, w, h); }
+    // standing in a portal: a growing red-violet swirl over the screen
+    if (g.portalT > 0.01) { gfx.alpha(Math.min(0.75, g.portalT * 0.75) * (0.85 + 0.15 * Math.sin(g.clock * 6))); gfx.color("#B02A6A"); gfx.rect(0, 0, w, h); gfx.unalpha(); }
     if (p.hurtTime > 0) { gfx.alpha(clamp(p.hurtTime / 0.35, 0, 1) * 0.35); gfx.color("#C00000"); gfx.rect(0, 0, w, h); gfx.unalpha(); }
     if (p.fireTime > 0 && !p.creative) this.drawFireOverlay(w, h);
     if (p.spores > 0) {
@@ -455,6 +468,19 @@ export class Renderer {
       gfx.rect(0, 0, w, e); gfx.rect(0, h - e, w, e); gfx.rect(0, e, e, h - 2 * e); gfx.rect(w - e, e, e, h - 2 * e);
       gfx.unalpha();
     }
+  }
+
+  // Atmospheric scattering: distant land near the horizon fades into the sky's blue haze (aerial perspective).
+  drawAtmosphere(w, h, s, e, cam) {
+    if (!s.atmosphere || !e || e.wet > 0.8) return;
+    const tanH = Math.tan((cam.fov * Math.PI) / 360);
+    const yH = h / 2 - (Math.tan(Math.max(-1.45, Math.min(1.45, -cam.pitch))) / tanH) * (h / 2);
+    const band = h * 0.22, y0 = yH - band * 0.35;
+    if (y0 > h || y0 + band < 0) return;
+    gfx.alpha(0.16 * (0.4 + 0.6 * e.dayK));
+    gfx.gradient(0, y0, w, band * 0.35, hex3(e.hor) + "00", hex3(e.hor));
+    gfx.gradient(0, y0 + band * 0.35, w, band * 0.65, hex3(e.hor), hex3(e.hor) + "00");
+    gfx.unalpha();
   }
 
   // Colour grading and film grain: light 2D layers over the finished 3D picture.
@@ -560,7 +586,7 @@ export class Renderer {
       gfx.circle(mp[0] + r * 0.15, mp[1] - r * 0.45, r * 0.13);
       gfx.unalpha();
     }
-    if (this.game.settings.skyClouds) this.drawCloudBand(w, h, cam, yOf);
+    if (this.game.settings.skyClouds && !this.fireDim) this.drawCloudBand(w, h, cam, yOf);
   }
 
   // Painted clouds: a 360 degree panorama (textures/sky_day.png, sky_dusk.png) between the horizon and about 45 degrees
@@ -592,12 +618,25 @@ export class Renderer {
       gfx.unalpha();
     };
     const day = e.dayK, dusk = clamp(e.dusk * 1.4, 0, 1);
+    // overhead clouds: a round cloud layer around the zenith, turned with the camera, so the sky is full in every
+    // direction (the band above only reaches about 57 degrees up)
+    if (this.skyTop === undefined) this.skyTop = gfx.image("bundle:/textures/sky_top.png") || null;
+    const zp = g3d.project(cam.x, cam.y + 300, cam.z), ep = g3d.project(cam.x + Math.sin(cam.yaw) * 300 * 0.6, cam.y + 300 * 0.8, cam.z + Math.cos(cam.yaw) * 300 * 0.6);
+    if (this.skyTop && zp && cam.pitch > -0.2) {
+      const r = ep ? Math.max(h * 0.4, Math.hypot(ep[0] - zp[0], ep[1] - zp[1]) * 1.9) : h;
+      const a = clamp(0.1 + 0.9 * day, 0, 1) * (1 - 0.5 * dusk) * (1 - 0.25 * e.wet);
+      if (a > 0.02 && zp[1] + r > 0) {
+        gfx.alpha(a);
+        gfx.drawRegion(this.skyTop, 0, 0, this.skyTop.width, this.skyTop.height, zp[0] - r, zp[1] - r, r * 2, r * 2, (cam.yaw * 180) / Math.PI + this.game.clock * 0.25);
+        gfx.unalpha();
+      }
+    }
     band(img, clamp(0.12 + 0.88 * day, 0, 1) * (1 - 0.6 * dusk) * (1 - 0.25 * e.wet));
     band(this.skyDusk, dusk * 0.95);
   }
 
   drawClouds(cam, e, g) {
-    if (!g.settings.clouds) return;
+    if (!g.settings.clouds || this.fireDim) return;
     const S = this.cloudSize, y = 116;
     const off = g.clock * 0.9;
     const bx = Math.floor((cam.x - off) / S) * S + off, bz = Math.floor(cam.z / S) * S;

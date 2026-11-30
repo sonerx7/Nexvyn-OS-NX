@@ -15,6 +15,9 @@ const LADDER_UP = 2.4, LADDER_DOWN = 3;
 const MAX_LEVEL = 9999;
 // damage armor does not soften (Minecraft: starvation, drowning, the void, burning, falling, magic)
 const ARMOR_BYPASS = new Set(["starve", "drown", "void", "fire", "fall", "spores"]);
+// world difficulty (meta.difficulty): damage dealt by hostile mobs; Peaceful has no hostile mobs at all
+const HOSTILE_CAUSE = new Set(["zombie", "skeleton"]);
+const DIFF_DAMAGE = { peaceful: 0.5, easy: 0.6, normal: 1, hard: 1.5 };
 const SHIELD_DELAY = 0.25;   // a shield blocks once it has been up this long (Minecraft: 5 ticks)
 const ARMOR_TMP = { points: 0, toughness: 0 };
 
@@ -199,6 +202,13 @@ export class Player {
     else if (this.sprinting) speed = SPRINT_SPEED;
     else speed = WALK_SPEED;
     if (this.spores > 0 && !this.flying) speed *= 0.55;
+    // cobwebs hold everything that walks into them; soul sand drags at the feet
+    if (!this.flying) {
+      const web = blocks[feet].web || blocks[world.getBlock(Math.floor(this.pos.x), Math.floor(this.pos.y + 1.2), Math.floor(this.pos.z))].web;
+      if (web) { speed *= 0.22; this.vel.y = Math.max(this.vel.y * 0.6, -1.2); this.fallDistance = 0; }
+      const under = blocks[world.getBlock(Math.floor(this.pos.x), Math.floor(this.pos.y - 0.2), Math.floor(this.pos.z))];
+      if (under && under.slow && this.onGround) speed *= under.slow;
+    }
     const control = this.flying ? 9 : this.onGround ? 16 : liquid ? 7 : 3;
     const a = 1 - Math.exp(-control * dt);
     this.vel.x += (dx * speed - this.vel.x) * a;
@@ -352,6 +362,12 @@ export class Player {
       t.regen += dt;
       if (t.regen >= 4) { t.regen = 0; this.heal(1); this.exhaustion += 6; }
     } else t.regen = 0;
+    // Peaceful: hunger refills and health comes back on its own (as in Minecraft)
+    if (this.game.difficulty === "peaceful") {
+      this.food = MAX_FOOD;
+      if (this.health < MAX_HEALTH) { t.regen += dt; if (t.regen >= 2) { t.regen = 0; this.heal(1); } }
+      return;
+    }
     if (this.food <= 0) {
       t.starve += dt;
       if (t.starve >= 4) { t.starve = 0; if (this.health > 1) this.damage(1, "starve", null, true); }
@@ -374,6 +390,10 @@ export class Player {
     if (this.dead || (this.creative && cause !== "void") || amount <= 0) return false;
     if (this.invuln > 0 && !bypass) return false;
     const g = this.game, inv = g.inventory;
+    if (HOSTILE_CAUSE.has(cause) || (source && source.def && source.def.hostile)) {
+      amount *= DIFF_DAMAGE[g.difficulty] || 1;
+      if (amount < 0.5) return false;
+    }
     // a raised shield takes the hit instead (and wears: 1 + damage for hits of 3 or more, as in Minecraft)
     if (this.shieldBlocks(source, cause)) {
       const ss = this.shieldSlot();

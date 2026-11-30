@@ -21,6 +21,8 @@ export function newWorldId() {
 }
 
 export function chunkDir(id) { return `worlds/${id}/chunks`; }
+// chunks converted from a Minecraft world (src/import), applied when the game first generates them
+export function importDir(id) { return `worlds/${id}/import`; }
 
 export function loadWorld(id) {
   const t = fs.read(`worlds/${id}/world.json`);
@@ -32,9 +34,21 @@ export function saveWorld(meta) {
   fs.mkdir(`worlds/${meta.id}`);
   const ok = fs.write(`worlds/${meta.id}/world.json`, json.encode(meta));
   const list = listWorlds().filter(w => w.id !== meta.id);
-  list.push({ id: meta.id, name: meta.name, seed: meta.seed, type: meta.type, mode: meta.mode, created: meta.created, lastPlayed: meta.lastPlayed });
+  list.push({ id: meta.id, name: meta.name, seed: meta.seed, type: meta.type, mode: meta.mode, created: meta.created, lastPlayed: meta.lastPlayed,
+    difficulty: meta.difficulty, hardcore: meta.hardcore, hardcoreOver: meta.hardcoreOver, flatPreset: meta.flatPreset });
   writeIndex(list);
   return ok;
+}
+
+// advancements earned in any world (title screen's Achievements): key -> first time (ms)
+export function globalAdvancements() {
+  try { const a = store.get("advAll", null); return a && typeof a === "object" ? a : {}; } catch (e) { return {}; }
+}
+export function recordAdvancements(keys) {
+  const all = globalAdvancements();
+  let changed = false;
+  for (const k of keys) if (typeof k === "string" && !all[k]) { all[k] = Date.now(); changed = true; }
+  if (changed) try { store.set("advAll", all); } catch (e) { /* no store */ }
 }
 
 export function deleteWorld(id) {

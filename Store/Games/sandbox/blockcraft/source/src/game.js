@@ -1,7 +1,7 @@
 // Game: one loaded world session and its main loop: loading, villages and ore veins in new chunks, beds, death and
 // respawn, furnaces, ambient block effects, the camera and saving.
 import { blocks, B, I, maxStack, isLiquid, isWater, isLava, DIR4, itemDef } from "./registry.js";
-import { GameWorld, CHUNK, HEIGHT, SEA_LEVEL, FLAT_Y } from "./world.js";
+import { GameWorld, CHUNK, HEIGHT, SEA_LEVEL, FLAT_Y, seaOf } from "./world.js";
 import { Player } from "./player.js";
 import { Inventory, stack, serializeStacks, deserializeStacks } from "./inventory.js";
 import { EntityManager } from "./entities.js";
@@ -12,8 +12,11 @@ import { smeltResult, fuelSeconds, SMELT_SECONDS, newFurnace, newChest } from ".
 import { villagePlan, stampVillage, VILLAGE_CELL, treeBlocks } from "./structures.js";
 import { carveChunk, settleChunk } from "./caves.js";
 import { Renderer } from "./render.js";
-import { saveWorld } from "./storage.js";
+import { saveWorld, recordAdvancements } from "./storage.js";
 import { mulberry32, angleDiff } from "./util.js";
+import { stampStructures } from "./dungeons.js";
+import { swapDimMeta, updatePortal, arrive, fireDecor } from "./dimension.js";
+import { Circuits } from "./circuits.js";
 
 export const DAY_SECONDS = 1200;
 // blocks above the generator's ground in a fresh chunk (skipped when reading column heights from chunk bytes)
@@ -30,20 +33,37 @@ const LOOT = [
   [I.coal, 2, 6, 0.4], [B.torch, 2, 8, 0.3], [B.sapling_oak, 1, 3, 0.3], [I.gold_ingot, 1, 2, 0.15],
   [I.diamond, 1, 2, 0.06], [I.bucket, 1, 1, 0.15], [I.leather, 1, 3, 0.2], [I.bone, 1, 3, 0.2],
 ];
+// starter chests: the Skyblock island's and the optional bonus chest near the spawn ([id, count])
+const SKY_CHEST = [[I.lava_bucket, 1], [B.ice, 2], [I.wheat_seeds, 3], [I.bone_meal, 4], [B.sapling_oak, 1], [I.bread, 3]];
+const BONUS_CHEST = [[I.wood_pickaxe, 1], [B.oak_log, 6], [B.planks, 8], [B.torch, 8], [I.apple, 3], [I.bread, 3], [B.sapling_oak, 2]];
+// Superflat presets (meta.flatPreset): blocks of layers 1..2 and the top layer (FLAT_Y)
+const FLAT_PRESETS = { desert: [B.sandstone, B.sand], snowy: [B.dirt, B.snowy_grass], water: [B.sand, B.water] };
+const SKY_Y = 64;
 const SAPLING_OF = { [B.oak_leaves]: B.sapling_oak, [B.birch_leaves]: B.sapling_birch, [B.spruce_leaves]: B.sapling_spruce };
 
 export class Game {
   constructor(app, meta) {
     this.app = app;
     this.meta = meta;
-    this.mode = meta.mode || "survival";
+    // a Hardcore world whose only life is spent stays a Creative viewer
+    this.mode = meta.hardcoreOver ? "creative" : meta.mode || "survival";
+    this.difficulty = meta.difficulty || "normal";
+    const wt = meta.type;
+    this.caveWorld = wt === "normal" || wt === "caves_plus";          // caves, surface details and structures
+    this.villagesOn = this.caveWorld && !meta.noStructures;
     this.settings = app.settings;
     this.input = app.input;
     this.sound = app.sound;
     this.hud = app.hud;
+    // died in the Fire Realm and quit before respawning: the respawn happens at home
+    if (meta.dim === "fire" && meta.player && (meta.player.dead || !(meta.player.health > 0))) { swapDimMeta(meta, "over"); delete meta.arrive; }
+    this.dim = meta.dim === "fire" ? "fire" : "over";
+    this.fire = this.dim === "fire";
+    this.portalT = 0; this.portalLock = false;
     try {
     this.world = new GameWorld(meta, this.settings);
     this.world.game = this;
+    this.circuits = new Circuits(this);
     this.loadBlockEntities(meta.blockEntities);
     this.player = new Player(this);
     this.inventory = new Inventory();
@@ -95,7 +115,7 @@ export class Game {
 
   villagesNear(x, z, radius) {
     const out = [];
-    if (this.meta.type !== "normal") return out;
+    if (!this.villagesOn || this.fire) return out;
     const c0x = Math.floor((x - radius) / VILLAGE_CELL), c1x = Math.floor((x + radius) / VILLAGE_CELL);
     const c0z = Math.floor((z - radius) / VILLAGE_CELL), c1z = Math.floor((z + radius) / VILLAGE_CELL);
     for (let cz = c0z; cz <= c1z; cz++) for (let cx = c0x; cx <= c1x; cx++) {
@@ -107,7 +127,7 @@ export class Game {
 
   // Village areas near the player: no trees there (registered before their chunks are generated).
   planVillages(x, z) {
-    if (this.meta.type !== "normal") return;
+    if (!this.villagesOn || this.fire) return;
     const r = (this.settings.renderDistance + 4) * CHUNK;
     const c0x = Math.floor((x - r) / VILLAGE_CELL), c1x = Math.floor((x + r) / VILLAGE_CELL);
     const c0z = Math.floor((z - r) / VILLAGE_CELL), c1z = Math.floor((z + r) / VILLAGE_CELL);
@@ -124,7 +144,12 @@ export class Game {
   // Decoration of one fresh chunk in four steps (one step per frame while playing, so a new chunk never costs a
   // whole frame on the console): 0 caves, 1 settle, 2 ore veins + surface details, 3 villages. Returns true when done.
   decorateStep(cx, cz, step) {
-    if (this.meta.type !== "normal") return true;
+    if (this.fire) { const tf = sys.time(); fireDecor(this.world.v, cx, cz, this.world.seed, mulberry32); slow("fire decor", tf); return true; }
+    const type = this.meta.type;
+    if (type === "imported") return this.importMod.importedChunk(this, cx, cz);   // Minecraft import: stored bytes, no decoration
+    if (type === "flat") { this.flatPreset(cx, cz); return true; }
+    if (type === "islands") { this.sulfurVeins(cx, cz); return true; }
+    if (!this.caveWorld) return true;
     const t0 = sys.time();
     if (step === 0) { this.carveCaves(cx, cz, 0); slow("carve", t0); return false; }
     if (step === 1) { this.carveCaves(cx, cz, 1); slow("settle", t0); return false; }
@@ -134,6 +159,13 @@ export class Game {
       slow("veins+surface", t0);
       return false;
     }
+    // 3: dungeons, mineshafts, buried stations, desert pyramids and igloos (worlds made with this version only)
+    if (step === 3) {
+      if ((this.meta.structGen | 0) >= 1 && !this.meta.noStructures) stampStructures(this, cx, cz);
+      slow("structures", t0);
+      return false;
+    }
+    if (!this.villagesOn) return true;
     const seed = this.world.seed, v = this.world.v, x0 = cx * CHUNK, z0 = cz * CHUNK;
     for (let vz = Math.floor((z0 - 64) / VILLAGE_CELL); vz <= Math.floor((z0 + 80) / VILLAGE_CELL); vz++)
       for (let vx = Math.floor((x0 - 64) / VILLAGE_CELL); vx <= Math.floor((x0 + 80) / VILLAGE_CELL); vx++) {
@@ -143,7 +175,18 @@ export class Game {
     slow("villages", t0);
     return true;
   }
-  decorate(fresh) { for (const [cx, cz] of fresh) for (let st = 0; st < 4; st++) if (this.decorateStep(cx, cz, st)) break; }
+  // Superflat presets: the generator's classic layers restamped in a fresh chunk (no edit marks: the same every time)
+  flatPreset(cx, cz) {
+    const pr = FLAT_PRESETS[this.meta.flatPreset];
+    if (!pr) return;
+    const v = this.world.v, x0 = cx * CHUNK, z0 = cz * CHUNK;
+    for (let z = z0; z < z0 + CHUNK; z++) for (let x = x0; x < x0 + CHUNK; x++) {
+      v.set(x, 1, z, pr[0]); v.set(x, 2, z, pr[0]);
+      // water world: a small grass island at the spawn
+      v.set(x, FLAT_Y, z, pr[1] === B.water && Math.abs(x) <= 3 && Math.abs(z) <= 3 ? B.grass : pr[1]);
+    }
+  }
+  decorate(fresh) { for (const [cx, cz] of fresh) for (let st = 0; st < 5; st++) if (this.decorateStep(cx, cz, st)) break; }
 
   // Tunnels, chambers, surface mouths and deep pools (caves.js) carved as bytes into the fresh chunk.
   carveCaves(cx, cz, phase) {
@@ -327,14 +370,25 @@ export class Game {
       this.inventory.load(m.inventory);
     }
     // the world spawn that guarantees a cave mouth nearby (kept so the caves stay the same in this world)
-    if (this.fresh && !m.caveGen) m.caveGen = 2;
+    if (this.fresh && !m.caveGen) m.caveGen = m.type === "caves_plus" ? 3 : 2;
+    // structures (dungeons.js) only in worlds created with them: chunks of older worlds that were never edited are
+    // generated again when they load and must stay the same
+    if (this.fresh && !m.structGen) m.structGen = 1;
+    // a trip through a portal (dimension.js): the arrival point is found once the area is loaded
+    this.arrival = m.arrive && typeof m.arrive.x === "number" ? m.arrive : null;
     if (!m.caveSpawn) m.caveSpawn = { x: Math.floor(p.spawn ? p.spawn.x : p.pos.x), z: Math.floor(p.spawn ? p.spawn.z : p.pos.z) };
     this.planVillages(p.pos.x, p.pos.z);
+    // the Minecraft import code is loaded only for imported worlds (decoration waits for it)
+    if (m.type === "imported" && !this.importMod) import("./import/index.js").then(mod => { this.importMod = mod; }, e => { console.log("import module: " + e); });
   }
 
   findSpawn() {
-    if (this.meta.type === "flat") return { x: 0.5, y: FLAT_Y + 1, z: 0.5 };
+    const type = this.meta.type;
+    if (type === "flat") return { x: 0.5, y: FLAT_Y + 1, z: 0.5 };
+    if (type === "skyblock") return { x: 0.5, y: SKY_Y + 1, z: 0.5 };
+    const sea = seaOf(this.meta);
     let best = null;
+    if (this.villagesOn)
     for (let r = 0; r <= 3 && !best; r++) for (let cz = -r; cz <= r; cz++) for (let cx = -r; cx <= r; cx++) {
       if (Math.max(Math.abs(cx), Math.abs(cz)) !== r) continue;
       const p = this.village(cx, cz);
@@ -350,7 +404,7 @@ export class Game {
         const a = (k / steps) * Math.PI * 2;
         const x = Math.round(Math.cos(a) * r), z = Math.round(Math.sin(a) * r);
         const c = this.column(x, z, true);
-        if (c.h > SEA_LEVEL + 1 && c.biome !== 6) return { x: x + 0.5, y: c.h + 1, z: z + 0.5 };
+        if (c.h > sea + 1 && (c.biome !== 6 || type === "islands")) return { x: x + 0.5, y: c.h + 1, z: z + 0.5 };
       }
     }
     return { x: 0.5, y: HEIGHT - 10, z: 0.5 };
@@ -359,7 +413,7 @@ export class Game {
   // Called every frame while loading; true once the area around the player is meshed.
   loadStep(dt) {
     // warm the sounds heard first (the system decodes a sound file the first time it plays, on the main thread)
-    if (!this.warm) this.warm = ["step_grass_1", "step_stone_1", "step_wood_1", "step_sand_1", "dig_grass_1", "dig_stone_1", "dig_wood_1",
+    if (!this.warm) this.warm = ["step_grass_1", "step_grass_2", "step_stone_1", "step_stone_2", "step_wood_1", "step_wood_2", "step_sand_1", "step_gravel_1", "dig_gravel_1", "break_gravel_1", "dig_sand_1", "dig_grass_1", "dig_stone_1", "dig_wood_1",
       "break_grass_1", "break_stone_1", "break_wood_1", "place_stone_1", "place_wood_1", "place_grass_1", "pop_1", "click", "loop_wind", "loop_forest"];
     if (this.warm.length && this.sound.raw) { const n = this.warm.shift(); try { const ch = this.sound.raw(`bundle:/sounds/${n}.ogg`, 0.001, 0); if (ch >= 0) audio.stop(ch); } catch (e) { /* missing */ } }
     const p = this.player;
@@ -367,9 +421,23 @@ export class Game {
     this.updateWorld();
     const pr = this.world.progress(p.pos.x, p.pos.z, 2);
     this.loadProgress = pr.done / Math.max(1, pr.total) * 0.6 + Math.min(1, pr.meshed / 20) * 0.4;
-    const ready = (pr.done >= pr.total && pr.meshed >= 9) || this.loadTime > 25;
+    // a void world (Skyblock) has almost nothing to mesh
+    const ready = (pr.done >= pr.total && (pr.meshed >= 9 || this.meta.type === "skyblock")) || this.loadTime > 25;
     if (!ready) return false;
-    if (this.fresh) this.placeAtSpawn();
+    if (this.arrival) {
+      // wait for the decoration of fresh chunks (cave carving writes whole chunks back) before building a portal
+      if (this.decorationQueue && this.decorationQueue.length && this.loadTime < 40) return false;
+      const at = arrive(this, { x: Math.floor(this.arrival.x), z: Math.floor(this.arrival.z) });
+      p.pos.x = at.x; p.pos.y = at.y; p.pos.z = at.z;
+      p.vel.x = p.vel.y = p.vel.z = 0; p.fallDistance = 0;
+      this.arrival = null;
+      delete this.meta.arrive;
+      this.hud.message(TR(this.fire ? "msg.enter_fire_realm" : "msg.enter_overworld"));
+    } else if (this.fresh) {
+      if (this.meta.type === "skyblock") this.buildSkyIsland();
+      this.placeAtSpawn();
+      if (this.meta.bonusChest && this.meta.type !== "skyblock") this.placeBonusChest();
+    }
     else if (this.world.collides(Math.floor(p.pos.x), Math.floor(p.pos.y + 0.5), Math.floor(p.pos.z))) this.placeAtSpawn(true);
     this.state = "playing";
     const t = this.meta.type;
@@ -393,6 +461,47 @@ export class Game {
       if (!keepXZ) p.spawn = { x: p.pos.x, y: p.pos.y, z: p.pos.z };
       return;
     }
+  }
+
+  // Skyblock: the starter island in the void at the spawn (5x5 dirt with a grass top, an arm with an oak tree, a chest)
+  buildSkyIsland() {
+    const w = this.world, y = SKY_Y, put = (x, yy, z, id) => w.setBlock(x, yy, z, id, { update: false });
+    for (let z = -2; z <= 2; z++) for (let x = -2; x <= 5; x++) {
+      if (x > 2 && Math.abs(z) > 1) continue;
+      put(x, y - 2, z, B.dirt); put(x, y - 1, z, B.dirt); put(x, y, z, B.grass);
+    }
+    put(0, y - 3, 0, B.sand);
+    for (let ly = y + 3; ly <= y + 5; ly++) for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
+      const r = ly === y + 5 ? 1 : 2;
+      if (Math.abs(dx) > r || Math.abs(dz) > r || (r === 2 && Math.abs(dx) === 2 && Math.abs(dz) === 2)) continue;
+      put(4 + dx, ly, dz, B.oak_leaves);
+    }
+    for (let ly = y + 1; ly <= y + 4; ly++) put(4, ly, 0, B.oak_log);
+    this.starterChest(-2, y + 1, 2, SKY_CHEST);
+  }
+  // the bonus chest: on open ground a few blocks from the spawn, with torches beside it
+  placeBonusChest() {
+    const w = this.world, p = this.player, bx = Math.floor(p.pos.x), bz = Math.floor(p.pos.z);
+    const spots = [[2, 0], [0, 2], [-2, 0], [0, -2], [3, 2], [-3, -2], [2, -3], [-2, 3]];
+    for (const [dx, dz] of spots) {
+      const x = bx + dx, z = bz + dz, y = w.topY(x, z);
+      if (y < 1 || y >= HEIGHT - 3) continue;
+      const top = w.getBlock(x, y, z);
+      if (!blocks[top].solid || isLiquid(top) || blocks[top].leaves || w.getBlock(x, y + 1, z) !== 0) continue;
+      this.starterChest(x, y + 1, z, BONUS_CHEST);
+      for (const [tx, tz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const ty = w.topY(x + tx, z + tz);
+        if (ty === y && w.getBlock(x + tx, y + 1, z + tz) === 0) w.setBlock(x + tx, y + 1, z + tz, B.torch);
+      }
+      return;
+    }
+  }
+  starterChest(x, y, z, items) {
+    this.world.setBlock(x, y, z, B.chest);
+    const be = newChest();
+    let i = 0;
+    for (const [id, n] of items) if (typeof id === "number" && id > 0) be.slots[i++] = stack(id, n);
+    this.world.setBlockEntity(x, y, z, be);
   }
 
   // ---------- screens ----------
@@ -420,7 +529,7 @@ export class Game {
     this.openScreen(kind, be);
   }
   fillLoot(be, x, y, z) {
-    if (this.meta.type !== "normal") return;
+    if (!this.caveWorld && this.meta.type !== "islands") return;
     const rnd = mulberry32((Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791) ^ this.meta.seed) | 0);
     for (const [id, a, b, chance] of LOOT) {
       if (rnd() >= chance) continue;
@@ -430,6 +539,7 @@ export class Game {
     }
   }
   toggleMode() {
+    if (this.meta.hardcore) return;   // Hardcore: no switching (and Creative for good once the life is spent)
     this.mode = this.mode === "creative" ? "survival" : "creative";
     this.meta.mode = this.mode;
     if (this.mode === "survival") this.player.flying = false;
@@ -469,6 +579,7 @@ export class Game {
   // ---------- beds ----------
   trySleep(x, y, z) {
     const p = this.player, w = this.world;
+    if (this.fire) { this.hud.message(TR("msg.fire_no_sleep")); return; }
     const def = blocks[w.getBlock(x, y, z)];
     if (!def.bed) return;
     let hx = x, hz = z;
@@ -514,6 +625,8 @@ export class Game {
 
   onPlayerDeath(cause) {
     this.state = "dead";
+    // Hardcore: one life; the world becomes a Creative viewer (saved at once so quitting cannot undo it)
+    if (this.meta.hardcore && !this.meta.hardcoreOver) { this.meta.hardcoreOver = true; try { this.save(); } catch (e) { /* saved later */ } }
     this.interaction.reset();
     if (this.player.sleeping) this.wakeUp();
     if (this.app.invui.isOpen) this.app.invui.close();
@@ -531,8 +644,35 @@ export class Game {
     this.rumble(1, 90);
   }
   respawn() {
+    // the spawn point and the bed are in the overworld: go home (player.load respawns there)
+    if (this.fire) { this.switchDimension(true); return; }
     this.player.respawn();
     this.state = "playing";
+  }
+
+  // Saves this dimension and asks main.js to start the other one (A.startGame after this frame).
+  switchDimension(respawn = false) {
+    if (this.switchTo) return;
+    const m = this.meta, p = this.player;
+    const to = this.fire ? "over" : "fire", k = this.fire ? 8 : 1 / 8;
+    this.save();
+    swapDimMeta(m, to);
+    if (!respawn) {
+      const x = Math.floor(p.pos.x * k), z = Math.floor(p.pos.z * k);
+      m.arrive = { x, z };
+      if (m.player) { m.player.pos = [x + 0.5, 120, z + 0.5]; m.player.fire = 0; }
+    } else {
+      // respawn at home: the bed (or the world spawn), as player.respawn would do there
+      delete m.arrive;
+      const d = m.player;
+      if (d) {
+        const b = Array.isArray(d.bed) ? d.bed : null, sp = Array.isArray(d.spawn) ? d.spawn : [0.5, 80, 0.5];
+        d.pos = b ? [b[0] + 0.5, b[1] + 0.6, b[2] + 0.5] : sp.slice();
+        d.dead = false; d.health = 20; d.food = 20; d.saturation = 5; d.exhaustion = 0; d.fire = 0; d.flying = false;
+      }
+    }
+    try { saveWorld(m); } catch (e) { console.log("dimension save failed: " + e); }
+    this.switchTo = m;
   }
 
   // ---------- world helpers used by entities / interaction ----------
@@ -589,6 +729,7 @@ export class Game {
   tick() {
     this.world.updater.tick();
     this.world.updater.ambientTicks(this.player.pos.x, this.player.pos.z);
+    this.circuits.tick();
     for (const [key, be] of this.world.blockEntities) if (be.type === "furnace") this.tickFurnace(key, be);
   }
   tickFurnace(key, be) {
@@ -667,6 +808,7 @@ export class Game {
     const t0 = sys.time();
     while (this.decorationQueue.length) {
       const [cx, cz] = this.decorationQueue[0];
+      if (this.meta.type === "imported" && !this.importMod) break;   // import module still loading
       if (this.decorateStep(cx, cz, this.decorStep | 0)) { this.decorationQueue.shift(); this.decorStep = 0; }
       else this.decorStep = (this.decorStep | 0) + 1;
       if (sys.time() - t0 > (this.state === "loading" ? 0.04 : 0.009)) break;
@@ -750,7 +892,15 @@ export class Game {
     slow("entities", t0); t0 = sys.time();
     this.spawner.update(dt);
     slow("spawner", t0); t0 = sys.time();
-    this.weather.update(dt);
+    if (!this.fire) this.weather.update(dt);
+    else {
+      // no weather in the Fire Realm (a plasma blast's flash still fades)
+      const w = this.weather;
+      w.rain = 0; w.thunder = 0; w.flash = Math.max(0, (w.flash || 0) - dt * 2);
+      this.world.updater.raining = false;
+      if (!this.rainOff) { this.rainOff = true; try { this.sound.rain(false); } catch (e) { /* no sound */ } }
+    }
+    if (this.state === "playing") updatePortal(this, dt);
     this.updateSleep();
     this.displayTick(dt);
     slow("display", t0);
@@ -776,7 +926,7 @@ export class Game {
     const eyeBlock = this.world.getBlock(Math.floor(p.pos.x), Math.floor(p.eyeY), Math.floor(p.pos.z));
     this.renderer.updateEnvironment(this.time % 1, {
       renderDistance: this.settings.renderDistance, fogDist: this.settings.fogDist, underwater: isWater(eyeBlock), inLava: isLava(eyeBlock),
-      rain: w.rain, thunder: w.thunder, flash: w.flash,
+      rain: this.fire ? 0 : w.rain, thunder: this.fire ? 0 : w.thunder, flash: w.flash, fire: this.fire,
     });
     this.daylight = this.renderer.daylight;
   }
@@ -832,6 +982,8 @@ export class Game {
     return list;
   }
   save() {
+    // after switchDimension the meta already belongs to the other dimension (saved there): never overwrite it
+    if (this.switchTo) return 0;
     const m = this.meta;
     m.time = this.time;
     m.mode = this.mode;
@@ -843,6 +995,7 @@ export class Game {
     m.weather = this.weather.toJSON();
     const n = this.world.save();
     saveWorld(m);
+    if (this.player.adv.size !== this.advSaved) { this.advSaved = this.player.adv.size; recordAdvancements(this.player.adv); }
     return n;
   }
   dispose() {
