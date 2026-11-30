@@ -30,7 +30,7 @@ Companion files: [llms.txt](llms.txt) (index of every document and header), [CHA
 |---|---|---|---|
 | Nexvyn OS release | the latest release of the public repository (see `CHANGELOG.md` of the repository root) | Settings > About | the system version |
 | SDK (script API) | **1.16** | `minSdk`, `targetSdk`, `sys.sdkVersion()` | callable API for Lua, JavaScript, Python, C scripts |
-| Native SDK | **1.3** | `minNative`, `targetNative`, `nxn_info_string(NXN_INFO_NATIVE_VERSION)` | `nxn_*` API for C/C++ modules |
+| Native SDK | **1.4** | `minNative`, `targetNative`, `nxn_info_string(NXN_INFO_NATIVE_VERSION)` | `nxn_*` API for C/C++ modules |
 | Native ABI | **v1**, frozen, add-only | `NXN_ABI_VERSION` | a module built with any older kit keeps loading |
 
 `SDK/VERSION.json` carries the same numbers (`os`, `sdk`, `native`, `nativeAbi`, `requiredLocales`).
@@ -167,7 +167,7 @@ python SDK/Tools/nxv/nxv.py create --profile network --recommend-only
   edit as section 1 says: `"targetSdk": "1.16"`, `"runtime": "python3"` with `"minSdk": "1.6"` or newer. It writes
   `targetNative`, `uiApi` 2 and `uiTheme` 2 for every runtime: **delete `targetNative` in script apps** (it is a
   native-only field; keep `uiApi`/`uiTheme` only if you need the N2 NXUI behavior levels), and for the native profile set
-  `"targetNative": "1.3"` after testing with Native SDK 1.3. It also writes a `perfBudget` object; the OS does not read it
+  `"targetNative": "1.4"` after testing with Native SDK 1.4. It also writes a `perfBudget` object; the OS does not read it
   (it is a note for you and for reviewers).
 - Replace `icon.png` before publishing (section 17).
 
@@ -198,7 +198,7 @@ An existing CMake or SDL2 project: use `--template port` (see [Guides/PORT_AND_L
 [Guides/PORTING_LARGE_GAMES.md](Guides/PORTING_LARGE_GAMES.md), [Guides/NATIVE_COMPAT.md](Guides/NATIVE_COMPAT.md)).
 Before you ship a port, go through [Guides/PORTING_CHECKLIST.md](Guides/PORTING_CHECKLIST.md) (input gestures, memory budget,
 `"fullscreenPause"`, GL or Vulkan, testing).
-The golden samples under `AI/golden/` carry `"targetSdk": "2.0"`. The current SDKs are `1.16` / `1.3`.
+The golden samples under `AI/golden/` carry `"targetSdk": "2.0"`. The current SDKs are `1.16` / `1.4`.
 Finished, reviewed starting points with all eight locales: `Samples/c/golden/` (`native-app`, `native-game3d`,
 `native-tool`, `native-port`, `native-emu`) and `AI/golden/` (script apps).
 
@@ -698,7 +698,8 @@ Turn on the on-screen performance panel with Ctrl+Alt+P (or L+R+ZL+ZR on a contr
 skipped frames, RAM and GPU lock time. Measure before and after under the same profile; benchmarks run uncapped and the shipped build keeps the cap. Only a
 console gives console numbers. The `stats` autorun command writes memory, windows, GL objects, mixer, stalls and frame
 time to `system.log`. Quality bar: [Guides/PRODUCT_QUALITY.md](Guides/PRODUCT_QUALITY.md),
-[Guides/GAME_FEEL.md](Guides/GAME_FEEL.md).
+[Guides/GAME_FEEL.md](Guides/GAME_FEEL.md). Release bar (MUST/SHOULD rules, screenshot review, never fake):
+[Guides/APP_QUALITY_STANDARD.md](Guides/APP_QUALITY_STANDARD.md).
 
 ## 17. Store submission
 

@@ -2,8 +2,35 @@
 
 SDK-facing changes since Nexvyn OS 1.3.0, newest first. Taken from the release notes of each Nexvyn OS version and,
 where marked, from the headers and tools in this folder. Browser, App Market and desktop changes that do not touch
-the app SDK are left out; see the release notes for them. Current numbers: SDK **1.16**, Native SDK **1.3**,
+the app SDK are left out; see the release notes for them. Current numbers: SDK **1.16**, Native SDK **1.4**,
 native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
+
+## 1.4.2 (Native SDK 1.4)
+
+Verification status per item: **emulator-verified** means it ran in an emulator;
+**console-pending** means it has not run on a console. Emulator results are not console results.
+
+- `NXN_VM_AUTO_COMMIT` (`nxn_vm_reserve` flag, capability `NXN_CAP_VM_AUTO_COMMIT`, query `NXN_QUERY_VM_AUTO_COMMIT`):
+  the OS commits pages on first touch for apps that set `native.windowedFaultHandler`. Without that manifest key, or on
+  backend H, the call returns `NXN_ERR_UNSUPPORTED`. A refused commit logs `vm auto-commit refused:` with `budget`,
+  `kernel` or `busy`, then takes the normal crash path. Console-pending.
+- `nxn_vm_query(lo, hi, out, max, count)`: lists free and used address ranges with permissions, clipped to `[lo, hi)`.
+  More ranges than `max` returns `NXN_ERR_LIMIT` with the first `max` written. Console-pending.
+- `nxn_jit_create_near(bytes, anchor, max_distance, out)`: a JIT buffer whose executable view lies within
+  `max_distance` (at most 128 MiB) of `anchor`, so direct branches reach. Emulator-verified (near JIT row, A4).
+  Console-pending.
+- `nxn_fault` v2: `abort_kind`, `trap`, `trap_imm`, `fpcr`, `fpsr` and `v[32]` (q0 to q31), restored on resume. Present
+  when the handler's `size` covers the 1.4 struct. Console-pending.
+- `BRK` and `UDF` traps reach the app fault handler as `NXN_FAULT_TRAP` for apps with `targetNative` 1.4 or later.
+  Older apps keep the crash path. Console-pending.
+- POSIX `mmap` route on backend A (`NEXVYN_VM_MMAP=1`): anonymous private `MAP_NORESERVE` mappings use auto-commit
+  when the page-commit route is refused. On A, protection is advisory and a read-only request fails with `ENOTSUP`.
+  Console-pending.
+- Register `x17` is preserved across VM faults, including write-watch faults. Resumes from the app handler still
+  clobber `x17`. Console-pending.
+- New [App quality standard](Guides/APP_QUALITY_STANDARD.md): MUST/SHOULD rules for the first screen, controls,
+  handheld and docked, locales, performance, "never fake", screenshot review, known issues and store listing.
+  Documentation only.
 
 ## 1.4.0 (SDK 1.16)
 

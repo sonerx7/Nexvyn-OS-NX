@@ -1,4 +1,4 @@
-# Nexvyn OS N2 (SDK 1.16) — AI & LLM Master Context Index (SDK 1.16 & Native SDK 1.3)
+# Nexvyn OS N2 (SDK 1.16) — AI & LLM Master Context Index (SDK 1.16 & Native SDK 1.4)
 
 > Give this file (`SDK/AI/llms.txt`) together with `SDK/AI/system-prompt.md` to any AI coding assistant or LLM.
 > Everything documented here and in `SDK/Reference/SDK.md` exists in the Nexvyn OS runtime. Do NOT invent browser, Node.js, LÖVE, Pygame, or POSIX calls that are not in the contract.

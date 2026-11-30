@@ -162,6 +162,19 @@ anonymous mappings, timestamp compatibility calls, positional and 64-bit file I/
 enumeration. The kit also adds SDL3 with Vulkan WSI hooks for windowed modules. See `docs/NATIVE_KIT.md` for
 capability checks and examples, and `docs/NATIVE_COMPAT.md` for POSIX behavior and limits.
 
+Native SDK 1.4 adds VM and fault-path support for JIT emulators and runtimes. Packages that rely on `BRK`/`UDF` trap
+delivery set `"targetNative": "1.4"`; check capabilities before using the optional features. Native ABI v1 is preserved.
+
+| Header | Native SDK 1.4 additions |
+|---|---|
+| `nxn_vm.h` | `NXN_VM_AUTO_COMMIT` (reserve flag, capability `NXN_CAP_VM_AUTO_COMMIT`): the first touch of a page commits one zero-filled 64 KiB granule. Needs `native.windowedFaultHandler`; backend H returns `NXN_ERR_UNSUPPORTED`. A refused commit logs `vm auto-commit refused:` with `budget`, `kernel` or `busy`, then takes the normal crash path. `nxn_vm_query` lists free and used address ranges with R/W/X permissions. |
+| `nxn_jit.h` | `nxn_jit_create_near` creates a JIT buffer within 128 MiB of an anchor so direct branches reach it. `nxn_fault` v2 adds the abort kind, `fpcr`, `fpsr` and q0 to q31, restored on resume. `BRK` and `UDF` reach the fault handler as `NXN_FAULT_TRAP`. |
+
+With `NEXVYN_VM_MMAP=1` the POSIX layer routes anonymous private `MAP_NORESERVE` mappings through auto-commit on
+backend A (protection is advisory there). Register `x17` is kept intact across VM faults, including write-watch faults.
+Status: host tests passed; only near JIT buffers and `nxn_vm_query` ran on an emulator; the fault-dependent features are
+not yet tested on a console. See the SDK guide `APP_QUALITY_STANDARD.md` (App quality standard) for the rules an app meets before it ships.
+
 ### Runtime providers and frameworks
 
 A language engine can also come as a package: a runtime provider (`"type": "lib"`, `"kind": "runtime"`, a `"provider"`

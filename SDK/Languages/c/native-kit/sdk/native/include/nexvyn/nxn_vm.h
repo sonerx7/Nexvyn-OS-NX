@@ -20,7 +20,7 @@
  *    granule reads zero the first time and after every decommit + commit; committing an already committed granule
  *    keeps its contents. A failed commit rolls back its new granules. NXN_ERR_SYSTEM means the kernel refused part of
  *    the rollback.
- *  - Touching an uncommitted granule is undefined: it faults with the P and A backends (the app ends unless its fault
+ *  - Touching an uncommitted granule is undefined (unless the region has NXN_VM_AUTO_COMMIT): it faults with the P and A backends (the app ends unless its fault
  *    handler takes it) and reads stale / zero data with the H backend. Never pass an uncommitted or protected range to
  *    an nxn_* or C library function.
  *  - protect works in 4 KiB pages (NXN_VM_PROTECT_GRANULE) of committed granules: NXN_VM_PROT_NONE, _R or _RW. A
@@ -62,6 +62,36 @@ typedef struct nxn_vm_region nxn_vm_region; /* opaque region handle */
 
 /* Requires PHYS and selects independently backed 4 KiB pages (see nxn_vm_info.commit_granule). */
 #define NXN_VM_NEED_PAGE_COMMIT 0x4u
+
+/* Auto-commit (Native SDK 1.4, NXN_CAP_VM_AUTO_COMMIT / NXN_QUERY_VM_AUTO_COMMIT): a translation fault on an
+ * uncommitted granule of this region commits it instead of ending the app. The access is retried and reads zero.
+ * Needs native.windowedFaultHandler (otherwise reserve answers NXN_ERR_UNSUPPORTED) and a sparse backend: never the
+ * H backend (a heap block is held whole), so reserve answers NXN_ERR_UNSUPPORTED when only H could serve it.
+ * An auto-committed granule is exactly a commit()ed one: same unit, the same account charge, counted in
+ * nxn_vm_info.committed / charged, given back by nxn_vm_decommit (a later touch commits a zeroed granule again),
+ * read / write and not watched. It works for the app's own threads and for code that runs in any of its threads.
+ * No app fault callback is needed.
+ * Refusal: when the memory budget or the system headroom denies the granule, or the kernel refuses to map it, the
+ * system logs one line "vm auto-commit refused: budget" or "vm auto-commit refused: kernel" and the fault takes the
+ * normal crash path (the app's fault callback is not called). Nothing is committed in that case.
+ * Registers: the fault is resolved before the system's exception path returns, and the access runs again with
+ * every register intact (x17 included).
+ * Only data aborts with a valid fault address are handled; instruction fetches and cache maintenance are not.
+ * Straddling accesses: when the touched granule is already committed and the fault address lies within 64 bytes of
+ * its end, the next granule of the region is committed too (an unaligned, pair or vector access can report an
+ * address in the first granule). The same instruction faulting twice in a row at the same address on committed
+ * memory is a livelock: the system logs "vm auto-commit: the same access faulted twice ..." and the app crashes.
+ * Locking: when another thread is inside nxn_vm_commit / decommit / release, or holds the system's memory admission
+ * or allocator lock, the faulting thread sleeps in 100 us steps until it is free, for up to about 100 ms; then the
+ * system logs "vm auto-commit refused: busy" and the app crashes. Every other faulting thread of the system waits
+ * meanwhile (fault resolution is exclusive). It never waits on a page lock of write-watch.
+ * Stopping: a thread is never paused for an app stop while the system resolves its fault.
+ * Duration: the commit runs while the system's fault path is held. On the P backend a commit that must grow the
+ * physical heap (svcSetHeapSize / svcMapPhysicalMemory) can wait on the kernel's resource limit; every other faulting
+ * thread of the system waits meanwhile. The system logs "vm fault fast path: longest exception-mode resolve N us"
+ * whenever a new maximum is reached (at the next nxn_vm_* call). Pre-commit regions a real-time thread touches.
+ * The emulator may not fault on unmapped memory like the console: verify refusal and races on the console. */
+#define NXN_VM_AUTO_COMMIT 0x8u
 
 /* nxn_vm_info.backend */
 enum {
@@ -134,9 +164,11 @@ NXN_API void nxn_vm_release(nxn_vm_region* vm);
  * it RW, and retries the store before dispatching any other faults to the app callback. Rearm with nxn_vm_watch;
  * rearming preserves pending marks. NXN_ERR_SYSTEM can leave earlier pages in the range armed. NXN_ERR_NO_MEMORY
  * means watch metadata could not be allocated. NXN_ERR_UNSUPPORTED means protection or fault handling is unavailable.
- * A fault that cannot lift protection takes the normal crash path. The handler never waits on a page lock.
- * The resume path clobbers x17. Compiled code rarely uses x17 in a memory instruction. A faulting instruction that
- * uses x17 cannot be safely replayed, so JIT code accessing watched pages must avoid x17 in those instructions.
+ * A fault that cannot lift protection takes the normal crash path. When another thread's nxn_vm_write / watch /
+ * protect owns the page, the faulting store sleeps in 100 us steps for up to about 100 ms (then "vm write-watch
+ * refused: busy" and the crash path); every other faulting thread of the system waits meanwhile.
+ * Registers: the store runs again with every register intact (x17 included). Nexvyn OS 1.4.1 and older clobbered
+ * x17 on this resume; JIT code that must also run there should keep avoiding x17 in such stores.
  * the emulator may accept permission changes without enforcing them. Verify direct store faults on the console.
  * Thread: any app thread outside a fault handler. Quiesce direct access before changing a range's backing or
  * using nxn_vm_protect on it. Successful plain protect, decommit, or release removes the affected watches and marks.
@@ -155,6 +187,26 @@ NXN_API nxn_result nxn_vm_watch_collect(nxn_vm_region* vm, uint64_t* offsets, si
  * stores while the page was RW are covered by that mark. NXN_ERR_SYSTEM can leave a prefix copied. If a restore
  * fails, that page stays RW and dirty. Rearm it with nxn_vm_watch. Thread: any app thread outside a fault handler. */
 NXN_API nxn_result nxn_vm_write(nxn_vm_region* vm, uint64_t offset, const void* src, uint64_t bytes);
+
+/* Address space query (Native 1.4, N7 A5): the process's free and used ranges, for allocators that read
+ * /proc/self/maps elsewhere. */
+enum { NXN_VM_RANGE_FREE = 0, NXN_VM_RANGE_USED = 1 };
+#define NXN_VM_RANGE_R 0x1u
+#define NXN_VM_RANGE_W 0x2u
+#define NXN_VM_RANGE_X 0x4u
+typedef struct nxn_vm_range {
+    uint64_t addr;  /* first byte */
+    uint64_t bytes; /* length */
+    uint32_t state; /* NXN_VM_RANGE_FREE or NXN_VM_RANGE_USED */
+    uint32_t perm;  /* NXN_VM_RANGE_R | _W | _X */
+} nxn_vm_range;
+
+/* Writes the ranges of [lo, hi) to out: clipped to [lo, hi), ascending, adjacent ranges of equal state and perm merged.
+ * *count = ranges written. NXN_OK, NXN_ERR_LIMIT (more ranges than max: the first max are written), NXN_ERR_INVALID
+ * (lo >= hi, count NULL, or max > 0 with out NULL), NXN_ERR_SYSTEM (the kernel answer was inconsistent; *count ranges
+ * are valid). The answer is a snapshot: other threads may map or unmap right after. Thread: any app thread. Memory: out
+ * is the caller's. */
+NXN_API nxn_result nxn_vm_query(uint64_t lo, uint64_t hi, nxn_vm_range* out, size_t max, size_t* count);
 
 NXN_EXTERN_C_END
 

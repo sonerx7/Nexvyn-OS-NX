@@ -2,7 +2,7 @@
 
 ## Current authoring contract
 
-Use SDK 1.16 / Native SDK 1.3 / ABI v1. For all new apps, games, ports and launchers:
+Use SDK 1.16 / Native SDK 1.4 / ABI v1. For all new apps, games, ports and launchers:
 - Ship complete en, tr, de, es, fr, ja, ko and zh dictionaries; check keys and placeholders with `nxv_i18n.py --check`.
 - Keep SDK Markdown English only. Store screenshots may use English UI.
 - OS apps use shared theme/typography/controls; games require their own art direction.
@@ -117,3 +117,15 @@ Give this file to the assistant together with `system-prompt.md`, or paste it at
 
 - [ ] Forward focus events with `nxn_imgui_input_event(event)`; test losing focus while a key or touch is held.
 - [ ] Resize from wide to compact and back without losing edits, selection or scroll position. New touch stops a fling without activating its moving row; keyboard focus remains visible inside scroll views.
+
+
+## App quality standard (SDK/Guides/APP_QUALITY_STANDARD.md)
+
+- [ ] Every MUST rule in the App quality standard passes; each SHOULD that is skipped is listed in the known issues.
+- [ ] The first screen has one primary action and a gamepad focus target; with missing data the primary action selects data.
+- [ ] Controls and gestures were tried in the running app; help text comes from the same table as the input code; unsupported actions are removed.
+- [ ] Handheld 720p and docked 1080p were both checked; layout reads the window width, not hard-coded sizes.
+- [ ] No stand-in, test pattern or generated scene is presented as real output; status screens are labelled; unreached features are reported as not reached.
+- [ ] Every release screenshot was opened and reviewed (what it shows, real main task or not, problems); a changed picture and a clean exit were confirmed.
+- [ ] Performance numbers name their environment (host, emulator, console); emulator numbers are not quoted as console numbers.
+- [ ] Known issues are listed per version, with untested modes marked untested.

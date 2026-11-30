@@ -29,7 +29,7 @@ Documents native system services (`nxn_sys.h`), power/battery state (`nxn_power.
 - Always provide an interpreter / checked-memory / serial fallback when optional capabilities return `NXN_ERR_UNSUPPORTED`.
 
 ## Pitfalls
-- Relying on `x17` across a potentially faulting instruction (`x17` carries the resume address and is not restored).
+- Relying on `x17` across a potentially faulting instruction (on a resume from the app fault handler `x17` carries the resume address and is not restored; VM write-watch and auto-commit faults never reach the handler and keep `x17`).
 - Calling `nxn_*` functions or blocking inside `nxn_fault_fn`, or passing a guarded memory range to `nxn_*` / libc functions.
 - Putting `nxn_pick`, `nxn_perm_request`, or `nxn_dialog` on the render thread when frames must keep running (they block waiting for the user).
 

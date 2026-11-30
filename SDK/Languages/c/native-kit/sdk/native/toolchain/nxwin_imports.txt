@@ -52,6 +52,7 @@ nxn_input_touch
 nxn_input_touch_count
 nxn_jit_begin_write
 nxn_jit_create
+nxn_jit_create_near
 nxn_jit_destroy
 nxn_jit_end_write
 nxn_jit_get
@@ -1819,3 +1820,4 @@ nxn_vm_release
 nxn_vm_watch
 nxn_vm_watch_collect
 nxn_vm_write
+nxn_vm_query

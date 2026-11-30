@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.13)
+project(n7_demo VERSION 1.0.0 LANGUAGES C)
+
+if(NOT DEFINED NEXVYN_KIT OR NOT NEXVYN_WINDOWED)
+  message(FATAL_ERROR "Build n7_demo with the Native SDK's windowed build tool")
+endif()
+set(NEXVYN_ABI ON CACHE BOOL "" FORCE)
+include(${NEXVYN_KIT}/toolchain/nexvyn-native.cmake)
+# compat provides mmap / munmap for row A6 (the POSIX VM route)
+include(${NEXVYN_KIT}/compat/cmake/nexvyn-compat.cmake)
+
+add_executable(n7_demo src/main.c)
+nexvyn_use_compat(n7_demo)
+nexvyn_add_nro(n7_demo TITLE "N7 Acceptance" AUTHOR "Nexvyn OS" VERSION "1.0.0")
+target_compile_options(n7_demo_windowed_objects PRIVATE -Wall -Wextra -Werror)

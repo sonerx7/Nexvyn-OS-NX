@@ -1,5 +1,19 @@
 # Release notes / Changelog
 
+## [1.4.2] - 2026-11-30
+
+### Native SDK 1.4 (N7 VM and fault path for JIT emulators)
+
+Native ABI v1 (add-only) and script SDK 1.16 retain their version identities. Packages that use the new fault traps set `"targetNative": "1.4"`.
+
+- **VM auto-commit:** `nxn_vm_reserve` accepts `NXN_VM_AUTO_COMMIT` (backends A and P, apps with `native.windowedFaultHandler`; capability `NXN_CAP_VM_AUTO_COMMIT`). The first touch of a page commits one zero-filled 64 KiB granule and the instruction runs again. Backend H returns `NXN_ERR_UNSUPPORTED`. A refused commit logs `vm auto-commit refused:` with `budget`, `kernel` or `busy`, then takes the normal crash path.
+- **Address space query and near JIT:** `nxn_vm_query(lo, hi, out, max, count)` lists free and used ranges with R/W/X permissions; `nxn_jit_create_near` places a JIT buffer within 128 MiB of an anchor so direct branches reach it.
+- **Fault record v2 and traps:** `nxn_fault` adds `abort_kind`, `trap`, `trap_imm`, `fpcr`, `fpsr` and `v[32]` (q0 to q31), restored on resume. `BRK` and `UDF` reach the app fault handler as `NXN_FAULT_TRAP` for apps with `targetNative` 1.4 or later; older apps keep the crash path.
+- **Sparse POSIX mappings:** with `NEXVYN_VM_MMAP=1`, anonymous private `MAP_NORESERVE` mappings use auto-commit on backend A when the page-commit route is refused. On A, protection is advisory and a read-only request fails with `ENOTSUP`.
+- **Register x17:** kept intact across VM faults, including write-watch faults. A resume from the app's own fault handler still clobbers it.
+- **App quality standard:** new SDK guide (`APP_QUALITY_STANDARD.md`) with checkable MUST and SHOULD rules for the first screen, controls, handheld and docked use, languages, performance, honest status, known issues and store listings.
+- **Verification scope:** host tests passed. Emulator PASS only for near JIT buffers and `nxn_vm_query`. VM auto-commit, `BRK`/`UDF` traps, fault record v2 resume, the `mmap` route on backend A and the `x17` guarantee for write-watch faults are NOT yet tested on a console; the emulator used for testing cannot raise these faults.
+
 ## [1.4.1] - 2026-11-26
 
 ### Native SDK 1.3 (N6 emulator & port platform)

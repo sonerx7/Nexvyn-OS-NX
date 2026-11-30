@@ -261,7 +261,7 @@ Limits (inherited from `docs/current/n4/N4_FAULT_CONTRACT.md` and `sdk/native/in
 - **Data aborts only:** instruction aborts, undefined instructions (`SIGILL`), floating-point traps (`SIGFPE`), stack
   overflows, recursive faults inside the handler, and faults inside a Nexvyn OS function or `malloc` always take the
   normal crash path.
-- **`x17` (`regs[17]`) is not restored:** the host resume trampoline (`nxw_fault_resume`) uses `x17` to carry the resume
+- **`x17` (`regs[17]`) is not restored on a handler resume:** (VM write-watch and auto-commit faults never reach the handler and keep x17.) The host resume trampoline (`nxw_fault_resume`) uses `x17` to carry the resume
   address. Code that may fault must not hold a live value in `x17` across the faulting access.
 - **SIMD / FP state is not editable:** `q0`..`q31` are restored unchanged by the host; `uc_mcontext.d[]`, `fpcr`, and
   `fpsr` are only used by `getcontext` / `setcontext` / `swapcontext` and are neither populated nor written back for

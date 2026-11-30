@@ -48,6 +48,13 @@ nxn_result nxn_jit_create(uint64_t bytes, nxn_jit** out) {
     return NXN_ERR_NO_MEMORY;
 }
 
+/* Near placement is a windowed-host feature (the host chooses the rx address); a standalone process answers UNSUPPORTED. */
+nxn_result nxn_jit_create_near(uint64_t bytes, const void* anchor, uint64_t max_distance, nxn_jit** out) {
+    if (out) *out = NULL;
+    if (!bytes || !out || !anchor || !max_distance || max_distance > (UINT64_C(128) << 20)) return NXN_ERR_INVALID;
+    return NXN_ERR_UNSUPPORTED;
+}
+
 nxn_result nxn_jit_get(nxn_jit* j, nxn_jit_info* out) {
     if (!j || !out || out->size < sizeof(uint32_t)) return NXN_ERR_INVALID;
     nxn_jit_info i;

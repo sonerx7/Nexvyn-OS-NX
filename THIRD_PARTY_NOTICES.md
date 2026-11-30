@@ -132,13 +132,3 @@ SDL2 and SDL2_mixer (zlib) are linked into these port apps only, in their own pa
 ## Runtimes & Libraries (App Market)
 
 Components in the App Market's "Runtimes & Libraries" category are not linked into `NexvynOS.nro`; they are separate packages the user installs. Each one carries its own licence text (`LICENSE` / `COPYING`) in its package and its SPDX licence and source link on its card; they are not added to this file, they stay with their own package. No component is listed at the moment.
-
-## BlockCraft sounds (App Market)
-
-BlockCraft sounds: Kenney (kenney.nl), CC0 1.0. The block sounds (`step_*`, `dig_*`, `place_*`, `break_*` for grass, gravel, sand, snow, stone, wood, wool and glass), `door_open*`, `door_close*` and `click` in `Store/Games/sandbox/blockcraft/source/sounds/` are made from recordings by **Kenney** (www.kenney.nl), released under Creative Commons Zero (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); they were pitch-shifted, trimmed, layered and levelled with `Store/Games/sandbox/blockcraft/tools/make_cc0_sounds.py`. Credit is not required; it is given here.
-
-| Pack | License | Source |
-|---|---|---|
-| Impact Sounds 1.0 | CC0 1.0 | https://kenney.nl/assets/impact-sounds |
-| RPG Audio (RPG sounds) | CC0 1.0 | https://kenney.nl/assets/rpg-audio , https://opengameart.org/content/50-rpg-sound-effects |
-| Interface Sounds 1.0 | CC0 1.0 | https://kenney.nl/assets/interface-sounds , https://opengameart.org/content/interface-sounds |

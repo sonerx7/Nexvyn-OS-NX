@@ -134,7 +134,7 @@ What changes for the app:
 | Process calls | `exit` / `abort` / a failed `assert` end only the app; `atexit` handlers run when the app ends; `chdir` is refused. |
 | POSIX and sockets | link the compatibility layer (`nexvyn_use_compat()`, `NATIVE_COMPAT.md` "In a window"): pipes, `poll`, `mmap`, signals, an own environment and working directory, all released when the app ends. BSD sockets need `"network"` in `app.json` `"permissions"`; without it every call fails with `EACCES`. |
 | Shared libraries | `nxn_lib_open` / `dlopen` load the package's `.nxvlib` files with setting `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`; off: `NXN_ERR_UNSUPPORTED`). `thread_local` (`native.windowedTls`, `NXN_CAP_TLS`) and C++ exceptions (`native.windowedEh`, `NXN_CAP_CXX_EXCEPTIONS`) work in the module and its libraries when those settings are on (default on for apps with `"minNative": "1.1"` or later, off for 1.0 apps; a value set explicitly holds for every app; verified in the emulator only, not yet on a console); the kit builds every object with `-mtls-dialect=trad -ftls-model=global-dynamic` and links `crtend.o` last (Makefile projects do the same). |
-| JIT and fastmem | `nxn_jit_*` (code memory, rw + rx views; setting `native.windowedJit`, `NXN_CAP_JIT`), `nxn_fault_handler_set` (app data aborts after VM write-watch; `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`), `nxn_mem_guard` (guard pages in the app's heap; `native.windowedGuardPages`, `NXN_CAP_GUARD_PAGES`). All stay off by default until a console has verified them (`NXN_ERR_UNSUPPORTED`); keep an interpreter / slow path. x17 is not restored after a handled fault. |
+| JIT and fastmem | `nxn_jit_*` (code memory, rw + rx views; setting `native.windowedJit`, `NXN_CAP_JIT`), `nxn_fault_handler_set` (app data aborts after VM write-watch; `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`), `nxn_mem_guard` (guard pages in the app's heap; `native.windowedGuardPages`, `NXN_CAP_GUARD_PAGES`). All stay off by default until a console has verified them (`NXN_ERR_UNSUPPORTED`); keep an interpreter / slow path. Auto-commit on VM backends A and P uses `native.windowedFaultHandler` and `NXN_CAP_VM_AUTO_COMMIT`. Keep x17 out of JIT memory instructions that may fault because the resume path clobbers it. |
 | 3D collision | `nxn_phys_*` (`nxn_phys.h`, `NXN_CAP_PHYS`, setting `native.phys`, on by default): worlds of meshes and boxes, raycast / sweep / overlap, capsule character controllers, triggers; the core of the script SDK's `phys.*` (SDK 1.15). Inside Nexvyn OS only: a stand-alone `.nro` gets `NXN_ERR_UNSUPPORTED`. |
 | 3D navigation | `nxn_nav_*` (`nxn_nav.h`, `NXN_CAP_NAV`, setting `native.nav`, on by default): a walkable grid baked from an `nxn_phys` world on a worker thread, A* paths, blockers and cost areas, walking agents with re-planning; the core of the script SDK `nav.*` (SDK 1.15). Inside Nexvyn OS only: a stand-alone `.nro` gets `NXN_ERR_UNSUPPORTED` |
 | Memory | the app's `malloc` / `free` / `realloc` / `memalign` / `strdup` come from the app's own heap, not Nexvyn OS's: when the app ends clean, the whole heap goes back in one step, so a leak never outlives the app. There is no fixed limit: the heap grows while the system has memory, and `malloc` returns `NULL` (`errno` = `ENOMEM`) when only the reserve Nexvyn OS needs to keep running is left (the `nxn_*` calls then answer `NXN_ERR_NO_MEMORY`). Optional `"memory"` in `app.json` (MB, 1 to 16384) is the heap the app wants: if that much is not free at the start, Nexvyn OS says so ("needs X MB, Y MB are free; close some open apps") and does not open the app; if it is, the memory is set aside for the app. Memory the C library allocates itself (`fopen`, `asprintf` ...) is not part of the app's heap. |
@@ -431,8 +431,10 @@ interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported.
 - **Your job.** The app serializes its own writes and executions: `nxn_jit_begin_write` is not a lock. No thread may run
   code in a buffer while it is rewritten or destroyed.
 - **Fault handler.** `nxn_fault_handler_set(fn, user)` receives data aborts of app code on the faulting thread and may resume
-  at `f->pc` (return 1) or let the app end (return 0). x17 is not restored on resume. The handler must be short, must not
-  block and must not call `nxn_*` functions.
+  at `f->pc` (return 1) or let the app end (return 0). x17 is not restored on a resume from this handler (VM write-watch
+  and auto-commit faults never reach it and keep x17). Apps with `targetNative` 1.4 or later also receive `BRK` / `UDF`
+  traps (`NXN_FAULT_TRAP`); a trap that comes back at the same pc without another fault in between ends the app. The
+  handler must be short, must not block and must not call `nxn_*` functions.
 - **Guard pages.** `nxn_mem_guard(block, offset, len, mode)` with `NXN_GUARD_NOACCESS` or `NXN_GUARD_READONLY` on a
   page-aligned range inside your own `malloc` block (up to 32 ranges).
 
@@ -521,15 +523,62 @@ Operations on each region are serialized. Coordinate direct reads and writes wit
 changing protection or backing. Release with `nxn_vm_release`. The host reclaims forgotten regions after
 app threads terminate, including after a crash.
 
-The optional POSIX layer accepts `NEXVYN_VM_MMAP=1` in a windowed app's environment before an anonymous
-private `mmap` with `MAP_NORESERVE`. This requires P. It allows an unbacked `PROT_NONE` reservation,
-anonymous private `MAP_FIXED` replacements inside it, enforced `mprotect`, and `munmap` with backing
-returned once all pages of a granule are unmapped. The VM route treats `madvise` as a hint and returns
-`ENOTSUP` for `mremap`. Other cases use the heap-backed compatibility path.
-
 The windowed `vm_demo` example in `sdk/native/examples` logs a large sparse reservation, a cross-granule copy,
 zeroed recommit, page protection calls and concurrent writer checks. The final marker is
 `VMDEMO END status=...`. Page faults and physical RAM accounting require console validation.
+
+### Auto-commit (Native SDK 1.4)
+
+Pass `NXN_VM_AUTO_COMMIT` (`0x8u`) to `nxn_vm_reserve` to back granules on first access. A and P support
+the flag. Backend H and hosts with `native.windowedFaultHandler` disabled return `NXN_ERR_UNSUPPORTED`.
+Check `NXN_CAP_VM_AUTO_COMMIT` (bit 43) in `nxn_caps_get` or call
+`nxn_capability_query(NXN_QUERY_VM_AUTO_COMMIT)`.
+
+On an eligible translation fault, the host backs and charges one granule, then retries the faulting
+instruction without requiring an app callback. The fault is resolved in kernel exception mode on a private
+stack and the access runs again with every register intact, x17 included. Concurrent first touches of the same
+granule commit it once. A touch after decommit backs a zero-filled granule. A touch within 64 bytes of the end of
+an already committed granule also commits the next granule (straddling pair or vector accesses). If budget
+admission or kernel mapping fails, the host logs one line, `vm auto-commit refused: budget` or
+`vm auto-commit refused: kernel`, then takes the normal crash path. If another thread holds a VM or allocator
+lock, the faulting thread sleeps in 100 us steps for up to about 100 ms, then the host logs
+`vm auto-commit refused: busy` and the app crashes; other faulting threads wait meanwhile. The same access
+faulting twice at the same address on committed memory is a livelock and also crashes the app.
+
+The planned emulator acceptance run checks an 8 GiB reservation, 64 scattered touches from two threads,
+exact backing charges, zero-fill after decommit and the budget-refusal path. Physical console
+acceptance for auto-commit is `NOT_RUN`. Fault resumption and RAM accounting on the console require
+their own run.
+
+### Address space query (Native SDK 1.4)
+
+`nxn_vm_query(lo, hi, out, max, count)` walks the process address space over `[lo, hi)`. Each
+`nxn_vm_range` contains `addr`, `bytes`, `state` (`NXN_VM_RANGE_FREE` or `NXN_VM_RANGE_USED`), and
+`perm` (a mask of `NXN_VM_RANGE_R`, `NXN_VM_RANGE_W` and `NXN_VM_RANGE_X`). Results are clipped to
+the requested interval, returned in ascending address order and merged across adjacent ranges with
+the same state and permissions.
+
+`*count` is the number written. If more than `max` ranges are available, the call writes the first
+`max` and returns `NXN_ERR_LIMIT`. The call returns `NXN_ERR_INVALID` if `lo >= hi`, `count` is null,
+or `out` is null with nonzero `max`. A failed kernel query returns `NXN_ERR_SYSTEM` and reports
+any ranges already written.
+
+### POSIX sparse mappings
+
+Set `NEXVYN_VM_MMAP=1` in the windowed app environment before an anonymous private `mmap` with
+`MAP_NORESERVE` and without `MAP_FIXED`. The compat layer first requests P with `NXN_VM_NEED_PAGE_COMMIT`.
+If that reservation fails, it retries with `NXN_VM_AUTO_COMMIT | NXN_VM_NEED_SPARSE`. On the A route
+the reservation uses the stack region's largest free run as its size limit, and the first touch backs
+one granule. Permissions on that route are advisory. `PROT_NONE` is unenforced even if `mprotect`
+reports success. On P, the compat layer supports unbacked `PROT_NONE` reservations, enforces
+`mprotect` and returns backing for unmapped pages. Both VM routes support anonymous private
+`MAP_FIXED` replacement inside an existing mapping.
+
+On the A route, `madvise(MADV_DONTNEED)` decommits only whole granules inside the advised range.
+Partial edge granules keep their contents. With the opt-in active, `MAP_FIXED_NOREPLACE` returns
+`MAP_FAILED` with `errno = EEXIST` if the requested range overlaps a live mapping tracked by the
+compat layer. Otherwise the address remains a hint. `MADV_HUGEPAGE` and `MADV_NOHUGEPAGE` return
+success as no-ops for aligned addresses. The VM routes return `ENOTSUP` for `mremap`.
 
 ### Write-watch
 
@@ -543,10 +592,12 @@ marks it dirty after restoring R, covering concurrent direct stores in the RW wi
 `NXN_ERR_SYSTEM` and leaves the copied page RW and dirty. Use `nxn_vm_watch` to rearm it. Call these APIs from app
 threads outside the fault handler. Synchronize overlapping byte accesses, and quiesce direct access before changing
 protection, decommitting, or releasing. Successful plain protect, decommit, and release discard the affected watches
-and marks. The fault handler never waits for the page lock.
+and marks. A faulting store never waits for a page lock of write-watch indefinitely: when `nxn_vm_write`, watch or protect owns
+the page it sleeps in 100 us steps for up to about 100 ms, then the host logs `vm write-watch refused: busy` and the
+app crashes.
 
-The resume path clobbers x17. Compiled code rarely uses x17 in memory instructions. JIT code accessing watched pages
-must avoid x17 in instructions that may fault because replay would use the clobbered value. `examples/watch_demo` logs
+The store runs again with every register intact (x17 included); Nexvyn OS 1.4.1 and older clobbered x17 on this
+resume, so JIT code that must also run there should keep x17 out of stores to watched pages. `examples/watch_demo` logs
 `WATCH key=value` and ends with `WATCH END`. the emulator can let a direct store succeed without a fault. The demo logs
 `protection not enforced` in that case. Verify real fault delivery and resumption on the console.
 With `NXN_VM_CAN_PAGE_COMMIT`, use the reported commit granule and

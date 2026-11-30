@@ -13,7 +13,8 @@ typedef enum nxn_capability {
     NXN_QUERY_GL_CORE = 5,
     NXN_QUERY_GLES = 6,
     NXN_QUERY_NEXGFX = 7,
-    NXN_QUERY_VULKAN = 8
+    NXN_QUERY_VULKAN = 8,
+    NXN_QUERY_VM_AUTO_COMMIT = 9
 } nxn_capability;
 
 /* Runtime advertisement only. No hardware probe, allocation, context creation,
@@ -33,6 +34,7 @@ static inline nxn_result nxn_capability_query(nxn_capability capability) {
         case NXN_QUERY_GLES: flag = NXN_CAP_GLES; break;
         case NXN_QUERY_NEXGFX: flag = NXN_CAP_NEXGFX; break;
         case NXN_QUERY_VULKAN: flag = NXN_CAP_VULKAN; break;
+        case NXN_QUERY_VM_AUTO_COMMIT: flag = NXN_CAP_VM_AUTO_COMMIT; break;
         default: return NXN_ERR_INVALID;
     }
 

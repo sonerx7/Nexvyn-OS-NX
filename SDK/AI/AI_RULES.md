@@ -1,8 +1,8 @@
-# Nexvyn app rules for AI assistants (N2 Architecture — SDK 1.16 & Native SDK 1.3)
+# Nexvyn app rules for AI assistants (N2 Architecture — SDK 1.16 & Native SDK 1.4)
 
 ## Current authoring contract
 
-Use SDK 1.16 / Native SDK 1.3 / ABI v1. For all new apps, games, ports and launchers:
+Use SDK 1.16 / Native SDK 1.4 / ABI v1. For all new apps, games, ports and launchers:
 - Ship complete en, tr, de, es, fr, ja, ko and zh dictionaries; check keys and placeholders with `nxv_i18n.py --check`.
 - Keep SDK Markdown English only. Store screenshots may use English UI.
 - OS apps use shared theme/typography/controls; games require their own art direction.
@@ -13,6 +13,8 @@ Use SDK 1.16 / Native SDK 1.3 / ABI v1. For all new apps, games, ports and launc
 - Complete one polished playable/useful vertical slice, then profile actual hardware and review all eight translations.
 
 See the Product Quality, Input Contract, Localization Contract and Port and Launcher guides.
+Before you call work done, apply `SDK/Guides/APP_QUALITY_STANDARD.md`: every MUST rule passes, no stand-in screen is
+presented as real output, and every screenshot was opened and reviewed.
 
 Read this file before writing any Nexvyn app. Short rules first, reasons after. For the full SDK contract read
 `SDK/Reference/SDK.md` and `SDK/AI/llms.txt`.

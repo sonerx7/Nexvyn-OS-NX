@@ -28,7 +28,7 @@ Use the source selector above the search field to switch playlists from the brow
 - Playback uses Nexvyn's `media` engine: HTTP(S), HLS and supported progressive media. This is not a guarantee that every provider codec/container works. DASH, RTSP, UDP, provider-specific headers, catch-up, XMLTV/EPG, downloads and DRM are not implemented.
 - Maximum 32 sources, 20,000 entries per catalogue, 6 MB per response/playlist and 2,000 favourite identifiers. Requests time out after 25 seconds; redirects are disabled to avoid sending account query credentials to an unexpected server. Use the provider's final endpoint URL.
 - Public channel availability and regional restrictions can change. No subscription channels or accounts are supplied. Only add sources you have permission to access.
-- The store screenshots show Nex IP TV running in Nexvyn OS 1.4.1 on Ryujinx. Physical Switch playback, CJK layout and controller interaction require separate testing.
+- The store screenshots show Nex IP TV running in Nexvyn OS 1.4.1 in an emulator. Physical Switch playback, CJK layout and controller interaction require separate testing.
 
 ## Development and verification
 

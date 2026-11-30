@@ -1,0 +1,26 @@
+{
+  "id": "com.nexvyn.example.n7_demo",
+  "name": {
+    "en": "N7 Acceptance",
+    "tr": "N7 Kabul Testi",
+    "de": "N7-Abnahmetest",
+    "es": "Prueba de aceptación N7",
+    "fr": "Test d'acceptation N7",
+    "ja": "N7 受け入れテスト",
+    "ko": "N7 인수 테스트",
+    "zh": "N7 验收测试"
+  },
+  "version": "1.0.0",
+  "build": 1,
+  "type": "app",
+  "runtime": "native",
+  "main": "n7_demo.nxvmod",
+  "author": "Nexvyn Team",
+  "category": "developer",
+  "mode": "window",
+  "minNative": "1.3",
+  "targetNative": "1.3",
+  "minSdk": "1.15",
+  "targetSdk": "1.15",
+  "permissions": []
+}

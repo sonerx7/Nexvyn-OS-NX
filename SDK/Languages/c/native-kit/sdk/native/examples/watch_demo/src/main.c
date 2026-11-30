@@ -3,12 +3,22 @@
 
 #define PAGE NXN_VM_PROTECT_GRANULE
 
-static void direct_store(uint8_t* target) {
-    // Fix the faulting instruction's registers, including across LTO and compiler versions.
+#define X17_MAGIC 0xc0de5a17ull
+
+// Fix the faulting instruction's registers, including across LTO and compiler versions. x17 holds a magic value
+// across the watched store: it must come back unchanged (write-watch resumes keep x17 from Nexvyn OS N7 on).
+static uint64_t direct_store(uint8_t* target) {
     register uint8_t* address __asm__("x9") = target;
     register unsigned value __asm__("w10") = 0x42;
-    __asm__ volatile("strb %w[value], [%[address]]"
-                     : : [address] "r"(address), [value] "r"(value) : "memory");
+    uint64_t after;
+    __asm__ volatile("movz x17, #0x5a17\n\t"
+                     "movk x17, #0xc0de, lsl #16\n\t"
+                     "strb %w[value], [%[address]]\n\t"
+                     "mov %[after], x17"
+                     : [after] "=&r"(after)
+                     : [address] "r"(address), [value] "r"(value)
+                     : "x17", "memory");
+    return after;
 }
 
 int main(void) {
@@ -20,7 +30,6 @@ int main(void) {
     const uint8_t payload = 0x7b;
     int permissions_enforced = 0;
 
-    puts("WATCH note=resume clobbers x17; JIT stores that may fault must avoid x17");
     fflush(stdout);
     nxn_result rc = nxn_vm_reserve(NXN_VM_COMMIT_GRANULE, NXN_VM_NEED_PROTECT, &vm);
     if (rc == NXN_OK) rc = nxn_vm_get(vm, &info);
@@ -32,12 +41,14 @@ int main(void) {
     if (rc != NXN_OK) goto done;
 
     uint8_t* base = info.base;
-    direct_store(base);
+    const uint64_t x17 = direct_store(base);
     rc = nxn_vm_watch_collect(vm, dirty, 2, &count);
     if (rc != NXN_OK || base[0] != 0x42 || count > 1 || (count && dirty[0] != 0)) goto done;
     permissions_enforced = count == 1;
     printf("WATCH direct_dirty=%zu\n", count);
+    printf("WATCH x17_kept=%d\n", x17 == X17_MAGIC);
     if (!permissions_enforced) puts("WATCH note=protection not enforced");
+    else if (x17 != X17_MAGIC) goto done;  // a write-watch resume clobbered x17 (Nexvyn OS before N7)
 
     rc = nxn_vm_write(vm, PAGE + 3, &payload, sizeof payload);
     if (rc != NXN_OK || base[PAGE + 3] != payload) goto done;

@@ -4,7 +4,8 @@
  * block back on msync() and munmap(). Partial munmap() keeps the block until every page of it is released.
  * MAP_FIXED works inside memory that mmap() returned earlier; protections are recorded but not enforced;
  * PROT_EXEC is refused (the JIT service is a later Native SDK feature). Windowed ports may opt in to sparse
- * anonymous private MAP_NORESERVE mappings with NEXVYN_VM_MMAP=1. */
+ * anonymous private MAP_NORESERVE mappings with NEXVYN_VM_MMAP=1. The auto-commit backend accepts NONE and RW as
+ * advisory and rejects read-only requests. Its MAP_FIXED replacements require whole commit granules. */
 #include <errno.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -17,7 +18,9 @@
 
 #if NXC_WINDOWED && (defined(__SWITCH__) || defined(NXC_TEST_VM))
 #define NXC_VM_MMAP 1
+#include <nexvyn/nxn_caps.h>
 #include <nexvyn/nxn_vm.h>
+#pragma weak nxn_caps_get
 #ifdef __SWITCH__
 #pragma weak nxn_vm_reserve
 #pragma weak nxn_vm_get
@@ -25,8 +28,24 @@
 #pragma weak nxn_vm_protect
 #pragma weak nxn_vm_release
 #endif
+#ifndef NXN_VM_AUTO_COMMIT
+#define NXN_VM_AUTO_COMMIT 0x8u /* nxn_vm_reserve flag (N7 A1); older headers lack it */
+#endif
+#ifndef NXN_CAP_VM_AUTO_COMMIT
+#define NXN_CAP_VM_AUTO_COMMIT (UINT64_C(1) << 43)
+#endif
 #else
 #define NXC_VM_MMAP 0
+#endif
+
+#ifndef MAP_FIXED_NOREPLACE
+#define MAP_FIXED_NOREPLACE 0x100000
+#endif
+#ifndef MADV_HUGEPAGE
+#define MADV_HUGEPAGE 14
+#endif
+#ifndef MADV_NOHUGEPAGE
+#define MADV_NOHUGEPAGE 15
 #endif
 
 typedef struct nxc_map {
@@ -42,6 +61,9 @@ typedef struct nxc_map {
     size_t live_pages;
 #if NXC_VM_MMAP
     nxn_vm_region* vm;
+    int auto_commit;     /* 1: backend A auto-commit route (no protect; pages commit on first touch) */
+    size_t granule;      /* commit granule of the region (auto-commit route) */
+    uint8_t* page_prot;  /* backend P per-page protections, stored just after the live bitmap */
 #endif
 } nxc_map;
 
@@ -157,7 +179,35 @@ static uint32_t vm_prot(int prot) {
 }
 
 static int vm_apply(nxc_map* m, size_t at, size_t len, uint32_t prot) {
-    return vm_errno(nxn_vm_protect(m->vm, at, len, NXN_VM_PROT_COMMIT | prot));
+    int err = vm_errno(nxn_vm_protect(m->vm, at, len, NXN_VM_PROT_COMMIT | prot));
+    if (!err) memset(m->page_prot + at / NXC_PAGE, prot & ~NXN_VM_PROT_REPLACE, len / NXC_PAGE);
+    return err;
+}
+
+/* Backend A only. Discard touched granules whose live pages all fall inside [first, end). Lock held. */
+static int vm_decommit_covered(nxc_map* m, size_t first, size_t end) {
+    size_t g = m->granule / NXC_PAGE;
+    size_t lo = first / g * g, hi = ((end - 1) / g + 1) * g;
+    for (size_t p = lo; p < first; p++) {
+        if (live_get(m, p)) {
+            lo += g;
+            break;
+        }
+    }
+    for (size_t p = end; p < hi && p < m->len / NXC_PAGE; p++) {
+        if (live_get(m, p)) {
+            hi -= g;
+            break;
+        }
+    }
+    if (hi <= lo) return 0;
+    return vm_errno(nxn_vm_decommit(m->vm, lo * NXC_PAGE, (hi - lo) * NXC_PAGE));
+}
+
+static int vm_auto_commit_available(void) {
+    nxn_result (*get_caps)(nxn_caps*) = nxn_caps_get;
+    nxn_caps caps = NXN_STRUCT_INIT(nxn_caps);
+    return get_caps && get_caps(&caps) == NXN_OK && (caps.features & NXN_CAP_VM_AUTO_COMMIT) != 0;
 }
 
 static void* vm_mmap(size_t len, int prot) {
@@ -166,11 +216,20 @@ static void* vm_mmap(size_t len, int prot) {
         return (errno = ENOTSUP, MAP_FAILED);
 #endif
     nxn_vm_region* region = NULL;
+    int auto_commit = 0;
     nxn_result r = nxn_vm_reserve(len, NXN_VM_NEED_PAGE_COMMIT, &region);
-    if (r != NXN_OK) return (errno = vm_errno(r), MAP_FAILED);
+    if (r != NXN_OK) {
+        if (!vm_auto_commit_available()) return (errno = vm_errno(r), MAP_FAILED);
+        if (vm_prot(prot) == NXN_VM_PROT_R) return (errno = ENOTSUP, MAP_FAILED);
+        region = NULL;
+        auto_commit = 1; /* page-commit route refused: backend A auto-commit */
+        r = nxn_vm_reserve(len, NXN_VM_AUTO_COMMIT | NXN_VM_NEED_SPARSE, &region);
+        if (r != NXN_OK) return (errno = vm_errno(r), MAP_FAILED);
+    }
     nxn_vm_info info = {.size = sizeof info};
     r = nxn_vm_get(region, &info);
-    if (r != NXN_OK || !(info.abilities & NXN_VM_CAN_PAGE_COMMIT) || info.commit_granule != NXC_PAGE) {
+    if (r != NXN_OK || (auto_commit ? (info.commit_granule == 0 || info.commit_granule % NXC_PAGE)
+                                    : (!(info.abilities & NXN_VM_CAN_PAGE_COMMIT) || info.commit_granule != NXC_PAGE))) {
         nxn_vm_release(region);
         return (errno = r == NXN_OK ? ENOTSUP : vm_errno(r), MAP_FAILED);
     }
@@ -182,12 +241,18 @@ static void* vm_mmap(size_t len, int prot) {
     const size_t pages = len / NXC_PAGE;
     m->fd = -1;
     m->vm = region;
+    m->auto_commit = auto_commit;
+    m->granule = (size_t)info.commit_granule;
     m->base = info.base;
     m->len = len;
     m->prot = prot;
-    m->live = calloc((pages + 7) / 8, 1);
+    const size_t live_bytes = (pages + 7) / 8;
+    m->live = calloc(live_bytes + (auto_commit ? 0 : pages), 1);
     int err = m->live ? 0 : ENOMEM;
-    if (!err && vm_prot(prot) != NXN_VM_PROT_NONE) err = vm_apply(m, 0, len, vm_prot(prot));
+    if (!err && !auto_commit) {
+        m->page_prot = m->live + live_bytes;
+        if (vm_prot(prot) != NXN_VM_PROT_NONE) err = vm_apply(m, 0, len, vm_prot(prot));
+    }
     if (err) {
         free_map(m);
         return (errno = err, MAP_FAILED);
@@ -215,15 +280,26 @@ void* mmap(void* addr, size_t length, int prot, int flags, int fd, off_t offset)
     size_t len = round_up(length);
     if (len < length) return (errno = ENOMEM, MAP_FAILED);
 #if NXC_VM_MMAP
-    if (anon && priv && (flags & MAP_NORESERVE) && !(flags & MAP_FIXED)) {
-        const char* opt_in = getenv("NEXVYN_VM_MMAP");
-        if (opt_in && !strcmp(opt_in, "1")) return vm_mmap(len, prot);
+    const char* opt_in = getenv("NEXVYN_VM_MMAP");
+    int vm_on = opt_in && !strcmp(opt_in, "1");
+    if (vm_on && (flags & MAP_FIXED_NOREPLACE) && addr) {
+        /* Over a range this layer tracks: EEXIST. Otherwise addr stays a hint, as before. */
+        uint8_t* lo = (uint8_t*)((uintptr_t)addr & ~(uintptr_t)(NXC_PAGE - 1));
+        int used = 0;
+        mutexLock(&g_map_mu);
+        for (nxc_map* m = g_maps; m && !used; m = m->next) {
+            for (size_t pg = 0; pg < m->len / NXC_PAGE && !used; pg++) {
+                uint8_t* pa = m->base + pg * NXC_PAGE;
+                if (pa + NXC_PAGE > lo && pa < lo + len && live_get(m, pg)) used = 1;
+            }
+        }
+        mutexUnlock(&g_map_mu);
+        if (used) return (errno = EEXIST, MAP_FAILED);
     }
+    if (vm_on && anon && priv && (flags & MAP_NORESERVE) && !(flags & MAP_FIXED)) return vm_mmap(len, prot);
 #endif
 
     /* MAP_FIXED: only inside memory this layer handed out earlier (same block, zero-filled / re-read in place). */
-    uint8_t* base = NULL;
-    int fixed_in_place = 0;
     if (flags & MAP_FIXED) {
         if ((uintptr_t)addr & (NXC_PAGE - 1)) return (errno = EINVAL, MAP_FAILED);
         mutexLock(&g_map_mu);
@@ -234,7 +310,14 @@ void* mmap(void* addr, size_t length, int prot, int flags, int fd, off_t offset)
             int err = ENOTSUP;
             if (anon && priv) {
                 size_t at = (size_t)((uint8_t*)addr - m->base);
-                err = vm_apply(m, at, len, vm_prot(prot) | NXN_VM_PROT_REPLACE);
+                if (m->auto_commit) {
+                    /* A protections are advisory. Partial granules cannot safely be zeroed in place:
+                     * touching a page without backing can fault and fail memory admission. */
+                    if (vm_prot(prot) != NXN_VM_PROT_R && at % m->granule == 0 && len % m->granule == 0)
+                        err = vm_errno(nxn_vm_decommit(m->vm, at, len));
+                } else {
+                    err = vm_apply(m, at, len, vm_prot(prot) | NXN_VM_PROT_REPLACE);
+                }
                 if (!err) live_set_range(m, at / NXC_PAGE, len / NXC_PAGE);
             }
             mutexUnlock(&g_map_mu);
@@ -243,32 +326,33 @@ void* mmap(void* addr, size_t length, int prot, int flags, int fd, off_t offset)
         }
 #endif
         if (inside) {
-            size_t first = (size_t)((uint8_t*)addr - m->base) / NXC_PAGE;
-            if (m->shared_file) flush_range_locked(m, (uint8_t*)addr, (uint8_t*)addr + len);
-            live_set_range(m, first, len / NXC_PAGE);
+            uint8_t* base = addr;
+            if (m->shared_file) flush_range_locked(m, base, base + len);
+            size_t got = 0;
+            if (!anon && read_file_into(fd, offset, base, len, &got) != 0) {
+                int err = errno ? errno : EIO;
+                mutexUnlock(&g_map_mu);
+                return (errno = err, MAP_FAILED);
+            }
+            memset(base + got, 0, len - got);
+            live_set_range(m, (size_t)(base - m->base) / NXC_PAGE, len / NXC_PAGE);
+            mutexUnlock(&g_map_mu);
+            return base;
         }
         mutexUnlock(&g_map_mu);
-        if (!inside) {
-            nxc_unsupported("mmap(MAP_FIXED)", "only addresses inside an earlier mmap() block can be replaced; reserve the whole range first");
-            return (errno = ENOMEM, MAP_FAILED);
-        }
-        base = (uint8_t*)addr;
-        fixed_in_place = 1;
-    } else {
-        base = (uint8_t*)aligned_alloc(NXC_PAGE, len);
-        if (!base) return (errno = ENOMEM, MAP_FAILED);
+        nxc_unsupported("mmap(MAP_FIXED)", "only addresses inside an earlier mmap() block can be replaced; reserve the whole range first");
+        return (errno = ENOMEM, MAP_FAILED);
     }
 
+    uint8_t* base = aligned_alloc(NXC_PAGE, len);
+    if (!base) return (errno = ENOMEM, MAP_FAILED);
     size_t got = 0;
-    if (!anon) {
-        if (read_file_into(fd, offset, base, len, &got) != 0) {
-            int e = errno ? errno : EIO;
-            if (!fixed_in_place) free(base);
-            return (errno = e, MAP_FAILED);
-        }
+    if (!anon && read_file_into(fd, offset, base, len, &got) != 0) {
+        int e = errno ? errno : EIO;
+        free(base);
+        return (errno = e, MAP_FAILED);
     }
     memset(base + got, 0, len - got);
-    if (fixed_in_place) return base;
 
     nxc_map* m = (nxc_map*)calloc(1, sizeof *m);
     size_t pages = len / NXC_PAGE;
@@ -323,12 +407,16 @@ int munmap(void* addr, size_t length) {
         if (m->vm) {
             size_t at = first * NXC_PAGE;
             size_t bytes = (end - first) * NXC_PAGE;
-            int err = vm_apply(m, at, bytes, NXN_VM_PROT_NONE);
+            int err = m->auto_commit ? vm_decommit_covered(m, first, end)
+                                     : vm_apply(m, at, bytes, NXN_VM_PROT_NONE);
             if (err == EFAULT) {
                 mutexUnlock(&g_map_mu);
                 abort();
             }
-            if (err || nxn_vm_decommit(m->vm, at, bytes) != NXN_OK) {
+            if (!m->auto_commit && !err) {
+                err = nxn_vm_decommit(m->vm, at, bytes) != NXN_OK;
+            }
+            if (err) {
                 rc = -1;
                 done += bytes;
                 continue;  /* Keep the mapping and its live pages available for a retry. */
@@ -357,6 +445,9 @@ int mprotect(void* addr, size_t length, int prot) {
     if (length == 0) return 0;
     size_t len = round_up(length);
     if (len < length || len > UINTPTR_MAX - (uintptr_t)addr) return NXC_FAIL(EINVAL);
+#if NXC_VM_MMAP
+    const uint32_t vm_perm = vm_prot(prot);
+#endif
     mutexLock(&g_map_mu);
     for (size_t check = 0; check < len; check += NXC_PAGE) {
         nxc_map* m = find_locked((uint8_t*)addr + check);
@@ -364,16 +455,23 @@ int mprotect(void* addr, size_t length, int prot) {
             mutexUnlock(&g_map_mu);
             return NXC_FAIL(ENOMEM);
         }
+#if NXC_VM_MMAP
+        /* Backend A accepts NONE and RW as advisory. Callers requiring R must see ENOTSUP. */
+        if (m->auto_commit && vm_perm == NXN_VM_PROT_R) {
+            mutexUnlock(&g_map_mu);
+            return NXC_FAIL(ENOTSUP);
+        }
+#endif
     }
     for (size_t done = 0; done < len; done += NXC_PAGE) {
         nxc_map* m = find_locked((uint8_t*)addr + done);
 #if NXC_VM_MMAP
-        if (m->vm) {
+        if (m->vm && !m->auto_commit) {
             size_t at = (size_t)((uint8_t*)addr + done - m->base);
             size_t end = at + NXC_PAGE;
             while (end < m->len && done + end - at < len && live_get(m, end / NXC_PAGE))
                 end += NXC_PAGE;
-            int err = vm_apply(m, at, end - at, vm_prot(prot));
+            int err = vm_apply(m, at, end - at, vm_perm);
             if (err) {
                 mutexUnlock(&g_map_mu);
                 if (err == EFAULT) abort();
@@ -415,17 +513,43 @@ int madvise(void* addr, size_t length, int advice) {
     if ((uintptr_t)addr & (NXC_PAGE - 1)) return NXC_FAIL(EINVAL);
     if (advice == MADV_DONTNEED && length) {
         size_t len = round_up(length);
+        if (len < length || len > UINTPTR_MAX - (uintptr_t)addr) return NXC_FAIL(EINVAL);
         mutexLock(&g_map_mu);
         for (size_t done = 0; done < len; done += NXC_PAGE) {
             nxc_map* m = find_locked((uint8_t*)addr + done);
 #if NXC_VM_MMAP
-            if (m && m->vm) continue;  /* The caller may advise an inaccessible page. */
+            if (m && m->vm) {
+                size_t at = (size_t)((uint8_t*)addr + done - m->base);
+                size_t seg = len - done;
+                if (seg > m->len - at) seg = m->len - at;
+                size_t first = at / NXC_PAGE, end = first + seg / NXC_PAGE;
+                int err = 0;
+                if (m->auto_commit) {
+                    err = vm_decommit_covered(m, first, end);
+                } else if (live_get(m, first)) {
+                    /* REPLACE discards the contents without changing the permissions of a live run. */
+                    uint32_t prot = m->page_prot[first];
+                    size_t stop = first + 1;
+                    while (stop < end && live_get(m, stop) && m->page_prot[stop] == prot) stop++;
+                    seg = (stop - first) * NXC_PAGE;
+                    err = vm_apply(m, at, seg, prot | NXN_VM_PROT_REPLACE);
+                } else {
+                    seg = NXC_PAGE;
+                }
+                if (err) {
+                    mutexUnlock(&g_map_mu);
+                    if (err == EFAULT) abort();
+                    return NXC_FAIL(err);
+                }
+                done += seg - NXC_PAGE;
+                continue;
+            }
 #endif
             if (m && !m->shared_file && m->file_bytes == 0) memset((uint8_t*)addr + done, 0, NXC_PAGE);
         }
         mutexUnlock(&g_map_mu);
     }
-    return 0; /* everything else is a hint */
+    return 0; /* everything else (incl. MADV_HUGEPAGE / MADV_NOHUGEPAGE) is a hint */
 }
 
 int posix_madvise(void* addr, size_t length, int advice) {

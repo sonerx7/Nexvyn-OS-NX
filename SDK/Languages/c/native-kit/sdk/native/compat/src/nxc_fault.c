@@ -89,7 +89,7 @@ void nxc__fault_decode_esr(uint64_t esr, int* out_sig, int* out_code) {
 /* Host nxn_fault_fn callback: runs on the faulting thread's stack. Must not lock, allocate, or call nxn_*. */
 int nxc__fault_dispatch(nxn_fault* f, void* user) {
     (void)user;
-    if (!f || f->size < sizeof(nxn_fault) || f->kind != NXN_FAULT_DATA_ABORT) return 0;
+    if (!f || f->size < offsetof(nxn_fault, abort_kind) || f->kind != NXN_FAULT_DATA_ABORT) return 0;
 
     int sig = 0;
     int code = 0;

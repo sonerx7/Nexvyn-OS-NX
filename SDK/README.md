@@ -1,6 +1,6 @@
 # Nexvyn SDK: build complete applications and distinctive games
 
-Current API: **SDK 1.16, Native SDK 1.3, native ABI v1**. Download the complete `SDK/` folder;
+Current API: **SDK 1.16, Native SDK 1.4, native ABI v1**. Download the complete `SDK/` folder;
 keep its directory layout. Documentation is English. Product interfaces must support English,
 Turkish, German, Spanish, French, Japanese, Korean and Chinese.
 
@@ -73,6 +73,9 @@ checks and device measurements remain distinct from portable manifest/localizati
    native CJK fonts, layout validation and production checks.
 4. [Ports and launchers](Guides/PORT_AND_LAUNCHER.md): an integrated engine path, content
    selection, safe settings, real capabilities, save data and reliable desktop return.
+5. [App quality standard](Guides/APP_QUALITY_STANDARD.md): checkable MUST/SHOULD rules for the first screen,
+   controls, handheld and docked, locales, performance, "never fake", screenshot review, known issues
+   and store listing. Run it before every release.
 
 ## Reference and practical recipes
 
@@ -83,6 +86,7 @@ checks and device measurements remain distinct from portable manifest/localizati
 | Game composition | [Make a game](Guides/MAKE_A_GAME.md), [engine](Guides/GAME_ENGINE.md), [PBR recipe](Guides/PBR_GAME_RECIPE.md) |
 | Art, motion and sound | [Game feel](Guides/GAME_FEEL.md), [sound design](Guides/SOUND_DESIGN.md), [Fonts](Fonts/) |
 | Native API, SDL2 and module packaging | [Native guide](Guides/NATIVE_GUIDE.md), [kit](Guides/NATIVE_KIT.md), [compat](Guides/NATIVE_COMPAT.md) |
+| Native 1.4: sparse VM, near JIT, fault traps | [Native VM and faults](Guides/NATIVE_VM_AND_FAULTS.md) |
 | State-changing interaction reference | InputLab under `Samples/lua`, `Samples/javascript`, `Samples/python`, `Samples/c`, and native-kit `sdk/native/examples/inputlab` |
 | AI-assisted development | [AI rules](AI/AI_RULES.md), [prompt](AI/system-prompt.md), [acceptance checklist](AI/checklist.md) |
 | Store delivery | [Publishing](Publishing/PUBLISHING.md) and [review](Publishing/REVIEW.md) |

@@ -129,6 +129,8 @@ NXN_API void nxn_request_return(nxn_return_reason reason, int32_t code, const ch
 /* Reserved for Vulkan (N5 plan); left unset until Vulkan is built and enabled. */
 #define NXN_CAP_VULKAN (UINT64_C(1) << 41)
 #define NXN_CAP_MEMORY_BUDGET (UINT64_C(1) << 42)
+/* nxn_vm_reserve accepts NXN_VM_AUTO_COMMIT (set together with NXN_CAP_FAULT_HANDLER: native.windowedFaultHandler) */
+#define NXN_CAP_VM_AUTO_COMMIT (UINT64_C(1) << 43)
 
 /* Build-time graphics API availability bits of nxn_caps.gfx_apis (never starts a driver). */
 enum {

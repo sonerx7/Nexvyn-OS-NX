@@ -3924,8 +3924,8 @@
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/nex-ip-tv/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/nex-ip-tv/nex-ip-tv.nxvapp",
-      "size": 268694,
-      "sha256": "e2ff1e757e9b677fe0de83ba56ccaa1ac11b516487c80b664b77573948135ba6",
+      "size": 268612,
+      "sha256": "eeb296f0738c5fa8f60e46ef6e940c4093831a9d75b2d421a7a3a28d64676535",
       "minSdk": "1.9",
       "permissions": [
         "network"
@@ -4758,8 +4758,8 @@
       "category": "internet",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/internet/rustdesk/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/internet/rustdesk/rustdesk.nxvapp",
-      "size": 1144981,
-      "sha256": "ded8484ccb3dc6f93f631df33146b9fdb0d615012a2e1a86b9e4186795ce1833",
+      "size": 1144940,
+      "sha256": "5155dcf01a53640d833ff5dbe971c23ee15a760c821eb3db5c47b11502fd3b26",
       "minSdk": "1.15",
       "permissions": [
         "network",
