@@ -74,6 +74,7 @@ Worlds and settings from earlier versions are kept; caves in existing worlds sta
 
 | Version | Changes |
 |---|---|
+| 1.2.2 | Smooth flat sun shadows, stone sounds no longer metallic, faster chunks, flint and steel and TNT in Creative |
 | 1.2.1 | Smoother on the console, steady tiled sun shadows, recorded block sounds (Kenney CC0), better torch light, missing texts fixed |
 | 1.2.0 | HDR graphics, sun rays, multitouch, Bedrock-style crafting, Minecraft-style HUD with XP and armor, 18 texture packs, villager and animal AI, cave and physics fixes |
 | 1.1.2 | Play works again on the current system; 3D resources freed the safe way |

@@ -18,7 +18,7 @@ const SEE = new Uint8Array(256);   // looked through to find the ground under a 
 for (const d of blocks) if (d.leaves || PLANT[d.id]) SEE[d.id] = 1;
 const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const T = 8;                        // tile size in columns
-const TOP_A = 255, SIDE_SHADOW_A = 210, SIDE_AWAY_A = 150;
+const TOP_A = 255, SIDE_SHADOW_A = 255;   // one even shadow tone, like a shader pack's shadow map
 
 export class GroundShadows {
   constructor(r) {
@@ -78,7 +78,7 @@ export class GroundShadows {
         this.tiles.set(k, { mesh, sx: w.S[0], sy: w.S[1], sz: w.S[2], dirty: 0 });
         this.work = null;
       }
-      if (sys.time() - t0 > 0.003) return;   // about 3 ms of script time per frame
+      if (sys.time() - t0 > 0.005) return;   // about 3 ms of script time per frame
     }
   }
 
@@ -99,7 +99,7 @@ export class GroundShadows {
   }
 
   step(v, t0) {
-    const w = this.work, W = T + 2, x0 = w.tx * T - 1, z0 = w.tz * T - 1;
+    const w = this.work, W = T + 2, x0 = w.tx * T - 1, z0 = w.tz * T - 1, G = W * 3;
     while (w.phase === 0) {
       const i = w.i++, x = x0 + (i % W), z = z0 + ((i / W) | 0);
       let t = v.top(x, z);
@@ -108,13 +108,51 @@ export class GroundShadows {
         for (let k = 0; k < 24 && t > 1 && (id === 0 || SEE[id]); k++) { t--; id = v.get(x, t, z); }
         w.tops[i] = id > 0 && SOLID[id] ? t : -1;
       } else w.tops[i] = -1;
-      if (w.i >= W * W) { w.phase = 1; w.i = 0; }
-      if ((w.i & 15) === 0 && sys.time() - t0 > 0.003) return false;
+      if (w.i >= W * W) { w.phase = 1; w.i = 0; w.g = new Float32Array(G * G).fill(-1); }
+      if ((w.i & 15) === 0 && sys.time() - t0 > 0.005) return false;
     }
-    while (w.i < T * T) {
-      const i = w.i++;
-      this.column(v, w, (i % T) + 1, ((i / T) | 0) + 1);
-      if ((w.i & 3) === 0 && sys.time() - t0 > 0.003) return w.i >= T * T;
+    // phase 1: 3 x 3 shadow samples on the top face of every column (the border columns too, for smooth tile edges)
+    while (w.phase === 1) {
+      const i = w.i++, lx = i % W, lz = (i / W) | 0, t = w.tops[i];
+      if (t >= 0) {
+        const x = x0 + lx, z = z0 + lz;
+        for (let sz = 0; sz < 3; sz++) for (let sx = 0; sx < 3; sx++)
+          w.g[(lx * 3 + sx) + (lz * 3 + sz) * G] = this.blocked(v, w.S, w.max, x + (sx + 0.5) / 3, t + 1.02, z + (sz + 0.5) / 3) ? 1 : 0;
+      }
+      if (w.i >= W * W) { w.phase = 2; w.i = 0; }
+      if ((w.i & 3) === 0 && sys.time() - t0 > 0.005) return false;
+    }
+    // phase 2: the layer: every sample cell is a small quad whose corners average the cells around them, so shadow
+    // edges are smooth lines instead of block steps
+    const g = w.g;
+    const corner = (gx, gz, t) => {
+      let s = 0, n = 0;
+      for (let dz = -1; dz <= 0; dz++) for (let dx = -1; dx <= 0; dx++) {
+        const cx = gx + dx, cz = gz + dz;
+        if (cx < 0 || cz < 0 || cx >= G || cz >= G) continue;
+        const a = g[cx + cz * G];
+        if (a < 0 || Math.abs(w.tops[((cx / 3) | 0) + ((cz / 3) | 0) * W] - t) > 1) continue;
+        s += a; n++;
+      }
+      if (!n) return 0;
+      const m = s / n;
+      return Math.round(255 * m * m * (3 - 2 * m));
+    };
+    for (let lz = 1; lz <= T; lz++) for (let lx = 1; lx <= T; lx++) {
+      const t = w.tops[lx + lz * W];
+      if (t < 0) continue;
+      const y = t + 1.012, bx = x0 + lx, bz = z0 + lz;
+      for (let sz = 0; sz < 3; sz++) for (let sx = 0; sx < 3; sx++) {
+        const gx = lx * 3 + sx, gz = lz * 3 + sz;
+        const a = corner(gx, gz, t), b = corner(gx + 1, gz, t), c = corner(gx, gz + 1, t), d = corner(gx + 1, gz + 1, t);
+        if (a + b + c + d === 0) continue;
+        const px = bx + sx / 3, pz = bz + sz / 3, q = 1 / 3, p = w.pos, base = p.length / 3;
+        p.push(px, y, pz, px, y, pz + q, px + q, y, pz + q, px + q, y, pz);
+        w.col.push([0, 0, 0, a], [0, 0, 0, c], [0, 0, 0, d], [0, 0, 0, b]);
+        // split along the diagonal that keeps the shading even
+        if (Math.abs(a - d) <= Math.abs(b - c)) w.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        else w.idx.push(base, base + 1, base + 3, base + 1, base + 2, base + 3);
+      }
     }
     return true;
   }
@@ -130,40 +168,6 @@ export class GroundShadows {
       if (far <= 0) return false;
     }
     return false;
-  }
-
-  quad(w, a, b, c, d, alpha) {
-    const p = w.pos, base = p.length / 3;
-    p.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], d[0], d[1], d[2]);
-    const cc = [0, 0, 0, alpha];
-    w.col.push(cc, cc, cc, cc);
-    w.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
-  }
-
-  column(v, w, lx, lz) {
-    const W = T + 2, t = w.tops[lx + lz * W];
-    if (t < 0) return;
-    const x = w.tx * T + lx - 1, z = w.tz * T + lz - 1, S = w.S, y = t + 1.012;
-    for (let sz = 0; sz < 2; sz++) for (let sx = 0; sx < 2; sx++) {
-      const cx = x + sx * 0.5, cz = z + sz * 0.5;
-      if (this.blocked(v, S, w.max, cx + 0.25, t + 1.02, cz + 0.25)) this.quad(w, [cx, y, cz], [cx, y, cz + 0.5], [cx + 0.5, y, cz + 0.5], [cx + 0.5, y, cz], TOP_A);
-    }
-    for (const [dx, dz] of SIDES) {
-      const nt = w.tops[(lx + dx) + (lz + dz) * W];
-      const lo = Math.max(nt < 0 ? t - 6 : nt + 1, t - 5);
-      if (lo > t) continue;
-      const facing = dx * S[0] + dz * S[2];
-      const fx = dx > 0 ? x + 1 + 0.012 : dx < 0 ? x - 0.012 : 0, fz = dz > 0 ? z + 1 + 0.012 : dz < 0 ? z - 0.012 : 0;
-      for (let k = lo; k <= t; k++) {
-        if (v.get(x + dx, k, z + dz) !== 0) continue;
-        let alpha = 0;
-        if (facing <= 0.06) alpha = SIDE_AWAY_A;
-        else if (this.blocked(v, S, w.max, x + 0.5 + dx * 0.52, k + 0.5, z + 0.5 + dz * 0.52)) alpha = SIDE_SHADOW_A;
-        if (!alpha) continue;
-        if (dx) this.quad(w, [fx, k, z], [fx, k + 1, z], [fx, k + 1, z + 1], [fx, k, z + 1], alpha);
-        else this.quad(w, [x, k, fz], [x, k + 1, fz], [x + 1, k + 1, fz], [x + 1, k, fz], alpha);
-      }
-    }
   }
 
   draw(env) {

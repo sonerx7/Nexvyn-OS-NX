@@ -21,7 +21,7 @@ function matchesProfile(s, i) {
   return true;
 }
 
-const TAGLINES = 8, TIPS = 9, VERSION = "1.2.1";
+const TAGLINES = 8, TIPS = 9, VERSION = "1.2.2";
 const easeOut = t => 1 - (1 - t) * (1 - t) * (1 - t);
 const approach = (v, target, dt, speed) => v + (target - v) * Math.min(1, dt * speed);
 

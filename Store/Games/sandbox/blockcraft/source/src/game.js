@@ -24,7 +24,7 @@ export function slow(name, t0) { const d = sys.time() - t0; if (d > 0.04) consol
 const TICK = 1 / 20;
 const AUTOSAVE_SECONDS = 30;
 const RUMBLE_MAX_MS = 90, RUMBLE_GAP = 0.25, RUMBLE_WATCHDOG = 0.5;
-const CREATIVE_HOTBAR = [B.grass, B.dirt, B.stone, B.cobblestone, B.planks, B.oak_log, B.glass, B.torch, B.bricks];
+const CREATIVE_HOTBAR = [I.flint_and_steel, B.tnt, B.grass, B.stone, B.cobblestone, B.planks, B.oak_log, B.glass, B.torch];
 const LOOT = [
   [I.bread, 1, 4, 0.6], [I.apple, 1, 3, 0.45], [I.wheat, 2, 8, 0.4], [I.wheat_seeds, 2, 6, 0.4], [I.iron_ingot, 1, 4, 0.35],
   [I.coal, 2, 6, 0.4], [B.torch, 2, 8, 0.3], [B.sapling_oak, 1, 3, 0.3], [I.gold_ingot, 1, 2, 0.15],
@@ -669,7 +669,7 @@ export class Game {
       const [cx, cz] = this.decorationQueue[0];
       if (this.decorateStep(cx, cz, this.decorStep | 0)) { this.decorationQueue.shift(); this.decorStep = 0; }
       else this.decorStep = (this.decorStep | 0) + 1;
-      if (sys.time() - t0 > (this.state === "loading" ? 0.03 : 0.004)) break;
+      if (sys.time() - t0 > (this.state === "loading" ? 0.04 : 0.009)) break;
     }
   }
 
