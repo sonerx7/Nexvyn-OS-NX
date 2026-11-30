@@ -9,6 +9,13 @@ export function httpURL(value, base) {
         return u.href;
     } catch (_) { throw new Error('url'); }
 }
+function imageURL(value, base) {
+    if (typeof value !== 'string' || !value.trim() || value.length > 2048) return '';
+    try {
+        const url = httpURL(value, base);
+        return url.startsWith('https://') ? url : '';
+    } catch (_) { return ''; }
+}
 export function parseM3U(text, base = '') {
     if (typeof text !== 'string' || text.length > MAX_TEXT) throw new Error('limit');
     if (/^[\s\uFEFF]*[<{\[]/.test(text)) throw new Error('empty');
@@ -41,7 +48,8 @@ export function parseM3U(text, base = '') {
                 if (rows.length >= MAX_ITEMS) throw new Error('limit');
                 seen.add(url);
                 rows.push({name: (meta.name || meta['tvg-name'] || String(rows.length + 1)).slice(0, 256),
-                    url, group: (meta['group-title'] || '').slice(0, 128), id: meta['tvg-id'] || '', kind: 'live'});
+                    url, group: (meta['group-title'] || '').slice(0, 128), id: meta['tvg-id'] || '', kind: 'live',
+                    logo: imageURL(meta['tvg-logo'], base)});
             }
             meta = {};
         }
@@ -79,6 +87,7 @@ export function mapStreams(data, p, kind, categories = []) {
         name: String(r.name || r.stream_id || r.series_id).slice(0,256), kind,
         group: groups.get(String(r.category_id)) || String(r.category_id || ''),
         id: String(r.stream_id || r.series_id),
+        logo: imageURL(r.stream_icon || r.cover, p.base+'/'),
         ...(kind === 'series' ? {seriesId: String(r.series_id)} : {url: streamURL(p,kind,r.stream_id,r.container_extension)})
     }));
 }

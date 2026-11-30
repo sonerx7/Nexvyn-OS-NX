@@ -12,6 +12,8 @@ A Nexvyn OS IPTV player for M3U/M3U8 URL and file playlists, direct HTTP(S) stre
 
 ## Use
 
+First launch opens a setup screen with 24 country playlists from iptv-org, a demo, and a path to add a personal IPTV source. Country playlists can also be opened from the home screen. Channel logos and artwork use HTTPS image URLs supplied in M3U and Xtream metadata when available.
+
 Select **Add source**, then M3U/M3U8, Xtream Codes or Stream URL. Xtream accepts a server (including port/subdirectory) and credentials, or a `player_api.php`/`get.php` URL containing credentials. Select **Connect**. For a local M3U file use **Import M3U file**; picker access needs no broad filesystem permission. Remote HLS manifests remain single streams, never lists of media segments. Local HLS manifests with relative segments require their original web URL.
 
 **Remember source** is off by default. Turn it on to retain the source across restarts. Saved URLs, credentials and imported playlist contents are stored unencrypted in this app's device storage; Remove deletes the saved source. HTTP also transmits credentials without encryption. Favourites store source/item identifiers, not stream URLs or passwords. No analytics, proxy service, credential logging or automatic login on startup. Public sample requests start only after selecting them.
@@ -44,6 +46,8 @@ python Tools/build_store.py --check
 
 Original SDK implementation, GPL-3.0-or-later (repository LICENSE). The selected icon was created with the built-in image generation tool for Nex IP TV; its master and prompt are in `artwork/`. `Tools/tests/build_nex_ip_tv_assets.py` rebuilds translation metadata without replacing the selected icon.
 
+The studio photograph was generated for Nex IP TV setup. See `artwork/STUDIO.md` for its prompt.
+
 [Extreme InfiniTV](https://github.com/infinitel8p/Extreme-InfiniTV), GPL-3.0-or-later, was reviewed as a feature reference. No upstream code, branding or assets are bundled; its Svelte/Tauri application is not compatible with the Nexvyn QuickJS SDK.
 
 [Mux test streams](https://test-streams.mux.dev/) supplies the linked Big Buck Bunny 480p HLS demo; no video is redistributed. [iptv-org](https://github.com/iptv-org/iptv), Unlicense, supplies the linked public playlist indexes. Streams belong to their respective owners.
@@ -53,3 +57,4 @@ Original SDK implementation, GPL-3.0-or-later (repository LICENSE). The selected
 | 1.0.0 | Initial Nex IP TV release: M3U, Xtream live/VOD/series, public samples, favourites, player and eight languages. |
 | 1.0.1 | Redesign the home, source setup and channel browser; correct the SDK requirement; add four runtime screenshots. |
 | 1.0.2 | Add recently watched, in-player source switching, and channel rows with group details. Refresh the store screenshots in light and dark mode. |
+| 1.1.0 | Add first-run setup, 24 country playlists, real channel logos, and a wider player with compact controls. |

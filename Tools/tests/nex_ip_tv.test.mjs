@@ -39,3 +39,8 @@ test('maps live, VOD, series and ordered episodes; rejects invalid shapes', () =
  assert.equal(episodes({episodes:{'2':[{id:3,title:'Second',episode_num:1}],'1':[{id:2,title:'First',episode_num:1}]}},p)[0].name,'First');
  assert.throws(()=>mapStreams({error:'denied'},p,'live'),/response/);
 });
+test('only HTTPS logos are passed to the image loader',()=>{
+ const rows=parseM3U('#EXTM3U\n#EXTINF:-1 tvg-logo="images/logo.png",Channel\n/live\n#EXTINF:-1 tvg-logo="data:bad",Other\n/other','https://example.test/list.m3u');
+ assert.equal(rows[0].logo,'https://example.test/images/logo.png');
+ assert.equal(rows[1].logo,'');
+});

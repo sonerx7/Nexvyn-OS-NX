@@ -37,16 +37,16 @@
     "zh": "M3U 列表、Xtream 直播、电影和剧集。\n\n添加播放列表或服务商账户。试用免费 HLS 演示或公开频道列表。\n\n关闭时仅本次会话有效。开启后，地址、列表和密码将以未加密形式保存在设备上。HTTP 也不会加密认证信息。请仅添加有权访问的来源。"
   },
   "changelog": {
-    "en": "Added recent channels, source switching in the player, and channel rows with group details.",
-    "tr": "Son izlenenler, oynatıcıdan kaynak değiştirme ve grup bilgili kanal satırları eklendi."
+    "en": "New first-run setup with country playlists, channel artwork, and a redesigned player.",
+    "tr": "Ülke listeli ilk kurulum, kanal logoları ve yeni oynatıcı tasarımı."
   },
   "shots": [
     [
-      "dark 1",
-      "wait 2"
+      "dark 0",
+      "wait 1"
     ],
     [
-      "wclick 0.12 0.382",
+      "wclick 0.65 0.94",
       "wait 1"
     ],
     [
@@ -56,12 +56,14 @@
     [
       "wclick 0.84 0.055",
       "wait 1",
-      "wclick 0.81 0.382",
-      "wait 1"
+      "wclick 0.14 0.42",
+      "wait 10"
     ],
     [
-      "dark 0",
-      "wait 1"
+      "dark 1",
+      "wait 1",
+      "wclick 0.12 0.53",
+      "wait 15"
     ]
   ]
 }

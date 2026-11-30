@@ -1,0 +1,5 @@
+# Studio photograph
+
+Original ImageGen artwork for Nex IP TV setup. The packaged asset is `source/studio.jpg`.
+
+> Original high-end industrial design editorial product photograph, portrait 4:5, designed for the right-hand artwork of a restrained minimalist TV service setup screen. A single unusually thin premium black television sitting free-standing on a low pale limestone plinth in a warm ivory modernist gallery. Full TV centered and seen slightly from the left, elegantly floating screen, subtle film grain, broad diffused natural daylight, soft shadows, warm greige tones. The display shows a dramatic vivid red-orange, white and ultramarine architectural desert sports track seen from above with one tiny athlete, a beautiful dynamic polygonal composition. Beautiful museum-grade typography-free still life. Composition fills canvas, with spare floor and restrained warm white, no purple, no aurora, no mountains, no neon, no writing, no interface, no logos, no Apple marks, no device branding.
