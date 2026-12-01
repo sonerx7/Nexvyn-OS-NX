@@ -3,7 +3,7 @@
 This document is the complete contract for third-party Nexvyn OS apps. It is written so that a developer **or an AI
 assistant** can produce a working app from it alone. Everything listed here exists; nothing else does.
 Making a game? `docs/MAKE_A_GAME.md` is the step-by-step recipe built on this reference: project, 3D models,
-loading, input, collision, speed on the Switch, art direction, the store icon and publishing.
+loading, input, collision, speed on the console, art direction, the store icon and publishing.
 
 ## 1. Package layout
 
@@ -109,7 +109,8 @@ library packages (`docs/NXVAPP_FORMAT.md` section 2 and 5).
 
 ### SDK versions
 
-`sys.sdkVersion()` returns the version this system provides (`"1.16"`). Bump `minSdk` when you use something newer.
+Current versions: Nexvyn OS **1.4.3**, script SDK **1.16** (`sys.sdkVersion()` returns `"1.16"`), Native SDK **1.5**,
+native ABI **v1**. Bump `minSdk` when you use something newer.
 
 | SDK | Nexvyn OS adds |
 |-----|-------------|
@@ -123,15 +124,15 @@ library packages (`docs/NXVAPP_FORMAT.md` section 2 and 5).
 | 1.7 | `g3d.voxels` voxel worlds in JavaScript (section 8b, *Voxel worlds*): chunk streaming, built-in terrain generator, light, smooth-lit meshes built on background threads, texture atlas shader, saving, ray casts, box physics; `mesh:setTexture(path, pixelated)` in Lua and JavaScript |
 | 1.8 | `g3d.model` (section 8b, *3D models*): `.glb`, `.gltf`, `.fbx` (and `.obj`, `.stl`) files with node hierarchy, materials, embedded and external textures and skeletal animation (`play` with crossfade, `stop`, `update`, `time`, node positions and matrices for attachments), `g3d.drawMatrix`; GPU skinning; in every runtime (Squirrel, C, Java and `"python3"` through `g3d.model*` functions) |
 | 1.9 | Runtime library: `net.request{url, method, body, contentType, headers}` in Lua (any method, as in JavaScript and Python); JavaScript `TextEncoder` / `TextDecoder` (UTF-8), `URL` / `URLSearchParams`, `structuredClone`; Python `str` methods pocketpy lacked (`isdigit`, `isalpha`, `isspace`, `title`, `partition`, `rfind`, `rsplit`, `removeprefix`... and `split(sep, maxsplit)`, `find` / `count` with start and end, `startswith` with a tuple), `dict.setdefault` / `fromkeys`, `pow()`; Python system library `urllib.parse`, `html`, `uuid`; feed, photo and short-video apps (section 8d): `net.request` options (JSON, form, multipart and file bodies, `saveTo`, upload progress, cookies, retries, offline cache), `net.cancel`, `net.clearCookies`, `net.clearCache`, WebSocket client (`net.ws`, `wsSend`, `wsPoll`, `wsClose`, `wsState`), `net.oauth` (sign-in in the console's browser), `gfx.imageUrl` / `imageState` (web pictures with a disk and memory cache), `media.*` video and audio players, `ui.beginFeed` / `feedItem` / `endFeed`, `ui.pager`, `ui.richText` / `measureRichText`, `sys.relativeTime`; in Lua, JavaScript, Python and C; the pbr renderer (section 8b, *Modern rendering*), opt-in per app with `g3d.renderer("pbr")`: metallic-roughness materials with normal, occlusion and emissive maps (glTF and FBX, MetallicSmoothness maps), `g3d.material`, real-time lights (`g3d.addLight` / `updateLight` / `removeLight` / `clearLights` / `lights`), sun and spot shadows (`g3d.shadows`), HDR, tone mapping, bloom and MSAA (`g3d.postfx`), cube map or hemisphere ambient (`g3d.environment`), `g3d.drawInstanced`, `g3d.caps`; Lua, JavaScript, Python and C |
-| 1.10 | Native runtime: C / C++ apps that run inside Nexvyn OS, in a window or full screen (`"runtime": "native"`, `"mode": "window"` or `"fullscreen"`, a `.nxvmod`), Native SDK 1.0 (`docs/NATIVE_SDK_DESIGN.md`, the `nxn_*` C interface). No script function changes. Native packages carry `"minSdk": "1.10"`, so older systems say "needs a newer Nexvyn OS" |
+| 1.10 | Native runtime: C / C++ apps that run inside Nexvyn OS, in a window or full screen (`"runtime": "native"`, `"mode": "window"` or `"fullscreen"`, a `.nxvmod`), Native SDK 1.0 (`nxn_*`). No script function changes. Native packages carry `"minSdk": "1.10"`, so older systems say "needs a newer Nexvyn OS". Textures of closed apps are released (all apps); the soft 3D texture budget may release idle textures for apps targeting SDK 1.10 or newer |
 | 1.11 | Folder picker and kept folders: `ui.chooseFolder` (`remember` keeps the folder across runs), `fs.folderGrants` / `folderGranted` / `revokeFolder`; the save folder and its backups: `fs.savePath`, `saveBackup` / `saveRestore` / `saveBackups` / `saveDeleteBackup` (Lua, JavaScript, Python and C, the same names as the native `nxn_pick` / `nxn_grant_*` / `nxn_save_*`; one core unit for both). Apps built for older SDKs behave as before |
 | 1.12 | Language parity with the native SDK (`docs/PARITY.md`): `ui.tokens()` (the OS look as one table: colors, corner radii, spacing, text sizes, text scale, bold text; like the native `nxn_ui_tokens_get`), `audio.stopAll()` (stops every sound the app started; like `nxn_sfx_stop_all`), and the C function `input_action(name)` (Lua, JavaScript and Python already had `input.action`); Lua, JavaScript, Python and C. Apps built for older SDKs behave as before |
-| 1.13 / 2.0 | **Nexvyn OS N2 Architecture:** App manifest field `loadingHint` (`"loadingHint": true` gives 120 s loading grace); **NXUI Retained & Semantic UI Engine** (`nxui.*` in Lua, JavaScript, Python; `nxn_nxui_*` in Native C/C++, section 4a): declarative Flexbox-like rows, columns, cards, scroll containers, custom canvases, semantic buttons/toggles/sliders/textfields/dropdowns/tabs/tables/virtualized lists/dialogs, and spatial focus navigation (`moveFocus`, `activateFocused`); **4 Official Primary Runtimes** (Lua 5.4.7 with Generational GC, QuickJS-ng 0.17.0 ES2023, CPython 3.12.16 as default for `"targetSdk": "2.0"`, Native C/C++ AOT `.nxvmod` ABI v1); **On-Demand ComponentService** for legacy runtimes (PocketPy `< 2.0`, TinyCC C, Squirrel 3.2, miniJVM Java); **Unified Input Router** (Touch, Controller Cursor, Focus Grid, Raw Gamepad, Text Composition); **Smart Creator** (`python tools/nxv.py create <lang> <id> --template <basic|game|social|port>`) and **Port Kit** (`python tools/nxv_port.py`). Apps built for older SDKs behave as before |
+| 1.13 | App manifest field `loadingHint` (`"loadingHint": true` gives 120 s loading grace; choosing **Wait** silences the dialog for 60 s and until the app responds once; Nexvyn OS 1.2.4). Subsequent 1.3.x updates kept SDK at 1.13 while adding: **NXUI Retained & Semantic UI Engine** (`nxui.*` in Lua, JavaScript, Python; `nxn_nxui_*` in Native C/C++, section 4a), the **4 Official Primary Runtimes** (Lua 5.4.7, QuickJS-ng 0.17.0, CPython 3.12.16 default for `"targetSdk": "2.0"`, Native C/C++ `.nxvmod` ABI v1), on-demand `ComponentService` for legacy runtimes, `app.language_changed(code)`, `input.relativeMouse` / `mouseDelta` / `padCount` / `padDown` (1.3.18), and ETC2/EAC `.ktx`/`.ktx2` 3D textures (1.3.20). Apps built for older SDKs behave as before |
 | 1.14 | Language parity gaps closed: `fs.readBytes(path)` in Lua (the exact bytes as one Lua string, nil when unreadable; like `Uint8Array` in JavaScript and `bytes` in Python), `nxui.feedPointer(x, y[, down, pressed, released])` → `consumed` in JavaScript and Python (like Lua and the native `nxn_nxui_feed_pointer`), and the C functions `fs_readBytes`, `fs_unzip` (SDK 1.6) and `sys_games` (SDK 1.6) in `nexvyn.h`. The Python functions are in the canonical CPython 3.12 runtime (`"python3"`); the frozen pocketpy runtime gains nothing. No native ABI change. Scripts that use them carry `"minSdk": "1.14"`. Apps built for older SDKs behave as before |
 | 1.15 | 3D collision `phys` (section 8e): worlds of static meshes, boxes and model collision proxies (`COL_` parts, else the triangles reduced to a budget), `raycast` / `raycastAll`, `sweepSphere` / `sweepCapsule`, `overlap`, capsule character controllers (`controller`, `move`, `jump`: slopes, steps, ground snapping, sliding along walls, moving platforms) and box / sphere / capsule `trigger`s with `events`; 3D navigation `nav` (section 8f): a walkable grid baked from a `phys` world on a worker thread, A* `path`, `block` / `cost` areas, walking `agent`s with re-planning and separation; Lua, JavaScript, Python (`"python3"`; pocketpy stays frozen) and C, native `nxn_phys_*` (`nxn_phys.h`, `NXN_CAP_PHYS`) and `nxn_nav_*` (`nxn_nav.h`, `NXN_CAP_NAV`). Scripts that use them carry `"minSdk": "1.15"`. Apps built for older SDKs behave as before |
-| 1.16 (current, Nexvyn OS 1.4.0) | Script frame pacing and multitouch in Lua, JavaScript and Python (`"python3"`): `update` returning `false` lets the app idle, `ui.requestFrame()` wakes it, events carry `touches` and `input.touches()` returns every finger (section 5, *Multitouch* and *Idle apps*). Apps that use them carry `"minSdk": "1.16"`. Apps built for older SDKs behave as before |
+| 1.16 (current, Nexvyn OS 1.4.0+) | Script frame pacing and multitouch in Lua, JavaScript and Python (`"python3"`): `update` returning `false` lets the app idle, `ui.requestFrame()` wakes it, events carry `touches` and `input.touches()` returns every finger (section 5, *Multitouch* and *Idle apps*). Apps that use them carry `"minSdk": "1.16"`. Apps built for older SDKs behave as before |
 
-**Official Runtimes (N2 Architecture).** New applications target one of the **4 Official Primary Runtimes**:
+**Official Runtimes.** New applications target one of the **4 Official Primary Runtimes**:
 1. **Lua 5.4.7** (`"runtime": "lua"`, Generational GC enabled per frame)
 2. **JavaScript ES2023** (`"runtime": "js"`, QuickJS-ng 0.17.0 with bytecode cache and adaptive GC)
 3. **Python 3.12** (`"runtime": "python3"`, or `"runtime": "python"` with `"targetSdk": "2.0"`, CPython 3.12.16)
@@ -141,29 +142,53 @@ Compatibility runtimes — **PocketPy** (`"runtime": "python"` with `targetSdk <
 
 ### Native SDK
 
-C / C++ apps use the native runtime, versioned on its own (`"minNative"` in `app.json`). Native SDK 1.1 brings the SDL2
-driver for windows, sound and input events, POSIX calls in a window, system services (dialogs, kept folder access, save
-data, permissions), UI tokens and the app's own texts, NexGFX native, the OS sound mixer and package v2. Native SDK 1.2 adds system
-integration for windows: window control (`nxn_window_set_title` / `set_mode` / `set_modified`, `NXN_CAP_WINDOW_CTL`), battery / charger /
-dock / network state (`nxn_power_get`, `NXN_EVENT_POWER`, `NXN_CAP_POWER_STATE`), OS dialogs (`nxn_dialog`, `nxn_prompt`, `NXN_CAP_DIALOG`).
-Native SDK 1.3 adds these APIs. Set `"minNative": "1.3"` in packages that require them and check
-runtime capabilities or return values before using optional features. Native ABI v1 is preserved.
+C / C++ apps use the native runtime, versioned on its own (`"minNative"` in `app.json`). Native ABI v1 is preserved
+across every version (add-only). Check capability bits or return values before using optional features.
+
+- **Native SDK 1.0 (Nexvyn OS 1.2.2, `"minSdk": "1.10"`):** initial `.nxvmod` C/C++ runtime: lifecycle/capabilities/info
+  (`nxn_init`, `nxn_shutdown`, `nxn_run`, `nxn_should_quit`, `nxn_request_return`, `nxn_caps_get`, `nxn_info_get`,
+  `nxn_info_string`, `nxn_last_error`), GL/GLES display (`nxn_display_open`/`close`/`swap`/`size`/`resize`/`proc`),
+  events (`nxn_event_poll`: `NXN_EVENT_RESIZE`, `QUIT`, `FOCUS`), controller/single-pointer touch/keyboard state
+  (`nxn_input_poll`, `nxn_input_touch`, `nxn_input_key_held`), push/callback audio (`nxn_audio_open`/`close`/`pause`/
+  `queue`/`queued_bytes`), app files (`nxn_fs_path`/`read`/`write`/`mkdirs`), time/threads/logging (`nxn_time_ns`,
+  `nxn_time_unix`, `nxn_sleep_ns`, `nxn_log*`, `nxn_thread_start`/`join`), and `.nxvlib` shared libraries (`nxn_lib_*`).
+- **Native SDK 1.1 (Nexvyn OS 1.2.2, ABI v1 frozen):** `NXN_ERR_CANCELLED` and reserved error codes,
+  `NXN_EVENT_DOCK` / `SUSPEND` / `RESUME` / `THEME` / `MENU` (`nxn_menu_*`), 16-finger multitouch (`nxn_input_touch`
+  stable `id`), USB keyboard/mouse/text (`nxn_input_mouse`, `key_poll`, `text`), `nxn_input_action_buttons`,
+  `nxn_audio_clear`, OS sound mixer (`nxn_sfx_play`/`stop_all`, `nxn_tone`), system services (`nxn_notify`,
+  `nxn_clipboard_*`, `nxn_rumble`, `nxn_pick` / `nxn_grant_*` kept folders, `nxn_save_*` save backups, `nxn_perm_*`),
+  UI tokens/fonts/CJK/icons/translations (`nxn_ui_*`, `nxn_tr*`, `nxn_imgui.h`), JIT/fault/guard pages (`nxn_jit_*`,
+  `nxn_fault_handler_set`, `nxn_mem_guard`), windowed TLS and C++ exceptions, `liveResize`, NexGFX native (`ngfx_*`),
+  package v2, and the SDL2 driver.
+- **Native SDK 1.2 (Nexvyn OS 1.3.0; ABI v1 add-ons in 1.3.8–1.4.0):** window control (`nxn_window_set_title` /
+  `set_mode` / `set_modified`, `NXN_CAP_WINDOW_CTL`), battery/charger/dock/network state (`nxn_power_get`,
+  `NXN_EVENT_POWER`, `NXN_CAP_POWER_STATE`), OS dialogs (`nxn_dialog`, `nxn_prompt`, `NXN_CAP_DIALOG`), OSK request
+  (`nxn_input_text_request`, `NXN_CAP_TEXT_REQUEST`). Later ABI v1 add-ons under 1.2 (check capability bits):
+  `nxn_nxui_*`, `nxn_os_ui.h` (`nxn_os_frame_begin`), `nxn_imgui_input.h`, `nxn_scroll_physics.h`, `nxn_port_input.h`,
+  `nxn_provider.h`, `nxn_stream_*` (`NXN_CAP_STREAM`), `NXN_CAP_INPUT_ROUTER` (`nxn_input_relative_mouse` /
+  `mouse_delta` / `pad_count` / `pad_poll`), `NXN_EVENT_LANGUAGE` (`nxn_app_language`), `nxn_phys_*` (`NXN_CAP_PHYS`) &
+  `nxn_nav_*` (`NXN_CAP_NAV`), `nxn_caps.h` (`nxn_capability_query`), `nxn_vk.h` (`nxn_vk_available`, `NXN_CAP_VULKAN`),
+  `nxn_imgui_vk.h`, `nxn_memory_budget_get`/`request` (`NXN_CAP_MEMORY_BUDGET`), `nxn_thread_hint_request`, and
+  `"fullscreenPause"`.
+
+Native SDK 1.3 (Nexvyn OS 1.4.1) adds these APIs. Set `"minNative": "1.3"` in packages that require them:
 
 | Header | Native SDK 1.3 additions |
 |---|---|
-| `nxn_vm.h` | `nxn_vm_reserve`, `nxn_vm_get`, `nxn_vm_commit`, `nxn_vm_decommit`, `nxn_vm_protect`, `nxn_vm_release`. Query each region's backend and abilities. Sparse RAM and page protection depend on the backend. |
+| `nxn_vm.h` | `nxn_vm_reserve`, `nxn_vm_get`, `nxn_vm_commit`, `nxn_vm_decommit`, `nxn_vm_protect`, `nxn_vm_release`, plus 4 KiB write-watch (`nxn_vm_watch`, `nxn_vm_watch_collect`) and race-free `nxn_vm_write`. Sparse RAM and page protection depend on the backend (P, A, H). |
 | `nxn_display.h` | `nxn_display_set_interval` selects interval 1 or 2. `nxn_display_last_present_ns` reports the compositor handoff or successful standalone EGL swap in the `nxn_time_ns` clock. |
 | `nxn_cpu.h`, `nxn_sys.h` | `nxn_cpu_info_get` reports AArch64 features, cache geometry and core masks. `nxn_thread_cpu_ns` samples CPU time for the calling thread. Hosted modules can request their main stack with `mainStackKiB`. |
 | `nxn_input.h` | `nxn_input_pad_motion`, `nxn_input_pad_sticks` and `nxn_rumble_pad` expose per-pad motion, raw sticks and dual-band rumble. |
 | `nxn_audio.h`, `nxn_stream.h` | `nxn_audio_stats_get` reports per-stream underruns, queued frames and a latency estimate. `nxn_stream_cancel` removes queued prefetch blocks in a byte range before they start. |
 
 The optional POSIX layer adds a hardware data-abort bridge for `sigaction` with `SA_SIGINFO`, opt-in VM-backed
-anonymous mappings, timestamp compatibility calls, positional and 64-bit file I/O, and minimal IPv4 interface
-enumeration. The kit also adds SDL3 with Vulkan WSI hooks for windowed modules. See `docs/NATIVE_KIT.md` for
-capability checks and examples, and `docs/NATIVE_COMPAT.md` for POSIX behavior and limits.
+anonymous mappings (`NEXVYN_VM_MMAP=1`), timestamp compatibility calls, positional and 64-bit file I/O, and minimal
+IPv4 interface enumeration. The kit also adds SDL3 with Vulkan WSI hooks (`sdl3-nexvyn`) for windowed modules and
+crash symbolization (`nxv_native symbolize`). Console-tested (2026-11-27) except `nxn_vm_watch` and 150 MB module.
+See `docs/NATIVE_KIT.md` for capability checks and examples, and `docs/NATIVE_COMPAT.md` for POSIX behavior and limits.
 
-Native SDK 1.4 adds VM and fault-path support for JIT emulators and runtimes. Packages that rely on `BRK`/`UDF` trap
-delivery set `"targetNative": "1.4"`; check capabilities before using the optional features. Native ABI v1 is preserved.
+Native SDK 1.4 (Nexvyn OS 1.4.2) adds VM and fault-path support for JIT emulators and runtimes. Packages that rely on
+`BRK`/`UDF` trap delivery set `"targetNative": "1.4"`; check capabilities before using the optional features:
 
 | Header | Native SDK 1.4 additions |
 |---|---|
@@ -174,6 +199,19 @@ With `NEXVYN_VM_MMAP=1` the POSIX layer routes anonymous private `MAP_NORESERVE`
 backend A (protection is advisory there). Register `x17` is kept intact across VM faults, including write-watch faults.
 Status: host tests passed; only near JIT buffers and `nxn_vm_query` ran on an emulator; the fault-dependent features are
 not yet tested on a console. See the SDK guide `APP_QUALITY_STANDARD.md` (App quality standard) for the rules an app meets before it ships.
+
+Native SDK 1.5 (Nexvyn OS 1.4.3, current) adds manifest grants, a busy signal, a loading boost hint and hang diagnostics
+for ports and heavy native apps. Check capabilities or return values before using optional features:
+
+| Header / Manifest | Native SDK 1.5 additions |
+|---|---|
+| `app.json` (`"grants"`) | `"grants": ["jit", "fault"]` gates `NXN_CAP_JIT` and `NXN_CAP_FAULT_HANDLER` alongside the global settings (`native.windowedJit`, `native.windowedFaultHandler`). Manifests without a `grants` key keep the setting-only behavior; unknown grant names are logged and ignored. |
+| `nxn_app.h` | `nxn_app_busy(seconds)` (capability `NXN_CAP_APP_BUSY`, bit 44): marks the app as working for `seconds` (clamped to 1..600) so the not-responding check waits until the deadline; repeated calls extend it up to 600 s from now. A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`. When a native app stops responding, the OS writes one all-thread hang report per episode (PC, SP, backtrace). |
+| `nxn_power.h` | `nxn_power_perf_hint(hint)` (`NXN_PERF_NORMAL`, `NXN_PERF_LOADING`): requests the existing official loading CPU boost only, capped at 20 s with a 60 s cooldown after a hint-only boost ends. The user's `perf.loadBoost` and `perf.official` settings stay masters. A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`. |
+
+The OS also logs the OpenGL extension list once per app when its context opens (including `GL_ARB_get_program_binary`
+presence) and counts the browser WebAssembly JIT code-memory object in resource reporting.
+Status: host tests, OS build, and emulator update/fresh-install tests passed; nothing ran on a console.
 
 ### Runtime providers and frameworks
 
@@ -258,7 +296,7 @@ function app.suspend() end        -- Nexvyn OS goes to the background (HOME menu
 function app.resume() end         -- back in the foreground / the console woke up (the network may have dropped)
 function app.focus(focused) end   -- the window gained (true) / lost (false) keyboard focus
 function app.autosave() end       -- periodic save point and before quit / restart / power off: save quietly
-function app.language_changed(code) end  -- the system language changed while the app runs (N2): reload your own text; code is "tr", "de" ... (JavaScript / Python: the same name; Native: NXN_EVENT_LANGUAGE, then nxn_app_language())
+function app.language_changed(code) end  -- the system language changed while the app runs: reload your own text; code is "tr", "de" ... (JavaScript / Python: the same name; Native: NXN_EVENT_LANGUAGE, then nxn_app_language())
 function app.unsaved()            -- true while work would be lost; the shell lists such apps before quitting
   return false
 end
@@ -379,7 +417,7 @@ The on-screen keyboard appears automatically when a text field is focused.
 
 ## 4a. NXUI — Retained & Semantic UI Engine (`nxui`, SDK 1.13 / 2.0)
 
-In addition to immediate-mode `ui.*` (where you pass pixel `x, y, w, h` for every control), Nexvyn OS N2 provides
+In addition to immediate-mode `ui.*` (where you pass pixel `x, y, w, h` for every control), Nexvyn OS provides
 **`nxui`**: a semantic, automatic-layout UI engine shared across **Lua**, **JavaScript**, and **Python** (with matching
 live OS theme tokens in **Light**, **Dark**, and **High Contrast** modes).
 
@@ -581,7 +619,7 @@ Polling: `input.down(button)`, `input.pressed(button)` / `input.released(button)
 `input.stick("left"|"right")` → x, y in -1..1 (y up = positive), `input.key(name)` (pressed this frame),
 `input.touch()` (the user is on the touch screen).
 
-Mouse look and several controllers (N2, Lua, JavaScript, Python, C; Native: `nxn_input_relative_mouse`,
+Mouse look and several controllers (Lua, JavaScript, Python, C; Native: `nxn_input_relative_mouse`,
 `nxn_input_mouse_delta`, `nxn_input_pad_count`, `nxn_input_pad_poll`, capability `NXN_CAP_INPUT_ROUTER`):
 `input.relativeMouse(on)` → `true` when the mode is on (it is refused with `false` while the window has no focus or the
 user turned "Relative mouse" off, setting `input.relativeMouse`); while on, the cursor stays put and
@@ -940,7 +978,7 @@ color (and no emissive map) is drawn unlit in its base plus emissive color, so v
 at in the bones), so a model at rest looks like its unskinned mesh.
 
 **Making models.** Export glTF binary (`.glb`) with "+Y up" and meters, embed the textures, keep a few thousand
-triangles per character on the Switch and name the clips. FBX exports work too (the axes and units of the file are
+triangles per character on the console and name the clips. FBX exports work too (the axes and units of the file are
 converted on load). The basic renderer uses a material's base color texture; the pbr renderer (SDK 1.9) uses all
 of its maps. The full
 recipe (export checklist, budgets, loading screens, attachments, collision): `docs/MAKE_A_GAME.md`.
@@ -1041,7 +1079,7 @@ rough surfaces read its blurred levels (prefiltered on load). Not available: scr
 mirrors and probes captured by the console at run time (the GPU budget of a 720p frame does not allow them; a
 probe image plus clearcoat or glossy materials gives most of the look).
 
-**Budget (Switch).** Measure on the console: 720p with shadows "high", bloom and 4× MSAA costs more GPU time than
+**Budget (console).** Measure on the console: 720p with shadows "high", bloom and 4× MSAA costs more GPU time than
 the basic renderer. Start with `msaa = 0`, `quality = "medium"`, few lights per area and textures of 1024 px or
 less; turn `hdr` off on scenes that only need lighting. Memory: the float target, bloom chain and shadow maps take
 about 35 MB at 720p (4× MSAA adds about 47 MB); they are freed when no 3D app is open.

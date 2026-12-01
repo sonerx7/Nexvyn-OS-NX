@@ -20,7 +20,7 @@
  * A crashed worker thread ends through libnx's threadExit (nxn_crash.c), so the app's join can unmap its stack.
  * Each step runs at most once; the app's log gets the heap before ("teardown (end|crash or abort): the heap has ...")
  * and after ("teardown: <steps>; heap clean ..." or the blocks still locked). Nexvyn OS's heap guard
- * (source/core/heapguard.h) keeps whatever is left out of its malloc. */
+ * (the OS heap guard header) keeps whatever is left out of its malloc. */
 #include "nxn_internal.h"
 #include "nxmem.h"
 #include <SDL2/SDL.h>

@@ -1,4 +1,4 @@
-# Gemini & AI Agent End-to-End Workflow (SDK 1.16 & Native SDK 1.4)
+# Gemini & AI Agent End-to-End Workflow (SDK 1.16 & Native SDK 1.5)
 
 This document is the complete operational specification for **Gemini** and any AI coding assistant building, porting, validating, or publishing apps, games, and system updates for **Nexvyn OS**. Follow every section strictly so generated code runs on real hardware without freezes, checker errors, or Store rejections.
 
@@ -26,8 +26,9 @@ Every `.nxvapp` bundle requires `app.json` at its root.
 | `"runtime"` | `"lua"` / `"js"` / `"python"` / `"python3"` | `"native"` | Always declare `"runtime"` explicitly. Do not omit it even for non-Lua `main.js` / `main.py`. |
 | `"minSdk"` | `"1.0"` (Lua), `"1.1"` (JS), `"1.3"` (Py), `"1.6"` (Py3), `"1.12"` (NXUI/tokens) | `"1.10"` (or `"1.13"` with `loadingHint`) | Use the lowest SDK version that contains all APIs your app calls. |
 | `"targetSdk"` | **`"1.16"`** (Python 3.12: `"runtime": "python3"`, or `"python"` with `"targetSdk": "2.0"`) | **`"1.16"`** | Current OS SDK is `1.16`. |
-| `"minNative"` | — | **`"1.3"`** for 1.3 imports | The current Native SDK is 1.4. Use the oldest version that provides all required imports. |
-| `"targetNative"` | — | **`"1.3"`** for apps tested on 1.3 | Defaults to `minNative`. Use the native behavior level tested by the app. |
+| `"minNative"` | — | **`"1.5"`** for 1.5 imports | The current Native SDK is 1.5. Use the oldest version that provides all required imports. |
+| `"targetNative"` | — | **`"1.5"`** for apps tested on 1.5 | Defaults to `minNative`. Use the native behavior level tested by the app. |
+| `"grants"` | — | `["jit", "fault"]` | Optional native manifest grants for JIT (`native.windowedJit`) and fault handler (`native.windowedFaultHandler`). Global settings stay masters; manifests without `"grants"` behave as before. |
 | `"loadingHint"` | optional `bool` | `true` for large ports | Extends initial loading watchdog from `5 s` to `120 s` (SDK `1.13`). |
 
 ### Categories, Permissions & Gamepad

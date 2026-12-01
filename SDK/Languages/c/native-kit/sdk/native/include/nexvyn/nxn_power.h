@@ -31,6 +31,15 @@ typedef struct nxn_power {
 
 NXN_API nxn_result nxn_power_get(nxn_power* out);
 
+typedef enum nxn_perf_hint {
+    NXN_PERF_NORMAL = 0,
+    NXN_PERF_LOADING = 1
+} nxn_perf_hint;
+
+/* Request the official CPU loading boost for at most the existing 20-second load window.
+ * perf.loadBoost and perf.official remain authoritative. Thread: any app thread. */
+NXN_API nxn_result nxn_power_perf_hint(nxn_perf_hint hint);
+
 NXN_EXTERN_C_END
 
 #endif /* NEXVYN_NXN_POWER_H */

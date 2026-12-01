@@ -38,6 +38,17 @@ TLS availability does not guarantee worker admission or change synchronization
 requirements. Use an available GL profile or a non-GL path if context creation
 fails. Keep display and GL operations on the display owner thread.
 
+## Native SDK 1.5 for ports
+
+Set `"minNative": "1.5"` when using the Native 1.5 imports (`nxn_app_busy`, `nxn_power_perf_hint`), or `"minNative": "1.4"` for Native 1.4 VM/fault additions (`nxn_jit_create_near`, `NXN_VM_AUTO_COMMIT`, `nxn_vm_query`, `NXN_FAULT_TRAP`). Native 1.5 changes are host-tested and not yet verified on a console or in the emulator:
+
+- **Manifest `"grants"` (`app.json`):** Native manifests may declare `"grants": ["jit", "fault"]` to gate `NXN_CAP_JIT` (`nxn_jit_*`) and `NXN_CAP_FAULT_HANDLER` (`nxn_fault_handler_set` / `NXN_VM_AUTO_COMMIT`). Global OS settings (`native.windowedJit` and `native.windowedFaultHandler`) remain the master switches. Manifests without a `"grants"` key retain the previous behavior (the global setting alone decides); unknown grant names are logged once and ignored without stopping startup.
+- **Busy watchdog extension (`nxn_app.h`):** `nxn_app_busy(uint32_t seconds)` (capability `NXN_CAP_APP_BUSY`, bit 44) marks the app as doing heavy work (such as shader compilation or loading) and suppresses the not-responding dialog until the deadline. `seconds` is clamped to `1..600`; repeated calls extend the deadline, never beyond 600 s from now. Callable from any app thread; a stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **Loading CPU boost hint (`nxn_power.h`):** `nxn_power_perf_hint(nxn_perf_hint hint)` takes `NXN_PERF_NORMAL` (`0`) or `NXN_PERF_LOADING` (`1`). `NXN_PERF_LOADING` requests only the existing official CPU loading boost for at most the 20-second load window (with a 60-second cooldown after a hint-only boost ends so apps cannot chain 20 s windows). User settings `perf.loadBoost` and `perf.official` remain the master switches (no effect when off, when unfocused, or when overclock is active; returns `NXN_OK`). Invalid values return `NXN_ERR_INVALID`; a stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **Once-per-app GL extension log:** Opening a windowed GL context (`nxn_display_open`) logs the GL extension string once per app ID, including `GL_ARB_get_program_binary=yes|no`. Any shader disk cache belongs in the port (writing to the app's data folder); `GL_ARB_gl_spirv` depends on the console GL driver (use the Vulkan path for SPIR-V).
+- **All-thread hang report:** On a not-responding episode, the watchdog writes one hang report listing every registered app thread (`PC`, `SP`, and up to 24 frame-pointer stack frames, up to 64 threads, plus module build ID), skipped if a crash report is already in progress.
+- **Port guidance:** Because kernel `KCodeMemory` is capped at **10** objects system-wide (`2` per `.nxvmod`, `2` per `.nxvlib`, `1` per JIT buffer; libraries cannot share one `KCodeMemory` object), statically link libraries into `.nxvmod` and allocate **1–2 large JIT buffers** (`nxn_jit_create`) to sub-allocate internally. When your port needs Vulkan, open a **pure Vulkan launcher window** (`<nexvyn/nxn_imgui_vk.h>` / `SDL_WINDOW_VULKAN`): the host Vulkan resolver (`nxn_vk_proc`) intentionally refuses Vulkan entry points while a GL display is open.
+
 ## Native SDK 1.3 for ports
 
 Set `"minNative": "1.3"` when a package requires the [new imports](SDK_VERSIONS.md#native-sdk-releases).
@@ -126,7 +137,7 @@ What changes for the app:
 
 | Area | In a window |
 |---|---|
-| Imports | only Nexvyn OS's host import set: `nxn_*`, the C library (newlib libc / libm, POSIX and pthreads of libsysbase) and a small libnx subset (threads, mutexes, sleep). Anything else (SDL, EGL, libnx services) is refused at start with "missing symbol". C++ (libstdc++, exceptions, RTTI) is linked into the module; `thread_local` is not supported. |
+| Imports | only Nexvyn OS's host import set: `nxn_*`, the C library (newlib libc / libm, POSIX and pthreads of libsysbase) and a small libnx subset (threads, mutexes, sleep). Anything else (SDL, EGL, libnx services) is refused at start with "missing symbol". C++ (libstdc++, exceptions, RTTI) is linked into the module; `thread_local` requires `native.windowedTls` (`NXN_CAP_TLS`, see Shared libraries below). |
 | GL | load GL through `nxn_display_proc` (glad: `gladLoadGLLoader((GLADloadproc)nxn_display_proc)`; `eglGetProcAddress` answers the same). Framebuffer 0 is the window's frame. Do not link `libGLESv2` / `libEGL` directly. |
 | Display | `nxn_display_open(NULL, ...)` = the window's content size; `NXN_EVENT_RESIZE` when the window changes, follow it with `nxn_display_resize`. `nxn_display_swap` paces to Nexvyn OS's frames (a minimized window slows the app down). |
 | Input | only while the window has focus (`NXN_EVENT_FOCUS`); touch in surface pixels. HOME, L + R (hold) and + with - stay with Nexvyn OS. |
@@ -134,11 +145,11 @@ What changes for the app:
 | Process calls | `exit` / `abort` / a failed `assert` end only the app; `atexit` handlers run when the app ends; `chdir` is refused. |
 | POSIX and sockets | link the compatibility layer (`nexvyn_use_compat()`, `NATIVE_COMPAT.md` "In a window"): pipes, `poll`, `mmap`, signals, an own environment and working directory, all released when the app ends. BSD sockets need `"network"` in `app.json` `"permissions"`; without it every call fails with `EACCES`. |
 | Shared libraries | `nxn_lib_open` / `dlopen` load the package's `.nxvlib` files with setting `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`; off: `NXN_ERR_UNSUPPORTED`). `thread_local` (`native.windowedTls`, `NXN_CAP_TLS`) and C++ exceptions (`native.windowedEh`, `NXN_CAP_CXX_EXCEPTIONS`) work in the module and its libraries when those settings are on (default on for apps with `"minNative": "1.1"` or later, off for 1.0 apps; a value set explicitly holds for every app; verified in the emulator only, not yet on a console); the kit builds every object with `-mtls-dialect=trad -ftls-model=global-dynamic` and links `crtend.o` last (Makefile projects do the same). |
-| JIT and fastmem | `nxn_jit_*` (code memory, rw + rx views; setting `native.windowedJit`, `NXN_CAP_JIT`), `nxn_fault_handler_set` (app data aborts after VM write-watch; `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`), `nxn_mem_guard` (guard pages in the app's heap; `native.windowedGuardPages`, `NXN_CAP_GUARD_PAGES`). All stay off by default until a console has verified them (`NXN_ERR_UNSUPPORTED`); keep an interpreter / slow path. Auto-commit on VM backends A and P uses `native.windowedFaultHandler` and `NXN_CAP_VM_AUTO_COMMIT`. Keep x17 out of JIT memory instructions that may fault because the resume path clobbers it. |
+| JIT and fastmem | `nxn_jit_*` (code memory, rw + rx views; setting `native.windowedJit`, `NXN_CAP_JIT`), `nxn_fault_handler_set` (app data aborts after VM write-watch; `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`), `nxn_mem_guard` (guard pages in the app's heap; `native.windowedGuardPages`, `NXN_CAP_GUARD_PAGES`). All stay off by default until a console has verified them (`NXN_ERR_UNSUPPORTED`); keep an interpreter / slow path. When `app.json` declares `"grants"` (e.g. `"grants": ["jit", "fault"]`), both the global setting and the matching grant entry are required; manifests without `"grants"` keep the setting-only rule. Auto-commit on VM backends A and P uses `native.windowedFaultHandler` (plus `"fault"` when `"grants"` is present) and `NXN_CAP_VM_AUTO_COMMIT`. Keep x17 out of JIT memory instructions that may fault because the resume path clobbers it. |
 | 3D collision | `nxn_phys_*` (`nxn_phys.h`, `NXN_CAP_PHYS`, setting `native.phys`, on by default): worlds of meshes and boxes, raycast / sweep / overlap, capsule character controllers, triggers; the core of the script SDK's `phys.*` (SDK 1.15). Inside Nexvyn OS only: a stand-alone `.nro` gets `NXN_ERR_UNSUPPORTED`. |
 | 3D navigation | `nxn_nav_*` (`nxn_nav.h`, `NXN_CAP_NAV`, setting `native.nav`, on by default): a walkable grid baked from an `nxn_phys` world on a worker thread, A* paths, blockers and cost areas, walking agents with re-planning; the core of the script SDK `nav.*` (SDK 1.15). Inside Nexvyn OS only: a stand-alone `.nro` gets `NXN_ERR_UNSUPPORTED` |
 | Memory | the app's `malloc` / `free` / `realloc` / `memalign` / `strdup` come from the app's own heap, not Nexvyn OS's: when the app ends clean, the whole heap goes back in one step, so a leak never outlives the app. There is no fixed limit: the heap grows while the system has memory, and `malloc` returns `NULL` (`errno` = `ENOMEM`) when only the reserve Nexvyn OS needs to keep running is left (the `nxn_*` calls then answer `NXN_ERR_NO_MEMORY`). Optional `"memory"` in `app.json` (MB, 1 to 16384) is the heap the app wants: if that much is not free at the start, Nexvyn OS says so ("needs X MB, Y MB are free; close some open apps") and does not open the app; if it is, the memory is set aside for the app. Memory the C library allocates itself (`fopen`, `asprintf` ...) is not part of the app's heap. |
-| Crashes | a fault in any thread of the app closes its window ("<app> stopped"), writes the crash line to its log and a report to `System/Logs/Crashes`; Nexvyn OS keeps running. The app still shares Nexvyn OS's process: a wild write can damage it, and there is no memory isolation (). |
+| Crashes | a fault in any thread of the app closes its window ("<app> stopped"), writes the crash line to its log and a report to `System/Logs/Crashes`; Nexvyn OS keeps running. The app still shares Nexvyn OS's process: a wild write can damage it, and there is no kernel memory isolation. |
 
 Settings `native.windowed` (default on) turns windowed native apps off; `native.enabled` turns both modes off;
 `native.windowedArena` (not set: an app whose `app.json` has `"minNative"` 1.1 or later gets its own heap, an older one (1.0) keeps Nexvyn OS's malloc as before; `true` / `false` holds for every app); `native.memoryReserveMB` (default 64) is
@@ -289,7 +300,9 @@ if (nxn_vk_available()) {           // NXN_CAP_VULKAN + NXN_GFX_API_VULKAN + wea
 
 **Fallback.** When Vulkan is absent, `nxn_vk_available()` returns 0 and the weak `nxn_vk_proc` is `NULL`. An SDL2
 window created with `SDL_WINDOW_VULKAN` fails and `SDL_GetError()` says `Vulkan is not available on this system`.
-Decide between Vulkan and GL before you create a window (one SDL window per app).
+Decide between Vulkan and GL before you create a window (one SDL window per app): the host Vulkan resolver (`nxn_vk_proc`) refuses Vulkan
+proc resolution while a GL display is open, so ports that need Vulkan must use a pure Vulkan launcher window
+(`<nexvyn/nxn_imgui_vk.h>` / `SDL_WINDOW_VULKAN`).
 
 **Swapchain and usage rules.** Window surfaces are strict; a swapchain that breaks a rule fails at creation:
 - Format `VK_FORMAT_R8G8B8A8_UNORM` with `VK_COLOR_SPACE_SRGB_NONLINEAR_KHR`.
@@ -420,7 +433,10 @@ python tools/nxv_native build sdk/native/examples/sdl3_gpu_demo --windowed
 For recompilers and fastmem. Everything is optional and off by default: each path sits behind a setting
 (`native.windowedJit`, `native.windowedFaultHandler`, `native.windowedGuardPages`; capabilities `NXN_CAP_JIT`,
 `NXN_CAP_FAULT_HANDLER`, `NXN_CAP_GUARD_PAGES`). With the setting off, the calls answer `NXN_ERR_UNSUPPORTED`, so keep an
-interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported.
+interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported. In Native SDK 1.5, manifests that declare `"grants"`
+(e.g. `"grants": ["jit", "fault"]`) require both the global setting and the matching grant entry; manifests without a
+`"grants"` key retain the previous setting-only behavior. To stay within the 10-object system `KCodeMemory` ceiling,
+allocate 1–2 large JIT buffers and sub-allocate inside the port.
 
 - **RW/RX model.** `nxn_jit_create(bytes, &j)` returns a buffer with two views at different addresses: write through `rw`
   (never executed) and run from `rx` (never written). `nxn_jit_get` reads both pointers; call `nxn_jit_begin_write(j)` before
@@ -755,11 +771,11 @@ Values never change (add-only). 0 is `NXN_OK`; every error is negative.
 | `NXN_ERR_SYSTEM` | -9 | a system service failed (`nxn_last_error`) |
 | `NXN_ERR_CANCELLED` | -10 | the user dismissed a dialog |
 | `NXN_ERR_TIMEOUT` | -11 | reserved: a wait ran out of time |
-| `NXN_ERR_BUSY` | -12 | reserved: resource in use, retry later |
+| `NXN_ERR_BUSY` | -12 | resource busy or in use, retry later (returned by `nxn_dialog`, `nxn_prompt`, `nxn_display_resize`, `nxn_stream_read` with `NXN_STREAM_NOWAIT`, `nxn_stream_prefetch`, `nxn_provider_draw_fn`) |
 | `NXN_ERR_EXISTS` | -13 | reserved: target already exists |
-| `NXN_ERR_LIMIT` | -14 | reserved: a limit was reached |
+| `NXN_ERR_LIMIT` | -14 | a limit was reached (returned by `nxn_vm_reserve`, `nxn_vm_query`, `nxn_stream_open`, `nxn_phys_*`, `nxn_nav_*`) |
 
-Reserved codes are not returned by any call yet; handle them as "failed, see `nxn_last_error`". Planned mapping of NexGFX
+`NXN_ERR_TIMEOUT` and `NXN_ERR_EXISTS` are reserved for future additions; treat any negative result you do not explicitly handle as a failure and check `nxn_last_error()`. Planned mapping of NexGFX
 failures when `ngfx_*` calls surface through `nxn_*` (documentation only, no ngfx ABI change): invalid handle or argument
 -> `NXN_ERR_INVALID`; feature not in caps -> `NXN_ERR_UNSUPPORTED`; allocation failure -> `NXN_ERR_NO_MEMORY`; GL or driver
 failure -> `NXN_ERR_SYSTEM`; resource or queue limit -> `NXN_ERR_LIMIT`.
@@ -772,7 +788,7 @@ What changed for native apps, measured on a console (nothing here needs a code c
 - **Settings > Performance.** Official maximum clocks (`perf.official`, on by default) and a CPU boost while an app loads (`perf.loadBoost`) stay inside the console's official limits. An optional overclock (`perf.mode`, off by default) asks once and needs a clear yes (`perf.consent`). Your app does not call any of this; it only sees the result.
 - **Frame pacing.** `native.frameAhead` (0 default, 1, 2) lets the swap return at once when the previous frame was already taken; it costs up to one frame of latency, so leave it at 0 for games unless you measured a gain. `gfx.dynamicRes` (`auto`, `on`, `off`) scales the render size towards `gfx.dynamicResFps` (60) between `gfx.dynamicResMin` (0.6) and the view's own `render_scale`; `auto` is on only for apps that target an SDK newer than 1.12. Keep your frame time under 16.6 ms and let the system pace the frame: do not busy-wait.
 - **Sound.** The kit's SDL2 now converts every sample format (U8, S8, S16, S32, F32; 11 025 to 48 000 Hz) and mixes more than two channels down to stereo correctly. If your game crackled, rebuild it with the current kit (`python sdk/native/sysroot/build.py sdl2-nexvyn`, then your build).
-- **Errors.** `NXN_ERR_TIMEOUT`, `NXN_ERR_BUSY`, `NXN_ERR_EXISTS` and `NXN_ERR_LIMIT` are reserved (-11 to -14, see "Error codes" above). They are not returned by any call yet: treat any unknown negative result as a plain failure.
+- **Errors.** `NXN_ERR_TIMEOUT`, `NXN_ERR_BUSY`, `NXN_ERR_EXISTS` and `NXN_ERR_LIMIT` (-11 to -14) were added before the ABI freeze (`NXN_ERR_BUSY` and `NXN_ERR_LIMIT` are actively returned by later subsystems; see "Error codes" above). Treat any unknown negative result as a plain failure.
 - **Store pictures.** For a game, we recommend five Store screenshots from the best camera angles, taken with the system language set to English. This is advice, not a rule.
 
 ## Toolchain
@@ -791,6 +807,7 @@ portlibs on the search path. Every module link adds a build-id and moves the deb
 | `emu-skeleton` | Emulator shape: `Cpu` with registers, memory and a fetch/decode/execute loop with a per-frame cycle budget, and `JitMemory` (libnx `jitCreate`, with a clearly marked fallback and TODO). |
 | `decomp-skeleton` | PC-style `main(argc, argv)`, data folder on the SD card, `fopen_ci()` for case-insensitive file access. |
 | `shared-lib` | A tiny shared library (`greet.nxvlib`) and an app that loads it with `nxn_lib_open` (uses the Nexvyn ABI). |
+| `vulkan` | Native Vulkan starter window (`nxn_vk.h` check, SDL2 Vulkan surface, GL fallback guidance). |
 
 The guide `docs/NATIVE_GUIDE.md` walks through install, build, package, run and diagnosis. Except `app`, `game`, `port` and `shared-lib`, each builds to a `.nro` without the Nexvyn ABI. Look for `#ifdef NEXVYN_ABI` in `src/`: that is where the ABI calls
 go.
@@ -872,9 +889,9 @@ POSIX / PC compatibility layer (`libnexvyn_compat`, optional, hooks into the run
 
 ## Shared libraries (.nxvlib)
 
-Static linking stays the default. A library many ports use (SDL2, a big runtime, a codec), or a plugin, can instead be
-built once as a `.nxvlib` and loaded at run time with `nxn_lib_open` (`<nexvyn/nxn_lib.h>`) or `dlopen` (compat
-layer). Start from the template: `python tools/nxv_native new mytool --template shared-lib`.
+Static linking stays the default, and is recommended for ports (`KCodeMemory` is limited to 10 objects system-wide:
+2 per `.nxvmod`, 2 per `.nxvlib`, and 1 per JIT buffer, and independent `.nxvlib` files cannot share one `KCodeMemory` object).
+A library many ports use (SDL2, a big runtime, a codec), or a plugin, can instead be built once as a `.nxvlib` and loaded at run time with `nxn_lib_open` (`<nexvyn/nxn_lib.h>`) or `dlopen` (compat layer). Start from the template: `python tools/nxv_native new mytool --template shared-lib`.
 
 ```cmake
 nexvyn_add_lib(greet NAME greet VERSION 1.2.0 SOURCES lib/greet.c)   # -> build/greet.nxvlib
@@ -917,11 +934,12 @@ const char* (*hello)(void) = (const char* (*)(void))nxn_lib_sym(lib, "greet_hell
   error says to start Nexvyn OS through Atmosphère's homebrew loader (hold R while launching a game).
 - The loader is the one Nexvyn OS uses for its modules (`sdk/native/loader/nxelf.c`), compiled into
   `libnexvyn_native`, so it works while Nexvyn OS is not in memory.
-- Packages: `"type": "lib"` Store packages and `"needs"` in `app.json` are available (one version of each library; the App
+- Packages: `"type": "lib"` Store packages and `"needs"` in `app.json` are available (the App
   Market installs the libraries an app needs first, with one approval; a library in use is never removed). Packing and
   checking: `python tools/nxvapp_pack.py` (one tool for script, native and library packages, also checks the module
   ABI). An update keeps the previous version (System Settings > Apps) and copies the user's data first when `dataSchema`
-  goes up (`docs/NXVAPP_FORMAT.md` section 2, 5). Side-by-side majors and a Libraries screen are planned; the field formats are fixed.
+  goes up (`docs/NXVAPP_FORMAT.md` section 2, 5). Side-by-side majors (`libs.sideBySide`) and *Settings > Storage > Libraries*
+  are described above.
 
 ## Runtime providers (ABI v1)
 
@@ -1107,6 +1125,568 @@ headroom. Record a failed launch as such even when the app never emits a marker.
   handle keeps its mappings until app exit. Verify the process-local count returns to
   the pre-launch baseline after exit. Use the separate P7 exhaustion and reopen check
   for the kernel-wide ceiling, as described in the [N5 budget](current/n5/N5_CODE_MEMORY_BUDGET.md).
+
+## Native C API Reference
+
+Complete reference for every public function, struct, enum, callback, capability bit, and header-only helper in `<nexvyn/*.h>` (Native SDK `1.5`, ABI `v1`). For a flat symbol-to-anchor lookup table, see `SDK/Reference/NATIVE_API_INDEX.md`.
+
+Global rules across all `<nexvyn/*.h>` headers (`nxn_base.h`):
+- **C ABI only:** no C++ types, exceptions, or `thread_local` may cross `nxn_*` or `ngfx_*` boundaries.
+- **Sized structs:** every non-opaque ABI struct starts with `uint32_t size`; initialize it with `NXN_STRUCT_INIT(type)` before every call (and before every `nxn_event_poll`).
+- **Default thread rule:** unless a function specifies a stricter owner thread, it may be called from any app thread (`main` / `nxn_run`, `nxn_thread_start`, `pthread_create`, `std::thread`, or platform threads). Calling from a non-app thread returns `NXN_ERR_NOT_READY`. Handles must not be used concurrently unless documented.
+- **Memory ownership:** no `nxn_*` function allocates memory for the caller to free; returned `const char*` pointers belong to the runtime.
+- **Umbrella header:** `<nexvyn/nexvyn_native.h>` includes `nxn_base.h`, `nxn_app.h`, `nxn_caps.h`, `nxn_display.h`, `nxn_input.h`, `nxn_event.h`, `nxn_audio.h`, `nxn_fs.h`, `nxn_sys.h`, `nxn_lib.h`, `nxn_ui.h`, `nxn_menu.h`, `nxn_window.h`, `nxn_power.h`, `nxn_dialog.h`, `nxn_jit.h`, `nxn_cpu.h`, `nxn_stream.h`, `nxn_phys.h`, and `nxn_nav.h`. Include `nxn_vm.h`, `nxn_vk.h`, `nxn_nxui.h`, `nxn_os_ui.h`, `nxn_imgui.h`, `nxn_imgui_input.h`, `nxn_imgui_vk.h`, `nxn_port_input.h`, `nxn_scroll_physics.h`, `nxn_provider.h`, `nxn_app_api.h`, `nexgfx_native.h`, and `nexgfx_backend.h` directly when used.
+
+### Native manifest keys (app.json)
+
+| Key | Type | Default / Bounds | Effect and version |
+|---|---|---|---|
+| `runtime` | string | `"native"` | Selects the native module runtime (`"minSdk": "1.10"` required for native packages). |
+| `mode` | string | `"window"` | `"window"` (legacy alias `"windowed"`), `"fullscreen"`, or legacy `"exclusive"` (`.nro`). |
+| `minNative` | string | `"1.0"` | Minimum Native SDK version required (`"1.0"`..`"1.5"`). Raises default eligibility for 1.1+ lifecycle/menu/arena/TLS/EH and 1.2+ power events. |
+| `targetNative` | string | `minNative` (else `"1.0"`) | Native behavior level tested against; e.g. `"1.4"` opts into `NXN_FAULT_TRAP` delivery (`BRK`/`UDF`), `"2.0"` enables responsive defaults. |
+| `minSdk` / `targetSdk` | string | `"1.10"` | Script SDK floor required by the package format and tested SDK behavior target. |
+| `mainStackKiB` | number | `512` KiB (`256..8192`) | Hosted main-thread stack size, rounded up to a multiple of `4` KiB; out-of-range/invalid values are ignored (Native 1.3). |
+| `memory` | number | none (`1..16384` MiB) | Heap budget requested at launch; checked against free heap minus OS reserve and bounds `nxn_vm_*` charges; out-of-range ignored. |
+| `grants` | string[] | omitted | Native 1.5 optional permission gates: `"jit"` (`NXN_CAP_JIT`) and `"fault"` (`NXN_CAP_FAULT_HANDLER` / `NXN_VM_AUTO_COMMIT`). Global OS settings remain master switches; omitting `"grants"` preserves setting-only behavior; unknown entries are logged once and ignored. |
+| `permissions` | string[] | `[]` | Enforced native permissions: `"network"` (BSD sockets/resolver) and `"notifications"` (`nxn_notify`), queryable via `nxn_perm_query` / `nxn_perm_request`. |
+| `loadingHint` | boolean | `false` | SDK 1.13: extends the not-responding dialog ceiling from 5 s to 120 s once a frame is shown. Native 1.5 apps can also extend dynamically with `nxn_app_busy`. |
+| `liveResize` | boolean | host policy | Windowed apps with `minNative` >= `"1.1"`: opts into or out of live resize delivery (subject to `native.liveResize`). |
+| `fullscreenPause` | boolean | `false` | Fullscreen apps: lets the shell pause desktop composition and free rebuildable caches while fullscreen and focused. |
+| `vulkan` | boolean | `false` | Declares a Vulkan-aware module for packer checks; does not activate Vulkan on its own (probe `nxn_vk_available()` at runtime). |
+| `window` | object | host default | `width`, `height`, `minWidth`, `minHeight`, `resizable` for windowed mode. |
+| `needs` / `provider` | array / object | omitted | Shared library dependencies (`"type": "lib"`) and Runtime Provider identity (`abi: 1`). |
+
+See [the package format](NXVAPP_FORMAT.md) for the complete `app.json` specification.
+
+### Base and umbrella (nxn_base.h, nexvyn_native.h)
+
+- **Macros & typedefs:** `NXN_ABI_VERSION` (`1`, `nexvyn_native.h`, 1.0), `NXN_ABI_GEN` (`1`, `nxn_base.h`, 1.0), `NXN_VERSION_MAJOR` (`1`), `NXN_VERSION_MINOR` (`5`), `NXN_VERSION_STRING` (`"1.5"`), `NXN_API`, `NXN_EXTERN_C_BEGIN`, `NXN_EXTERN_C_END`, `NXN_STRUCT_INIT(type)` (zero-initializes a struct and sets `.size = sizeof(type)`), `nxn_result` (`int32_t`).
+- **Result codes (`nxn_result`, 1.0):** `NXN_OK` (`0`), `NXN_ERR_INVALID` (`-1`), `NXN_ERR_UNSUPPORTED` (`-2`), `NXN_ERR_NOT_READY` (`-3`), `NXN_ERR_IO` (`-4`), `NXN_ERR_DENIED` (`-5`), `NXN_ERR_NO_MEMORY` (`-6`), `NXN_ERR_TOO_SMALL` (`-7`), `NXN_ERR_NOT_FOUND` (`-8`), `NXN_ERR_SYSTEM` (`-9`), `NXN_ERR_CANCELLED` (`-10`), `NXN_ERR_TIMEOUT` (`-11`, reserved), `NXN_ERR_BUSY` (`-12`), `NXN_ERR_EXISTS` (`-13`, reserved), `NXN_ERR_LIMIT` (`-14`).
+
+### app (nxn_app.h, nxn_app_api.h)
+
+**Types, callbacks, and constants (`nxn_app.h`):**
+- `nxn_init_params` (1.0, sized): `size`, `flags` (`NXN_INIT_NO_CRASH_HANDLER = 1<<0`, `NXN_INIT_NO_RETURN = 1<<1`), `standalone_id`.
+- `nxn_caps` (1.0, sized; `gfx_apis`/`vk_max_*` appended in 1.2): `size`, `abi_gen`, `version_major`, `version_minor`, `features` (`NXN_CAP_*` bitmask), `gl_max_major`, `gl_max_minor`, `gles_max_major`, `gles_max_minor`, `gfx_apis` (`NXN_GFX_API_GL_CORE = 1<<0`, `NXN_GFX_API_GLES = 1<<1`, `NXN_GFX_API_VULKAN = 1<<2`), `vk_max_major`, `vk_max_minor`.
+- `nxn_info` (1.0, sized): `size`, `hosted`, `theme_dark`, `accent_rgb` (`0xRRGGBB`), `confirm_buttons`, `cancel_buttons`.
+- `nxn_return_reason` (1.0): `NXN_RETURN_NORMAL` (`0`), `NXN_RETURN_USER` (`1`), `NXN_RETURN_ERROR` (`2`), `NXN_RETURN_CRASH` (`3`, set by runtime only).
+- `nxn_info_key` (1.0): `NXN_INFO_APP_ID` (`0`), `NXN_INFO_APP_VERSION` (`1`), `NXN_INFO_OS_VERSION` (`2`), `NXN_INFO_SDK_VERSION` (`3`), `NXN_INFO_NATIVE_VERSION` (`4`), `NXN_INFO_LANGUAGE` (`5`), `NXN_INFO_USER_NAME` (`6`), `NXN_INFO_THEME` (`7`).
+- `nxn_entry_fn` (1.0): `int (*nxn_entry_fn)(int argc, char** argv)`.
+- `NXN_EXIT_CRASHED` (`0x6E786E00`, 1.0): exit status returned by `nxn_run` on a recorded main-thread CPU fault.
+
+| Function (`nxn_app.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_init(params)` | Initializes runtime, opens log, reads hand-off (`params` may be NULL; already done in `.nxvmod`). | Main thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` | 1.0 | Always |
+| `nxn_shutdown()` | Writes exit record, closes open handles, invalidates `nxn_info_string` pointers. | Main thread (after joining workers) | void | 1.0 | Always |
+| `nxn_run(argc, argv, entry, params)` | Runs `nxn_init`, `entry` inside crash guard, then `nxn_shutdown`. | Main thread | Entry return or `NXN_EXIT_CRASHED` | 1.0 | Always |
+| `nxn_should_quit()` | Returns nonzero when close/return requested or a worker crashed; main-thread calls signal liveness. | Any app thread | `0` or `1` | 1.0 | Always |
+| `nxn_app_busy(seconds)` | Extends not-responding watchdog deadline (`seconds` clamped `1..600`, max 600 s from now; host-tested, console `NOT_RUN`). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_NOT_READY` | 1.5 | `NXN_CAP_APP_BUSY` |
+| `nxn_request_return(reason, code, message)` | Records return reason/code/message (<= 200 UTF-8 bytes) and sets `nxn_should_quit()` true. | Any app thread | void | 1.0 | Always |
+| `nxn_caps_get(out)` | Copies advertised runtime capability snapshot without starting drivers or probing hardware. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.0 | Always |
+| `nxn_info_get(out)` | Fills `nxn_info` (hosted state, theme, accent, confirm/cancel button masks). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.0 | Always |
+| `nxn_info_string(key)` | Returns static UTF-8 string for `nxn_info_key` (`""` if unknown/standalone); valid until `nxn_shutdown`. | Any app thread | `const char*` (never NULL) | 1.0 | Always |
+| `nxn_last_error()` | Returns calling thread's last `NXN_ERR_SYSTEM` / `NXN_ERR_IO` description (`""` if none). | Any app thread | `const char*` (never NULL) | 1.0 | Always |
+
+**Capability bits (`NXN_CAP_*` in `nxn_app.h`, `uint64_t` bitmask in `nxn_caps.features`):**
+
+| Capability | Bit | Ver | Meaning and gate |
+|---|---|---|---|
+| `NXN_CAP_HOSTED` | 0 | 1.0 | Launched by Nexvyn OS (hand-off present). |
+| `NXN_CAP_RETURN` | 1 | 1.0 | Exiting the app returns to Nexvyn OS. |
+| `NXN_CAP_CRASH_GUARD` | 2 | 1.0 | CPU faults are caught and recorded. |
+| `NXN_CAP_GL_CORE` | 3 | 1.0 | OpenGL core profile available up to `gl_max_major.gl_max_minor`. |
+| `NXN_CAP_GLES` | 4 | 1.0 | OpenGL ES available up to `gles_max_major.gles_max_minor`. |
+| `NXN_CAP_AUDIO` | 5 | 1.0 | PCM audio streams (`nxn_audio.h`). |
+| `NXN_CAP_TOUCH` | 6 | 1.0 | Touch input (`nxn_input_touch`). |
+| `NXN_CAP_KEYBOARD` | 7 | 1.0 | USB keyboard state (`nxn_input_key_held`). |
+| `NXN_CAP_APPLET_MODE` | 8 | 1.0 | Running under applet mode (reduced memory). |
+| `NXN_CAP_EVENTS` | 9 | 1.0 | `nxn_event_poll` and `nxn_display_resize`. |
+| `NXN_CAP_SHARED_LIBS` | 10 | 1.0 | `nxn_lib_open` (`.nxvlib` loading; `native.windowedLibs` in windowed mode). |
+| `NXN_CAP_WINDOWED` | 11 | 1.0 | Running as an in-process `.nxvmod` window or fullscreen inside Nexvyn OS. |
+| `NXN_CAP_AUDIO_CLEAR` | 12 | 1.1 | `nxn_audio_clear` supported on push streams. |
+| `NXN_CAP_USB_INPUT` | 13 | 1.1 | `nxn_input_key_poll`, `nxn_input_text`, `nxn_input_mouse`. |
+| `NXN_CAP_POWER_EVENTS` | 14 | 1.1 | `NXN_EVENT_DOCK`, `NXN_EVENT_SUSPEND`, `NXN_EVENT_RESUME` (`minNative` >= 1.1). |
+| `NXN_CAP_NOTIFY` | 15 | 1.1 | `nxn_notify` (windowed; also requires `"notifications"` permission). |
+| `NXN_CAP_CLIPBOARD` | 16 | 1.1 | `nxn_clipboard_get` / `nxn_clipboard_set` (windowed). |
+| `NXN_CAP_RUMBLE` | 17 | 1.1 | `nxn_rumble` (windowed, focused). |
+| `NXN_CAP_PICKER` | 18 | 1.1 | `nxn_pick`, `nxn_grant_get`, `nxn_grant_check`, `nxn_grant_revoke` (windowed). |
+| `NXN_CAP_SAVEDATA` | 19 | 1.1 | `nxn_save_path`, `nxn_save_backup*`, `nxn_save_restore` (windowed). |
+| `NXN_CAP_PERMISSIONS` | 20 | 1.1 | `nxn_perm_query`, `nxn_perm_request` (windowed). |
+| `NXN_CAP_UI_TOKENS` | 21 | 1.1 | `nxn_ui_tokens_get`, `nxn_ui_font_get`, `nxn_ui_icon_code`, `NXN_EVENT_THEME`. |
+| `NXN_CAP_TEXT` | 22 | 1.1 | `nxn_tr`, `nxn_tr_format` package localization. |
+| `NXN_CAP_NEXGFX` | 23 | 1.1 | GL context satisfies NexGFX (OpenGL 4.3 core). |
+| `NXN_CAP_MIXER` | 24 | 1.1 | `nxn_sfx_play`, `nxn_sfx_stop_all`, `nxn_tone` (windowed). |
+| `NXN_CAP_INPUT_ACTIONS` | 25 | 1.1 | `nxn_input_action_buttons` (windowed). |
+| `NXN_CAP_TLS` | 26 | 1.1 | `thread_local` / `__thread` in windowed modules (`native.windowedTls`; default on for `minNative` >= 1.1; console `NOT_RUN`). |
+| `NXN_CAP_CXX_EXCEPTIONS` | 27 | 1.1 | C++ exceptions across module/libraries (`native.windowedEh`; default on for `minNative` >= 1.1; console `NOT_RUN`). |
+| `NXN_CAP_JIT` | 28 | 1.1 | `nxn_jit_*` RW/RX executable buffers (`native.windowedJit` + `"jit"` in `"grants"` when present; off by default; console `NOT_RUN`). |
+| `NXN_CAP_FAULT_HANDLER` | 29 | 1.1 | `nxn_fault_handler_set` (`native.windowedFaultHandler` + `"fault"` in `"grants"` when present; off by default; console `NOT_RUN`). |
+| `NXN_CAP_GUARD_PAGES` | 30 | 1.1 | `nxn_mem_guard` (`native.windowedGuardPages`; off by default; console `NOT_RUN`). |
+| `NXN_CAP_MENU` | 31 | 1.1 | `nxn_menu_set` / `nxn_menu_clear` / `NXN_EVENT_MENU` (`native.windowMenu`, `minNative` >= 1.1; console `NOT_RUN`). |
+| `NXN_CAP_UI_FONT_CJK` | 32 | 1.1 | System answers `NXN_UI_FONT_CJK` queries (font file itself may still return `NXN_ERR_NOT_FOUND`). |
+| `NXN_CAP_WINDOW_CTL` | 33 | 1.2 | `nxn_window_set_title` / `set_mode` / `set_modified` (windowed). |
+| `NXN_CAP_POWER_STATE` | 34 | 1.2 | `nxn_power_get`, `NXN_EVENT_POWER` (`minNative` >= 1.2 for events). |
+| `NXN_CAP_DIALOG` | 35 | 1.2 | `nxn_dialog`, `nxn_prompt` (windowed). |
+| `NXN_CAP_TEXT_REQUEST` | 36 | 1.1 | `nxn_input_text_request` on-screen keyboard trigger (windowed). |
+| `NXN_CAP_INPUT_ROUTER` | 37 | 1.2 | `nxn_input_relative_mouse`, `nxn_input_mouse_delta`, `nxn_input_pad_count`, `nxn_input_pad_poll`. |
+| `NXN_CAP_STREAM` | 38 | 1.2 | `nxn_stream_*` hosted shared block cache (`native.stream`, default on). |
+| `NXN_CAP_PHYS` | 39 | 1.2 | `nxn_phys_*` 3D collision (`native.phys`, default on; windowed only). |
+| `NXN_CAP_NAV` | 40 | 1.2 | `nxn_nav_*` 3D navigation (`native.nav`, default on; windowed only). |
+| `NXN_CAP_VULKAN` | 41 | 1.2 | Vulkan driver compiled in and startup driver check passed (`native.vulkanOff=1` disables). |
+| `NXN_CAP_MEMORY_BUDGET` | 42 | 1.2 | `nxn_memory_budget_get`, `nxn_memory_budget_request` (windowed). |
+| `NXN_CAP_VM_AUTO_COMMIT` | 43 | 1.4 | `nxn_vm_reserve` accepts `NXN_VM_AUTO_COMMIT` (`native.windowedFaultHandler` + `"fault"` grant when `"grants"` present; console `NOT_RUN`). |
+| `NXN_CAP_APP_BUSY` | 44 | 1.5 | `nxn_app_busy` watchdog extension (windowed; host-tested, console `NOT_RUN`). |
+
+**Generated cross-runtime C helpers (`nxn_app_api.h`, opt-in header, not in `nexvyn_native.h`):**
+- `nxn_app_exit()`, `nxn_app_info()`, `nxn_app_language()`, `nxn_app_theme()`, `nxn_ui_measure_text(text, size)`, `nxn_ui_button(id, label)`, `nxn_ui_label(text, style)`, `nxn_input_touch_count()`, `nxn_input_action_down(action)` (non-consuming held semantic action snapshot), `nxn_input_action_pressed(action)` (current shell input frame press snapshot), `nxn_system_ticks_ms()`, `nxn_system_battery_level()`. Any app thread; windowed host imports.
+- **Header caution:** `nxn_app_api.h` also declares a legacy `const void* nxn_ui_tokens_get(void)` guarded by `#ifndef NEXVYN_NXN_UI_H`; include `<nexvyn/nxn_ui.h>` (or `<nexvyn/nexvyn_native.h>`) before `nxn_app_api.h` so `nxn_ui.h`'s typed `nxn_ui_tokens_get(nxn_ui_tokens*)` takes precedence.
+
+### audio (nxn_audio.h)
+
+**Types and callbacks:**
+- `nxn_audio` (1.0): opaque audio stream handle (up to 8 per app in windowed mode).
+- `nxn_audio_format` (1.0): `NXN_AUDIO_S16` (`0`), `NXN_AUDIO_F32` (`1`).
+- `nxn_audio_callback` (1.0): `void (*nxn_audio_callback)(void* user, void* buffer, uint32_t bytes)` — runs on a library-owned app audio thread; keep short, no I/O, never call `nxn_audio_close` inside it.
+- `nxn_audio_params` (1.0, sized): `size`, `rate` (`0` = 48000 Hz, range `8000..192000`), `channels` (`0` = 2, range `1..8`; >2-channel console output `NOT_RUN`), `format`, `frames` (`0` = 1024, max `16384`), `callback` (NULL = push mode), `user`.
+- `nxn_audio_stats` (1.2, sized): `size`, `reserved`, `underruns`, `mixer_reads`, `queued_frames`, `reserved2`, `latency_ns` (queued duration + 1 mixer period; downstream hardware latency excluded / console `NOT_RUN`).
+
+| Function (`nxn_audio.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_audio_open(params, out)` | Opens a paused stream (`params` NULL = 48 kHz stereo S16 push; ring holds 96000 frames). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM`, `NXN_ERR_UNSUPPORTED` | 1.0 | `NXN_CAP_AUDIO` |
+| `nxn_audio_close(a)` | Stops and frees stream (NULL ignored). | Any app thread (never from its own callback) | void | 1.0 | `NXN_CAP_AUDIO` |
+| `nxn_audio_pause(a, paused)` | Pauses (`1`) or resumes (`0`) playback. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.0 | `NXN_CAP_AUDIO` |
+| `nxn_audio_queue(a, data, bytes)` | Appends PCM frames in push mode (waits up to 250 ms when ring is full). | Single producer thread per stream | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_NOT_READY` | 1.0 | `NXN_CAP_AUDIO` |
+| `nxn_audio_queued_bytes(a)` | Returns unplayed bytes queued in push stream. | Any app thread | `uint32_t` byte count | 1.0 | `NXN_CAP_AUDIO` |
+| `nxn_audio_clear(a)` | Drops queued unplayed PCM in push stream. | Stream producer thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_AUDIO_CLEAR` |
+| `nxn_sfx_play(name_or_path, volume, loops)` | Queues a system sound name or wav/ogg/mp3 path on the OS mixer (`volume` `0..1`, `loops` `0..99`). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_MIXER` |
+| `nxn_tone(freq_hz, seconds, volume, wave)` | Plays synthesized wave (`20..20000` Hz, `0.01..10` s, `0..1`, `wave` `0` sine / `1` square / `2` saw / `3` triangle / `4` noise). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_MIXER` |
+| `nxn_sfx_stop_all()` | Stops all active `nxn_sfx_play` / `nxn_tone` sounds of this app. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_MIXER` |
+| `nxn_audio_stats_get(a, out)` | Reads atomic underrun/read/queued counters and estimated `latency_ns`. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_AUDIO` (windowed; 1.3 host export) |
+
+### caps (nxn_caps.h)
+
+Header-only helpers built on `nxn_caps_get` (requires no `minNative` bump).
+- **Enum `nxn_capability` (1.2):** `NXN_QUERY_JIT` (`1`), `NXN_QUERY_GUARD_PAGES` (`2`), `NXN_QUERY_FAULT_HANDLER` (`3`), `NXN_QUERY_THREAD_TLS` (`4`), `NXN_QUERY_GL_CORE` (`5`), `NXN_QUERY_GLES` (`6`), `NXN_QUERY_NEXGFX` (`7`), `NXN_QUERY_VULKAN` (`8`), `NXN_QUERY_VM_AUTO_COMMIT` (`9`, 1.4).
+
+| Inline helper (`nxn_caps.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_capability_query(capability)` | Queries whether a capability path is advertised (no hardware probe). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_SYSTEM` | 1.2 | None (uses `nxn_caps_get`) |
+| `nxn_caps_has_gfx_api(caps, api_bit)` | Tests one `NXN_GFX_API_*` bit on a filled `nxn_caps`, falling back to `features` if `gfx_apis` is 0. | Any thread | `1` or `0` | 1.2 | None |
+| `nxn_caps_gfx_version(caps, api_bit, max_major, max_minor)` | Returns advertised max version for one `NXN_GFX_API_*` bit (zeroes outputs first). | Any thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID` | 1.2 | None |
+| `nxn_gfx_api_query(api_bit, max_major, max_minor)` | Combines `nxn_caps_get` and `nxn_caps_gfx_version`. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.2 | None |
+
+### cpu (nxn_cpu.h)
+
+- **Feature bits (`nxn_cpu_info.features`, 1.2):** `NXN_CPU_FEAT_NEON` (`1<<0`), `NXN_CPU_FEAT_FP` (`1<<1`), `NXN_CPU_FEAT_AES` (`1<<2`), `NXN_CPU_FEAT_PMULL` (`1<<3`), `NXN_CPU_FEAT_SHA1` (`1<<4`), `NXN_CPU_FEAT_SHA2` (`1<<5`), `NXN_CPU_FEAT_CRC32` (`1<<6`), `NXN_CPU_FEAT_FP16` (`1<<7`), `NXN_CPU_FEAT_ATOMICS` (`1<<8`).
+- **Flag (`nxn_cpu_info.flags`, 1.2):** `NXN_CPU_FLAG_FIXED_FEATURES` (`1<<0`) — `features`, `implementer` (`0x41`), and `part` (`0xD07`) are fixed Cortex-A57 values (not EL0-probed); cache line sizes come from `CTR_EL0`.
+- **Struct `nxn_cpu_info` (1.2, sized >= 8):** `size`, `version` (`1`), `features`, `flags`, `implementer`, `part`, `core_count` (`4`), `process_core_mask`, `worker_core_mask` (cores 1 and 2 intersected with process mask, max `0x6`), `current_core`, `dcache_line`, `icache_line`, `cache_writeback_granule`, `ctr_el0`.
+
+| Function (`nxn_cpu.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_cpu_info_get(out)` | Reads CPU features, core/worker affinity masks, current core, and cache line sizes. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID` (`NULL` or `size < 8`) | 1.2 | Always (1.3 host export) |
+
+### dialog (nxn_dialog.h)
+
+- **Constants (1.2):** `NXN_DIALOG_MAX_BUTTONS` (`4`), `NXN_DIALOG_NONE` (`0xFFFFFFFFu`).
+- **Struct `nxn_dialog_params` (1.2, sized):** `size`, `flags` (`0`), `title` (NULL = app name), `message` (cut at 2000 bytes), `buttons` (`1..4` labels, cut at 48 bytes each; may be `nxn_tr` keys), `button_count`, `cancel_button` (`NXN_DIALOG_NONE` = last button), `danger_button` (`NXN_DIALOG_NONE` = none), `reserved` (`0`).
+
+| Function (`nxn_dialog.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_dialog(params, picked)` | Shows a blocking OS alert/confirmation dialog (one per app at a time). | Any app thread (worker thread to keep rendering) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_BUSY`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_DIALOG` |
+| `nxn_prompt(title, message, initial, out, cap)` | Shows a blocking OS text prompt (`out` set to `""` on cancel). | Any app thread (worker thread to keep rendering) | `NXN_OK`, `NXN_ERR_CANCELLED`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_BUSY`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_DIALOG` |
+
+### display (nxn_display.h)
+
+**Types and flags:**
+- `nxn_display` (1.0): opaque display/EGL context handle (one per app).
+- `nxn_gfx_api` (1.0): `NXN_GFX_GL_CORE` (`0`, default 4.3), `NXN_GFX_GLES` (`1`, default 3.2).
+- Display flags (1.0): `NXN_DISPLAY_NO_VSYNC` (`1<<0`), `NXN_DISPLAY_DEBUG` (`1<<1`).
+- `nxn_display_params` (1.0, sized): `size`, `api`, `major`, `minor`, `width`, `height` (`0,0` = window content size or 1280x720 handheld / 1920x1080 docked; max 4096x4096), `depth_bits` (`0` = 24), `stencil_bits` (`0` = 8), `flags`.
+
+| Function (`nxn_display.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_display_open(params, out)` | Creates EGL surface and GL/GLES context and makes it current (one per app; incompatible with simultaneous Vulkan proc lookup). | Display owner thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_SYSTEM`, `NXN_ERR_NO_MEMORY` | 1.0 | `NXN_CAP_GL_CORE` or `NXN_CAP_GLES` |
+| `nxn_display_close(d)` | Destroys display surface and context (NULL ignored). | Display owner thread | void | 1.0 | Same |
+| `nxn_display_swap(d)` | Publishes current frame and paces to display; counts as liveness. | Display owner thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` (lost context; frame dropped) | 1.0 | Same |
+| `nxn_display_size(d, width, height)` | Reads current framebuffer dimensions (either pointer may be NULL). | Display owner thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | Same |
+| `nxn_display_resize(d, width, height)` | Recreates surface (`0,0` = current mode size) keeping context current; call between frames and update `glViewport`. | Display owner thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_BUSY` (frames in flight ~250 ms), `NXN_ERR_SYSTEM` | 1.0 | `NXN_CAP_EVENTS` for resize events |
+| `nxn_display_set_interval(d, interval)` | Sets swap interval (`1` every vsync, `2` every 2nd vsync); survives resize/dock; ignored with `NXN_DISPLAY_NO_VSYNC`. | Display owner thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | Windowed (1.3 host export) |
+| `nxn_display_last_present_ns(d, out)` | Monotonic `nxn_time_ns()` of last compositor handoff (`0` before first present). | Display owner thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.2 | Windowed (1.3 host export) |
+| `nxn_display_proc(name)` | Loads OpenGL / GLES entry points (returned pointers stay valid for app lifetime). | Display owner thread | Function pointer or `NULL` | 1.0 | `NXN_CAP_GL_CORE` or `NXN_CAP_GLES` |
+
+### event (nxn_event.h)
+
+- **Enum `nxn_event_type`:** `NXN_EVENT_NONE` (`0`), `NXN_EVENT_RESIZE` (`1`, 1.0: `width`, `height`, `docked`), `NXN_EVENT_QUIT` (`2`, 1.0), `NXN_EVENT_FOCUS` (`3`, 1.0: `focused`), `NXN_EVENT_DOCK` (`4`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_SUSPEND` (`5`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_RESUME` (`6`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_THEME` (`7`, 1.1: `NXN_CAP_UI_TOKENS`, `minNative` >= 1.1), `NXN_EVENT_MENU` (`8`, 1.1: `NXN_CAP_MENU`, `minNative` >= 1.1, never merged, `item_id`), `NXN_EVENT_POWER` (`9`, 1.2: `NXN_CAP_POWER_STATE`, `minNative` >= 1.2, <= 1/s, merged), `NXN_EVENT_LANGUAGE` (`10`, 1.2: `minNative` >= 1.1, merged).
+- **Struct `nxn_event` (1.0, reset `.size` before EVERY poll):** `size`, `type`, `time_ns`, `width`, `height`, `docked`, `focused`, `item_id`, `reserved`.
+
+| Function (`nxn_event.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_event_poll(out)` | Pops next queued lifecycle/window/menu/power event (same-kind state events coalesce; `NXN_EVENT_MENU` never merges). | Single consumer thread (main thread) | `1` (event written), `0` (empty), or negative `nxn_result` | 1.0 | `NXN_CAP_EVENTS` |
+
+### fs (nxn_fs.h)
+
+- **Enum `nxn_dir` (1.0):** `NXN_DIR_DATA` (`0`, persistent rw), `NXN_DIR_CACHE` (`1`, clearable rw), `NXN_DIR_BUNDLE` (`2`, read-only package folder). Relative paths must not contain `".."`, leading `"/"`, or `"sdmc:"`.
+
+| Function (`nxn_fs.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_fs_path(dir, rel, out, out_size)` | Builds full `"sdmc:/..."` path (`rel` may be `""`). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_DENIED`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_NOT_READY` | 1.0 | Always |
+| `nxn_fs_mkdirs(dir, rel)` | Creates directory and parents inside writable `dir`. | Any app thread (serialized) | `NXN_OK`, `NXN_ERR_DENIED`, `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_NOT_READY` | 1.0 | Always (`DATA`/`CACHE`) |
+| `nxn_fs_write(dir, rel, data, bytes)` | Writes complete file with recoverable rename replacement (reserves `.tmp` and `.nxn-old~` siblings; not power-loss fsync durable). | Any app thread (serialized) | `NXN_OK`, `NXN_ERR_DENIED` (`BUNDLE`), `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_NOT_READY` | 1.0 | Always (`DATA`/`CACHE`) |
+| `nxn_fs_read(dir, rel, buf, cap, read_bytes)` | Reads entire file into `buf` (nothing read if larger than `cap`). | Any app thread (serialized) | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_DENIED`, `NXN_ERR_IO`, `NXN_ERR_INVALID` | 1.0 | Always |
+
+### imgui (nxn_imgui.h, nxn_imgui_input.h, nxn_imgui_vk.h)
+
+Header-only C++ helpers for Dear ImGui apps (include after `<imgui.h>` and `<nexvyn/nexvyn_native.h>`). Call on the UI/display owner thread.
+- **`nxn_imgui.h` flags:** `NXN_IMGUI_ALL_SCRIPTS` (`1<<0`), `NXN_IMGUI_NO_CJK` (`1<<1`), `NXN_IMGUI_CJK_LARGE` (`1<<2`), `NXN_IMGUI_CJK_COMMON` (`1<<3`).
+- **`nxn_imgui.h` inline functions:** `nxn_imgui_enable_gamepad(io)`, `nxn_imgui_language(out[3])`, `nxn_imgui_ranges(flags)`, `nxn_imgui_text_builder()`, `nxn_imgui_text_generation()`, `nxn_imgui_add_text(utf8)`, `nxn_imgui_add_lang_text(lang)` (reads `<bundle>/lang/<code>.json`, max 256 KiB), `nxn_imgui_cjk_ranges(atlas, lang, flags)`, `nxn_imgui_add_font(atlas, font, px, flags, icon_ranges)` (uses `NXN_CAP_UI_FONT_CJK` when present), `nxn_imgui_text_sync()` (calls `nxn_input_text_request` when `NXN_CAP_TEXT_REQUEST` is set).
+- **`nxn_imgui_input.h` structs:** `nxn_imgui_scroll_position`, `nxn_imgui_input_state`, `nxn_imgui_lifecycle_state`.
+- **`nxn_imgui_input.h` inline functions:** `nxn_imgui_lifecycle()`, `nxn_imgui_input_event(event)` (handles focus/suspend/resume/quit cancellation edges), `nxn_imgui_hid_key(usage)`, `nxn_imgui_input(state, in, dt)` (feeds gamepad, keyboard, text, stable-ID touch, mouse, right-stick scroll before `ImGui::NewFrame()`).
+- **`nxn_imgui_vk.h` inline function:** `nxn_imgui_vulkan_init(info)` (checks `nxn_vk_available()`, resolves `vkGetInstanceProcAddr` via `nxn_vk_proc`, loads functions, and initializes `ImGui_ImplVulkan`; caller owns Vulkan resources and teardown).
+
+### input (nxn_input.h)
+
+**Constants (1.0):**
+- Buttons (`uint64_t`): `NXN_BTN_A` (`1<<0`), `NXN_BTN_B` (`1<<1`), `NXN_BTN_X` (`1<<2`), `NXN_BTN_Y` (`1<<3`), `NXN_BTN_LSTICK` (`1<<4`), `NXN_BTN_RSTICK` (`1<<5`), `NXN_BTN_L` (`1<<6`), `NXN_BTN_R` (`1<<7`), `NXN_BTN_ZL` (`1<<8`), `NXN_BTN_ZR` (`1<<9`), `NXN_BTN_PLUS` (`1<<10`), `NXN_BTN_MINUS` (`1<<11`), `NXN_BTN_LEFT` (`1<<12`), `NXN_BTN_UP` (`1<<13`), `NXN_BTN_RIGHT` (`1<<14`), `NXN_BTN_DOWN` (`1<<15`).
+- Actions: `NXN_ACT_CONFIRM` (`1<<0`), `NXN_ACT_CANCEL` (`1<<1`).
+- Modifiers: `NXN_MOD_SHIFT` (`1<<0`), `NXN_MOD_CTRL` (`1<<1`), `NXN_MOD_ALT` (`1<<2`), `NXN_MOD_GUI` (`1<<3`).
+- Mouse buttons: `NXN_MOUSE_LEFT` (`1<<0`), `NXN_MOUSE_RIGHT` (`1<<1`), `NXN_MOUSE_MIDDLE` (`1<<2`).
+
+**Sized structs:**
+- `nxn_input_state` (1.0): `size`, `actions`, `buttons`, `pressed`, `released`, `lx`, `ly`, `rx`, `ry`, `actions_pressed`, `touch_count`.
+- `nxn_touch` (1.0): `size`, `id` (stable finger ID for `minNative` >= 1.1), `x`, `y`.
+- `nxn_key_event` (1.1): `size`, `usage` (USB HID usage), `down` (`1`/`0`), `mods`.
+- `nxn_mouse` (1.1): `size`, `present`, `x`, `y`, `dx`, `dy`, `wheel_x`, `wheel_y`, `buttons`, `pressed`, `released`.
+- `nxn_pad_state` (1.2): `size`, `index` (`0..7`), `connected`, `active`, `buttons`, `pressed`, `released`.
+- `nxn_pad_motion` (1.2 / 1.3 host): `size`, `index`, `valid`, `reserved`, `sample_number`, `timestamp_ns`, `accel[3]`, `gyro[3]`, `orientation[9]`, `reserved2`.
+- `nxn_pad_rumble` (1.2 / 1.3 host): `size`, `duration_ms` (`1..2000`, `0` = 2000), `low_amp` (`0..1`, OS caps 0.8), `low_freq_hz` (`40..1250`, `0` = 160), `high_amp` (`0..1`), `high_freq_hz` (`40..1250`, `0` = 320).
+- `nxn_pad_sticks` (1.2 / 1.3 host): `size`, `index`, `lx`, `ly`, `rx`, `ry` (raw `-1..1`, no dead zone).
+
+| Function (`nxn_input.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_input_poll(out)` | Polls primary controller, actions, and touch count once per frame. | Single consumer thread (main thread) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.0 | Always |
+| `nxn_input_touch(index, out)` | Reads touch point `index` from the last `nxn_input_poll`. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID` (or `NXN_ERR_NOT_FOUND` standalone) | 1.0 | `NXN_CAP_TOUCH` |
+| `nxn_input_key_held(hid_usage)` | Tests whether USB HID key (incl. modifiers `224..231`) is currently held. | Any app thread | `1` or `0` | 1.0 | `NXN_CAP_KEYBOARD` |
+| `nxn_input_key_poll(out)` | Pops oldest USB key event from 64-deep queue (overflow repairs with releases before downs). | Single consumer thread | `1` (event), `0` (empty/no cap), or negative `nxn_result` | 1.1 | `NXN_CAP_USB_INPUT` |
+| `nxn_input_text(out, cap)` | Pops NUL-terminated UTF-8 typed text. | Single consumer thread | Byte count (`>= 0`) or negative `nxn_result` | 1.1 | `NXN_CAP_USB_INPUT` |
+| `nxn_input_text_request(wanted)` | Signals text-editing focus so the OS on-screen keyboard opens when no USB keyboard is attached. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_TEXT_REQUEST` |
+| `nxn_input_mouse(out)` | Reads pointer as mouse (first call permanently stops pointer from emulating touch 0). | Single consumer thread (main thread) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_USB_INPUT` |
+| `nxn_input_action_buttons(action, mask)` | Reads current `NXN_BTN_*` bitmask mapped to a named OS action (do not cache). | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_INPUT_ACTIONS` |
+| `nxn_input_relative_mouse(enabled)` | Enables/disables relative mouse capture while focused. | Any app thread | `NXN_OK`, `NXN_ERR_DENIED` (disabled in Settings), `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_INPUT_ROUTER` |
+| `nxn_input_mouse_delta(dx, dy)` | Reads and resets accumulated relative mouse motion. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_INPUT_ROUTER` |
+| `nxn_input_pad_count()` | Returns connected pad count (`0` when unfocused or unsupported). | Any app thread | `int` (`0..8`) | 1.2 | `NXN_CAP_INPUT_ROUTER` |
+| `nxn_input_pad_poll(pad, out)` | Polls buttons/edges for pad `0..7`. | Single consumer per pad | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_INPUT_ROUTER` |
+| `nxn_input_pad_motion(pad, out)` | Reads 6-axis motion for pad `0..7` (lazy sensor start; auto-stops ~3 s after last call). | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | Windowed (1.3 host export) |
+| `nxn_rumble_pad(pad, p)` | Drives per-pad HD rumble while focused (0 amps stops). | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | Windowed (1.3 host export) |
+| `nxn_input_pad_sticks(pad, out)` | Reads raw `-1..1` stick axes for pad `0..7` (zeros when unfocused). | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | Windowed (1.3 host export) |
+
+### jit (nxn_jit.h)
+
+All `nxn_jit.h` paths stay off by default until verified on a console (console `NOT_RUN`). Keep interpreter/checked fallbacks.
+**Types, enums, and callbacks:**
+- `nxn_jit` (1.0): opaque dual-view (`rw`/`rx`) JIT buffer handle (limits: 256 MiB total, 64 buffers/app, 10 `KCodeMemory` system-wide).
+- `nxn_jit_info` (1.0, sized): `size`, `reserved`, `rw`, `rx`, `bytes`.
+- `nxn_v128` (1.4): `{ uint64_t lo, hi; }` — 128-bit SIMD register value.
+- `nxn_fault` (1.0; extended in 1.4 from `abort_kind` onward): `size`, `kind` (`NXN_FAULT_DATA_ABORT = 1`, `NXN_FAULT_TRAP = 2`), `addr`, `esr`, `pc`, `sp`, `x[31]` (`x17` NOT restored on resume), `pstate` (NZCV bits 31..28 restored), `abort_kind` (`NXN_FAULT_ABORT_OTHER = 0`, `NXN_FAULT_ABORT_TRANSLATION = 1`, `NXN_FAULT_ABORT_PERMISSION = 2`, `NXN_FAULT_ABORT_ALIGNMENT = 3`), `trap` (`NXN_TRAP_NONE = 0`, `NXN_TRAP_BRK = 1`, `NXN_TRAP_UDF = 2`), `trap_imm`, `fpcr`, `fpsr`, `reserved`, `v[32]` (`nxn_v128`).
+- `nxn_fault_fn` (1.0): `int (*nxn_fault_fn)(nxn_fault* f, void* user)` — returns `1` to resume at `f->pc`, `0` to end the app. Must not call `nxn_*`, allocate, lock, or block.
+- Guard modes (1.0): `NXN_GUARD_OFF` (`0`), `NXN_GUARD_NOACCESS` (`1`), `NXN_GUARD_READONLY` (`2`).
+
+| Function (`nxn_jit.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_jit_create(bytes, out)` | Allocates dual-view RW/RX JIT buffer (`bytes` rounded up to 4 KiB). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY` | 1.0 | `NXN_CAP_JIT` (`native.windowedJit` + `"jit"` grant) |
+| `nxn_jit_create_near(bytes, anchor, max_distance, out)` | Allocates JIT buffer with `rx` within `max_distance` (<= 128 MiB) of `anchor` with guard pages on both sides. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_UNSUPPORTED` | 1.4 | `NXN_CAP_JIT` (`native.windowedJit` + `"jit"` grant) |
+| `nxn_jit_get(j, out)` | Reads `rw`, `rx`, and `bytes` into `nxn_jit_info`. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
+| `nxn_jit_begin_write(j)` | Pre-write hook (not an execution lock; app synchronizes writes vs execution). | Writing thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
+| `nxn_jit_end_write(j, offset, len)` | Cleans dcache (`rw`) and invalidates icache (`rx`) for `[offset, offset+len)` (`len == 0` = whole buffer). | Writing thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
+| `nxn_jit_destroy(j)` | Frees JIT handle and both mappings (NULL ignored; no thread may execute in it). | Any app thread | void | 1.0 | `NXN_CAP_JIT` |
+| `nxn_fault_handler_set(fn, user)` | Installs/clears (`fn == NULL`) single app fault handler (`NXN_FAULT_TRAP` requires `targetNative` >= `"1.4"`). | Any app thread (callback on faulting thread) | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.0 | `NXN_CAP_FAULT_HANDLER` (`native.windowedFaultHandler` + `"fault"` grant) |
+| `nxn_mem_guard(block, offset, len, mode)` | Protects a 4 KiB-aligned subrange of an app `malloc`/`memalign` block (max 32 ranges; never pass guarded range to `nxn_*`/libc). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY` | 1.0 | `NXN_CAP_GUARD_PAGES` (`native.windowedGuardPages`) |
+
+### lib (nxn_lib.h)
+
+- **Types & constants (1.0):** `nxn_lib` (opaque handle), `NXN_LIB_ABI_GEN` (`"1"`). C ABI only; loaded libraries stay mapped until app exit even after `nxn_lib_close`. In windowed mode requires `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`; note that the comment in `nxn_lib.h` pre-dates windowed support).
+
+| Function (`nxn_lib.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_lib_open(name, min_version, out)` | Opens a `.nxvlib`/`.so` (refcounted; checks `NXN_LIB_ABI_GEN` and semver major/minimum). | Any app thread (initializers run on first opener) | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_IO`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM` | 1.0 | `NXN_CAP_SHARED_LIBS` (`native.windowedLibs`) |
+| `nxn_lib_sym(lib, name)` | Resolves exported symbol (`lib == NULL` searches app exports then open libs). | Any app thread | Symbol pointer or `NULL` | 1.0 | `NXN_CAP_SHARED_LIBS` |
+| `nxn_lib_close(lib)` | Decrements refcount (code stays mapped until exit). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_SHARED_LIBS` |
+| `nxn_lib_error()` | Per-thread last `nxn_lib_*` error string (`""` if none). | Any app thread | `const char*` (never NULL) | 1.0 | Always |
+| `nxn_lib_version(lib)` | Returns loaded library version string (`""` for NULL). | Any app thread | `const char*` (never NULL) | 1.0 | `NXN_CAP_SHARED_LIBS` |
+| `nxn_lib_name(lib)` | Returns loaded library name string (`""` for NULL). | Any app thread | `const char*` (never NULL) | 1.0 | `NXN_CAP_SHARED_LIBS` |
+
+### menu (nxn_menu.h)
+
+- **Constants & flags (1.0 / enabled for `minNative` >= 1.1):** `NXN_MENU_MAX_MENUS` (`12`), `NXN_MENU_MAX_ITEMS` (`48`), `NXN_MENU_MAX_TEXT` (`64`); flags `NXN_MENU_SEPARATOR` (`1<<0`), `NXN_MENU_DISABLED` (`1<<1`), `NXN_MENU_CHECKED` (`1<<2`).
+- **Sized structs (1.0):** `nxn_menu_item` (`size`, `id`, `label`, `shortcut`, `flags`, `reserved`), `nxn_menu_menu` (`size`, `title`, `items`, `item_count`, `item_stride`), `nxn_menu_spec` (`size`, `menus`, `menu_count`, `menu_stride`). Max 16 pending menu events queued by host; console `NOT_RUN`.
+
+| Function (`nxn_menu.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_menu_set(spec)` | Replaces the app's window menu bar (`menu_count == 0` clears). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.0 | `NXN_CAP_MENU` (`native.windowMenu`, `minNative` >= 1.1) |
+| `nxn_menu_clear()` | Removes the app's window menus. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.0 | `NXN_CAP_MENU` |
+
+### nav (nxn_nav.h)
+
+Hosted 3D navigation grid baking, A* pathfinding, dynamic blockers/cost areas, and walking agents (SDK 1.15; Native 1.2). Windowed apps only (`NXN_CAP_NAV`, setting `native.nav` default on; standalone `.nro` returns `NXN_ERR_UNSUPPORTED`).
+**Types and enums (1.2):**
+- `nxn_nav`: opaque navigation grid handle (limit: 8 grids / 64 MiB total).
+- States: `NXN_NAV_BAKING` (`0`), `NXN_NAV_READY` (`1`), `NXN_NAV_FAILED` (`2`), `NXN_NAV_CANCELLED` (`3`).
+- Path flags: `NXN_NAV_NO_SMOOTH` (`1`), `NXN_NAV_PARTIAL` (`2`).
+- Agent states: `NXN_NAV_AGENT_IDLE` (`0`), `NXN_NAV_AGENT_MOVING` (`1`), `NXN_NAV_AGENT_ARRIVED` (`2`), `NXN_NAV_AGENT_FAILED` (`3`).
+- Events: `NXN_NAV_EVENT_ARRIVED` (`0`), `NXN_NAV_EVENT_FAILED` (`1`), `NXN_NAV_EVENT_REPLAN` (`2`).
+- Sized structs: `nxn_nav_desc` (`size`, `cell`, `radius`, `height`, `slope_deg`, `step`, `min_x..max_z`, `mask`, `budget_mb`), `nxn_nav_info` (`size`, `state`, `progress`, `nodes`, `columns`, `nx`, `nz`, `memory_kb`, `budget_kb`, `bake_ms`, `blockers`, `cost_areas`, `agents`, `version`), `nxn_nav_path_info` (`size`, `count`, `partial`, `length`, `cost`), `nxn_nav_agent_desc` (`size`, `radius`, `speed`, `turn`, `stop`), `nxn_nav_agent_state` (`size`, `x`, `y`, `z`, `yaw`, `state`, `remaining`, `replans`, `gx`, `gy`, `gz`), `nxn_nav_event` (`size`, `agent`, `type`).
+
+| Function (`nxn_nav.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_nav_bake(world, desc, out)` | Snapshots `nxn_phys_world` bodies and bakes walkable grid asynchronously on a worker thread. | Any app thread (exclusive on `world` during snapshot) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_destroy(nav)` | Cancels any running bake, waits for worker, and frees grid (NULL ignored). | Exclusive on `nav` | void | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_state(nav, out)` | Reads bake status, progress, counts, and memory usage. | Concurrent query | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_cancel(nav)` | Cancels an in-progress bake. | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_NOT_READY`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_path(nav, sx..tz, flags, snap, points, capacity, info)` | Computes A* path (optional smoothing/partial). | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_NOT_READY`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_snap(nav, x, y, z, max_dist, out_x, out_y, out_z)` | Projects a world point onto the nearest walkable cell within `max_dist`. | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_NOT_READY`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_block(nav, x, y, z, radius, height, out_id)` | Adds dynamic obstacle cylinder (max 4096 blockers + cost areas). | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_cost(nav, x, y, z, radius, height, mult, out_id)` | Adds traversal cost multiplier area (`mult` `1..32`). | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_unblock(nav, id)` | Removes a blocker or cost area by ID. | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_agent_add(nav, x, y, z, desc, out_id)` | Spawns a walking agent (max 256; must be within 1.5 m of walkable cell). | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_agent_goto(nav, agent, x, y, z)` | Assigns destination and plans path (`NXN_ERR_NOT_FOUND` sets `NXN_NAV_AGENT_FAILED`). | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_agent_stop(nav, agent)` | Halts agent movement (`NXN_NAV_AGENT_IDLE`). | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_agent_remove(nav, agent)` | Removes an agent from the grid. | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_agent_state_get(nav, agent, out)` | Reads agent position, yaw, state, remaining distance, replans, and goal. | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+| `nxn_nav_update(nav, dt, events, capacity, count)` | Advances all agents (`dt` `0` = 1/60, clamped <= 0.1 s) and drains `nxn_nav_event`s. | Exclusive on `nav` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_NAV` |
+
+### nxui (nxn_nxui.h)
+
+Retained semantic UI tree and focus/layout solver (Native 1.2; include `<nexvyn/nxn_nxui.h>` directly). Note: a Native OpenGL window runs on its own thread and never draws through the shared OS renderer; `nxn_nxui_end_ex()` returns `NXN_ERR_UNSUPPORTED` in that case (use `<nexvyn/nxn_os_ui.h>` with ImGui for OpenGL UI windows).
+**Types and enums (1.2):**
+- `nxn_nxui_tokens` (sized): `size`, `space1..space8`, `radius_small/medium/large/capsule`, `control_compact/regular/large`, `font_large_title/title/headline/body/caption`, `accent`, `window_bg`, `surface`, `text`, `text_secondary`, `border`, `focus_ring`, `error`, `success`.
+- `nxn_nxui_typo`: `NXN_TYPO_LARGE_TITLE` (`0`), `NXN_TYPO_TITLE` (`1`), `NXN_TYPO_HEADLINE` (`2`), `NXN_TYPO_BODY` (`3`), `NXN_TYPO_CAPTION` (`4`).
+- `nxn_nxui_btn_variant`: `NXN_BTN_DEFAULT` (`0`), `NXN_BTN_PRIMARY` (`1`), `NXN_BTN_DESTRUCTIVE` (`2`), `NXN_BTN_PLAIN` (`3`).
+
+| Functions (`nxn_nxui.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_nxui_tokens_get(out)` | Reads active NXUI spacing, radius, font, and color tokens. | UI thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | Windowed |
+| `nxn_nxui_begin(w, h)`, `nxn_nxui_end()`, `nxn_nxui_end_ex()`, `nxn_nxui_release_window(window_id)` | Starts/finishes an NXUI frame and releases window state (`end_ex` returns `NXN_OK` or `NXN_ERR_UNSUPPORTED` when not drawn). | UI thread | `nxn_nxui_end_ex`: `NXN_OK` / `NXN_ERR_UNSUPPORTED`; others void | 1.2 | Windowed |
+| `nxn_nxui_row_begin` / `nxn_nxui_row_end`, `nxn_nxui_column_begin` / `nxn_nxui_column_end`, `nxn_nxui_card_begin` / `nxn_nxui_card_end`, `nxn_nxui_scroll_begin` / `nxn_nxui_scroll_end`, `nxn_nxui_canvas_begin` / `nxn_nxui_canvas_end` | Layout, card, scroll, and custom-canvas container scopes. | UI thread | void | 1.2 | Windowed |
+| `nxn_nxui_button`, `nxn_nxui_label`, `nxn_nxui_badge`, `nxn_nxui_toggle`, `nxn_nxui_spacer` | Core interactive/display widgets (`button` and `toggle` return `bool` when activated/changed). | UI thread | `bool` or void | 1.2 | Windowed |
+| `nxn_nxui_tabs`, `nxn_nxui_slider`, `nxn_nxui_textfield`, `nxn_nxui_dropdown`, `nxn_nxui_dialog`, `nxn_nxui_table`, `nxn_nxui_virtuallist` | Standard composite controls (each returns `bool` when value/selection/confirmation changed). | UI thread | `bool` | 1.2 | Windowed |
+| `nxn_nxui_move_focus(dir)`, `nxn_nxui_activate_focused()`, `nxn_nxui_feed_pointer(x, y, down, pressed, released)` | Spatial focus navigation (`0` Up, `1` Down, `2` Left, `3` Right), activation, and pointer input bridge. | UI thread | `bool` (handled) | 1.2 | Windowed |
+
+### os_ui (nxn_os_ui.h)
+
+Header-only C++ OS widget kit and frame layer for Dear ImGui (Native 1.2; include after `<imgui.h>`; optional `#define NXN_OS_UI_NO_GL3` disables OpenGL3 backend hooks). Call on the UI/display owner thread; requires no extra host imports beyond `nxn_ui.h` / `nxn_imgui.h`. Internal double-underscore helpers (`nxn_os__*`) are private implementation details.
+- **Enums & constants:** `nxn_os_btn_variant` (`NXN_OS_BTN_DEFAULT`, `PRIMARY`, `DESTRUCTIVE`, `PLAIN`, `TOOLBAR`), `nxn_os_text_role` (`NXN_OS_TEXT_TITLE`, `HEADER`, `BODY`, `CAPTION`, `STRONG`, `MONO`, `ROLES`), spacing (`NXN_OS_SP_XS`..`XXL`), radii (`NXN_OS_R_CONTROL`, `FIELD`, `ROW`, `CARD`, `PILL`), frame flags (`NXN_OS_FRAME_NO_WINDOW`, `NXN_OS_FRAME_NO_BACKEND`), `NXN_S(x)` scale macro, base metrics (`NXN_OS_CONTROL_H`, `SEGMENT_H`, `SWITCH_W/H`, `BADGE_H/MIN_W`, `PROGRESS_H`, `SLIDER_H`, `TOUCH_MIN`, `MARGIN`, `CARD_RADIUS`).
+- **Structs:** `NxnOsTouchScroll`, `NxnOsRowState`, `NxnOsFrameState`, `NxnOsCardState`.
+- **Frame, style, color, and metric helpers:** `nxn_os_frame_state()`, `nxn_os_frame_begin`, `nxn_os_frame_begin_ex`, `nxn_os_frame_end`, `nxn_os_set_font_uploader`, `nxn_os_set_text_zoom`, `nxn_os_scale`, `nxn_os_s`, `nxn_os_tok`, `nxn_os_sp`, `nxn_os_radius`, `nxn_os_gap`, `nxn_os_imvec4`, `nxn_os_u32`, `nxn_os_lerp_u32`, `nxn_os_shift_u32`, `nxn_os_clear_color`, `nxn_os_default_tokens`, `nxn_os_apply_style`.
+- **Typography, layout, cards, sidebar, and icons:** `nxn_os_font`, `nxn_os_push_role`, `nxn_os_pop_role`, `nxn_os_text`, `nxn_os_text_colored`, `nxn_os_text_wrapped`, `nxn_os_section_label`, `nxn_os_separator`, `nxn_os_row_begin`, `nxn_os_row_end`, `nxn_os_fill`, `nxn_os_align_right`, `nxn_os_card_stack`, `nxn_os_card_depth`, `nxn_os_card_begin`, `nxn_os_card_begin_ex`, `nxn_os_card_end`, `nxn_os_sidebar_begin`, `nxn_os_sidebar_end`, `nxn_os_use_icon`, `nxn_os_use_icons`, `nxn_os_icon`.
+- **Widgets:** `nxn_os_segmented_tabs`, `nxn_os_switch`, `nxn_os_button`, `nxn_os_dropdown`, `nxn_os_badge`, `nxn_os_progress_bar`, `nxn_os_slider`, `nxn_os_kv_row`, `nxn_os_icon_button`, `nxn_os_toggle_button`, `nxn_os_select`, `nxn_os_input`, `nxn_os_input_multiline`, `nxn_os_slider_int`, `nxn_os_switch_row`, `nxn_os_labeled_begin`, `nxn_os_labeled`, `nxn_os_rail_item`, `nxn_os_list_row`.
+
+### phys (nxn_phys.h)
+
+Hosted 3D collision world: triangle meshes, boxes, raycasts, sweeps, overlaps, capsule character controllers, and triggers (SDK 1.15; Native 1.2). Windowed apps only (`NXN_CAP_PHYS`, setting `native.phys` default on; standalone `.nro` returns `NXN_ERR_UNSUPPORTED`). Default layers: bodies `1`, controllers `2`, triggers `4`. Rays and sweeps ignore triggers; `nxn_phys_overlap` sees them.
+**Types and constants (1.2):**
+- `nxn_phys_world`: opaque physics world handle (limit: 16 worlds).
+- Trigger shapes: `NXN_PHYS_BOX` (`0`), `NXN_PHYS_SPHERE` (`1`), `NXN_PHYS_CAPSULE` (`2`).
+- Sized structs: `nxn_phys_hit` (`size`, `id`, `tri`, `dist`, `x..z`, `nx..nz`), `nxn_phys_controller_desc` (`size`, `radius`, `height`, `slope_deg`, `step`, `gravity`, `jump_speed`, `layer`, `mask`), `nxn_phys_state` (`size`, `x..z`, `vy`, `grounded`, `wall`, `ceiling`, `ground`, `nx..nz`), `nxn_phys_event` (`size`, `trigger`, `other`, `enter`), `nxn_phys_counts` (`size`, `bodies`, `controllers`, `triggers`, `triangles`, `memory_kb`, `budget_kb`).
+
+| Function (`nxn_phys.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_phys_world_create(budget_mb, out)` | Creates a physics world (`budget_mb` `0` = 64 MiB, range `1..512`). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_world_destroy(w)` | Destroys world and frees bodies/controllers (NULL ignored). | Exclusive on `w` | void | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_add_mesh(w, xyz, vcount, indices, icount, x, y, z, layer, out_id)` | Copies triangle mesh into BVH body. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_add_box(w, x, y, z, hx, hy, hz, layer, out_id)` | Adds axis-aligned box collider. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_set_pos(w, id, x, y, z)` | Moves a body, controller, or trigger. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_pos(w, id, x, y, z)` | Reads current position of `id`. | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_set_layer(w, id, layer)` | Updates collision layer bitmask of `id`. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_remove(w, id)` | Removes body, controller, or trigger. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_raycast(w, x..dz, max_dist, mask, hit)` | Closest ray hit against non-trigger bodies. | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_raycast_all(w, x..dz, max_dist, mask, hits, capacity, count)` | All ray hits up to `capacity`. | Concurrent query | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_sweep_sphere(w, x..z, radius, dx..dz, max_dist, mask, hit)` | Closest sphere sweep hit. | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_sweep_capsule(w, x..z, radius, height, dx..dz, max_dist, mask, hit)` | Closest capsule sweep hit. | Concurrent query | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_overlap(w, x, y, z, radius, mask, ids, capacity, count)` | Finds overlapping bodies, controllers, and triggers within sphere. | Concurrent query | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_controller(w, x, y, z, desc, out_id)` | Creates a capsule character controller. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_move(w, id, vx, vz, dt, out)` | Steps character controller (`dt` `0` = 1/60, max `0.1` s) with slope/step/gravity resolution. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_jump(w, id)` | Applies jump impulse if controller is grounded. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_NOT_READY` (not grounded), `NXN_ERR_NOT_FOUND`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_trigger(w, shape, x..z, a, b, c, layer, out_id)` | Adds a trigger volume (`NXN_PHYS_BOX`/`SPHERE`/`CAPSULE`). | Exclusive on `w` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_events(w, events, capacity, count)` | Drains trigger enter/exit events. | Exclusive on `w` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+| `nxn_phys_stats(w, out)` | Reads counts and memory usage of the world. | Concurrent query | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_PHYS` |
+
+### port_input (nxn_port_input.h)
+
+Header-only C99/C++ translation layer converting gamepad, touch gestures, mouse, and USB keyboard into one PC-style event stream (Native 1.2; single consumer thread, normally main thread).
+- **Constants:** `NXN_PI_MAX_EVENTS` (`128`), `NXN_PI_MAX_BINDINGS` (`32`).
+- **Enums:** `nxn_pi_profile` (`NXN_PI_PROFILE_GAMEPAD`, `RTS`, `CRPG`, `FPS`), `nxn_pi_pinch_mode` (`NXN_PI_PINCH_WHEEL`, `CTRL_PM`, `EVENT_ONLY`), `nxn_pi_ev_type` (`NXN_PI_EV_NONE`, `MOUSE_MOVE`, `MOUSE_DOWN`, `MOUSE_UP`, `MOUSE_WHEEL`, `KEY_DOWN`, `KEY_UP`, `PINCH`, `TWO_FINGER_TAP`, `TEXT`, `ROTATE`, `DOUBLE_TAP`), `nxn_pi_bind_kind` (`NXN_PI_BIND_NONE`, `KEY`, `MOUSE_BTN`, `WHEEL`, `TOGGLE_OSK`).
+- **Structs:** `nxn_pi_binding` (`btn_mask`, `kind`, `code`), `nxn_pi_event`, `nxn_pi_ctx` (large state struct; allocate statically or on the heap, not on a small stack).
+- **Inline functions:** `nxn_pi_init(ctx, profile, view_w, view_h)`, `nxn_pi_apply_profile(ctx, profile)`, `nxn_pi_clear_bindings(ctx)`, `nxn_pi_bind(ctx, btn_mask, kind, code)`, `nxn_pi_update(ctx, dt_sec)`, `nxn_pi_poll_event(ctx, out)` (returns `1` or `0`), plus utility helpers `nxn_pi_now_ms()`, `nxn_pi_push(ctx, ev)`, `nxn_pi_wrap_angle(a)`, `nxn_pi_finish_tap(ctx, now_ms)`, `nxn_pi_emit_zoom(ctx, cx, cy, dir)`.
+
+### power (nxn_power.h)
+
+- **Struct `nxn_power` (1.2, sized):** `size`, `percent` (`0..100` or `-1` unknown), `charging`, `docked`, `online`, `reserved` (`0`).
+- **Enum `nxn_perf_hint` (1.5):** `NXN_PERF_NORMAL` (`0`), `NXN_PERF_LOADING` (`1`).
+
+| Function (`nxn_power.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_power_get(out)` | Copies cached battery, charging, docked, and online flags (cheap enough for every frame). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_POWER_STATE` |
+| `nxn_power_perf_hint(hint)` | Requests/releases official CPU loading boost for <= 20 s load window (`perf.loadBoost` and `perf.official` remain master switches; 60 s cooldown; auto-released on focus loss/suspend/quit; host-tested, console `NOT_RUN`). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.5 | Windowed (settings `perf.loadBoost` & `perf.official`) |
+
+### provider (nxn_provider.h)
+
+C-only ABI contract for installable Runtime Providers (Provider ABI v1 / v1.1, introduced in Native 1.2; setting `runtime.providerLoader`, off by default). Every struct starts with `uint32_t size`.
+- **Constants & export symbol macros:** `NXN_PROVIDER_ABI_GEN` (`1`), `NXN_PROVIDER_ABI_MINOR` (`1`), `NXN_PROVIDER_SURFACE_MAX` (`2048`); `NXN_PROVIDER_QUERY_SYMBOL` (`"nxn_provider_query"`), `NXN_PROVIDER_CREATE_SYMBOL` (`"nxn_provider_create"`), `NXN_PROVIDER_START_SYMBOL` (`"nxn_provider_start"`), `NXN_PROVIDER_STOP_SYMBOL` (`"nxn_provider_stop"`), `NXN_PROVIDER_DESTROY_SYMBOL` (`"nxn_provider_destroy"`), `NXN_PROVIDER_SURFACE_SYMBOL` (`"nxn_provider_surface"`), `NXN_PROVIDER_DRAW_SYMBOL` (`"nxn_provider_draw"`).
+- **Enums:** `nxn_provider_kind` (`NXN_PROVIDER_RUNTIME = 1`, `NXN_PROVIDER_COMPAT = 2`), `nxn_provider_surface_format` (`NXN_PROVIDER_SURFACE_RGBA8 = 1`).
+- **Structs:** `nxn_provider` (opaque), `nxn_provider_info` (`size`, `abi_gen`, `id`, `version`, `kind`, `runtime`, `capabilities`), `nxn_provider_host` (`size`, `api_gen`, `user`, `log(user, level, message)`, `reserved[4]`), `nxn_provider_surface` (v1.1: `size`, `width`, `height`, `stride`, `format`, `reserved`, `pixels`, `frame`, `time`).
+
+| Callback typedef (`nxn_provider.h`) | Purpose | Thread | Return codes | Ver |
+|---|---|---|---|---|
+| `nxn_provider_query_fn` | Writes `nxn_provider_info` without allocating, starting threads, or touching storage. | Any thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID` | 1.2 (v1.0) |
+| `nxn_provider_create_fn` | Creates provider instance from `nxn_provider_host` and UTF-8 JSON config (do not retain pointer). | App main thread | `NXN_OK` or negative `nxn_result` | 1.2 (v1.0) |
+| `nxn_provider_start_fn` | Starts the provider instance. | App main thread | `NXN_OK` or negative `nxn_result` | 1.2 (v1.0) |
+| `nxn_provider_stop_fn` | Stops the provider instance (optional export). | App main thread | void | 1.2 (v1.0) |
+| `nxn_provider_destroy_fn` | Frees provider instance (required if `create` can succeed). | App main thread | void | 1.2 (v1.0) |
+| `nxn_provider_surface_fn` | Optional v1.1 size negotiation within `avail_w`/`avail_h` (clamped to `NXN_PROVIDER_SURFACE_MAX`). | App main thread | `NXN_OK` or negative `nxn_result` | 1.2 (v1.1) |
+| `nxn_provider_draw_fn` | Optional v1.1 CPU RGBA8 frame render into host-owned `nxn_provider_surface` (never call GL/EGL or retain `pixels`). | Host UI or worker thread | `NXN_OK` (frame drawn), `NXN_ERR_BUSY` (unchanged), other error stops drawing | 1.2 (v1.1) |
+
+### scroll_physics (nxn_scroll_physics.h)
+
+Header-only pure C/C++ inertial touch-scroll physics (no host imports; safe from any thread; Native 1.2).
+- **Constants:** `NXN_SCROLL_REST` (`25.f` px/s stop threshold), `NXN_SCROLL_CATCH` (`90.f` px/s minimum release velocity), `NXN_SCROLL_MAX` (`8000.f` px/s velocity clamp).
+- **Inline functions:** `nxn_scroll_can_move(position, limit, finger_delta)` (returns `1` if movable within `[0, limit]`), `nxn_scroll_release(velocity, idle_seconds)` (clamps/zeroes flick velocity; zeroes if `idle_seconds > 0.08` or `< 0` or `|v| < NXN_SCROLL_CATCH`), `nxn_scroll_step(position, velocity, dt)` (integrates `dv/dt = -6*v - 1000*sign(v)` analytically; returns `1` while coasting).
+
+### stream (nxn_stream.h)
+
+Read-only block-cached file streaming (Native 1.2; `NXN_CAP_STREAM`, setting `native.stream` default on; standalone `.nro` reads directly and ignores `NXN_STREAM_NOWAIT`).
+- **Types & flags:** `nxn_stream` (opaque, limit 64 open streams), `NXN_STREAM_NOWAIT` (`1` — return only cached bytes; `NXN_ERR_BUSY` triggers background load).
+
+| Function (`nxn_stream.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_stream_open(dir, rel, out, size_out)` | Opens a read-only stream in `nxn_dir` (`size_out` may be NULL). | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_DENIED`, `NXN_ERR_IO`, `NXN_ERR_LIMIT`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_STREAM` |
+| `nxn_stream_read(s, offset, buf, len, flags, got)` | Reads `[offset, offset+len)`; pass `NXN_STREAM_NOWAIT` on render/audio threads. | Concurrent reads allowed on same `s` | `NXN_OK`, `NXN_ERR_BUSY` (`NOWAIT`), `NXN_ERR_IO`, `NXN_ERR_INVALID` | 1.2 | `NXN_CAP_STREAM` |
+| `nxn_stream_prefetch(s, offset, len)` | Advisory background prefetch into shared block cache (do not spin on `NXN_ERR_BUSY`). | Concurrent allowed | `NXN_OK`, `NXN_ERR_BUSY`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_STREAM` |
+| `nxn_stream_cancel(s, offset, len, blocks)` | Cancels queued unstarted prefetch blocks overlapping range (active reads and cache unaffected). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_STREAM` (1.3 host export) |
+| `nxn_stream_close(s)` | Closes stream and releases cache references (NULL ignored; call only after all reads return). | Exclusive after reads finish | void | 1.2 | `NXN_CAP_STREAM` |
+
+### sys (nxn_sys.h)
+
+**Types, enums, and callbacks:**
+- `nxn_thread` (1.0): opaque crash-guarded thread handle (must be joined before exit).
+- `nxn_thread_fn` (1.0): `void (*nxn_thread_fn)(void* arg)`.
+- `nxn_log_level` (1.0): `NXN_LOG_DEBUG` (`0`), `NXN_LOG_INFO` (`1`), `NXN_LOG_WARN` (`2`), `NXN_LOG_ERROR` (`3`).
+- `nxn_perm_state` (1.1): `NXN_PERM_NOT_DECLARED` (`0`), `NXN_PERM_DENIED` (`1`), `NXN_PERM_GRANTED` (`2`).
+- `nxn_pick_kind` (1.1): `NXN_PICK_OPEN_FILE` (`0`), `NXN_PICK_SAVE_FILE` (`1`), `NXN_PICK_FOLDER` (`2`); flag `NXN_PICK_REMEMBER` (`1<<0`).
+- `nxn_thread_hint_priority` (1.2): `NXN_THREAD_HINT_NORMAL` (`0`), `NXN_THREAD_HINT_THROUGHPUT` (`1`).
+- Sized structs: `nxn_memory_budget` (1.2: `size`, `reserved`, `free_heap_bytes`, `shell_reserve_bytes`, `available_bytes`), `nxn_thread_params` (1.0: `size`, `fn`, `arg`, `stack_size` `0`=256 KiB, `core` `-2`=any/`0..2`, `name`), `nxn_pick_params` (1.1: `size`, `kind`, `flags`, `title`, `extensions`, `default_name`).
+
+| Function (`nxn_sys.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_time_ns()` | Monotonic nanoseconds since boot. | Any app thread | `uint64_t` ns | 1.0 | Always |
+| `nxn_time_unix()` | Wall-clock UTC seconds since 1970. | Any app thread | `int64_t` seconds | 1.0 | Always |
+| `nxn_sleep_ns(ns)` | Sleeps the calling thread for `ns` nanoseconds. | Any app thread | void | 1.0 | Always |
+| `nxn_memory_budget_get(out)` | Reads cached free heap, shell reserve, and available bytes snapshot. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_MEMORY_BUDGET` |
+| `nxn_memory_budget_request(bytes)` | Advisory check whether `bytes` fits the cached snapshot (does not reserve). | Any app thread | `NXN_OK`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_MEMORY_BUDGET` |
+| `nxn_thread_start(params, out)` | Starts a crash-guarded worker thread (priority clamped, core 3 avoided). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM` | 1.0 | Always |
+| `nxn_thread_join(t)` | Joins and frees `t` on `NXN_OK` (`t` stays allocated on `NXN_ERR_SYSTEM` for retry). | Any app thread except `t` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` | 1.0 | Always |
+| `nxn_thread_hint_request(cores, priority, granted)` | Public kit shim requesting advisory worker cores (`0..2`, `0` clears) and priority class; calls weak host import `nxn_thread_hint_host_request`. | Any app thread | `uint32_t` granted cores (`0..2`) | 1.2 | Windowed (returns `0` standalone/older host) |
+| `nxn_thread_hint_host_request(cores, priority, granted)` | Optional host import invoked by `nxn_thread_hint_request` (apps call `nxn_thread_hint_request`). | Any app thread | `uint32_t` granted cores (`0..2`) | 1.2 | Windowed |
+| `nxn_thread_cpu_ns()` | Calling thread CPU time in ns (19.2 MHz ticks; `0` if unsupported/emulator; console `NOT_RUN`). | Any app thread | `uint64_t` ns | 1.2 | Windowed (1.3 host export) |
+| `nxn_log(level, fmt, ...)` | Writes formatted log line (~500 bytes, truncated if longer) to the app log. | Any app thread | void | 1.0 | Always |
+| `nxn_log_write(level, message)` | Writes preformatted log message to the app log. | Any app thread | void | 1.0 | Always |
+| `nxn_perm_query(name, out)` | Queries state of `"network"` or `"notifications"` permission. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PERMISSIONS` |
+| `nxn_perm_request(name, out)` | Prompts user once per session for a declared permission (blocks calling thread). | Any app thread (worker to keep rendering) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PERMISSIONS` |
+| `nxn_notify(title, body)` | Posts a non-blocking OS notification banner (200-byte limit). | Any app thread | `NXN_OK`, `NXN_ERR_DENIED`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_NOTIFY` + `"notifications"` permission |
+| `nxn_clipboard_get(buf, cap, len)` | Reads shared OS clipboard (`NXN_ERR_TOO_SMALL` sets `*len`). | Any app thread | `NXN_OK`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_CLIPBOARD` |
+| `nxn_clipboard_set(text)` | Writes UTF-8 text to the shared OS clipboard. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_CLIPBOARD` |
+| `nxn_rumble(strength, ms)` | Vibrates all active pads (`strength` `0..1`, `ms` `1..2000`; `0` stops; ignored unfocused). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_RUMBLE` |
+| `nxn_pick(params, path, cap)` | Blocking OS open/save/folder picker. | Any app thread (worker to keep rendering) | `NXN_OK`, `NXN_ERR_CANCELLED`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
+| `nxn_grant_get(index, path, cap)` | Enumerates remembered folder grants from `NXN_PICK_REMEMBER`. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
+| `nxn_grant_check(path, granted)` | Checks whether `path` lies inside a remembered granted folder. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
+| `nxn_grant_revoke(path)` | Revokes an exact remembered granted folder path. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
+| `nxn_save_path(path, cap)` | Returns (and creates) per-user `<data>/save` directory path. | Any app thread | `NXN_OK`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
+| `nxn_save_backup(slot)` | Copies save directory to `Library/Backups/<app id>/<slot>` (`slot` 1..48 `[A-Za-z0-9._-]`). | Worker thread recommended | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
+| `nxn_save_restore(slot)` | Restores save directory from named backup slot safely. | Worker thread recommended | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
+| `nxn_save_backup_get(index, slot, cap)` | Lists sorted backup slot names. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
+| `nxn_save_backup_delete(slot)` | Deletes a named backup slot. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
+
+### ui (nxn_ui.h)
+
+- **Struct `nxn_ui_tokens` (1.1, sized; `ui_scale` appended later, `0` on older hosts):** `size`, `dark`, `revision`, `high_contrast`, ARGB colors (`accent`, `accent_hover`, `accent_text`, `window_bg`, `content_bg`, `sidebar_bg`, `surface`, `surface_hover`, `surface_pressed`, `text`, `text_secondary`, `text_tertiary`, `separator`, `border`, `field_bg`, `field_border`, `selection`, `selection_text`, `hover`, `error`, `warning`, `success`, `info`), `corner_radius`, `corner_radius_field`, `corner_radius_row`, `spacing[6]`, `control_height`, `row_height`, `font_small`, `font_body`, `font_large`, `font_title`, `text_scale` (`0.85..1.3`), `bold_text`, `ui_scale`.
+- **Enum `nxn_ui_font` (1.1):** `NXN_UI_FONT_SANS` (`0`), `NXN_UI_FONT_MEDIUM` (`1`), `NXN_UI_FONT_SEMIBOLD` (`2`), `NXN_UI_FONT_BOLD` (`3`), `NXN_UI_FONT_MONO` (`5`), `NXN_UI_FONT_MONO_BOLD` (`6`), `NXN_UI_FONT_ICONS` (`7`), `NXN_UI_FONT_CJK` (`8`, `NXN_CAP_UI_FONT_CJK`).
+
+| Function (`nxn_ui.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_ui_tokens_get(out)` | Copies active OS design token snapshot. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_UI_TOKENS` |
+| `nxn_ui_font_get(font, data, size)` | Returns static read-only TTF/OTF font bytes valid until app exit. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_UI_TOKENS` (+ `NXN_CAP_UI_FONT_CJK` for `CJK`) |
+| `nxn_ui_icon_code(name)` | Returns Material Icons codepoint for `name` in `NXN_UI_FONT_ICONS`, or `0`. | Any app thread | `uint32_t` codepoint or `0` | 1.1 | `NXN_CAP_UI_TOKENS` |
+| `nxn_tr(key)` | Looks up localized string in package `lang/<code>.json` (fallback: base -> `en` -> `key`). | Any app thread | `const char*` (never NULL) | 1.1 | `NXN_CAP_TEXT` |
+| `nxn_tr_format(key, out, cap, args, argc)` | Formats `{0}`, `{1}`... placeholders from `nxn_tr(key)` without truncation. | Any app thread | `NXN_OK`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_TEXT` |
+
+### vk (nxn_vk.h)
+
+Opt-in header (not in `nexvyn_native.h`). Always keep a GL fallback; game ports on Vulkan are not yet verified on a console.
+
+| Symbol (`nxn_vk.h`) | Purpose | Thread | Return / Result | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_vk_proc(name)` | Weak host Vulkan loader import (`__attribute__((weak))`); check `nxn_vk_available()` before calling; refuses calls while a GL display is open. | Display/Vulkan owner thread | Function pointer or `NULL` | 1.2 | `NXN_CAP_VULKAN` + `NXN_GFX_API_VULKAN` (`native.vulkanOff != 1`) |
+| `nxn_vk_available()` | Header-only inline check verifying `NXN_CAP_VULKAN`, `NXN_GFX_API_VULKAN`, and `nxn_vk_proc != NULL`. | Any app thread | `1` or `0` | 1.2 | Same |
+
+### vm (nxn_vm.h)
+
+Opt-in header for windowed `.nxvmod` sparse virtual memory, write-watch, auto-commit, and address-space queries (not in `nexvyn_native.h`). Page fault delivery and physical RAM accounting require console verification (`NOT_RUN`).
+**Constants, enums, and structs:**
+- Granules: `NXN_VM_COMMIT_GRANULE` (`0x10000u`, 64 KiB), `NXN_VM_PROTECT_GRANULE` (`0x1000u`, 4 KiB).
+- Reserve flags: `NXN_VM_NEED_PROTECT` (`0x1u`), `NXN_VM_NEED_SPARSE` (`0x2u`), `NXN_VM_NEED_PAGE_COMMIT` (`0x4u`), `NXN_VM_AUTO_COMMIT` (`0x8u`, 1.4).
+- Abilities (`nxn_vm_info.abilities`): `NXN_VM_CAN_PROTECT` (`0x1u`), `NXN_VM_SPARSE_RAM` (`0x2u`), `NXN_VM_CAN_PAGE_COMMIT` (`0x4u`).
+- Backends: `NXN_VM_BACKEND_NONE` (`0`), `NXN_VM_BACKEND_PHYS` (`1`), `NXN_VM_BACKEND_MAP` (`2`), `NXN_VM_BACKEND_HEAP` (`3`).
+- Protection & page-commit flags: `NXN_VM_PROT_NONE` (`0`), `NXN_VM_PROT_R` (`1`), `NXN_VM_PROT_RW` (`3`), `NXN_VM_PROT_COMMIT` (`0x100u`), `NXN_VM_PROT_REPLACE` (`0x200u`).
+- Query range state & perms (1.4): `NXN_VM_RANGE_FREE` (`0`), `NXN_VM_RANGE_USED` (`1`); `NXN_VM_RANGE_R` (`0x1u`), `NXN_VM_RANGE_W` (`0x2u`), `NXN_VM_RANGE_X` (`0x4u`).
+- Structs: `nxn_vm_region` (1.2, opaque, max 64 regions/app), `nxn_vm_info` (1.2, sized: `size`, `backend`, `abilities`, `reserved`, `base`, `bytes`, `commit_granule`, `protect_granule`, `committed`, `charged`), `nxn_vm_range` (1.4: `addr`, `bytes`, `state`, `perm`).
+
+| Function (`nxn_vm.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_vm_reserve(bytes, flags, out)` | Reserves up to 32 GiB (rounded to 64 KiB) across P -> A -> H backends. | Any app thread (serialized per region) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_LIMIT` | 1.2 (1.4 for `AUTO_COMMIT`) | Windowed (`NXN_CAP_VM_AUTO_COMMIT` + `native.windowedFaultHandler` + `"fault"` grant for `AUTO_COMMIT`) |
+| `nxn_vm_get(vm, out)` | Reads base address, backend, abilities, granules, committed and charged bytes. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.2 | Windowed |
+| `nxn_vm_commit(vm, offset, bytes)` | Commits zeroed RW granules (existing granules keep contents). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM` | 1.2 | Windowed |
+| `nxn_vm_decommit(vm, offset, bytes)` | Releases backing for whole granules (quiesce accesses first). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_SYSTEM` | 1.2 | Windowed |
+| `nxn_vm_protect(vm, offset, bytes, prot)` | Sets 4 KiB page protection (+ `COMMIT`/`REPLACE` on `CAN_PAGE_COMMIT` regions; disarm watches first). | Any app thread (quiesce for `COMMIT`/`REPLACE`) | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM`, `NXN_ERR_IO` | 1.2 | `NXN_VM_CAN_PROTECT` |
+| `nxn_vm_release(vm)` | Releases region and all backing (NULL ignored). | Any app thread | void | 1.2 | Windowed |
+| `nxn_vm_watch(vm, offset, bytes)` | Arms 4 KiB write-watch on committed RW pages (preserves `x17`). | Any app thread outside fault handler | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM` | 1.3 | `NXN_VM_CAN_PROTECT` + `native.windowedFaultHandler` |
+| `nxn_vm_watch_collect(vm, offsets, max, count)` | Collects and clears up to `max` dirty page offsets (ascending). | Any app thread outside fault handler | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.3 | Same |
+| `nxn_vm_write(vm, offset, src, bytes)` | Copies non-overlapping `src` into watched pages, restores R, and marks dirty. | Any app thread outside fault handler | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_SYSTEM` | 1.3 | Same |
+| `nxn_vm_query(lo, hi, out, max, count)` | Snapshots merged free/used address ranges in `[lo, hi)`. | Any app thread | `NXN_OK`, `NXN_ERR_LIMIT`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` | 1.4 | Windowed |
+
+### window (nxn_window.h)
+
+- **Constant & enum (1.2):** `NXN_WINDOW_TITLE_MAX` (`200` bytes each), `nxn_window_mode` (`NXN_WIN_NORMAL = 0`, `NXN_WIN_MAXIMIZED = 1`, `NXN_WIN_FULLSCREEN = 2`).
+
+| Function (`nxn_window.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `nxn_window_set_title(title, subtitle)` | Sets window title and optional subtitle (applied asynchronously within a frame). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_WINDOW_CTL` |
+| `nxn_window_set_mode(mode)` | Requests normal, maximized (ignored if non-resizable), or fullscreen mode (`NXN_EVENT_RESIZE` follows). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_WINDOW_CTL` |
+| `nxn_window_set_modified(modified)` | Toggles OS "unsaved/edited" indicator and quit/shutdown warning. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_WINDOW_CTL` |
+
+### nexgfx (nexgfx_native.h, nexgfx_backend.h)
+
+Versioned C PBR scene renderer (NexGFX API `1.0`, ABI v1; not in `nexvyn_native.h`). All `ngfx_*` calls must run on the single thread where the OpenGL 4.3 core context is current. Never compare `NGFX_ERR_*` against `NXN_ERR_*`.
+**Constants, error codes, and structs:**
+- `NGFX_NATIVE_API_MAJOR` (`1`), `NGFX_NATIVE_API_MINOR` (`0`), `NXN_NGFX_BACKEND_GEN` (`1`).
+- Errors (`nexgfx_native.h`, 1.0): `NGFX_OK` (`0`), `NGFX_ERR_INVALID` (`-1`), `NGFX_ERR_GL` (`-2`), `NGFX_ERR_FILE` (`-3`), `NGFX_ERR_FORMAT` (`-4`), `NGFX_ERR_NOMEM` (`-5`), `NGFX_ERR_LIMIT` (`-6`).
+- Flags: `NGFX_VIEW_SHADOWS` (`1`), `NGFX_VIEW_FXAA` (`2`), `NGFX_SCENE_SMALL_READS` (`1`, documented on `ngfx_scene_desc.flags`); backend surfaces `NGFX_SURFACE_GL_FBO` (`1u`), `NGFX_SURFACE_WINDOW` (`2u`, reserved).
+- Types (`nexgfx_native.h`, 1.0): `ngfx_device` (opaque), `ngfx_scene` (`uint32_t` handle, `0` = none), sized structs `ngfx_device_desc`, `ngfx_device_caps`, `ngfx_scene_desc`, `ngfx_scene_status`, `ngfx_scene_info`, `ngfx_view`, `ngfx_frame_stats`.
+- Backend dispatch types (`nexgfx_backend.h`, 1.1; used internally by the NexGFX shell, not called directly by apps): `ngfx_surface`, `ngfx_backend_impl` (opaque), `nxn_ngfx_table`.
+
+| Function (`nexgfx_native.h`, `nexgfx_backend.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
+|---|---|---|---|---|---|
+| `ngfx_native_version()` | Returns `(NGFX_NATIVE_API_MAJOR << 16) | NGFX_NATIVE_API_MINOR`. | GL context thread | `uint32_t` version | 1.0 | Always |
+| `ngfx_native_error()` | Returns calling thread's last NexGFX error message (`""` if none). | GL context thread | `const char*` | 1.0 | Always |
+| `ngfx_device_create(desc, out)` | Creates renderer device on current GL 4.3 core context (`desc` may be NULL). | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID`, `NGFX_ERR_GL`, `NGFX_ERR_NOMEM` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_device_destroy(dev)` | Releases device and GPU resources. | GL context thread | void | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_device_caps_get(dev, out)` | Reads BC/RGTC support, anisotropy, GPU bytes, and GL/device strings. | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_device_prepare(dev, done, total)` | Compiles one shader program per call (`1` when ready, `0` while more remain). | GL context thread | `1`, `0`, or negative `NGFX_ERR_*` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_scene_load(dev, desc, out)` | Starts worker-thread `.nxsc`/`.nxtx` load (up to 4 scenes/device). | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID`, `NGFX_ERR_LIMIT`, `NGFX_ERR_NOMEM` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_scene_step(dev, scene, budget_ns, out)` | Uploads geometry slices and textures within `budget_ns` (corrupt files report `NGFX_ERR_FORMAT`). | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID`, `NGFX_ERR_FILE`, `NGFX_ERR_FORMAT`, `NGFX_ERR_GL` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_scene_info_get(dev, scene, out)` | Reads bounds, camera, sun, and mesh/texture counts once `geometry_ready`. | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_scene_chunk_bounds(dev, scene, index, bmin, bmax)` | Reads AABB bounds of chunk `index`. | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID` | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_scene_free(dev, scene)` | Frees scene resources. | GL context thread | void | 1.0 | `NXN_CAP_NEXGFX` |
+| `ngfx_render(dev, scene, view, stats)` | Renders PBR frame into `view->target_fbo` (requires `ngfx_device_prepare == 1`). | GL context thread | `NGFX_OK`, `NGFX_ERR_INVALID`, `NGFX_ERR_GL` | 1.0 | `NXN_CAP_NEXGFX` |
+| `nxn_ngfx_backend(gen)` | Weakly imported host backend table lookup (`nexgfx_backend.h`; NULL when `native.ngfxHost` off or gen unsupported). | Any app thread | `const nxn_ngfx_table*` or `NULL` | 1.1 | `NXN_CAP_NEXGFX` (`native.ngfxHost`) |
 
 ## Target platform limits
 

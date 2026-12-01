@@ -1,6 +1,6 @@
 /* Nexvyn Native SDK library - nxn_dialog.h in a stand-alone .nro: dialogs belong to Nexvyn OS's user interface, so the
  * calls say NXN_ERR_UNSUPPORTED (no NXN_CAP_DIALOG bit) and the app keeps working (draw your own box there). Inside Nexvyn
- * OS (windowed mode) the system implements them (source/runtimes/nxwin_dialog.cpp). */
+ * OS (windowed mode) the system implements them (the OS runtime's dialog code). */
 #include "nxn_internal.h"
 
 nxn_result nxn_dialog(const nxn_dialog_params* params, uint32_t* picked) {

@@ -9,11 +9,23 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 <p align="center"><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4"><img src=".github/assets/video/hero_30s.gif" width="70%" alt="30-second Nexvyn OS tour: click to play the video"></a><br><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/whatsnew_1.4.mp4">What's new in 1.4 (30 s tour)</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4">Watch the 30-second tour</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/overview.mp4">2-minute overview</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/blockcraft_trailer.mp4">BlockCraft trailer</a></p>
 <p align="center"><b>On YouTube:</b> <a href="https://www.youtube.com/@NexvynOSNX">channel</a> · <a href="https://www.youtube.com/watch?v=_DQouwS2TYQ">full showcase</a> · <a href="https://www.youtube.com/watch?v=3aze4gmaLnI">themes and the Doom port</a> · <a href="https://www.youtube.com/watch?v=5R1F_wDSVAM">BlockCraft</a> · <a href="https://www.youtube.com/watch?v=Wvk8iQVjDMw">WebGL in the browser</a></p>
-<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.4.2">Nexvyn OS 1.4.2 (v1.4.2)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
+<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.4.3">Nexvyn OS 1.4.3 (v1.4.3)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
 
 - One `.nro`, opened from the Homebrew Menu. No reboot, no partitioning.
 - A windowed desktop (Dock or taskbar layout), 70+ built-in apps and an App Market where every item is reviewed.
-- **Nexvyn OS SDK (SDK 1.16 & Native SDK 1.4):** 4 official primary language tracks (**Lua 5.4.7** with Generational GC, **JavaScript ES2023** on QuickJS-ng 0.17.0, **Python 3.12** on CPython 3.12.16, and **Native C/C++** with Frozen ABI v1), the **NXUI Retained & Semantic UI Engine (`nxui.*` & `nxn_nxui_*`)**, the **NexGFX PBR 3D renderer**, and an AI-ready SDK (`SDK/AI/llms.txt`).
+- **Nexvyn OS SDK (SDK 1.16 & Native SDK 1.5):** 4 official primary language tracks (**Lua 5.4.7** with Generational GC, **JavaScript ES2023** on QuickJS-ng 0.17.0, **Python 3.12** on CPython 3.12.16, and **Native C/C++** with Frozen ABI v1), the **NXUI Retained & Semantic UI Engine (`nxui.*` & `nxn_nxui_*`)**, the **NexGFX PBR 3D renderer**, and an AI-ready SDK (`SDK/AI/llms.txt`).
+
+### What's new in 1.4.3 (Native SDK 1.5)
+
+Nexvyn OS **1.4.3** delivers **Native SDK 1.5** (additive under frozen ABI v1; script SDK 1.16 unchanged) for emulator and heavy native ports:
+
+- **Manifest grants (`app.json`):** `"grants": ["jit", "fault"]` gates JIT (`NXN_CAP_JIT`) and app fault-handler delivery (`NXN_CAP_FAULT_HANDLER`) together with the global settings (`native.windowedJit`, `native.windowedFaultHandler`). Manifests without a `grants` key retain the setting-only behavior; unknown grant names are logged and ignored.
+- **Busy signal (`nxn_app_busy`):** `nxn_app_busy(seconds)` (`NXN_CAP_APP_BUSY`, bit 44) marks a windowed app as working for `seconds` (clamped to 1..600), delaying the not-responding check until the deadline; repeated calls extend it up to 600 s from now. A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **Loading CPU boost hint (`nxn_power_perf_hint`):** `nxn_power_perf_hint(hint)` (`NXN_PERF_NORMAL`, `NXN_PERF_LOADING`) requests the existing official loading boost only, capped at 20 s with a 60 s cooldown after a hint-only boost ends. The user's `perf.loadBoost` and `perf.official` settings stay masters (no sustained boost and no new clocks). A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **All-thread hang report and private symbol pack:** when a native app stops responding, the OS writes one hang report per episode listing every registered app thread with PC, SP and call stack; a private build helper packs the OS ELF and its GNU build ID privately (never in public releases).
+- **GL extension log and WASM JIT accounting:** the OS logs the OpenGL extension list once per app at context creation (including `GL_ARB_get_program_binary` presence) and counts the browser WebAssembly JIT code-memory object in resource reporting.
+- **Port guidance:** updated readiness and limit notes covering the 10-object system code-memory budget, 2 granted worker cores, no physical-memory VM backend on the console, no `GL_ARB_gl_spirv` and no shared GL context.
+- **Verification status:** host tests and the OS build passed; emulator update and fresh-install tests are pending; **nothing ran on a console**.
 
 ### What's new in 1.4.2 (Native SDK 1.4)
 

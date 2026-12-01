@@ -1,4 +1,4 @@
-# Language pack: Native C / C++ (`.nxvmod` — Frozen ABI v1, Native SDK 1.4)
+# Language pack: Native C / C++ (`.nxvmod` — Frozen ABI v1, Native SDK 1.5)
 
 Add this after `system-prompt.md` when building a Native C or C++ app, game, port or emulator (`"runtime": "native"`).
 Full references: `SDK/Guides/NATIVE_GUIDE.md`, `SDK/Guides/NATIVE_KIT.md`, and `SDK/Languages/c/native-kit/include/nexvyn/`.
@@ -69,6 +69,11 @@ nxn_display_swap(disp);
   - `nxn_power_get(&power)` (`battery_percent`, `charger`, `docked`, `online`) and `NXN_EVENT_POWER`
   - `nxn_dialog(&dlg, &choice)` and `nxn_prompt(&pr, buf, cap, &len)`
 - **NXUI Retained UI (`<nexvyn/nxn_nxui.h>`; does not paint in a Native GL window: `nxn_nxui_end_ex()` returns `NXN_ERR_UNSUPPORTED`, use ImGui + `<nexvyn/nxn_os_ui.h>` there):** `nxn_nxui_end_ex`, `nxn_nxui_tokens_get`, `nxn_nxui_begin`, `nxn_nxui_end`, `nxn_nxui_row_begin`/`end`, `nxn_nxui_column_begin`/`end`, `nxn_nxui_card_begin`/`end`, `nxn_nxui_scroll_begin`/`end`, `nxn_nxui_canvas_begin`/`end`, `nxn_nxui_label`, `nxn_nxui_badge`, `nxn_nxui_button`, `nxn_nxui_toggle`, `nxn_nxui_slider`, `nxn_nxui_textfield`, `nxn_nxui_dropdown`, `nxn_nxui_tabs`, `nxn_nxui_table`, `nxn_nxui_virtuallist`, `nxn_nxui_dialog`, `nxn_nxui_spacer`, `nxn_nxui_move_focus`, `nxn_nxui_activate_focused`.
+- **Native SDK 1.5 additions & port guidance (`"minNative": "1.5"`):**
+  - `nxn_app_busy(seconds)` (`nxn_app.h`, `NXN_CAP_APP_BUSY`): suppresses the not-responding dialog for `1..600` seconds during heavy work (clamped; repeated calls extend up to 600 s from now; stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`).
+  - `nxn_power_perf_hint(hint)` (`nxn_power.h`: `NXN_PERF_NORMAL` / `NXN_PERF_LOADING`): requests only the existing official CPU loading boost for at most 20 s (60 s cooldown after a hint-only boost ends); `perf.loadBoost` and `perf.official` remain master switches.
+  - `app.json` `"grants": ["jit", "fault"]`: gates `NXN_CAP_JIT` / `NXN_CAP_FAULT_HANDLER` together with global settings `native.windowedJit` / `native.windowedFaultHandler` (manifests without `"grants"` behave as before).
+  - Ports: statically link libraries into `.nxvmod` and sub-allocate 1–2 large JIT buffers (`KCodeMemory` is limited to 10 system-wide objects); use a pure Vulkan launcher window (`<nexvyn/nxn_imgui_vk.h>`) when Vulkan is needed (Vulkan entry points are refused while a GL window is open); windowed GL contexts log extensions once per app (`GL_ARB_get_program_binary`), and hang episodes write an all-thread report.
 - **Build & Check:**
   - `python SDK/Languages/c/native-kit/tools/nxv_native new myapp --template app`
   - `python SDK/Languages/c/native-kit/tools/nxv_native build myapp`

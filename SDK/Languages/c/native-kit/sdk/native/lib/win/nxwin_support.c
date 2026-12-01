@@ -10,7 +10,7 @@
  *    on its own thread, while its code is still mapped). */
 #include <nexvyn/nxn_base.h>
 
-/* Host generation the module was built for (source/runtimes/nxwin_rules.h kHostGen in Nexvyn OS). */
+/* Host generation the module was built for (kHostGen in the OS runtime rules header, Nexvyn OS). */
 #define NXW_HOST_GEN 1
 #define NXW_STR2(x) #x
 #define NXW_STR(x) NXW_STR2(x)

@@ -48,8 +48,8 @@
 
 /* Native SDK version of these headers ("minNative" in app.json is compared against the system's version). */
 #define NXN_VERSION_MAJOR 1
-#define NXN_VERSION_MINOR 4
-#define NXN_VERSION_STRING "1.4"
+#define NXN_VERSION_MINOR 5
+#define NXN_VERSION_STRING "1.5"
 
 /* ABI generation: raised by hand only when a struct layout or calling convention changes incompatibly. */
 #define NXN_ABI_GEN 1

@@ -1,5 +1,5 @@
 /* Nexvyn heap page audit: finds the pages of a heap range that a program cannot use as plain memory. One
- * implementation, compiled unchanged by Nexvyn OS (source/core/heapguard.cpp, C++) and by libnexvyn_native
+ * implementation, compiled unchanged by Nexvyn OS (the OS heap guard, C++) and by libnexvyn_native
  * (sdk/native/lib/src/nxn_teardown.c, C). Plain C11; the desktop tests compile it too (tests/test_native.cpp).
  *
  * Why: a native app runs in Nexvyn OS's process (the homebrew loader chain-loads it and Nexvyn OS again), so both

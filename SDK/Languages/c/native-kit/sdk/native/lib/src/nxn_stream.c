@@ -1,7 +1,7 @@
 /* Nexvyn Native SDK library - nxn_stream.h in a stand-alone .nro: no shared cache, so a stream is a file read in
  * place (one lock per stream keeps the file position of concurrent readers apart). NXN_STREAM_NOWAIT is ignored and
  * nxn_stream_prefetch is a no-op. Inside Nexvyn OS (windowed mode) the system's block cache serves these calls
- * (source/runtimes/nxwin_stream.cpp). */
+ * (the OS runtime's stream code). */
 #include "nxn_internal.h"
 #include <errno.h>
 #include <stdio.h>

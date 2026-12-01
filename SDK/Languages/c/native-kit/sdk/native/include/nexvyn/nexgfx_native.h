@@ -9,7 +9,7 @@
  * goes through the app's entry points (nxn_display_proc), so the host's GPU lock keeps the one shared command stream safe. A
  * later Nexvyn OS can put a faster backend behind the table; an app built with this shell gets it without being rebuilt.
  *
- * Rules (the same as the OS side, source/nexgfx/nexgfx.h): plain C, fixed-size fields only; every struct starts with `size`
+ * Rules (the same as the OS side): plain C, fixed-size fields only; every struct starts with `size`
  * (the caller sets sizeof, a newer library fills only what an older caller knows); functions and fields are only added,
  * NGFX_NATIVE_API_MINOR grows with additions; a device is an opaque pointer, a scene an opaque uint32_t handle (0 = none).
  * Threads: every call comes from the one thread whose GL context is current (the app's render thread), except that the

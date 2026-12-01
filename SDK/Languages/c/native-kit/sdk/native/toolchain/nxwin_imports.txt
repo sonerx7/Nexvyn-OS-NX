@@ -3,6 +3,7 @@
 # `python tools/nxwin_imports.py gen` (adds what the toolchain has), then `table`.
 
 ## nxn
+nxn_app_busy
 nxn_app_exit
 nxn_app_info
 nxn_app_language
@@ -140,6 +141,7 @@ nxn_phys_world_create
 nxn_phys_world_destroy
 nxn_pick
 nxn_power_get
+nxn_power_perf_hint
 nxn_prompt
 nxn_request_return
 nxn_rumble

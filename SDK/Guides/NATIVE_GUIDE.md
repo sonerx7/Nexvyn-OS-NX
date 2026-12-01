@@ -55,8 +55,8 @@ Where to look, in this order:
 
 1. **The app's log** (`System/Logs/Apps/<app id>.log` on the SD card). It has the start line, everything the app wrote with
    `nxn_log`, **and stdout / stderr** (`printf` lines, marked `O` / `E`, capped), and, for a failed start, the exact reason.
-2. **Crash report**: a fault in any app thread closes the window ("<app> stopped"), writes the crash line to the log and a
-   report to `System/Logs/Crashes`. Nexvyn OS keeps running. Three crashes in a row make Nexvyn OS ask "Close / Keep enabled".
+2. **Crash & hang reports**: a fault in any app thread closes the window ("<app> stopped"), writes the crash line to the log and a
+   report to `System/Logs/Crashes`. Not-responding episodes also write one hang report per episode with every registered thread's `PC`, `SP`, and call stack (skipped while a crash report is in progress). Nexvyn OS keeps running. Three crashes in a row make Nexvyn OS ask "Close / Keep enabled".
 3. `nxv-native check-win build/<name>.nxvmod` at build time: identity, no TLS, no text relocations, every import offered.
    `build` runs it for you and fails before you package a module that cannot load.
 
@@ -95,7 +95,7 @@ The user sees the message in their language; the log has the technical line (`lo
 | "damaged or built with an unsupported toolchain" | truncated file, wrong architecture, unknown relocation | reinstall; rebuild with `nxv-native build` |
 
 C++ exceptions need setting `native.windowedEh` and a module built with this kit (below). Without them, or when nothing
-catches it, a `throw` ends in `std::terminate`: that is a crash report, not a load error. JIT code memory is available via `nxn_jit_*` (`<nexvyn/nxn_jit.h>`, opt-in setting `native.windowedJit`, `NXN_CAP_JIT`); POSIX `PROT_EXEC` is unsupported.
+catches it, a `throw` ends in `std::terminate`: that is a crash report, not a load error. JIT code memory (`nxn_jit_*`, `<nexvyn/nxn_jit.h>`, opt-in setting `native.windowedJit`, `NXN_CAP_JIT`) and the app fault handler (`native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`) also honor `"grants": ["jit", "fault"]` in `app.json` when `"grants"` is present (global settings stay master switches; manifests without `"grants"` behave as before). POSIX `PROT_EXEC` is unsupported.
 
 ## 5. Platform limits
 
@@ -105,7 +105,7 @@ catches it, a `throw` ends in `std::terminate`: that is a crash report, not a lo
 | Threads (`pthread`, `std::thread`) | supported; priority is limited and one core stays free for Nexvyn OS |
 | TLS (`thread_local`) | with setting `native.windowedTls` (`NXN_CAP_TLS`), default on for apps with `"minNative": "1.1"` or later (off for 1.0 apps; a setting given explicitly wins); not yet verified on a console; off: the loader refuses `PT_TLS` |
 | C++ exceptions | with setting `native.windowedEh` (`NXN_CAP_CXX_EXCEPTIONS`), default on for apps with `"minNative": "1.1"` or later (off for 1.0 apps; a setting given explicitly wins); not yet verified on a console; off: `throw` ends in `std::terminate` |
-| JIT (`PROT_EXEC`) | POSIX `PROT_EXEC` is unsupported; dual-view RW/RX code memory is available via `nxn_jit_*` (`<nexvyn/nxn_jit.h>`, setting `native.windowedJit`, `NXN_CAP_JIT`) |
+| JIT (`PROT_EXEC`) | POSIX `PROT_EXEC` is unsupported; dual-view RW/RX code memory is available via `nxn_jit_*` (`<nexvyn/nxn_jit.h>`, setting `native.windowedJit`, `NXN_CAP_JIT`, gated by `app.json` `"grants": ["jit"]` when `"grants"` is declared) |
 | Dynamic loading | `.nxvlib` only (`nxn_lib_open` / `dlopen`) with setting `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`), default on for apps with `"minNative": "1.1"` or later (off for 1.0 apps; a setting given explicitly wins); not yet verified on a console; no Linux `.so` |
 | Sockets | with the app's network permission |
 | `fork`, `exec`, `system`, `popen`, pty | never |
@@ -115,10 +115,12 @@ catches it, a `throw` ends in `std::terminate`: that is a crash report, not a lo
 Programs written against desktop GL usually need small changes. **deko3d is not a path for existing GL ports**: it is a
 different API, and the kit does not translate GL to it. A port keeps using GL through the display (or NexGFX native). Vulkan is a second path, on by default when the driver check at start passes (`NXN_CAP_VULKAN`, verified on the console with the canary and a GPU load test); always keep the GL path as the fallback (`NATIVE_KIT.md`, *Vulkan in the native kit*).
 
+To choose between OpenGL, Vulkan, SDL2/SDL3, NexGFX, Dear ImGui and the native UI helpers, and to find the header and example for each, read `GRAPHICS_AND_UI_FRAMEWORKS.md`.
+
 Useful tools for heavy apps and ports (all in `NATIVE_KIT.md`): the memory budget (`nxn_memory_budget_get`), worker core hints
-(`nxn_thread_hint_request`), the port input helper (`<nexvyn/nxn_port_input.h>`: gamepad profiles, pinch, pan, two-finger rotate,
+(`nxn_thread_hint_request`), the busy watchdog signal (`nxn_app_busy`, `NXN_CAP_APP_BUSY`, 1..600 s), the loading boost hint (`nxn_power_perf_hint(NXN_PERF_LOADING)`), the port input helper (`<nexvyn/nxn_port_input.h>`: gamepad profiles, pinch, pan, two-finger rotate,
 double tap), `"fullscreenPause": true` in `app.json` for fullscreen memory, and the on-screen performance panel (Ctrl+Alt+P, or
-L+R+ZL+ZR). The step-by-step list for porting a game is `PORTING_CHECKLIST.md`.
+L+R+ZL+ZR). Ports that use Vulkan must open a pure Vulkan launcher window (`nxn_imgui_vk.h`) rather than opening a GL window first, statically link libraries into `.nxvmod`, and sub-allocate 1–2 large JIT buffers (`KCodeMemory` is limited to 10 system-wide objects). The step-by-step list for porting a game is `PORTING_CHECKLIST.md`.
 
 In full screen the user can always leave with the controller by holding − for one second (setting `wm.fullscreenExitHold`); a short press of − reaches the app as usual.
 

@@ -78,7 +78,7 @@ with `NXC_WINDOWED=1`), and Nexvyn OS's host import set offers what it needs fro
 | App end | process exit | `nxc_shutdown`, then descriptors, mappings (`MAP_SHARED` written back), environment, sockets and TLS slots are released from `atexit`, on the app's thread while its code is still mapped. Not reclaimed (as for any window, `NATIVE_SDK_DESIGN.md` 3.2.7): files opened with `open` / `fopen` and the app's own heap |
 | `thread_local` | allowed | with setting `native.windowedTls` (`NXN_CAP_TLS`; objects built with the kit's `-mtls-dialect=trad`, `NATIVE_SDK_DESIGN.md` 3.2.10); off: refused at load. The layer itself uses libnx TLS slots |
 | Sockets | libnx | libnx behind the permission check, see [Sockets](#sockets-in-a-window) |
-| `dlopen`, `PROT_EXEC` | `.nxvlib` / JIT service later | `dlopen` loads `.nxvlib` files with setting `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`), otherwise it returns `NULL` with the reason; `PROT_EXEC` is `ENOTSUP` (executable memory: `nxn_jit_*`, setting `native.windowedJit`, `NXN_CAP_JIT`); both fail cleanly |
+| `dlopen`, `PROT_EXEC` | `.nxvlib` / JIT service later | `dlopen` loads `.nxvlib` files with setting `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`), otherwise it returns `NULL` with the reason; `PROT_EXEC` is `ENOTSUP` (executable memory: `nxn_jit_*`, setting `native.windowedJit` plus `"jit"` in `app.json` `"grants"` when `"grants"` is present, `NXN_CAP_JIT`); both fail cleanly |
 | `romfs:/` | the NRO's romfs | none: ship files in the package (`nxn_fs_path`) |
 
 A window and Nexvyn full screen are the same module and the same layer: nothing in it knows the display mode. A window and an
@@ -163,15 +163,19 @@ The compatibility layer implements minimal IPv4 interface enumeration through
 | Readiness | `poll`, `ppoll`, `select`, `pselect` | Work on pipes, eventfds, sockets and regular files in one set (regular files are always ready). Waits are woken at once when another thread writes; sockets are checked every 2 ms while waiting. `select(0, ...)` and `poll(NULL, 0, ms)` sleep. |
 | Environment | `getenv`, `setenv`, `putenv`, `unsetenv`, `clearenv`, `secure_getenv` | newlib's table with argument checks (`EINVAL`) and a `clearenv`. |
 | Directory | `getcwd`, `chdir`, `realpath` | Work on `sdmc:/...` paths; `realpath` resolves `.` and `..`, checks the file exists and does not follow links (there are none). With `NXC_FS_VROOT` they show `/` as the app folder. `chdir` keeps `$PWD` true. |
-| Time | `clock_gettime`, `clock_getres`, `clock_nanosleep`, `nanosleep`, `sleep`, `usleep`, `sched_yield` | Recognized clock ids are mapped to the real-time/monotonic implementation; unknown ids fail with EINVAL. CPU-time ids report elapsed time since the first call, not CPU usage (the kernel gives no CPU time). Sleeps are interrupted by signals like on a PC. |
+| Time | `clock_gettime`, `clock_getres`, `clock_nanosleep`, `nanosleep`, `sleep`, `usleep`, `sched_yield` | Recognized clock ids are mapped to the real-time/monotonic implementation; unknown ids fail with EINVAL. POSIX CPU-time ids report elapsed time since the first call, not CPU usage (for calling-thread CPU time, Native SDK 1.3 provides `nxn_thread_cpu_ns()` in `nxn_sys.h`; unverified on a console). Sleeps are interrupted by signals like on a PC. |
 | Libraries | `dlopen`, `dlsym`, `dlclose`, `dlerror`, `dladdr` | `dlopen(file)` loads a Nexvyn shared library (`.nxvlib`) through `nxn_lib_open` (section "Shared libraries (dlopen)"). `dlopen(NULL)` and `dlsym(RTLD_DEFAULT, name)` search `nxc_dl_register(name, address)`, then the app's exports and every open library, so ports that probe for optional functions get a clean answer. `dladdr` finds nothing. |
 
 ### Anonymous VM-backed mappings
 
 Native SDK 1.3 windowed modules can opt in with `NEXVYN_VM_MMAP=1` before requesting anonymous
-private `MAP_NORESERVE` mappings. The physical backend must support page-granular commits and
-protection. The route supports unbacked `PROT_NONE` reservations, in-range anonymous
-`MAP_FIXED` replacements, `mprotect` and `munmap`. The heap-backed route remains the default.
+private `MAP_NORESERVE` mappings. The layer first tries a physical backend supporting page-granular
+commits and protection (`NXN_VM_NEED_PAGE_COMMIT`), and since Native SDK 1.4 falls back to
+`NXN_VM_AUTO_COMMIT | NXN_VM_NEED_SPARSE` on the stack-region backend when `NXN_CAP_VM_AUTO_COMMIT`
+is active (requires `native.windowedFaultHandler` and, if `app.json` declares `"grants"`, `"fault"`).
+The route supports unbacked `PROT_NONE` reservations, in-range anonymous
+`MAP_FIXED` replacements, `mprotect` and `munmap` (permissions on the stack-region auto-commit route
+are advisory). The heap-backed route remains the default.
 See [Virtual memory](NATIVE_KIT.md#virtual-memory) for the backend contract. File mappings still
 read into a buffer. Positional stream reads are the alternative for large read-only files.
 
@@ -228,7 +232,7 @@ inside this layer:
 For Native SDK 1.3 modules that link this compatibility layer, the bridge replaces the
 signal-emulation-only fastmem fallback on a protection-capable backend.
 
-In a windowed or Nexvyn full-screen module with `native.windowedFaultHandler` enabled (`NXN_CAP_FAULT_HANDLER`), installing
+In a windowed or Nexvyn full-screen module with `native.windowedFaultHandler` enabled (and `"fault"` listed in `app.json` `"grants"` when `"grants"` is present; capability `NXN_CAP_FAULT_HANDLER`), installing
 a `SIGSEGV` or `SIGBUS` handler with `SA_SIGINFO` registers a single `nxn_fault_handler_set` callback (`nxc_fault.c`) that
 delivers AArch64 data aborts directly to `sa_sigaction(int sig, siginfo_t* si, void* uctx)` on the faulting thread:
 
@@ -260,7 +264,8 @@ Limits (inherited from `docs/current/n4/N4_FAULT_CONTRACT.md` and `sdk/native/in
 
 - **Data aborts only:** instruction aborts, undefined instructions (`SIGILL`), floating-point traps (`SIGFPE`), stack
   overflows, recursive faults inside the handler, and faults inside a Nexvyn OS function or `malloc` always take the
-  normal crash path.
+  normal crash path. Native SDK 1.4 `BRK`/`UDF` traps (`NXN_FAULT_TRAP`) and SIMD/FP edits (`nxn_fault.v[32]`, `fpcr`, `fpsr`)
+  are available only through `nxn_fault_handler_set` directly (with `targetNative` >= `"1.4"` for traps), not through the POSIX `sa_sigaction` bridge.
 - **`x17` (`regs[17]`) is not restored on a handler resume:** (VM write-watch and auto-commit faults never reach the handler and keep x17.) The host resume trampoline (`nxw_fault_resume`) uses `x17` to carry the resume
   address. Code that may fault must not hold a live value in `x17` across the faulting access.
 - **SIMD / FP state is not editable:** `q0`..`q31` are restored unchanged by the host; `uc_mcontext.d[]`, `fpcr`, and
@@ -325,7 +330,7 @@ warnings that name the replacement; `STRICT_ERROR` (`NXC_STRICT=2`) makes them e
 
 ## Limits
 
-- Fastmem: a real data abort can go to the app first with `nxn_fault_handler_set` (`nxn_jit.h`, setting `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`) or through POSIX `sigaction` (`SIGSEGV` / `SIGBUS` with `SA_SIGINFO`, see [Hardware faults](#hardware-faults-sigsegv--sigbus)); the handler fixes the registers / `pc` and the thread goes on. Guard pages: `nxn_mem_guard` (`native.windowedGuardPages`). Both are off by default; see `NATIVE_SDK_DESIGN.md` 3.2.11.
+- Fastmem: a real data abort can go to the app first with `nxn_fault_handler_set` (`nxn_jit.h`, setting `native.windowedFaultHandler` plus `"fault"` in `app.json` `"grants"` when `"grants"` is present, `NXN_CAP_FAULT_HANDLER`) or through POSIX `sigaction` (`SIGSEGV` / `SIGBUS` with `SA_SIGINFO`, see [Hardware faults](#hardware-faults-sigsegv--sigbus)); the handler fixes the registers / `pc` and the thread goes on. Guard pages: `nxn_mem_guard` (`native.windowedGuardPages`). All stay off by default until verified on a console.
 - Pipes and eventfds are for threads of one process. There is no `socketpair`, `epoll`, `timerfd`, `signalfd`, `inotify`.
 - Memory mappings are heap copies: a huge sparse reservation (a 4 GiB `PROT_NONE` address space) fails with `ENOMEM`, and file
   mappings take the file's size in RAM.
@@ -333,9 +338,10 @@ warnings that name the replacement; `STRICT_ERROR` (`NXC_STRICT=2`) makes them e
 - The layer holds one lock for descriptors and signals. It does no file or socket I/O while holding it, runs signal handlers
   with it released and never calls SDL, GL or user code under it, so it cannot join a lock cycle with them.
 - Needs the kit toolchain (devkitA64 15.2, newlib, libnx 4.10).
-- In a window: `thread_local`, C++ exceptions and `dlopen` only with their settings (`native.windowedTls`, `native.windowedEh`,
-  `native.windowedLibs`, default off), relative paths only through the wrapped file calls, `nxn_thread_join` does not
-  deliver signals while it waits, no `romfs:/` (all in the table of the window section).
+- In a window: `thread_local` (`native.windowedTls`), C++ exceptions (`native.windowedEh`) and `dlopen` of `.nxvlib` files
+  (`native.windowedLibs`) default on for apps with `"minNative"` 1.1 or later (off for 1.0 unless explicitly enabled;
+  verified in the emulator only, not yet on a console), relative paths work only through the wrapped file
+  calls, `nxn_thread_join` does not deliver signals while it waits, and there is no `romfs:/` (all in the table of the window section).
 
 ## Hooks with the native runtime (`libnexvyn_native`)
 

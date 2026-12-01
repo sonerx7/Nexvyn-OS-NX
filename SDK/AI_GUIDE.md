@@ -28,9 +28,9 @@ Companion files: [llms.txt](llms.txt) (index of every document and header), [CHA
 
 | Number | Current value | Where it is used | Meaning |
 |---|---|---|---|
-| Nexvyn OS release | the latest release of the public repository (see `CHANGELOG.md` of the repository root) | Settings > About | the system version |
+| Nexvyn OS release | **1.4.3** (see `CHANGELOG.md` of the repository root) | Settings > About | the current system version |
 | SDK (script API) | **1.16** | `minSdk`, `targetSdk`, `sys.sdkVersion()` | callable API for Lua, JavaScript, Python, C scripts |
-| Native SDK | **1.4** | `minNative`, `targetNative`, `nxn_info_string(NXN_INFO_NATIVE_VERSION)` | `nxn_*` API for C/C++ modules |
+| Native SDK | **1.5** | `minNative`, `targetNative`, `nxn_info_string(NXN_INFO_NATIVE_VERSION)` | `nxn_*` API for C/C++ modules |
 | Native ABI | **v1**, frozen, add-only | `NXN_ABI_VERSION` | a module built with any older kit keeps loading |
 
 `SDK/VERSION.json` carries the same numbers (`os`, `sdk`, `native`, `nativeAbi`, `requiredLocales`).
@@ -152,7 +152,7 @@ Two generators exist. Both write `app.json`, a placeholder `icon.png`, all eight
 ```text
 # from the language templates (lua, js, py, sq, c, java):
 python SDK/Tools/nxv/nxv.py new lua "My Tool" --id com.you.mytool --author "You" --dir work
-# the N2 creator (lua, js, python, native); picks a runtime from a profile when --runtime is missing:
+# the unified project creator (lua, js, python, native); picks a runtime from a profile when --runtime is missing:
 python SDK/Tools/nxv/nxv.py create "My Tool" --id com.you.mytool --profile utility --runtime lua --dir work/MyTool
 python SDK/Tools/nxv/nxv.py create --profile network --recommend-only
 ```
@@ -166,8 +166,8 @@ python SDK/Tools/nxv/nxv.py create --profile network --recommend-only
 - `create` writes `"minSdk": "1.12"`, `"targetSdk": "2.0"` and, for Python, `"runtime": "python"`. After creating,
   edit as section 1 says: `"targetSdk": "1.16"`, `"runtime": "python3"` with `"minSdk": "1.6"` or newer. It writes
   `targetNative`, `uiApi` 2 and `uiTheme` 2 for every runtime: **delete `targetNative` in script apps** (it is a
-  native-only field; keep `uiApi`/`uiTheme` only if you need the N2 NXUI behavior levels), and for the native profile set
-  `"targetNative": "1.4"` after testing with Native SDK 1.4. It also writes a `perfBudget` object; the OS does not read it
+  native-only field; keep `uiApi`/`uiTheme` only if you need the NXUI behavior levels), and for the native profile set
+  `"targetNative": "1.5"` after testing with Native SDK 1.5. It also writes a `perfBudget` object; the OS does not read it
   (it is a note for you and for reviewers).
 - Replace `icon.png` before publishing (section 17).
 
@@ -198,7 +198,7 @@ An existing CMake or SDL2 project: use `--template port` (see [Guides/PORT_AND_L
 [Guides/PORTING_LARGE_GAMES.md](Guides/PORTING_LARGE_GAMES.md), [Guides/NATIVE_COMPAT.md](Guides/NATIVE_COMPAT.md)).
 Before you ship a port, go through [Guides/PORTING_CHECKLIST.md](Guides/PORTING_CHECKLIST.md) (input gestures, memory budget,
 `"fullscreenPause"`, GL or Vulkan, testing).
-The golden samples under `AI/golden/` carry `"targetSdk": "2.0"`. The current SDKs are `1.16` / `1.4`.
+The golden samples under `AI/golden/` carry `"targetSdk": "2.0"`. The current SDKs are `1.16` / `1.5`.
 Finished, reviewed starting points with all eight locales: `Samples/c/golden/` (`native-app`, `native-game3d`,
 `native-tool`, `native-port`, `native-emu`) and `AI/golden/` (script apps).
 
@@ -237,6 +237,7 @@ a field with an unusable shape is a clean install error.
 | `loadingHint` | boolean | SDK 1.13: the not-responding dialog waits 120 s instead of 5 s for an app that loads a lot |
 | `liveResize` | boolean | native, `minNative` 1.1 or newer: the app receives live sizes while the user drags a window edge |
 | `vulkan` | boolean | native windowed/fullscreen module only; declares Vulkan awareness; does not enable it (section 10.4) |
+| `grants` | string array | native only (`["jit", "fault"]`): gates `NXN_CAP_JIT` (`native.windowedJit`) and `NXN_CAP_FAULT_HANDLER` (`native.windowedFaultHandler`) when present. Global settings stay masters; manifests without `grants` behave as before; unknown names are logged and ignored |
 | `memory` | number | native: heap in MB (1 to 16384) set aside at start; anything else is ignored |
 
 ### 5.3 Versions and compatibility
@@ -447,10 +448,12 @@ What the Native SDK versions add (`minNative`):
 
 | `minNative` | Adds |
 |---|---|
-| 1.0 | `nxn_init`/`nxn_run`, display (GL/GLES), input, audio, files, logging, `NXN_EVENT_RESIZE`/`QUIT`/`FOCUS`, crash reports |
-| 1.1 | multi-touch, USB keyboard/mouse/text, `NXN_EVENT_DOCK`/`SUSPEND`/`RESUME`/`THEME`/`MENU`, `nxn_sys.h` services (notify, clipboard, rumble, picker, save backups, permissions), `nxn_ui.h` tokens and `nxn_tr`, `nxn_menu.h`, shared libraries, TLS and C++ exceptions on by default (TLS and exceptions: `native.windowedTls`, `native.windowedEh`), app-owned heap arena, `liveResize` |
-| 1.2 | `nxn_window_set_title`/`set_mode`/`set_modified`, `nxn_power_get` + `NXN_EVENT_POWER`, `nxn_dialog`/`nxn_prompt`; add-ons announced by capability bits: `NXN_EVENT_LANGUAGE` + `nxn_app_language()`, `nxn_input_relative_mouse` / `nxn_input_mouse_delta` and `nxn_input_pad_count` / `nxn_input_pad_poll` (`NXN_CAP_INPUT_ROUTER`, up to 8 controllers) |
-| 1.3 | See [Native SDK releases](Guides/SDK_VERSIONS.md#native-sdk-releases) for sparse VM, frame pacing, CPU information, audio statistics, per-pad input and stream cancellation. |
+| 1.0 | `nxn_init`/`nxn_run`/`nxn_shutdown`/`nxn_should_quit`/`nxn_request_return`/`nxn_caps_get`/`nxn_info_*`, display (GL/GLES `nxn_display_*`), input (`nxn_input_poll`/`touch`/`key_held`), audio (`nxn_audio_*`), files (`nxn_fs_*`), time/threads/logging (`nxn_time_*`/`thread_*`/`log*`), shared libraries (`nxn_lib_*`), `NXN_EVENT_RESIZE`/`QUIT`/`FOCUS`, crash reports |
+| 1.1 | ABI v1 frozen (`NXN_ABI_GEN` 1), 16-finger multi-touch, USB keyboard/mouse/text (`nxn_input_mouse`/`key_poll`/`text`/`action_buttons`), `NXN_EVENT_DOCK`/`SUSPEND`/`RESUME`/`THEME`/`MENU`, `nxn_audio_clear` + OS mixer (`nxn_sfx_*`, `nxn_tone`), `nxn_sys.h` services (notify, clipboard, rumble, picker, kept folders, save backups, permissions), `nxn_ui.h` tokens/fonts/CJK/`nxn_tr*`, `nxn_menu.h`, `nxn_jit_*`/`nxn_fault_handler_set`/`nxn_mem_guard` (off by default), `ngfx_*`, TLS and C++ exceptions on by default (`native.windowedTls`, `native.windowedEh`), app-owned heap arena, `liveResize` |
+| 1.2 | `nxn_window_set_title`/`set_mode`/`set_modified`, `nxn_power_get` + `NXN_EVENT_POWER`, `nxn_dialog`/`nxn_prompt`, `nxn_input_text_request`; ABI v1 add-ons (check capability bits): `nxn_nxui_*`, `nxn_os_ui.h` (`nxn_os_frame_begin`), `nxn_imgui_input.h`, `nxn_port_input.h`, `nxn_stream_*` (`NXN_CAP_STREAM`), `NXN_EVENT_LANGUAGE` + `nxn_app_language()`, `nxn_input_relative_mouse`/`mouse_delta` and `nxn_input_pad_count`/`pad_poll` (`NXN_CAP_INPUT_ROUTER`, up to 8 controllers), `nxn_phys_*` (`NXN_CAP_PHYS`) & `nxn_nav_*` (`NXN_CAP_NAV`), `nxn_caps.h` (`nxn_capability_query`), `nxn_vk.h`/`nxn_imgui_vk.h` (`NXN_CAP_VULKAN`), `nxn_memory_budget_get`/`request`, `nxn_thread_hint_request`, `"fullscreenPause"` |
+| 1.3 | sparse VM & 4 KiB write-watch (`nxn_vm_reserve`/`get`/`commit`/`decommit`/`protect`/`release`/`watch`/`watch_collect`/`write`), `nxn_display_set_interval`/`last_present_ns`, `nxn_cpu_info_get`, `nxn_thread_cpu_ns`, `app.json` `"mainStackKiB"`, per-pad `nxn_input_pad_motion`/`sticks` & `nxn_rumble_pad`, `nxn_audio_stats_get`, `nxn_stream_cancel`, POSIX `SIGSEGV`/`SIGBUS` bridge / `NEXVYN_VM_MMAP=1` / 64-bit I/O, `sdl3-nexvyn` Vulkan WSI, `nxv_native symbolize` |
+| 1.4 | `NXN_VM_AUTO_COMMIT` (`NXN_CAP_VM_AUTO_COMMIT`), `nxn_vm_query`, `nxn_jit_create_near`, `nxn_fault` v2, `BRK`/`UDF` traps (`NXN_FAULT_TRAP` for `targetNative` 1.4+), backend A `NEXVYN_VM_MMAP=1` route, `x17` preserved on VM/write-watch faults |
+| 1.5 | `nxn_app_busy` (`NXN_CAP_APP_BUSY`, 1..600 s watchdog extension), `nxn_power_perf_hint` (`NXN_PERF_NORMAL` / `NXN_PERF_LOADING`, official 20 s loading boost hint; `perf.loadBoost`/`perf.official` stay masters), `app.json` `"grants": ["jit", "fault"]`, once-per-app GL extension log, and all-thread hang dumps |
 
 Capability bits (`nxn_caps_get`, `NXN_CAP_*`) say what the running system offers; test the bit before an optional
 call, and treat any negative result you do not know as a failure.
@@ -511,7 +514,7 @@ Example: `sdk/native/examples/scenes`.
   `Vulkan is not available on this system`.
 - `"vulkan": true` in `app.json` only declares a Vulkan-aware windowed or fullscreen module and makes the packer
   run the import check; it does not turn Vulkan on. Select the graphics path before acquiring the host Vulkan
-  lookup (it reserves the content producer).
+  lookup (it reserves the content producer). Vulkan proc resolution is refused while a GL window is open, so ports that need Vulkan must use a pure Vulkan launcher window (`<nexvyn/nxn_imgui_vk.h>` / `SDL_WINDOW_VULKAN`).
 - Kit parts: template `vulkan`, examples `hello_vk` and `vk_canary`, `<nexvyn/nxn_imgui_vk.h>` (opt-in
   `NEXVYN_IMGUI_VULKAN=ON`), link-time shims (`NEXVYN_VK_SHIMS=1` with the `vulkan-headers` sysroot recipe).
   Details: [Guides/NATIVE_KIT.md](Guides/NATIVE_KIT.md) ("Vulkan in the native kit").
@@ -659,9 +662,7 @@ Native apps:
 
 - Script error: the window shows the message and traceback with **Reload**; the same text goes to
   `System/Logs/Apps/<id>.log`. `print()` / `sys.log()` output is in that log.
-- Native crash: a fault in any app thread closes the window ("<app> stopped"), writes a crash line to the app log and
-  a report to `System/Logs/Crashes/`. Nexvyn OS keeps running. Three crashes in a row make Nexvyn OS ask
-  "Close / Keep enabled". Native stdout and stderr are in the app log (marked `O` / `E`, capped); use `nxn_log`.
+- Native crash & hang reports: a fault in any app thread closes the window ("<app> stopped"), writes a crash line to the app log and a report to `System/Logs/Crashes/`. Not-responding episodes also write one hang report listing every registered app thread (`PC`, `SP`, call stack), skipped if a crash report is already in progress. Windowed GL contexts log the GL extension list once per app (`GL_ARB_get_program_binary` presence; port shader caches go in the app's data folder). Nexvyn OS keeps running. Three crashes in a row make Nexvyn OS ask "Close / Keep enabled". Native stdout and stderr are in the app log (marked `O` / `E`, capped); use `nxn_log`.
 - Load errors: the user sees a message in their language; the log has `load failed: ...` and `what to do: ...`
   (see section 18).
 - Symbolize a native crash on the PC: the report holds up to 16 return addresses (`app+0x4b488` in your module,
@@ -699,7 +700,7 @@ skipped frames, RAM and GPU lock time. Measure before and after under the same p
 console gives console numbers. The `stats` autorun command writes memory, windows, GL objects, mixer, stalls and frame
 time to `system.log`. Quality bar: [Guides/PRODUCT_QUALITY.md](Guides/PRODUCT_QUALITY.md),
 [Guides/GAME_FEEL.md](Guides/GAME_FEEL.md). Release bar (MUST/SHOULD rules, screenshot review, never fake):
-[Guides/APP_QUALITY_STANDARD.md](Guides/APP_QUALITY_STANDARD.md).
+[Guides/APP_QUALITY_STANDARD.md](Guides/APP_QUALITY_STANDARD.md). Controls, touch and multitouch: [Guides/CONTROLS_AND_TOUCH_STANDARD.md](Guides/CONTROLS_AND_TOUCH_STANDARD.md); port launchers: [Guides/PORT_LAUNCHER_STANDARD.md](Guides/PORT_LAUNCHER_STANDARD.md); graphics and UI frameworks: [Guides/GRAPHICS_AND_UI_FRAMEWORKS.md](Guides/GRAPHICS_AND_UI_FRAMEWORKS.md); every native symbol: [Reference/NATIVE_API_INDEX.md](Reference/NATIVE_API_INDEX.md).
 
 ## 17. Store submission
 
@@ -737,7 +738,7 @@ No trademark or product names of other companies in your UI, listing or document
 
 | Symptom (exact text where one exists) | Cause | Fix |
 |---|---|---|
-| `0xCE01`, "Too many native apps are open at the same time: the system holds the code of only a few at once." | the console kernel gives the system a small fixed pool of code-memory objects; the loader accounts for 10; each windowed native app takes 2, each `.nxvlib` 2, each JIT buffer 1, each C-script app 1 (one object mapped twice) | close another native app, library or C-script app and start again; if that does not help, restart Nexvyn OS; ship fewer `.nxvlib` files |
+| `0xCE01`, "Too many native apps are open at the same time: the system holds the code of only a few at once." | the console kernel gives the system a small fixed pool of code-memory objects; the loader accounts for 10; each windowed native app takes 2, each `.nxvlib` 2, each JIT buffer 1, each C-script app 1 (one object mapped twice); independent `.nxvlib` files cannot share one object | close another native app, library or C-script app and start again; if that does not help, restart Nexvyn OS; statically link libraries into `.nxvmod` and sub-allocate 1–2 large JIT buffers (`nxn_jit_create`) |
 | installed app does not change after installing a `.nxvapp` again | same `id` and same `version` is left alone (nothing happens) | bump `version` (and `build`), or delete the installed folder |
 | "needs a newer Nexvyn OS" | `minSdk`, `minNative` or `minOs` is above the system | lower the floor to what you really use, or update Nexvyn OS |
 | `eight complete locales required before packaging: ...` | `lang/` incomplete | run `nxv_i18n.py --check`; add every locale, same keys and tokens as `en.json` |

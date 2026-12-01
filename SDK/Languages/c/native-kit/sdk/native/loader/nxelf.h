@@ -1,5 +1,5 @@
 /* Nexvyn ELF loader core: maps, relocates and links an AArch64 shared object (an OS module .nxvmod or a native shared
- * library .nxvlib) inside a running NRO. One implementation, compiled unchanged by Nexvyn OS (source/runtimes/nxvmod.cpp,
+ * library .nxvlib) inside a running NRO. One implementation, compiled unchanged by Nexvyn OS (the OS module loader,
  * C++) and by libnexvyn_native (sdk/native/lib/src/nxn_lib.c, C), so an exclusive-mode app can load libraries while
  * Nexvyn OS is not in memory. Plain C11, no libstdc++; the desktop tests compile it too (tests/test_nxelf.cpp).
  *

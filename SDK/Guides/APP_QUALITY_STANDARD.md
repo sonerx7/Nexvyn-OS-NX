@@ -3,6 +3,8 @@
 The bar for any Nexvyn OS app, game or port before it is packaged or submitted. It adds checkable rules to
 [Product identity and quality](PRODUCT_QUALITY.md), [Input contract](INPUT_CONTRACT.md),
 [Localization contract](LOCALIZATION_CONTRACT.md) and [Ports and launchers](PORT_AND_LAUNCHER.md). It does not replace them.
+The detailed how-to for controls and for launcher layout is in the
+[Controls and touch standard](CONTROLS_AND_TOUCH_STANDARD.md) and the [Port launcher and settings standard](PORT_LAUNCHER_STANDARD.md).
 
 Each rule is **MUST** (do not ship without it) or **SHOULD** (ship without it only with a reason in the known issues).
 Each rule can be checked by running the app, reading a screenshot or reading a file.
@@ -20,6 +22,7 @@ Each rule can be checked by running the app, reading a screenshot or reading a f
 - **SHOULD** Use one accent colour, neutral cards, short sentence-case labels, switches for on/off, selects for choices, buttons for actions.
 - **SHOULD** Keep a typical launcher on one screen at handheld 720p without scrolling.
 - **SHOULD** Offer a Show FPS switch (off by default) and reset-to-defaults for settings that affect video.
+- **SHOULD** A launcher with settings follows the [Port launcher and settings standard](PORT_LAUNCHER_STANDARD.md): hero with one primary action, titled cards in one to three columns by width, a generated How to play page.
 
 ## 2. Controls and gestures: declared and shown
 
@@ -30,6 +33,10 @@ Each rule can be checked by running the app, reading a screenshot or reading a f
 - **MUST** The help screen is generated from the same table the input code reads. Do not keep a second hand-written copy of the controls.
 - **MUST** Help shows the pad card first while docked and the touch card first in handheld. Button prompts match the current device.
 - **MUST** Clear held buttons and touches on focus loss, system dialogs, controller disconnect and suspend.
+- **MUST** Identify fingers by their stable contact `id`, never by array index. Ordinary widgets are single-pointer; only a canvas, map or game control area reads several fingers. A gesture never turns into a click after a cancel.
+- **MUST** Every gesture, hold and rapid-tap control has a visible alternative (a button, a menu entry or a pad action). Docked mode has no touch: no action exists only as a gesture.
+- **MUST** Choose a cursor mode per screen (direct touch, mouse or controller cursor, virtual stick cursor, relative mouse look) and keep absolute position, relative motion and text input separate.
+- **MUST** Follow the OS accessibility settings that the SDK exposes: text scale, bold text, high contrast and theme. Focus is always visible.
 - **SHOULD** Offer action-based remapping, conflict notices, and per-action and whole-profile reset. Version the stored settings.
 - **SHOULD** Expose dead zone, sensitivity, inversion and rumble where the app implements them.
 

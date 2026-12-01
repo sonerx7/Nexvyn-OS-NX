@@ -234,6 +234,11 @@ int nxn_should_quit(void) {
     return 0;
 }
 
+nxn_result nxn_app_busy(uint32_t seconds) {
+    (void)seconds;
+    return NXN_ERR_UNSUPPORTED;
+}
+
 void nxn_request_return(nxn_return_reason reason, int32_t code, const char* message) {
     static const char* const kReason[] = {"normal", "user", "error", "crash"};
     mutexLock(&g_nxn.lock);

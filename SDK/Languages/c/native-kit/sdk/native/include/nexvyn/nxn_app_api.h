@@ -22,11 +22,10 @@ const char* nxn_app_language(void);
 /** Returns current theme name (dark, light, high-contrast). (since 1.0) */
 const char* nxn_app_theme(void);
 
+/* nxn_app_busy: see <nexvyn/nxn_app.h> */
+
 /* Module: ui - NXUI design tokens and retained semantic tree components */
-#ifndef NEXVYN_NXN_UI_H
-/** Fetches active palette colors, font metrics and spacing tokens. (since 1.2) */
-const void* nxn_ui_tokens_get(void);
-#endif
+/* nxn_ui_tokens_get: see <nexvyn/nxn_ui.h> */
 
 /** Measures logical width and height of given string. (since 1.2) */
 const void* nxn_ui_measure_text(const char* text, float size);
@@ -53,7 +52,7 @@ bool nxn_input_action_pressed(const char* action);
 
 /* nxn_input_pad_count: see <nexvyn/nxn_input.h> */
 
-/* nxn_input_pad_down: see <nexvyn/nxn_input.h> */
+/* nxn_input_pad_poll: see <nexvyn/nxn_input.h> */
 
 /* Module: system - Time, power and device capabilities */
 /** Monotonic millisecond timer since system start. (since 1.0) */

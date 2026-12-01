@@ -18,8 +18,8 @@
  *    after its last nxn_lib_close (function pointers and atexit handlers into it stay valid); its destructors run at
  *    exit.
  *  - Every failure returns an error and leaves the app running; nxn_lib_error() says why in one line.
- *  - Loading needs JIT code memory: NXN_CAP_SHARED_LIBS in nxn_caps_get(). Inside Nexvyn OS this is not available yet
- *    (NXN_ERR_UNSUPPORTED).
+ *  - Loading needs JIT code memory: check NXN_CAP_SHARED_LIBS in nxn_caps_get(). Inside Nexvyn OS it is set when the
+ *    native.windowedLibs setting allows it; without the cap every call returns NXN_ERR_UNSUPPORTED.
  *  - Thread: every nxn_lib_* function may be called from any app thread; the library's own initializers run on the
  *    thread that first opened it. Memory: nxn_lib* handles and every string or pointer returned here belong to the
  *    library and are never freed by the caller (they stay valid until the app ends, see the rules above). */

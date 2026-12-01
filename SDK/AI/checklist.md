@@ -2,7 +2,7 @@
 
 ## Current authoring contract
 
-Use SDK 1.16 / Native SDK 1.4 / ABI v1. For all new apps, games, ports and launchers:
+Use SDK 1.16 / Native SDK 1.5 / ABI v1. For all new apps, games, ports and launchers:
 - Ship complete en, tr, de, es, fr, ja, ko and zh dictionaries; check keys and placeholders with `nxv_i18n.py --check`.
 - Keep SDK Markdown English only. Store screenshots may use English UI.
 - OS apps use shared theme/typography/controls; games require their own art direction.
@@ -49,6 +49,7 @@ Give this file to the assistant together with `system-prompt.md`, or paste it at
       `[]` when nothing.
 - [ ] `category` is one of system, productivity, office, utilities, media, internet, games, switch, developer, emulator, showcase, education, themes, fonts, runtimes, other (the packer rejects any other value). Games have
       `"gamepad": true` and a resizable window.
+- [ ] Native ports: declare `"grants": ["jit", "fault"]` when requesting JIT/fault handler, use a pure Vulkan window (`nxn_imgui_vk.h`) when Vulkan is needed, statically link libraries and sub-allocate 1–2 large JIT buffers, and use `nxn_app_busy` / `nxn_power_perf_hint` for long shader/load phases.
 
 ## Behaviour
 
@@ -129,3 +130,14 @@ Give this file to the assistant together with `system-prompt.md`, or paste it at
 - [ ] Every release screenshot was opened and reviewed (what it shows, real main task or not, problems); a changed picture and a clean exit were confirmed.
 - [ ] Performance numbers name their environment (host, emulator, console); emulator numbers are not quoted as console numbers.
 - [ ] Known issues are listed per version, with untested modes marked untested.
+
+## Controls, touch and launcher (SDK/Guides/CONTROLS_AND_TOUCH_STANDARD.md, SDK/Guides/PORT_LAUNCHER_STANDARD.md)
+
+- [ ] Actions are defined first; `select`, `cancel` and `menu` work in every input mode; confirm and cancel come from the user's mapping, not a fixed button; no OS-owned input (HOME, L+R hold, minus hold, top-edge swipe) is bound.
+- [ ] The whole first workflow works with a controller alone and with touch alone; no action exists only as a tap or a gesture; every gesture has a visible alternative.
+- [ ] Touch targets are at least 44 design pixels times the UI scale, with a gap between neighbours; activation is on release inside the target.
+- [ ] Fingers are tracked by stable contact `id`; captures are cleared on focus loss, suspend, close and disconnect; no click follows a cancel or a pinch.
+- [ ] One cursor mode per screen; a refused relative mouse (`NXN_ERR_DENIED`) has a fallback; `nxn_port_input.h` is the only caller of `nxn_input_poll` in an app that uses it.
+- [ ] Text scale, bold text, high contrast and theme are followed; status is colour plus a word; focus is visible.
+- [ ] Launcher: one primary action (data selection while data is missing), titled cards, layout from width, How to play generated from the action table, Show FPS off by default, settings recorded with default, range, effect time and storage.
+- [ ] Controller-only, touch-only, dock/undock, resize with a gesture running, and focus loss with a key and a finger held were each tried; the environment of each result is named.

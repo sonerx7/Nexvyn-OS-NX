@@ -1,6 +1,6 @@
 /* Nexvyn Native SDK library - nxn_window.h in a stand-alone .nro: there is no window. The calls say so
  * (NXN_ERR_UNSUPPORTED, NXN_CAP_WINDOW_CTL not set), so an app that uses them still runs. Inside Nexvyn OS (windowed
- * mode) the system implements them (source/runtimes/nxwin_winctl.cpp). */
+ * mode) the system implements them (the OS runtime's window code). */
 #include "nxn_internal.h"
 
 nxn_result nxn_window_set_title(const char* title, const char* subtitle) {

@@ -585,7 +585,7 @@ Put `_meta.json` and the module `.json` files (or a single `key,en,tr,...` CSV f
 ## 9. Built-in apps
 
 Nexvyn OS comes with more than 90 apps. They are all sorted into categories on the Apps screen. The highlights are
-described below; the full list is in [FEATURES.md](../../README.md).
+described below; the Apps screen shows the full list.
 
 ### Browser
 

@@ -1,7 +1,7 @@
 /* Nexvyn Native SDK library - system services (nxn_sys.h) in the stand-alone / exclusive build.
  * Notification, clipboard, rumble, dialogs, folder grants, save backups and permissions belong to Nexvyn OS's user
  * interface, so a program that runs on its own gets NXN_ERR_UNSUPPORTED (no NXN_CAP_* bit is set) and keeps working.
- * Windowed apps get the real implementation from Nexvyn OS (source/runtimes/nxwin_sys.cpp). */
+ * Windowed apps get the real implementation from Nexvyn OS (the OS runtime's system code). */
 #include "nxn_internal.h"
 
 nxn_result nxn_perm_query(const char* name, nxn_perm_state* out) {

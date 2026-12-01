@@ -1,6 +1,6 @@
 /* Nexvyn Native SDK library - the hand-off and return record formats (NATIVE_KIT.md, "Hand-off").
  * Pure C without libnx, so the host unit tests (tests/test_native.cpp) compile it next to Nexvyn OS's own writer and
- * reader (source/runtimes/native_handoff.cpp) and check that both sides agree.
+ * reader (the OS runtime's handoff code) and check that both sides agree.
  *
  * Both files are UTF-8 text: a header line ("nxn-handoff 1" / "nxn-return 1"), then key=value lines. Unknown keys
  * are ignored, keys are only ever added; a reader accepts any version >= 1 with the same header word. */

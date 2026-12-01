@@ -1,8 +1,8 @@
-# Nexvyn app rules for AI assistants (N2 Architecture — SDK 1.16 & Native SDK 1.4)
+# Nexvyn app rules for AI assistants (N2 Architecture — SDK 1.16 & Native SDK 1.5)
 
 ## Current authoring contract
 
-Use SDK 1.16 / Native SDK 1.4 / ABI v1. For all new apps, games, ports and launchers:
+Use SDK 1.16 / Native SDK 1.5 / ABI v1. For all new apps, games, ports and launchers:
 - Ship complete en, tr, de, es, fr, ja, ko and zh dictionaries; check keys and placeholders with `nxv_i18n.py --check`.
 - Keep SDK Markdown English only. Store screenshots may use English UI.
 - OS apps use shared theme/typography/controls; games require their own art direction.
@@ -14,7 +14,8 @@ Use SDK 1.16 / Native SDK 1.4 / ABI v1. For all new apps, games, ports and launc
 
 See the Product Quality, Input Contract, Localization Contract and Port and Launcher guides.
 Before you call work done, apply `SDK/Guides/APP_QUALITY_STANDARD.md`: every MUST rule passes, no stand-in screen is
-presented as real output, and every screenshot was opened and reviewed.
+presented as real output, and every screenshot was opened and reviewed. For controls, touch and gestures follow
+`SDK/Guides/CONTROLS_AND_TOUCH_STANDARD.md`; for a launcher or settings screen follow `SDK/Guides/PORT_LAUNCHER_STANDARD.md`.
 
 Read this file before writing any Nexvyn app. Short rules first, reasons after. For the full SDK contract read
 `SDK/Reference/SDK.md` and `SDK/AI/llms.txt`.
@@ -24,7 +25,7 @@ Read this file before writing any Nexvyn app. Short rules first, reasons after. 
 1. Read `app.json` first. Set `minSdk` to the newest SDK function you use. Set `targetSdk` to `"1.16"` (the current SDK) for new apps. `"2.0"` is only a target marker (it selects CPython for `"runtime": "python"`); the packer warns about it. See `SDK/AI_GUIDE.md` section 1.
 2. Use only names that appear in `SDK/Reference/SDK.md` / `SDK/AI/system-prompt.md`. If a name is not there, do not invent it. Say so.
 3. Pick the runtime from the **4 Official Primary Runtimes** in section 3: **Lua 5.4.7** (`"lua"`), **JavaScript ES2023** (`"js"`), **Python 3.12** (`"python3"` or `"python"` with `"targetSdk": "2.0"`), or **Native C/C++** (`"native"`).
-4. Native apps (C / C++): set `"runtime": "native"` and set `"minNative"` to the version of the newest `nxn_*` function you call (1.3 for the N6 imports). Check the relevant capability bit, backend ability or API result for optional features. Pick the language first: UI-heavy tools, utilities and productivity apps are Lua / JavaScript / Python with `nxui.*`; Native C/C++ is for heavy computation (LLM inference, emulators, 3D); a native-engine + script-UI hybrid is not possible yet. In a Native GL window draw the UI with Dear ImGui and the frame layer of `<nexvyn/nxn_os_ui.h>`: `nxn_os_frame_begin(&tok, w, h)` / `nxn_os_frame_end()` every frame (UI scale, fonts, style), `nxn_os_*` widgets only (never raw `ImGui::Button`, `Combo`, `Checkbox`, `SliderFloat`, `InputText`), text by role (`nxn_os_text(NXN_OS_TEXT_TITLE, ...)`), rows with `nxn_os_row_begin` / `nxn_os_row_end`, every pixel number as `NXN_S(px)` / `nxn_os_sp()` / `nxn_os_fill()`, no `FontGlobalScale`, no fonts of your own, clear with `nxn_os_clear_color`; `python tools/nxv_native check-design <dir>` must pass: `nxn_nxui_*` never paints there (`nxn_nxui_end_ex()` returns `NXN_ERR_UNSUPPORTED`). Use `nxui.*` in Lua, JS and Python. Every app, in every language, must look like Nexvyn OS: scripts use `theme.*` colours and the role-table text sizes, Native apps never ship raw ImGui styling; `python tools/design_check.py` checks it.
+4. Native apps (C / C++): set `"runtime": "native"` and set `"minNative"` to the version of the newest `nxn_*` function you call (1.3 for N6 imports, 1.4 for N7 VM/fault imports, 1.5 for `nxn_app_busy` / `nxn_power_perf_hint`). Check the relevant capability bit, backend ability or API result for optional features. Ports using JIT or fault handlers should declare `"grants": ["jit", "fault"]` in `app.json` (global OS settings stay masters), statically link libraries into `.nxvmod` and sub-allocate 1–2 large JIT buffers (`KCodeMemory` limit is 10 system-wide), and open a pure Vulkan launcher window (`nxn_imgui_vk.h`) when Vulkan is needed. Pick the language first: UI-heavy tools, utilities and productivity apps are Lua / JavaScript / Python with `nxui.*`; Native C/C++ is for heavy computation (LLM inference, emulators, 3D); a native-engine + script-UI hybrid is not possible yet. In a Native GL window draw the UI with Dear ImGui and the frame layer of `<nexvyn/nxn_os_ui.h>`: `nxn_os_frame_begin(&tok, w, h)` / `nxn_os_frame_end()` every frame (UI scale, fonts, style), `nxn_os_*` widgets only (never raw `ImGui::Button`, `Combo`, `Checkbox`, `SliderFloat`, `InputText`), text by role (`nxn_os_text(NXN_OS_TEXT_TITLE, ...)`), rows with `nxn_os_row_begin` / `nxn_os_row_end`, every pixel number as `NXN_S(px)` / `nxn_os_sp()` / `nxn_os_fill()`, no `FontGlobalScale`, no fonts of your own, clear with `nxn_os_clear_color`; `python tools/nxv_native check-design <dir>` must pass: `nxn_nxui_*` never paints there (`nxn_nxui_end_ex()` returns `NXN_ERR_UNSUPPORTED`). Use `nxui.*` in Lua, JS and Python. Every app, in every language, must look like Nexvyn OS: scripts use `theme.*` colours and the role-table text sizes, Native apps never ship raw ImGui styling; `python tools/design_check.py` checks it.
 5. Keep all user-visible text in English and in `lang/<code>.json`. Call `TR(key)` (script) or `nxn_tr(key)` (native). Add `lang/en.json` before you use `TR`.
 6. Make saves atomic: write a temporary file, then rename it over the real one. Keep the previous save until the new one is complete.
 7. Do file, network and folder-scan work off the UI thread: `timer`, `net.*`, `fs.unzip`, `g3d.loadModel`, or a background thread that never holds the UI lock.
@@ -137,3 +138,13 @@ Semantic action queries are non-consuming views of this app's current shell-fram
 Semantic gamepad controls follow the user's system button mapping. Physical raw pad masks and per-controller slots remain physical; do not hard-code A/B as universal Confirm/Cancel or add a second remapping table in an app helper.
 
 Native ImGui OS apps must forward lifecycle events with `nxn_imgui_input_event(event)`. Preserve UI state during resize, stack crowded fields in compact windows, and use the shared OS touch-motion model rather than private scroll physics. Validate focus loss, fling interruption and focus reveal inside scroll frames.
+
+Controls and touch standard (details and exact calls in `SDK/Guides/CONTROLS_AND_TOUCH_STANDARD.md`):
+- Define actions first, then bind controller, touch and keyboard/mouse to them. `select`, `cancel` and `menu` exist in every mode. Take confirm and cancel from the user's mapping (`NXN_ACT_CONFIRM` / `NXN_ACT_CANCEL`, `nxn_input_action_buttons`, `input.action`), never a fixed physical button. Never bind HOME, the L+R hold, the minus hold or the top-edge swipe.
+- Docked has no touch screen: no action exists only as a tap or a gesture, and the first workflow works with a controller alone. Every gesture has a visible alternative.
+- Touch targets are at least 44 design pixels, sized with the OS UI scale (`NXN_S(px)`, `ui_scale`). Activate on release inside the target; a cancelled gesture is never a click.
+- Identify fingers by stable contact `id` (`nxn_input_touch`, `input.touches()`), never by array index. Ordinary widgets are single-pointer; only a canvas or game control area reads several fingers. There is no manifest `multitouch` flag.
+- Pick one cursor mode per screen (direct touch, `nxn_input_mouse`, virtual stick cursor from `nxn_port_input.h`, relative mouse with `nxn_input_relative_mouse`). Relative mouse can be refused (`NXN_ERR_DENIED`): handle it.
+- Feed `nxn_port_input.h` through `nxn_pi_update` only (it calls `nxn_input_poll` itself); change bindings with `nxn_pi_bind`; it has no cancel call, so re-run `nxn_pi_init` and release held keys on focus loss.
+- Follow text scale, bold text, high contrast and theme (`nxn_ui_tokens`, `ui.tokens()`, `NXN_EVENT_THEME`); status is colour plus a word; focus is always visible.
+- Launcher: one hero with a single primary action (data selection while data is missing), titled cards in columns by width, no hard-coded 1280x720, a How to play page generated from the input action table, Show FPS off by default, and a settings table with default, range, effect time and storage (`SDK/Guides/PORT_LAUNCHER_STANDARD.md`).

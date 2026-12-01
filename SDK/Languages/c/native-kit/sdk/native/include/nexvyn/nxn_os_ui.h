@@ -228,7 +228,7 @@ enum {
     NXN_OS_FRAME_NO_BACKEND = 1u << 1   /* do not call ImGui_ImplOpenGL3_NewFrame (another renderer backend) */
 };
 
-/* Canonical OS metrics at scale 1 (the same numbers as source/core/ui.cpp and the script ui.* defaults). */
+/* Canonical OS metrics at scale 1 (the same numbers as the OS UI code and the script ui.* defaults). */
 static const float NXN_OS_CONTROL_H = 30.0f;   /* button, field, dropdown */
 static const float NXN_OS_SEGMENT_H = 28.0f;   /* segmented tabs (script ui.segmented default) */
 static const float NXN_OS_SWITCH_W = 38.0f, NXN_OS_SWITCH_H = 22.0f;
@@ -773,7 +773,7 @@ static inline void nxn_os_card_end() {
     st.splitter.Merge(st.dl);
 }
 
-/* Segmented capsule tabs matching OS `ui::segmented` (source/core/ui.cpp). Zero-based index. Height 0 = 28 px, the
+/* Segmented capsule tabs matching OS `ui::segmented` (the OS UI code). Zero-based index. Height 0 = 28 px, the
    script ui.segmented default (NXN_OS_SEGMENT_H; the OS draws it 26-34 px depending on the panel). Width 0 = fit. */
 static inline bool nxn_os_segmented_tabs(const char* id, const char* const* labels, int count, int* active,
                                          const nxn_ui_tokens& tok, float height = 0.0f, float width = 0.0f) {

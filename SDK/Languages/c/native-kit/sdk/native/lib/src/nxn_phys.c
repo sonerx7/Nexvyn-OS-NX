@@ -1,6 +1,6 @@
 /* Nexvyn Native SDK library - nxn_phys.h in a stand-alone .nro: the collision core lives in Nexvyn OS, so every call
  * answers NXN_ERR_UNSUPPORTED here (nxn_caps_get has no NXN_CAP_PHYS). Inside Nexvyn OS (windowed mode) the system
- * serves these calls (source/runtimes/nxwin_phys.cpp). */
+ * serves these calls (the OS runtime's physics code). */
 #include "nxn_internal.h"
 
 nxn_result nxn_phys_world_create(uint32_t budget_mb, nxn_phys_world** out) {

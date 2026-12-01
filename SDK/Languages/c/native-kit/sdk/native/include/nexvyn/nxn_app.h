@@ -52,6 +52,11 @@ NXN_API int nxn_run(int argc, char** argv, nxn_entry_fn entry, const nxn_init_pa
  * Thread: any app thread (the main thread's calls also count as "alive" for the not-responding check). Memory: none. */
 NXN_API int nxn_should_quit(void);
 
+/* Marks the app as doing known heavy work (e.g. shader compilation or loading) for `seconds` (clamped to 1..600),
+ * suppressing the not-responding dialog until the deadline; repeated calls extend the deadline, never beyond 600 s
+ * from now. Without NXN_CAP_APP_BUSY (stand-alone .nro) returns NXN_ERR_UNSUPPORTED. Thread: any app thread. Memory: none. */
+NXN_API nxn_result nxn_app_busy(uint32_t seconds);
+
 /* ---------------------------------------------------------------- return to Nexvyn OS */
 
 typedef enum nxn_return_reason {
@@ -126,11 +131,13 @@ NXN_API void nxn_request_return(nxn_return_reason reason, int32_t code, const ch
 #define NXN_CAP_PHYS (UINT64_C(1) << 39)
 /* nxn_nav_* inside Nexvyn OS: walkable grid bake, A* paths, blockers, walking agents (nxn_nav.h) */
 #define NXN_CAP_NAV (UINT64_C(1) << 40)
-/* Reserved for Vulkan (N5 plan); left unset until Vulkan is built and enabled. */
+/* Vulkan for apps (nxn_vk.h): set when the start-up Vulkan probe passed (on by default, native.vulkanOff=1 turns it off). */
 #define NXN_CAP_VULKAN (UINT64_C(1) << 41)
 #define NXN_CAP_MEMORY_BUDGET (UINT64_C(1) << 42)
 /* nxn_vm_reserve accepts NXN_VM_AUTO_COMMIT (set together with NXN_CAP_FAULT_HANDLER: native.windowedFaultHandler) */
 #define NXN_CAP_VM_AUTO_COMMIT (UINT64_C(1) << 43)
+/* nxn_app_busy: the app can extend its not-responding deadline during heavy work */
+#define NXN_CAP_APP_BUSY (UINT64_C(1) << 44)
 
 /* Build-time graphics API availability bits of nxn_caps.gfx_apis (never starts a driver). */
 enum {

@@ -1,5 +1,5 @@
 /* One implementation of nxn_cpu_info_get, shared by the stand-alone library (nxn_cpu.c) and Nexvyn OS's host import
- * (source/runtimes/nxwin_cpu.cpp). Header-only so both include the same code. See nexvyn/nxn_cpu.h for the sources. */
+ * (the OS runtime's CPU code). Header-only so both include the same code. See nexvyn/nxn_cpu.h for the sources. */
 #ifndef NEXVYN_NXN_CPU_IMPL_H
 #define NEXVYN_NXN_CPU_IMPL_H
 
@@ -12,7 +12,7 @@ extern "C" {
 #endif
 
 /* Cores an app's workers may use: 1 and 2 (core 0: OS main thread and mixer, core 3: the system). Same rule as
- * nxwin::grantWorkerHint (source/runtimes/nxwin_rules.cpp). */
+ * nxwin::grantWorkerHint (the OS runtime's rules code). */
 #define NXN_CPU_WORKER_CORES 0x6u
 
 static inline void nxn_cpu__fill(nxn_cpu_info* o, uint64_t process_mask, uint32_t current_core, uint32_t ctr) {

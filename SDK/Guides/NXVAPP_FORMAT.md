@@ -70,9 +70,11 @@ Rules:
 | `mainClass` | string | Java only: the class that extends `nexvyn.App` (`"hello.HelloApp"`); without it, `Main-Class` from the jar's manifest. |
 | `window` | object | `width`, `height`, `minWidth`, `minHeight`, `resizable`. |
 | `singleInstance`, `gamepad`, `dpadArrows`, `hidden` | boolean | See `sdk/SDK.md`. |
-| `vulkan` | boolean | Declares a Vulkan-aware windowed or fullscreen native module. `nxv_native package` runs the windowed module import check for this declaration. The declaration leaves host activation unchanged. Releases include the Vulkan driver, opt-in: numeric `native.vulkan=1` at boot and a successful driver check are required (a plain `./build.sh` build leaves it off). Probe at runtime and handle unavailability. See [the native kit](NATIVE_KIT.md#vulkan-in-the-native-kit). |
+| `vulkan` | boolean | Declares a Vulkan-aware windowed or fullscreen native module. `nxv_native package` runs the windowed module import check for this declaration. The declaration leaves host activation unchanged. Release builds enable Native Vulkan by default when the startup driver check passes (`native.vulkanOff=1` turns it off for troubleshooting). Probe at runtime (`nxn_vk_available()`) and keep a GL fallback. See [the native kit](NATIVE_KIT.md#vulkan-in-the-native-kit). |
 | `fileTypes` | string array | Extensions it can open (`[".txt"]`). |
 | `minSdk` | string | The minimum SDK version required (`"1.2"`). Without it, the app runs on every version. |
+| `targetSdk` | string | The script SDK behavior level the app was built and tested against; without it, `minSdk`. |
+| `loadingHint` | boolean | SDK 1.13: marks a large app or port with long load phases; extends the not-responding dialog ceiling from 5 s to 120 s once a frame has been shown. Native SDK 1.5 apps can also call `nxn_app_busy(seconds)` for dynamic busy windows. |
 | `permissions` | string array | Requested permissions (section 3). Without it, the package counts as an old package. |
 | `native` | string | C++ apps only: the native module file in the package (`"news.nxvmod"`); replaces `main`. Produced by `tools/build_modules.py`. |
 | `abi` | string | C++ apps only: the ABI id of the Nexvyn OS build the module was compiled against (16 hex characters). Not installed if it differs. |
@@ -93,12 +95,16 @@ system cannot take, is a clean error at install time and nothing is unpacked int
 | `arch` | string | `aarch64`, the only architecture Nexvyn OS runs. Another value is refused. |
 | `abi` | string | The module ABI id (native modules) as before. |
 | `minOs` | string | The oldest Nexvyn OS version that can run it (`"1.2.0"`); a pre-release counts as older than the release. |
-| `minSdk`, `minNative` | string | As before: the oldest SDK and Native SDK. |
-| `targetNative` | string | The Native SDK behaviour the app was built and tested against (`"1.2"`); without it, `minNative`. A change to an existing Native behaviour is gated on it, exactly like `targetSdk` for script SDKs (`source/core/sdkcompat.h`). |
+| `minSdk`, `minNative` | string | As before: the oldest SDK and Native SDK (`"1.0"`..`"1.5"`). Windowed/fullscreen native packages also require `"minSdk": "1.10"` or newer. |
+| `targetNative` | string | The Native SDK behaviour the app was built and tested against (`"1.4"`); without it, `minNative` (or `"1.0"`). A change to an existing Native behaviour is gated on it (for example `NXN_FAULT_TRAP` delivery requires `targetNative` >= `"1.4"`), exactly like `targetSdk` for script SDKs. |
 | `build` | integer | Monotonically increasing package build code (0 or more; without it, 0). Compare newer versions of the same `version` by it. |
 | `uiApi` | integer | NXUI API behaviour level (1 or more; without it, 1 = the legacy raw UI). A newer NXUI selects its new behaviour only for apps that ask for it. |
 | `uiTheme` | integer | Design token / theme compatibility level (1 or more; without it, 1 = the legacy tokens). |
-| `memory` | number | The heap a native app asks for, in MB (1 to 16384). |
+| `memory` | number | The heap a native app asks for, in MiB (`1` to `16384`; out-of-range or non-numeric values are ignored). Checked against free heap minus the OS reserve at launch, reserved in the app's arena when enabled, and bounds `nxn_vm_*` charges. |
+| `mainStackKiB` | number | Hosted native main-thread stack size in KiB (`256` to `8192`, rounded up to a multiple of `4` KiB; default `512` KiB). Missing, non-numeric, or out-of-range values fall back to the default. |
+| `grants` | string array | Native SDK 1.5 optional permission gates for windowed native modules: `"jit"` (`NXN_CAP_JIT`, `nxn_jit_*`) and `"fault"` (`NXN_CAP_FAULT_HANDLER`, `nxn_fault_handler_set`, `NXN_VM_AUTO_COMMIT`). Global OS settings (`native.windowedJit`, `native.windowedFaultHandler`) remain the master switches; both setting and grant are required when `"grants"` is present. Manifests without `"grants"` retain setting-only behavior; unknown entries are logged once and ignored. |
+| `liveResize` | boolean | Windowed native apps with `minNative` >= `"1.1"`: opts into or out of responsive live resize delivery (subject to `native.liveResize`). |
+| `fullscreenPause` | boolean | Fullscreen native apps: allows the shell to pause desktop composition and release rebuildable caches while the app is fullscreen and focused (per-app equivalent of `native.compositorPause`). |
 | `needs` | array | Shared libraries it needs: `"id"`, `"id@6.1"` or `{"id": "...", "version": "6.1"}`. One version of each library is installed; the one installed must have the same major and not be older (section 5b). |
 | `size` | number | Installed size in bytes (`nxv pack --stamp` writes it). |
 | `hashes` | object | `{"<file>": "<sha256>"}`, read back from the card during the install (`nxv pack --stamp` writes it). A mismatch stops the install. |
@@ -148,10 +154,10 @@ A minor version (1.x) only adds things; if something is removed or changes meani
 
 | Permission | API covered | Without the permission |
 |------|---------------|------------|
-| `network` | `net.get/post/json/download/request`, JS `fetch` | the request returns with the error `"permission denied: network"` |
+| `network` | `net.get/post/json/download/request`, JS `fetch`, and hosted native BSD sockets/resolver (`nxn_perm_query("network", ...)`) | the request returns with `"permission denied: network"` (native sockets: `EACCES`, resolver: `EAI_FAIL`) |
 | `files` | Paths outside the app's own folders (bundle, `Application Support/<id>`, `Caches/<id>`) | the path becomes empty |
 | `launch` | `sys.launch` (another app), `sys.open("nxv://...")` | `nil, "permission denied: launch"` (JS/Python: `false`) |
-| `notifications` | `sys.notify`, `sys.schedule` (scheduled notifications are not posted either) | `nil, "permission denied: notifications"` |
+| `notifications` | `sys.notify`, `sys.schedule`, and native `nxn_notify` (`nxn_perm_query("notifications", ...)`) | `nil, "permission denied: notifications"` (native `nxn_notify`: `NXN_ERR_DENIED`) |
 | `games` | `sys.games` (SDK 1.6) | the call fails (`nil`; JS `null`, Python `None`) |
 
 **Every permission is enforced** for apps installed on the SD card. `clipboard` is no longer a permission:

@@ -1,6 +1,6 @@
 # Nexvyn SDK: build complete applications and distinctive games
 
-Current API: **SDK 1.16, Native SDK 1.4, native ABI v1**. Download the complete `SDK/` folder;
+Current API: **SDK 1.16, Native SDK 1.5, native ABI v1**. Download the complete `SDK/` folder;
 keep its directory layout. Documentation is English. Product interfaces must support English,
 Turkish, German, Spanish, French, Japanese, Korean and Chinese.
 
@@ -76,6 +76,11 @@ checks and device measurements remain distinct from portable manifest/localizati
 5. [App quality standard](Guides/APP_QUALITY_STANDARD.md): checkable MUST/SHOULD rules for the first screen,
    controls, handheld and docked, locales, performance, "never fake", screenshot review, known issues
    and store listing. Run it before every release.
+6. [Controls and touch standard](Guides/CONTROLS_AND_TOUCH_STANDARD.md): action-first mapping, controller,
+   handheld and docked, touch targets, multitouch gestures, cursor modes, focus navigation and accessibility,
+   with the exact SDK call for each rule.
+7. [Port launcher and settings standard](Guides/PORT_LAUNCHER_STANDARD.md): launcher layout, data selection,
+   settings, loading and acceptance for any port or app that needs setup before its main task.
 
 ## Reference and practical recipes
 
@@ -85,8 +90,10 @@ checks and device measurements remain distinct from portable manifest/localizati
 | App lifecycle and services | [Developer guide](Guides/DEVELOPER_GUIDE.md) |
 | Game composition | [Make a game](Guides/MAKE_A_GAME.md), [engine](Guides/GAME_ENGINE.md), [PBR recipe](Guides/PBR_GAME_RECIPE.md) |
 | Art, motion and sound | [Game feel](Guides/GAME_FEEL.md), [sound design](Guides/SOUND_DESIGN.md), [Fonts](Fonts/) |
-| Native API, SDL2 and module packaging | [Native guide](Guides/NATIVE_GUIDE.md), [kit](Guides/NATIVE_KIT.md), [compat](Guides/NATIVE_COMPAT.md) |
+| Native API, SDL2 and module packaging | [Native guide](Guides/NATIVE_GUIDE.md), [kit](Guides/NATIVE_KIT.md), [compat](Guides/NATIVE_COMPAT.md), [symbol index](Reference/NATIVE_API_INDEX.md) |
+| Graphics and UI frameworks | [OpenGL, Vulkan, Dear ImGui, SDL, NexGFX, native UI](Guides/GRAPHICS_AND_UI_FRAMEWORKS.md) |
 | Native 1.4: sparse VM, near JIT, fault traps | [Native VM and faults](Guides/NATIVE_VM_AND_FAULTS.md) |
+| Native 1.5: `nxn_app_busy`, `nxn_power_perf_hint`, `"grants"` | [CHANGELOG](CHANGELOG.md), [Native kit](Guides/NATIVE_KIT.md) |
 | State-changing interaction reference | InputLab under `Samples/lua`, `Samples/javascript`, `Samples/python`, `Samples/c`, and native-kit `sdk/native/examples/inputlab` |
 | AI-assisted development | [AI rules](AI/AI_RULES.md), [prompt](AI/system-prompt.md), [acceptance checklist](AI/checklist.md) |
 | Store delivery | [Publishing](Publishing/PUBLISHING.md) and [review](Publishing/REVIEW.md) |

@@ -2,8 +2,30 @@
 
 SDK-facing changes since Nexvyn OS 1.3.0, newest first. Taken from the release notes of each Nexvyn OS version and,
 where marked, from the headers and tools in this folder. Browser, App Market and desktop changes that do not touch
-the app SDK are left out; see the release notes for them. Current numbers: SDK **1.16**, Native SDK **1.4**,
-native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
+the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.4.3**, SDK **1.16**,
+Native SDK **1.5**, native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
+
+## 1.4.3 (Native SDK 1.5)
+
+Host tests, OS build, and emulator update (from 1.4.2) and fresh-install tests passed; nothing ran on a console yet (console-pending):
+
+- `nxn_app_busy(uint32_t seconds)` (`nxn_app.h`, capability `NXN_CAP_APP_BUSY` bit 44): marks the app as doing heavy
+  work (such as shader compilation or loading) and suppresses the not-responding dialog until the deadline. Clamped to
+  `1..600` s; repeated calls extend the deadline, never beyond 600 s from now. A stand-alone `.nro` returns
+  `NXN_ERR_UNSUPPORTED`.
+- `nxn_power_perf_hint(nxn_perf_hint)` (`nxn_power.h`: `NXN_PERF_NORMAL`, `NXN_PERF_LOADING`): requests only the
+  existing official CPU loading boost for at most 20 s (with a 60 s cooldown after a hint-only boost ends). User
+  settings `perf.loadBoost` and `perf.official` remain master switches; a stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- `app.json` `"grants": ["jit", "fault"]`: gates `NXN_CAP_JIT` (`native.windowedJit`) and `NXN_CAP_FAULT_HANDLER`
+  (`native.windowedFaultHandler`). Global settings remain master switches; manifests without `"grants"` behave as before,
+  and unknown grant names are logged and ignored.
+- Once-per-app GL extension log line at windowed GL context creation, including `GL_ARB_get_program_binary` presence
+  (shader caches belong in the app's data folder).
+- All-thread hang reports: not-responding episodes write one hang report listing every registered thread (`PC`, `SP`,
+  frame-pointer call stack), skipped if a crash report is already in progress.
+- Port guidance: statically link libraries into `.nxvmod` and sub-allocate 1–2 large JIT buffers (`KCodeMemory` is
+  capped at 10 system-wide objects); use a pure Vulkan launcher window (`<nexvyn/nxn_imgui_vk.h>`) when Vulkan is needed
+  (Vulkan proc resolution is refused while a GL window is open).
 
 ## 1.4.2 (Native SDK 1.4)
 
@@ -31,6 +53,21 @@ Verification status per item: **emulator-verified** means it ran in an emulator;
 - New [App quality standard](Guides/APP_QUALITY_STANDARD.md): MUST/SHOULD rules for the first screen, controls,
   handheld and docked, locales, performance, "never fake", screenshot review, known issues and store listing.
   Documentation only.
+
+## 1.4.1 (Native SDK 1.3)
+
+- Sparse virtual memory (`nxn_vm.h`: `nxn_vm_reserve`, `nxn_vm_get`, `nxn_vm_commit`, `nxn_vm_decommit`,
+  `nxn_vm_protect`, `nxn_vm_release`) across backends P, A and H, plus 4 KiB write-watch (`nxn_vm_watch`,
+  `nxn_vm_watch_collect`) and race-free `nxn_vm_write`, and opt-in `NEXVYN_VM_MMAP=1`.
+- POSIX fault signals bridge: `sigaction` with `SA_SIGINFO` for `SIGSEGV`/`SIGBUS` routes AArch64 data aborts onto
+  `nxn_fault_handler_set` when `native.windowedFaultHandler` is enabled.
+- Display pacing: `nxn_display_set_interval` (1 or 2 vsyncs) and `nxn_display_last_present_ns` (monotonic CPU handoff timestamp).
+- CPU info & main stack: `nxn_cpu_info_get` (`nxn_cpu.h`) and `app.json` `"mainStackKiB"` (`256`–`8192` KiB, default `512`).
+- Per-pad motion, sticks & HD rumble: `nxn_input_pad_motion`, `nxn_input_pad_sticks`, `nxn_rumble_pad` (pads `0`–`7`).
+- Audio stats, thread CPU & stream cancel: `nxn_audio_stats_get`, `nxn_thread_cpu_ns`, `nxn_stream_cancel`.
+- POSIX & kit additions: `utime`/`utimes`/`futimens`/`utimensat`, 64-bit `pread`/`pwrite`/`pread64`/`pwrite64`/`lseek64`,
+  `readdir` `d_type`, minimal IPv4 `getifaddrs`/`freeifaddrs`, `sdl3-nexvyn` Vulkan WSI (`SDL_CreateGPUDevice`), and
+  crash symbolization (`nxv_native symbolize`). Console-tested (2026-11-27) except `nxn_vm_watch` and 150 MB module.
 
 ## 1.4.0 (SDK 1.16)
 
@@ -120,7 +157,7 @@ Verification status per item: **emulator-verified** means it ran in an emulator;
 - Store packages moved to `targetSdk` 1.13, explicit `runtime` declarations, and `"minNative": "1.2"` /
   `"targetNative": "1.2"` for native ports and emulators.
 
-## 1.3.9 (N2, final)
+## 1.3.9 (unified runtimes and NXUI, final)
 
 - Four primary runtimes: Lua 5.4.7 (generational GC), JavaScript ES2023 (QuickJS-ng 0.17.0, bytecode cache),
   Python 3.12 (CPython 3.12.16; `"runtime": "python3"`), and native C/C++ (`.nxvmod`, frozen ABI v1, Native SDK 1.2:
@@ -130,14 +167,21 @@ Verification status per item: **emulator-verified** means it ran in an emulator;
 - All SDK and AI documents are English `.md`; `AI/system-prompt.md` and `AI/llms.txt` carry verified starter templates
   and a zero-hallucination checklist.
 
-## 1.3.8 (N2 architecture, beta)
+## 1.3.8 (unified runtimes and NXUI, beta)
 
-- First N2 release of the runtimes and NXUI listed under 1.3.9; NXUI design standards (spatial focus, 44 px minimum
-  touch targets, responsive layout across four viewports).
+- First release of the four primary runtimes and NXUI listed under 1.3.9; NXUI design standards (spatial focus, 44 px
+  minimum touch targets, responsive layout across four viewports).
 
 ## 1.3.1
 
 - Developer kit: the guide and the AI rules explain how to avoid duplicate widget IDs in Dear ImGui apps.
+
+## 1.3.0 (Native SDK 1.2)
+
+- Window control: `nxn_window_set_title`, `nxn_window_set_mode`, `nxn_window_set_modified` (`nxn_window.h`, `NXN_CAP_WINDOW_CTL`).
+- Power & network state: `nxn_power_get`, `NXN_EVENT_POWER` (`nxn_power.h`, `NXN_CAP_POWER_STATE`).
+- OS dialogs & keyboard request: `nxn_dialog`, `nxn_prompt` (`nxn_dialog.h`, `NXN_CAP_DIALOG`), `nxn_input_text_request` (`NXN_CAP_TEXT_REQUEST`).
+- Trust & loading: native windows no longer prompt on every launch; `loadingHint` also applies to native windows.
 
 ## Also in this kit (from headers and tools)
 

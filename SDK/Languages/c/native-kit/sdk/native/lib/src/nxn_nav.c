@@ -1,6 +1,6 @@
 /* Nexvyn Native SDK library - nxn_nav.h in a stand-alone .nro: the navigation core lives in Nexvyn OS, so every call
  * answers NXN_ERR_UNSUPPORTED here (nxn_caps_get has no NXN_CAP_NAV). Inside Nexvyn OS (windowed mode) the system
- * serves these calls (source/runtimes/nxwin_nav.cpp). */
+ * serves these calls (the OS runtime's navigation code). */
 #include "nxn_internal.h"
 
 nxn_result nxn_nav_bake(nxn_phys_world* world, const nxn_nav_desc* desc, nxn_nav** out) {

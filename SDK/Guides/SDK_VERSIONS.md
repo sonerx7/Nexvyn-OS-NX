@@ -18,9 +18,9 @@ rules behind this page are in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 | Number | Example | Meaning |
 |---|---|---|
-| **Nexvyn OS** | `1.3.8` | the system release (major.minor.patch), shown in Settings > About |
-| **SDK** | `1.13` / `2.0` | the API surface apps are written against (major.minor); `sys.sdkVersion()` returns it |
-| **Native SDK** | `1.4` | C / C++ API floor (`minNative`), versioned independently of the script SDK and native ABI generation |
+| **Nexvyn OS** | `1.4.3` | the current system release (major.minor.patch), shown in Settings > About |
+| **SDK** | `1.16` | the current script API surface apps are written against (major.minor); `sys.sdkVersion()` returns it |
+| **Native SDK** | `1.5` | the current C / C++ API floor (`minNative`), versioned independently of the script SDK and native ABI generation |
 | **Runtime engine** | Lua 5.4.7, QuickJS-ng 0.17.0, CPython 3.12.16, Native AOT ABI v1 | the interpreter or compiler behind one language |
 
 A new SDK function raises the SDK minor version and comes with a new Nexvyn OS minor release. A change in how an
@@ -41,7 +41,7 @@ existing function behaves would raise the SDK major version, and only apps that 
 | 1.7 | 1.1.0 | `g3d.voxels` voxel worlds; pixel-art textures on meshes | JavaScript (voxels); Lua, JavaScript (textures) |
 | 1.8 | 1.2.0 | `g3d.model`: `.glb` / `.gltf` / `.fbx` models with materials, textures and skeletal animation | all six |
 | 1.9 | 1.2.2 | runtime library; feed, photo and short-video apps; the pbr renderer (NexGFX) | Lua, JavaScript, Python, C |
-| 1.10 | 1.2.2 (same build for now) | native runtime: full-screen C / C++ apps, Native SDK 1.0 (no script API change) | C / C++ (`nxn_*`) |
+| 1.10 | 1.2.2 (same build for now) | native runtime: C / C++ apps (windowed or full-screen), Native SDK 1.0 (no script API change) | C / C++ (`nxn_*`) |
 | 1.11 | 1.2.2 | kept folders and save backups for script apps (`ui.chooseFolder`, `fs.folderGrants`, `fs.saveBackup`...) | Lua, JavaScript, Python, C |
 | 1.12 | 1.2.2 | language parity with the native SDK (`ui.tokens`, `audio.stopAll`, C `input_action`) | Lua, JavaScript, Python, C |
 | 1.13 | 1.2.4 | `loadingHint` in `app.json` (no new function, no native ABI change) | all |
@@ -142,14 +142,16 @@ everything from 1.0 to 1.4.
   `NXN_EVENT_RESIZE` event for docking. Kit and guide: [NATIVE_KIT.md](NATIVE_KIT.md).
 - No script function changed. The SDK number is raised so that older systems refuse native packages cleanly: a native
   package carries `"minSdk": "1.10"` (`nxv-native package` writes it and `tools/nxvapp_pack.py` requires it), so a system
-  with SDK 1.9 or older lists it as "needs a newer Nexvyn OS" instead of trying to read the `.nro` as a script.
+  with SDK 1.9 or older lists it as "needs a newer Nexvyn OS" instead of trying to read the native module as a script.
+- Resource lifetime: textures of closed apps are released (all apps); the soft 3D texture budget may release idle
+  textures for apps targeting SDK 1.10 or newer.
 - Full-screen apps are not started when Nexvyn OS runs in applet mode (started from the Album): the system asks the
   user to start it in title mode (hold R while starting a game).
 
 ### SDK 1.11 (Nexvyn OS 1.2.2, same build for now)
 
 - **Kept folders and save backups** for script apps, the same functions the native `nxn_pick` / `nxn_grant_*` /
-  `nxn_save_*` have, from one core unit (`source/core/appkeep.cpp`): `ui.chooseFolder({title, remember}, callback)`,
+  `nxn_save_*` have, from one shared core: `ui.chooseFolder({title, remember}, callback)`,
   `fs.folderGrants`, `fs.folderGranted`, `fs.revokeFolder`, `fs.savePath`, `fs.saveBackup`, `fs.saveRestore`,
   `fs.saveBackups`, `fs.saveDeleteBackup`. Lua, JavaScript, Python (`"python"` and `"python3"`) and C, with the same
   names and results. Copying runs on a worker thread. Older apps are not affected: nothing existing changed.
@@ -163,22 +165,28 @@ everything from 1.0 to 1.4.
 ### SDK 1.13 (Nexvyn OS 1.2.4)
 
 - `"loadingHint": true` in `app.json` for a large port that loads a lot: the "not responding" dialog waits 120 s
-  instead of 5 s. No new function and no native ABI change. Older systems ignore the field.
+  instead of 5 s; choosing **Wait** silences it for 60 s and until the app responds once. No new function and no native
+  ABI change. Older systems ignore the field.
 
-### The N2 architecture (Nexvyn OS 1.3.8 and 1.3.9; not an SDK number)
+### Unified runtime and NXUI additions (Nexvyn OS 1.3.8 to 1.3.20; SDK stays 1.13)
 
-N2 changed the engines and added the NXUI library; the SDK number stayed 1.13 until 1.14 (the SDK number tracks script
-API changes; NXUI and the four runtimes arrived with Nexvyn OS 1.3.8 and 1.3.9).
+The unified runtime upgrade changed the engines and added NXUI and input-router bindings without bumping the script SDK
+number (the SDK number stayed 1.13 until 1.14).
 
-- **NXUI Retained & Semantic UI Engine (`nxui.*` and `nxn_nxui_*`):** declarative, automatic-layout containers (`row`,
-  `column`, `card`, `scrollBegin`, `canvasBegin`) and semantic controls (`label`, `badge`, `button`, `toggle`, `slider`,
-  `textfield`, `dropdown`, `tabs`, `table`, `virtuallist`, `dialog`, `spacer`, `moveFocus`, `activateFocused`,
-  `tokens`), shared across Lua, JavaScript, Python and native C/C++ (`#include <nexvyn/nxn_nxui.h>`).
-- **Four primary runtimes:** Lua 5.4.7 (`"runtime": "lua"`), JavaScript ES2023 (`"runtime": "js"`, QuickJS-ng 0.17.0),
-  Python 3.12 (`"runtime": "python3"`, CPython 3.12.16) and native C/C++ (`"runtime": "native"`, `.nxvmod`, frozen ABI
-  v1, Native SDK 1.2).
+- **NXUI Retained & Semantic UI Engine (`nxui.*` and `nxn_nxui_*`, Nexvyn OS 1.3.8–1.3.9):** declarative,
+  automatic-layout containers (`row`, `column`, `card`, `scrollBegin`, `canvasBegin`) and semantic controls (`label`,
+  `badge`, `button`, `toggle`, `slider`, `textfield`, `dropdown`, `tabs`, `table`, `virtuallist`, `dialog`, `spacer`,
+  `moveFocus`, `activateFocused`, `tokens`), shared across Lua, JavaScript, Python and native C/C++
+  (`#include <nexvyn/nxn_nxui.h>`).
+- **Four primary runtimes (Nexvyn OS 1.3.8–1.3.9):** Lua 5.4.7 (`"runtime": "lua"`), JavaScript ES2023 (`"runtime": "js"`,
+  QuickJS-ng 0.17.0), Python 3.12 (`"runtime": "python3"`, CPython 3.12.16) and native C/C++ (`"runtime": "native"`,
+  `.nxvmod`, frozen ABI v1, Native SDK 1.2).
 - **Compatibility runtimes** stay supported: PocketPy (`"runtime": "python"` with a target below 2.0), TinyCC C
   (`"runtime": "c"`), Squirrel 3.2 and Java (miniJVM).
+- **Language-change event & expanded input (Nexvyn OS 1.3.18):** `app.language_changed(code)` callback, plus
+  `input.relativeMouse(enabled)`, `input.mouseDelta()`, `input.padCount()` and `input.padDown(pad, button)` (up to 8
+  controllers) across Lua, JavaScript, Python (`"python3"`) and C.
+- **Compressed 3D textures (Nexvyn OS 1.3.20):** ETC2 and EAC textures (`.ktx` / `.ktx2`) in `g3d`.
 - **Project creator:** `python SDK/Tools/nxv/nxv.py create "<Name>" --id com.you.app --profile <profile> --runtime
   <lua|js|python|native> --dir <folder>` (see `SDK/AI_GUIDE.md` section 4). New projects use `"runtime": "python3"` for
   Python.
@@ -206,18 +214,22 @@ API changes; NXUI and the four runtimes arrived with Nexvyn OS 1.3.8 and 1.3.9).
   `e.touches`. Same names in Lua, JavaScript and Python (`"python3"`). Scripts that use them carry
   `"minSdk": "1.16"`. Apps built for older SDKs behave as before. No native ABI change.
 
-**The number 2.0.** SDK releases are 1.x; the current one is 1.16 (`sys.sdkVersion()`). The value `"2.0"` in
-`targetSdk` or `targetNative` is a behavior marker for the N2 architecture, not a release: `"runtime": "python"` with an
-effective `targetSdk` of 2.0 or newer runs on CPython 3.12 instead of PocketPy, and a native app with a target of 2.0 or
-newer gets the responsive live-resize default. The packer warns that a `targetSdk` of 2.0 is above SDK 1.16. New projects write `"targetSdk": "1.16"` and `"runtime": "python3"`.
+**The number 2.0.** SDK releases are 1.x; the current one is 1.16 (`sys.sdkVersion()`, current Nexvyn OS 1.4.3). The value
+`"2.0"` in `targetSdk` or `targetNative` is a behavior marker for the unified runtime architecture, not a release:
+`"runtime": "python"` with an effective `targetSdk` of 2.0 or newer runs on CPython 3.12 instead of PocketPy, and a native
+app with a target of 2.0 or newer gets the responsive live-resize default. The packer warns that a `targetSdk` of 2.0 is
+above SDK 1.16. New projects write `"targetSdk": "1.16"` and `"runtime": "python3"`.
 
 ### Native SDK releases
 
-| Native SDK | Additions |
-|---|---|
-| Native SDK 1.4 (current) | N7 defines additive VM and JIT APIs, VM auto-commit, and an extended fault record. See the [N7 API contract](current/n7/N7_API.md). |
-| Native SDK 1.3 | New imports: `nxn_vm_reserve`, `nxn_vm_get`, `nxn_vm_commit`, `nxn_vm_decommit`, `nxn_vm_protect`, `nxn_vm_release`, `nxn_display_set_interval`, `nxn_display_last_present_ns`, `nxn_cpu_info_get`, `nxn_input_pad_motion`, `nxn_input_pad_sticks`, `nxn_rumble_pad`, `nxn_audio_stats_get`, `nxn_thread_cpu_ns`, `nxn_stream_cancel`. The kit adds the POSIX `SIGSEGV`/`SIGBUS` bridge, opt-in VM-backed mappings, `utime`/`utimes`/`futimens`/`utimensat`, `pread`/`pwrite` with their 64-bit variants and `lseek64`, `readdir` type handling, minimal `getifaddrs`, and SDL3 Vulkan WSI. Hosted apps can request `mainStackKiB`. |
-| 1.2 | Window control, power and network state, and OS dialogs. |
+| Native SDK | First Nexvyn OS | Additions |
+|---|---|---|
+| Native SDK 1.5 (current) | 1.4.3 | `nxn_app_busy` (`NXN_CAP_APP_BUSY`, clamped 1..600 s), `nxn_power_perf_hint` (`NXN_PERF_NORMAL` / `NXN_PERF_LOADING`, official loading boost up to 20 s with 60 s cooldown; `perf.loadBoost` and `perf.official` remain master switches), `app.json` `"grants": ["jit", "fault"]` (global settings remain master switches; manifests without `"grants"` behave as before), once-per-app GL extension log (`GL_ARB_get_program_binary` presence), and all-thread hang dumps (`PC`, `SP`, call stack). Host tests, OS build, and emulator update/fresh-install tests passed; console `NOT_RUN`. |
+| Native SDK 1.4 | 1.4.2 | `NXN_VM_AUTO_COMMIT` (`NXN_CAP_VM_AUTO_COMMIT`, `NXN_QUERY_VM_AUTO_COMMIT` on backends A/P with `native.windowedFaultHandler`), `nxn_vm_query` (`NXN_VM_RANGE_FREE`/`USED`, `R`/`W`/`X`), `nxn_jit_create_near` (within 128 MiB of anchor), `nxn_fault` v2 (`abort_kind`, `trap`, `trap_imm`, `fpcr`, `fpsr`, `v[32]` `q0`–`q31`), `BRK`/`UDF` traps (`NXN_FAULT_TRAP` for `targetNative` 1.4+), POSIX `NEXVYN_VM_MMAP=1` backend A route, and `x17` preserved across VM/write-watch faults. Host-tested; `nxn_jit_create_near` and `nxn_vm_query` emulator-verified; fault paths console-pending. |
+| Native SDK 1.3 | 1.4.1 | `nxn_vm.h` sparse VM & 4 KiB write-watch (`nxn_vm_reserve`, `nxn_vm_get`, `nxn_vm_commit`, `nxn_vm_decommit`, `nxn_vm_protect`, `nxn_vm_release`, `nxn_vm_watch`, `nxn_vm_watch_collect`, `nxn_vm_write`), `nxn_display_set_interval` & `nxn_display_last_present_ns`, `nxn_cpu_info_get` (`nxn_cpu.h`), `nxn_thread_cpu_ns`, `app.json` `"mainStackKiB"` (`256`–`8192` KiB, default `512`), `nxn_input_pad_motion` / `nxn_input_pad_sticks` / `nxn_rumble_pad`, `nxn_audio_stats_get`, `nxn_stream_cancel`, POSIX `SIGSEGV`/`SIGBUS` fault bridge, `NEXVYN_VM_MMAP=1`, `utime*`/`pread64`/`pwrite64`/`lseek64`/`readdir` `d_type`/IPv4 `getifaddrs`, `sdl3-nexvyn` Vulkan WSI, and `nxv_native symbolize`. Console-tested except `nxn_vm_watch` and 150 MB module. |
+| Native SDK 1.2 | 1.3.0 (add-ons in 1.3.8–1.4.0) | Window control (`nxn_window.h`: `nxn_window_set_title`, `set_mode`, `set_modified`, `NXN_CAP_WINDOW_CTL`), power & network state (`nxn_power.h`: `nxn_power_get`, `NXN_EVENT_POWER`, `NXN_CAP_POWER_STATE`), OS dialogs (`nxn_dialog.h`: `nxn_dialog`, `nxn_prompt`, `NXN_CAP_DIALOG`), and OSK request (`nxn_input_text_request`, `NXN_CAP_TEXT_REQUEST`). Later ABI v1 add-ons under 1.2 (check capability bits): `nxn_nxui_*`, `nxn_os_ui.h` (`nxn_os_frame_begin`), `nxn_imgui_input.h`, `nxn_scroll_physics.h`, `nxn_port_input.h`, `nxn_provider.h` (v1/v1.1), `nxn_stream_*` (`NXN_CAP_STREAM`), `NXN_CAP_INPUT_ROUTER` (`nxn_input_relative_mouse` / `mouse_delta` / `pad_count` / `pad_poll`), `NXN_EVENT_LANGUAGE` (`nxn_app_language`), `nxn_phys_*` (`NXN_CAP_PHYS`) & `nxn_nav_*` (`NXN_CAP_NAV`), `nxn_memory_budget_get`/`request` (`NXN_CAP_MEMORY_BUDGET`), `nxn_thread_hint_request`, `nxn_caps.h` (`nxn_capability_query`), `nxn_vk.h` (`nxn_vk_available`, `NXN_CAP_VULKAN`), `nxn_imgui_vk.h`, and `"fullscreenPause"`. |
+| Native SDK 1.1 | 1.2.2 | ABI v1 frozen (`NXN_ABI_GEN` 1), `NXN_ERR_CANCELLED` and `NXN_ERR_TIMEOUT`..`LIMIT`, `NXN_EVENT_DOCK` / `SUSPEND` / `RESUME` (`NXN_CAP_POWER_EVENTS`), `NXN_EVENT_THEME`, `NXN_EVENT_MENU` (`nxn_menu.h`, `NXN_CAP_MENU`), 16-finger multitouch (`nxn_input_touch` stable `id`), `nxn_input_mouse` / `key_poll` / `text` (`NXN_CAP_USB_INPUT`), `nxn_input_action_buttons` (`NXN_CAP_INPUT_ACTIONS`), `nxn_audio_clear` (`NXN_CAP_AUDIO_CLEAR`), OS mixer (`nxn_sfx_play` / `stop_all`, `nxn_tone`, `NXN_CAP_MIXER`), system services (`nxn_notify`, `nxn_clipboard_*`, `nxn_rumble`, `nxn_pick` / `nxn_grant_*`, `nxn_save_*`, `nxn_perm_*`), UI tokens/fonts/icons/translations (`nxn_ui_*`, `nxn_tr*`, CJK font, `nxn_imgui.h`), JIT/fault/guard pages (`nxn_jit_*`, `nxn_fault_handler_set`, `nxn_mem_guard`), windowed TLS & C++ exceptions, `liveResize`, `ngfx_*` (`nexgfx_native.h`), and SDL2 driver. |
+| Native SDK 1.0 | 1.2.2 (SDK 1.10 gate) | Initial `.nxvmod` C/C++ runtime: lifecycle/caps/info (`nxn_init`, `nxn_shutdown`, `nxn_run`, `nxn_should_quit`, `nxn_request_return`, `nxn_caps_get`, `nxn_info_get`, `nxn_info_string`, `nxn_last_error`), GL/GLES display (`nxn_display_open`/`close`/`swap`/`size`/`resize`/`proc`), base events (`nxn_event_poll`: `RESIZE`, `QUIT`, `FOCUS`), controller/single-pointer touch/keyboard state (`nxn_input_poll`, `nxn_input_touch`, `nxn_input_key_held`), audio stream (`nxn_audio_open`/`close`/`pause`/`queue`/`queued_bytes`), app files (`nxn_fs_path`/`read`/`write`/`mkdirs`), time/threads/logging (`nxn_time_ns`, `nxn_time_unix`, `nxn_sleep_ns`, `nxn_log*`, `nxn_thread_start`/`join`), and `.nxvlib` shared libraries (`nxn_lib_*`). |
 
 Set `minNative` to the oldest Native SDK that provides every required import. Native ABI v1 and script SDK 1.16 retain
 their version identities. See the [kit](NATIVE_KIT.md) and [POSIX layer](NATIVE_COMPAT.md) for configuration

@@ -1,5 +1,21 @@
 # Release notes / Changelog
 
+## [1.4.3] - 2026-12-01
+
+### Native SDK 1.5 (N8 port-team grants, busy signal, hang report and loading hint)
+
+Native ABI v1 (add-only) and script SDK 1.16 retain their version identities.
+
+- **Manifest grants (`app.json`):** `"grants": ["jit", "fault"]` gates JIT (`NXN_CAP_JIT`) and app fault-handler delivery (`NXN_CAP_FAULT_HANDLER`) alongside the global settings (`native.windowedJit`, `native.windowedFaultHandler`). Manifests without a `grants` key retain the setting-only behavior; unknown grant names are logged and ignored.
+- **Busy signal (`nxn_app_busy`):** `nxn_app_busy(seconds)` (`NXN_CAP_APP_BUSY`, bit 44) marks a windowed app as working for `seconds` (clamped to 1..600) so the not-responding check waits until the deadline; repeated calls extend the deadline, never beyond 600 s from now. A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **Loading CPU boost hint (`nxn_power_perf_hint`):** `nxn_power_perf_hint(hint)` (`NXN_PERF_NORMAL`, `NXN_PERF_LOADING`) requests the existing official loading boost only, capped at 20 s with a 60 s cooldown after a hint-only boost ends. The user's `perf.loadBoost` and `perf.official` settings stay masters (no sustained boost and no new clocks). A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **All-thread hang report and private symbol pack:** when a native app stops responding, the OS writes one hang report per episode listing every registered app thread with PC, SP and call stack (yielding if a report is already in progress, without refusing crash reports). A private build helper packs the OS ELF and its GNU build ID privately and stays out of public releases.
+- **GL extension log and WASM JIT accounting:** the OS logs the OpenGL extension list once per app at context creation (including `GL_ARB_get_program_binary` presence) so console runs answer shader-cache feasibility, and tracks the browser WebAssembly JIT code-memory object in resource reporting.
+- **Port guidance:** added emulator and port-team readiness guidance covering what the OS provides and the kernel, driver and emulator limits (10 code-memory objects system-wide, 2 granted worker cores, no physical-memory VM backend on the console, no `GL_ARB_gl_spirv`, and no shared GL context).
+- **Browser TLS with a wrong clock:** Secure sites on a console with a wrong clock: the browser and system updates failed with "SSL peer certificate or SSH remote key was not OK" (certificate not yet valid). The OS now reads network time (SNTP, with an HTTP Date fallback) and uses it only for the certificate date check; the trust chain and host name checks are unchanged. The error page names the reason (not trusted, name mismatch, expired, not yet valid, console clock off), and an unusable SD CA override is skipped for the packaged bundle.
+- **Browser clicks in frames:** Clicks in embedded frames: when frames overlap, only the top one under the pointer gets the press until release (image challenges such as CAPTCHA grids), and table cells take clicks over their full row height.
+- **Verification scope:** host tests and the OS build passed; in the emulator the update from 1.4.2 and a fresh install passed with no crash or hang (same two known test-script items as 1.4.2), 10 HTTPS sites opened, and with the clock set two years back sites open again after the network time fix. Nothing ran on a console yet.
+
 ## [1.4.2] - 2026-11-30
 
 ### Native SDK 1.4 (N7 VM and fault path for JIT emulators)
