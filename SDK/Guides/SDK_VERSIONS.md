@@ -18,7 +18,7 @@ rules behind this page are in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 | Number | Example | Meaning |
 |---|---|---|
-| **Nexvyn OS** | `1.4.3` | the current system release (major.minor.patch), shown in Settings > About |
+| **Nexvyn OS** | `1.4.4` | the current system release (major.minor.patch), shown in Settings > About |
 | **SDK** | `1.16` | the current script API surface apps are written against (major.minor); `sys.sdkVersion()` returns it |
 | **Native SDK** | `1.5` | the current C / C++ API floor (`minNative`), versioned independently of the script SDK and native ABI generation |
 | **Runtime engine** | Lua 5.4.7, QuickJS-ng 0.17.0, CPython 3.12.16, Native AOT ABI v1 | the interpreter or compiler behind one language |
@@ -214,7 +214,7 @@ number (the SDK number stayed 1.13 until 1.14).
   `e.touches`. Same names in Lua, JavaScript and Python (`"python3"`). Scripts that use them carry
   `"minSdk": "1.16"`. Apps built for older SDKs behave as before. No native ABI change.
 
-**The number 2.0.** SDK releases are 1.x; the current one is 1.16 (`sys.sdkVersion()`, current Nexvyn OS 1.4.3). The value
+**The number 2.0.** SDK releases are 1.x; the current one is 1.16 (`sys.sdkVersion()`, current Nexvyn OS 1.4.4). The value
 `"2.0"` in `targetSdk` or `targetNative` is a behavior marker for the unified runtime architecture, not a release:
 `"runtime": "python"` with an effective `targetSdk` of 2.0 or newer runs on CPython 3.12 instead of PocketPy, and a native
 app with a target of 2.0 or newer gets the responsive live-resize default. The packer warns that a `targetSdk` of 2.0 is

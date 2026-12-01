@@ -109,7 +109,7 @@ library packages (`docs/NXVAPP_FORMAT.md` section 2 and 5).
 
 ### SDK versions
 
-Current versions: Nexvyn OS **1.4.3**, script SDK **1.16** (`sys.sdkVersion()` returns `"1.16"`), Native SDK **1.5**,
+Current versions: Nexvyn OS **1.4.4**, script SDK **1.16** (`sys.sdkVersion()` returns `"1.16"`), Native SDK **1.5**,
 native ABI **v1**. Bump `minSdk` when you use something newer.
 
 | SDK | Nexvyn OS adds |

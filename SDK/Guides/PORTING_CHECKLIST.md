@@ -55,7 +55,7 @@ Do the items in order. Report only what you really tested.
 - [ ] Decide `"mode": "fullscreen"` for games. Handle resize, focus loss, suspend and `SDL_QUIT` (or `NXN_EVENT_*`).
 - [ ] Set `"fullscreenPause": true` in `app.json` for a fullscreen port that needs free memory: while it is fullscreen and
       focused the shell pauses desktop composition and frees its caches (about 18 MiB measured in the emulator).
-- [ ] Recompilers (emulators): `NXN_CAP_JIT` and setting `native.windowedJit` (off by default). Write through `rw`, run from
+- [ ] Recompilers (emulators): `NXN_CAP_JIT` and setting `native.windowedJit` (on by default since OS 1.4.4). Write through `rw`, run from
       `rx`, call `nxn_jit_end_write` before running; keep an interpreter for when `nxn_jit_create` answers
       `NXN_ERR_UNSUPPORTED`. Fastmem needs `native.windowedFaultHandler` / `native.windowedGuardPages`.
 

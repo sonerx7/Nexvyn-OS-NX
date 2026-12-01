@@ -6,7 +6,7 @@ also receives BRK / UDF traps and a richer fault record (v2). The exact names an
 `nxn_vm.h`, `nxn_jit.h`, `nxn_caps.h` and `nxn_app.h`. Read their comments before you rely on a rule here.
 
 Every path is optional. Check the capability first and keep a slower fallback (an interpreter, or ordinary
-`malloc` memory) for systems that answer `NXN_ERR_UNSUPPORTED`. The settings that turn these on are off by default.
+`malloc` memory) for systems that answer `NXN_ERR_UNSUPPORTED`. The settings for these paths are on by default since OS 1.4.4; an explicit `false` turns a path off.
 
 ## 1. Sparse memory with auto-commit
 
@@ -15,7 +15,8 @@ Auto-commit lets a large region stay uncommitted. The first touch of an uncommit
 
 Requirements:
 
-- The app has `native.windowedFaultHandler` set. Without it, `nxn_vm_reserve` answers `NXN_ERR_UNSUPPORTED`.
+- `native.windowedFaultHandler` is on (the default since OS 1.4.4) and, when `app.json` declares `"grants"`, it lists
+  `"fault"`. Without it, `nxn_vm_reserve` answers `NXN_ERR_UNSUPPORTED`.
 - The region uses a sparse backend. The H backend never serves auto-commit, so an `NXN_VM_AUTO_COMMIT` reserve that
   only H could serve also answers `NXN_ERR_UNSUPPORTED`. Add `NXN_VM_NEED_SPARSE` to make the choice explicit.
 

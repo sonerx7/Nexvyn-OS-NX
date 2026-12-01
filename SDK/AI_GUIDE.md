@@ -28,7 +28,7 @@ Companion files: [llms.txt](llms.txt) (index of every document and header), [CHA
 
 | Number | Current value | Where it is used | Meaning |
 |---|---|---|---|
-| Nexvyn OS release | **1.4.3** (see `CHANGELOG.md` of the repository root) | Settings > About | the current system version |
+| Nexvyn OS release | **1.4.4** (see `CHANGELOG.md` of the repository root) | Settings > About | the current system version |
 | SDK (script API) | **1.16** | `minSdk`, `targetSdk`, `sys.sdkVersion()` | callable API for Lua, JavaScript, Python, C scripts |
 | Native SDK | **1.5** | `minNative`, `targetNative`, `nxn_info_string(NXN_INFO_NATIVE_VERSION)` | `nxn_*` API for C/C++ modules |
 | Native ABI | **v1**, frozen, add-only | `NXN_ABI_VERSION` | a module built with any older kit keeps loading |
@@ -449,7 +449,7 @@ What the Native SDK versions add (`minNative`):
 | `minNative` | Adds |
 |---|---|
 | 1.0 | `nxn_init`/`nxn_run`/`nxn_shutdown`/`nxn_should_quit`/`nxn_request_return`/`nxn_caps_get`/`nxn_info_*`, display (GL/GLES `nxn_display_*`), input (`nxn_input_poll`/`touch`/`key_held`), audio (`nxn_audio_*`), files (`nxn_fs_*`), time/threads/logging (`nxn_time_*`/`thread_*`/`log*`), shared libraries (`nxn_lib_*`), `NXN_EVENT_RESIZE`/`QUIT`/`FOCUS`, crash reports |
-| 1.1 | ABI v1 frozen (`NXN_ABI_GEN` 1), 16-finger multi-touch, USB keyboard/mouse/text (`nxn_input_mouse`/`key_poll`/`text`/`action_buttons`), `NXN_EVENT_DOCK`/`SUSPEND`/`RESUME`/`THEME`/`MENU`, `nxn_audio_clear` + OS mixer (`nxn_sfx_*`, `nxn_tone`), `nxn_sys.h` services (notify, clipboard, rumble, picker, kept folders, save backups, permissions), `nxn_ui.h` tokens/fonts/CJK/`nxn_tr*`, `nxn_menu.h`, `nxn_jit_*`/`nxn_fault_handler_set`/`nxn_mem_guard` (off by default), `ngfx_*`, TLS and C++ exceptions on by default (`native.windowedTls`, `native.windowedEh`), app-owned heap arena, `liveResize` |
+| 1.1 | ABI v1 frozen (`NXN_ABI_GEN` 1), 16-finger multi-touch, USB keyboard/mouse/text (`nxn_input_mouse`/`key_poll`/`text`/`action_buttons`), `NXN_EVENT_DOCK`/`SUSPEND`/`RESUME`/`THEME`/`MENU`, `nxn_audio_clear` + OS mixer (`nxn_sfx_*`, `nxn_tone`), `nxn_sys.h` services (notify, clipboard, rumble, picker, kept folders, save backups, permissions), `nxn_ui.h` tokens/fonts/CJK/`nxn_tr*`, `nxn_menu.h`, `nxn_jit_*`/`nxn_fault_handler_set`/`nxn_mem_guard` (on by default since OS 1.4.4; check the capability bits), `ngfx_*`, TLS and C++ exceptions on by default (`native.windowedTls`, `native.windowedEh`), app-owned heap arena, `liveResize` |
 | 1.2 | `nxn_window_set_title`/`set_mode`/`set_modified`, `nxn_power_get` + `NXN_EVENT_POWER`, `nxn_dialog`/`nxn_prompt`, `nxn_input_text_request`; ABI v1 add-ons (check capability bits): `nxn_nxui_*`, `nxn_os_ui.h` (`nxn_os_frame_begin`), `nxn_imgui_input.h`, `nxn_port_input.h`, `nxn_stream_*` (`NXN_CAP_STREAM`), `NXN_EVENT_LANGUAGE` + `nxn_app_language()`, `nxn_input_relative_mouse`/`mouse_delta` and `nxn_input_pad_count`/`pad_poll` (`NXN_CAP_INPUT_ROUTER`, up to 8 controllers), `nxn_phys_*` (`NXN_CAP_PHYS`) & `nxn_nav_*` (`NXN_CAP_NAV`), `nxn_caps.h` (`nxn_capability_query`), `nxn_vk.h`/`nxn_imgui_vk.h` (`NXN_CAP_VULKAN`), `nxn_memory_budget_get`/`request`, `nxn_thread_hint_request`, `"fullscreenPause"` |
 | 1.3 | sparse VM & 4 KiB write-watch (`nxn_vm_reserve`/`get`/`commit`/`decommit`/`protect`/`release`/`watch`/`watch_collect`/`write`), `nxn_display_set_interval`/`last_present_ns`, `nxn_cpu_info_get`, `nxn_thread_cpu_ns`, `app.json` `"mainStackKiB"`, per-pad `nxn_input_pad_motion`/`sticks` & `nxn_rumble_pad`, `nxn_audio_stats_get`, `nxn_stream_cancel`, POSIX `SIGSEGV`/`SIGBUS` bridge / `NEXVYN_VM_MMAP=1` / 64-bit I/O, `sdl3-nexvyn` Vulkan WSI, `nxv_native symbolize` |
 | 1.4 | `NXN_VM_AUTO_COMMIT` (`NXN_CAP_VM_AUTO_COMMIT`), `nxn_vm_query`, `nxn_jit_create_near`, `nxn_fault` v2, `BRK`/`UDF` traps (`NXN_FAULT_TRAP` for `targetNative` 1.4+), backend A `NEXVYN_VM_MMAP=1` route, `x17` preserved on VM/write-watch faults |
@@ -647,7 +647,7 @@ Native apps:
   the grant is advisory; check what you got before sizing parallel work. Worker priority is limited (normal 0x2D or
   lower). Keep display and GL calls on the display-owner thread.
 - `thread_local` and C++ exceptions work in the module (`NXN_CAP_TLS`, `NXN_CAP_CXX_EXCEPTIONS`; on by default for
-  `minNative` 1.1 or newer; verified in the emulator, not yet verified on a console). JIT (`NXN_CAP_JIT`) is off by default
+  `minNative` 1.1 or newer; verified in the emulator, not yet verified on a console). JIT (`NXN_CAP_JIT`) is on by default since OS 1.4.4 (check the capability, keep a fallback)
   and `PROT_EXEC` is not available in a window. `fork`, `exec`, `system`, `popen`, pty never work; sockets need
   `network`; `dlopen` loads only your `.nxvlib` files.
 - Code memory: the system holds the code of only a few native apps, libraries and C-script apps at once (see

@@ -24,7 +24,7 @@ Golden source: `SDK/Samples/c/golden/native-emu/`. Creation produces the stock t
 
 Native contract: ABI v1 is frozen (`NXN_ABI_VERSION = 1`), headers are version 1.2. Use a C boundary, opaque handles and size-first versioned structs. New imports need a higher `minNative`; script `minSdk`/`targetSdk` are separate. Optional capabilities require a fallback. Modules run in-process with no memory isolation. GL core 4.3 / GLES 3.2, FBO, depth and fences are supported; shared contexts and worker-thread GL are unsupported.
 
-Optional JIT scope is LIMITED and was proven on host/emulator only, not measured on device: 1–64 RW/RX buffers, <=256 MiB total, admitted against free heap, opt-in `native.windowedJit` per the facts. Always keep the interpreter fallback. Join executing workers before rewriting/destroying published code. Heap-block whole-page guards are limited to 32 ranges. Data-abort handling is limited: no SIMD/FPCR/x17 edits, no arbitrary fault recovery or sandbox promise. Threads/TLS/mutex/condition variables are supported. No JIT is enabled or claimed by this golden.
+Optional JIT scope is LIMITED and was proven on host/emulator only, not measured on device: 1–64 RW/RX buffers, <=256 MiB total, admitted against free heap, `native.windowedJit` (on by default since OS 1.4.4). Always keep the interpreter fallback. Join executing workers before rewriting/destroying published code. Heap-block whole-page guards are limited to 32 ranges. Data-abort handling is limited: no SIMD/FPCR/x17 edits, no arbitrary fault recovery or sandbox promise. Threads/TLS/mutex/condition variables are supported. No JIT is enabled or claimed by this golden.
 
 ## Performance budget
 

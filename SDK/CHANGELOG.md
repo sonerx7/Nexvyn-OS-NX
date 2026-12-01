@@ -2,8 +2,12 @@
 
 SDK-facing changes since Nexvyn OS 1.3.0, newest first. Taken from the release notes of each Nexvyn OS version and,
 where marked, from the headers and tools in this folder. Browser, App Market and desktop changes that do not touch
-the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.4.3**, SDK **1.16**,
+the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.4.4**, SDK **1.16**,
 Native SDK **1.5**, native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
+
+## 1.4.4 (Native SDK 1.5)
+
+- JIT (`NXN_CAP_JIT`), the app fault handler (`NXN_CAP_FAULT_HANDLER`, `NXN_VM_AUTO_COMMIT`, write-watch) and guard pages (`NXN_CAP_GUARD_PAGES`) are on by default: the settings `native.windowedJit`, `native.windowedFaultHandler` and `native.windowedGuardPages` default to on, and `false` still turns a path off. `"grants"` in `app.json` still requires the matching entry. Keep checking capability bits and keep a fallback. No API or ABI change.
 
 ## 1.4.3 (Native SDK 1.5)
 

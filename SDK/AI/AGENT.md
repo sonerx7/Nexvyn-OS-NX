@@ -38,7 +38,7 @@ it does not exist: do not invent it. If the map is wrong, trust the header.
 | 2D game (casual, puzzle, arcade) | Lua (`nexvyn.game`) or native | `... create "Name" --profile game --runtime lua` |
 | 3D game, heavy 2D, physics | Native C/C++ (GL / NexGFX) | `python tools/nxv_native new Name --template gl` (from the native kit) |
 | Port of an existing C/C++ program | Native | `... new Name --template port` or `--template sdl2` |
-| Emulator / VM / interpreter | Native (+ opt-in JIT) | `... new Name --template emu-skeleton` |
+| Emulator / VM / interpreter | Native (+ JIT) | `... new Name --template emu-skeleton` |
 
 Use `nxv.py create --recommend-only` to print the profile's runtime, RAM budget and target fps. The `create`
 command takes `--runtime lua|js|python|native`; there is no `--lang` flag. `nxv.py new <lang> <name>` creates from

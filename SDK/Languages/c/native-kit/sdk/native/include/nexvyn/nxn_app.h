@@ -107,7 +107,7 @@ NXN_API void nxn_request_return(nxn_return_reason reason, int32_t code, const ch
 /* C/C++ runtime in windowed mode (W2a); the stand-alone .nro always had both */
 #define NXN_CAP_TLS (UINT64_C(1) << 26)          /* thread_local / __thread in the module and its libraries (-mtls-dialect=trad) */
 #define NXN_CAP_CXX_EXCEPTIONS (UINT64_C(1) << 27) /* C++ throw / catch across the module and its libraries */
-/* JIT and faults (nxn_jit.h); in a window each behind its own setting, off by default */
+/* JIT and faults (nxn_jit.h); in a window each behind its own setting, on by default since OS 1.4.4 */
 #define NXN_CAP_JIT (UINT64_C(1) << 28)          /* nxn_jit_*: executable code memory (rw + rx views) */
 #define NXN_CAP_FAULT_HANDLER (UINT64_C(1) << 29) /* nxn_fault_handler_set: data aborts go to the app's handler first (fastmem) */
 #define NXN_CAP_GUARD_PAGES (UINT64_C(1) << 30)  /* nxn_mem_guard: inaccessible / read-only pages in the app's own heap */

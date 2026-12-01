@@ -95,7 +95,7 @@ The user sees the message in their language; the log has the technical line (`lo
 | "damaged or built with an unsupported toolchain" | truncated file, wrong architecture, unknown relocation | reinstall; rebuild with `nxv-native build` |
 
 C++ exceptions need setting `native.windowedEh` and a module built with this kit (below). Without them, or when nothing
-catches it, a `throw` ends in `std::terminate`: that is a crash report, not a load error. JIT code memory (`nxn_jit_*`, `<nexvyn/nxn_jit.h>`, opt-in setting `native.windowedJit`, `NXN_CAP_JIT`) and the app fault handler (`native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`) also honor `"grants": ["jit", "fault"]` in `app.json` when `"grants"` is present (global settings stay master switches; manifests without `"grants"` behave as before). POSIX `PROT_EXEC` is unsupported.
+catches it, a `throw` ends in `std::terminate`: that is a crash report, not a load error. JIT code memory (`nxn_jit_*`, `<nexvyn/nxn_jit.h>`, setting `native.windowedJit` (on by default since OS 1.4.4), `NXN_CAP_JIT`) and the app fault handler (`native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`) also honor `"grants": ["jit", "fault"]` in `app.json` when `"grants"` is present (global settings stay master switches; manifests without `"grants"` behave as before). POSIX `PROT_EXEC` is unsupported.
 
 ## 5. Platform limits
 

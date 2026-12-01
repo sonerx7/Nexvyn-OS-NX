@@ -656,6 +656,10 @@ static void row_a3(void) {
         row("A3", ROW_NOT_RUN, "needs NXN_CAP_FAULT_HANDLER and NXN_CAP_GUARD_PAGES");
         return;
     }
+    if (g_stuck) {  /* the guarded-page touch below is a data abort: skipped where the platform halts instead */
+        row_stuck("A3");
+        return;
+    }
     uint8_t* block = memalign(PAGE, 3u * PAGE);
     if (!block) {
         row("A3", ROW_FAIL, "alloc");

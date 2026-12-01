@@ -1,5 +1,15 @@
 # Release notes / Changelog
 
+## [1.4.4] - 2026-12-02
+
+### JIT, fault handler and guard pages on by default
+
+Native SDK 1.5 (frozen ABI v1) and script SDK 1.16 retain their version identities.
+
+- **On by default:** `native.windowedJit`, `native.windowedFaultHandler` and `native.windowedGuardPages` now default to on, so native apps get JIT code memory (`NXN_CAP_JIT`), the app fault handler (`NXN_CAP_FAULT_HANDLER`, also `NXN_VM_AUTO_COMMIT` and write-watch) and guard pages (`NXN_CAP_GUARD_PAGES`) without a setting. An explicit `false` still turns a path off for troubleshooting. Vulkan stays on by default.
+- **Manifest grants unchanged:** with `"grants"` in `app.json` the matching entry (`"jit"`, `"fault"`) is still required; manifests without `"grants"` get the paths by default. Apps keep checking capability bits and keep a fallback.
+- **Verification scope:** host tests and the OS build passed; in the emulator the update from 1.4.3 and a fresh install passed, and the N7 example app saw JIT, fault handler and guard pages enabled with default settings: its JIT row passed with no failure; the fault rows need a console. Nothing ran on a console yet.
+
 ## [1.4.3] - 2026-12-01
 
 ### Native SDK 1.5 (N8 port-team grants, busy signal, hang report and loading hint)

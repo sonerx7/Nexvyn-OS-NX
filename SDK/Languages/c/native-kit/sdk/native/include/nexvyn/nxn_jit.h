@@ -1,8 +1,8 @@
 /* Nexvyn Native SDK - JIT code memory, fault handler, guard pages (NATIVE_KIT.md 3.2.11).
  *
  * For recompilers (emulators) and fastmem. Every path here is optional: check the capability bit first and keep an
- * interpreter / slow path as the fallback. Inside Nexvyn OS each path is behind a user setting that is off by default
- * (native.windowedJit, native.windowedFaultHandler, native.windowedGuardPages); with it off the calls answer
+ * interpreter / slow path as the fallback. Inside Nexvyn OS each path is behind a user setting that is on by default since OS 1.4.4
+ * (native.windowedJit, native.windowedFaultHandler, native.windowedGuardPages); with it set to false the calls answer
  * NXN_ERR_UNSUPPORTED and nothing else changes.
  *
  * JIT code memory (NXN_CAP_JIT):

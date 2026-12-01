@@ -145,7 +145,7 @@ What changes for the app:
 | Process calls | `exit` / `abort` / a failed `assert` end only the app; `atexit` handlers run when the app ends; `chdir` is refused. |
 | POSIX and sockets | link the compatibility layer (`nexvyn_use_compat()`, `NATIVE_COMPAT.md` "In a window"): pipes, `poll`, `mmap`, signals, an own environment and working directory, all released when the app ends. BSD sockets need `"network"` in `app.json` `"permissions"`; without it every call fails with `EACCES`. |
 | Shared libraries | `nxn_lib_open` / `dlopen` load the package's `.nxvlib` files with setting `native.windowedLibs` (`NXN_CAP_SHARED_LIBS`; off: `NXN_ERR_UNSUPPORTED`). `thread_local` (`native.windowedTls`, `NXN_CAP_TLS`) and C++ exceptions (`native.windowedEh`, `NXN_CAP_CXX_EXCEPTIONS`) work in the module and its libraries when those settings are on (default on for apps with `"minNative": "1.1"` or later, off for 1.0 apps; a value set explicitly holds for every app; verified in the emulator only, not yet on a console); the kit builds every object with `-mtls-dialect=trad -ftls-model=global-dynamic` and links `crtend.o` last (Makefile projects do the same). |
-| JIT and fastmem | `nxn_jit_*` (code memory, rw + rx views; setting `native.windowedJit`, `NXN_CAP_JIT`), `nxn_fault_handler_set` (app data aborts after VM write-watch; `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`), `nxn_mem_guard` (guard pages in the app's heap; `native.windowedGuardPages`, `NXN_CAP_GUARD_PAGES`). All stay off by default until a console has verified them (`NXN_ERR_UNSUPPORTED`); keep an interpreter / slow path. When `app.json` declares `"grants"` (e.g. `"grants": ["jit", "fault"]`), both the global setting and the matching grant entry are required; manifests without `"grants"` keep the setting-only rule. Auto-commit on VM backends A and P uses `native.windowedFaultHandler` (plus `"fault"` when `"grants"` is present) and `NXN_CAP_VM_AUTO_COMMIT`. Keep x17 out of JIT memory instructions that may fault because the resume path clobbers it. |
+| JIT and fastmem | `nxn_jit_*` (code memory, rw + rx views; setting `native.windowedJit`, `NXN_CAP_JIT`), `nxn_fault_handler_set` (app data aborts after VM write-watch; `native.windowedFaultHandler`, `NXN_CAP_FAULT_HANDLER`), `nxn_mem_guard` (guard pages in the app's heap; `native.windowedGuardPages`, `NXN_CAP_GUARD_PAGES`). All are on by default since OS 1.4.4 (an explicit `false` turns a path off and the calls answer `NXN_ERR_UNSUPPORTED`; console verification is `NOT_RUN`); keep an interpreter / slow path. When `app.json` declares `"grants"` (e.g. `"grants": ["jit", "fault"]`), both the global setting and the matching grant entry are required; manifests without `"grants"` keep the setting-only rule. Auto-commit on VM backends A and P uses `native.windowedFaultHandler` (plus `"fault"` when `"grants"` is present) and `NXN_CAP_VM_AUTO_COMMIT`. Keep x17 out of JIT memory instructions that may fault because the resume path clobbers it. |
 | 3D collision | `nxn_phys_*` (`nxn_phys.h`, `NXN_CAP_PHYS`, setting `native.phys`, on by default): worlds of meshes and boxes, raycast / sweep / overlap, capsule character controllers, triggers; the core of the script SDK's `phys.*` (SDK 1.15). Inside Nexvyn OS only: a stand-alone `.nro` gets `NXN_ERR_UNSUPPORTED`. |
 | 3D navigation | `nxn_nav_*` (`nxn_nav.h`, `NXN_CAP_NAV`, setting `native.nav`, on by default): a walkable grid baked from an `nxn_phys` world on a worker thread, A* paths, blockers and cost areas, walking agents with re-planning; the core of the script SDK `nav.*` (SDK 1.15). Inside Nexvyn OS only: a stand-alone `.nro` gets `NXN_ERR_UNSUPPORTED` |
 | Memory | the app's `malloc` / `free` / `realloc` / `memalign` / `strdup` come from the app's own heap, not Nexvyn OS's: when the app ends clean, the whole heap goes back in one step, so a leak never outlives the app. There is no fixed limit: the heap grows while the system has memory, and `malloc` returns `NULL` (`errno` = `ENOMEM`) when only the reserve Nexvyn OS needs to keep running is left (the `nxn_*` calls then answer `NXN_ERR_NO_MEMORY`). Optional `"memory"` in `app.json` (MB, 1 to 16384) is the heap the app wants: if that much is not free at the start, Nexvyn OS says so ("needs X MB, Y MB are free; close some open apps") and does not open the app; if it is, the memory is set aside for the app. Memory the C library allocates itself (`fopen`, `asprintf` ...) is not part of the app's heap. |
@@ -430,9 +430,9 @@ python tools/nxv_native build sdk/native/examples/sdl3_gpu_demo --windowed
 
 ## Windowed JIT, fault handler and guard pages (`nxn_jit.h`)
 
-For recompilers and fastmem. Everything is optional and off by default: each path sits behind a setting
+For recompilers and fastmem. Everything is optional and on by default since OS 1.4.4: each path sits behind a setting
 (`native.windowedJit`, `native.windowedFaultHandler`, `native.windowedGuardPages`; capabilities `NXN_CAP_JIT`,
-`NXN_CAP_FAULT_HANDLER`, `NXN_CAP_GUARD_PAGES`). With the setting off, the calls answer `NXN_ERR_UNSUPPORTED`, so keep an
+`NXN_CAP_FAULT_HANDLER`, `NXN_CAP_GUARD_PAGES`). With the setting set to `false`, the calls answer `NXN_ERR_UNSUPPORTED`, so keep an
 interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported. In Native SDK 1.5, manifests that declare `"grants"`
 (e.g. `"grants": ["jit", "fault"]`) require both the global setting and the matching grant entry; manifests without a
 `"grants"` key retain the previous setting-only behavior. To stay within the 10-object system `KCodeMemory` ceiling,
@@ -1220,9 +1220,9 @@ See [the package format](NXVAPP_FORMAT.md) for the complete `app.json` specifica
 | `NXN_CAP_INPUT_ACTIONS` | 25 | 1.1 | `nxn_input_action_buttons` (windowed). |
 | `NXN_CAP_TLS` | 26 | 1.1 | `thread_local` / `__thread` in windowed modules (`native.windowedTls`; default on for `minNative` >= 1.1; console `NOT_RUN`). |
 | `NXN_CAP_CXX_EXCEPTIONS` | 27 | 1.1 | C++ exceptions across module/libraries (`native.windowedEh`; default on for `minNative` >= 1.1; console `NOT_RUN`). |
-| `NXN_CAP_JIT` | 28 | 1.1 | `nxn_jit_*` RW/RX executable buffers (`native.windowedJit` + `"jit"` in `"grants"` when present; off by default; console `NOT_RUN`). |
-| `NXN_CAP_FAULT_HANDLER` | 29 | 1.1 | `nxn_fault_handler_set` (`native.windowedFaultHandler` + `"fault"` in `"grants"` when present; off by default; console `NOT_RUN`). |
-| `NXN_CAP_GUARD_PAGES` | 30 | 1.1 | `nxn_mem_guard` (`native.windowedGuardPages`; off by default; console `NOT_RUN`). |
+| `NXN_CAP_JIT` | 28 | 1.1 | `nxn_jit_*` RW/RX executable buffers (`native.windowedJit` + `"jit"` in `"grants"` when present; on by default since OS 1.4.4; console `NOT_RUN`). |
+| `NXN_CAP_FAULT_HANDLER` | 29 | 1.1 | `nxn_fault_handler_set` (`native.windowedFaultHandler` + `"fault"` in `"grants"` when present; on by default since OS 1.4.4; console `NOT_RUN`). |
+| `NXN_CAP_GUARD_PAGES` | 30 | 1.1 | `nxn_mem_guard` (`native.windowedGuardPages`; on by default since OS 1.4.4; console `NOT_RUN`). |
 | `NXN_CAP_MENU` | 31 | 1.1 | `nxn_menu_set` / `nxn_menu_clear` / `NXN_EVENT_MENU` (`native.windowMenu`, `minNative` >= 1.1; console `NOT_RUN`). |
 | `NXN_CAP_UI_FONT_CJK` | 32 | 1.1 | System answers `NXN_UI_FONT_CJK` queries (font file itself may still return `NXN_ERR_NOT_FOUND`). |
 | `NXN_CAP_WINDOW_CTL` | 33 | 1.2 | `nxn_window_set_title` / `set_mode` / `set_modified` (windowed). |
@@ -1382,7 +1382,7 @@ Header-only C++ helpers for Dear ImGui apps (include after `<imgui.h>` and `<nex
 
 ### jit (nxn_jit.h)
 
-All `nxn_jit.h` paths stay off by default until verified on a console (console `NOT_RUN`). Keep interpreter/checked fallbacks.
+All `nxn_jit.h` paths are on by default since OS 1.4.4 (console `NOT_RUN`; an explicit `false` turns a path off). Keep interpreter/checked fallbacks.
 **Types, enums, and callbacks:**
 - `nxn_jit` (1.0): opaque dual-view (`rw`/`rx`) JIT buffer handle (limits: 256 MiB total, 64 buffers/app, 10 `KCodeMemory` system-wide).
 - `nxn_jit_info` (1.0, sized): `size`, `reserved`, `rw`, `rx`, `bytes`.

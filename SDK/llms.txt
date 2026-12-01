@@ -1,7 +1,7 @@
 # Nexvyn OS SDK
 
 > Public app-developer kit for Nexvyn OS: scripts (Lua, JavaScript, Python, C script) and native C/C++ modules, with
-> templates, headers, tools and guides. Current: Nexvyn OS 1.4.3, SDK 1.16, Native SDK 1.5, native ABI v1 (`VERSION.json`). Paths are
+> templates, headers, tools and guides. Current: Nexvyn OS 1.4.4, SDK 1.16, Native SDK 1.5, native ABI v1 (`VERSION.json`). Paths are
 > relative to the `SDK/` folder. Start with `AI_GUIDE.md`. Do not invent APIs: a name that is not in
 > `Reference/SDK.md` or a header does not exist. Vulkan for native apps is on by default since 1.4.0 (when the driver check at start passes):
 > check `NXN_CAP_VULKAN` at run time and fall back to GL. Documentation is English; apps must ship eight locales
@@ -171,7 +171,7 @@
 - [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_power.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_power.h): battery, charger, dock and network state (Native 1.2); loading CPU boost hint `nxn_power_perf_hint` (Native 1.5)
 - [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_dialog.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_dialog.h): OS alert, question and text prompt (Native 1.2)
 - [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_lib.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_lib.h): shared libraries (.nxvlib): nxn_lib_open
-- [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_jit.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_jit.h): JIT code memory, fault handler, guard pages (off by default); near JIT (`nxn_jit_create_near`), `nxn_fault` v2, and `NXN_FAULT_TRAP` (Native 1.4)
+- [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_jit.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_jit.h): JIT code memory, fault handler, guard pages (on by default since OS 1.4.4); near JIT (`nxn_jit_create_near`), `nxn_fault` v2, and `NXN_FAULT_TRAP` (Native 1.4)
 - [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_vm.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_vm.h): sparse virtual memory and 4 KiB write-watch (Native 1.3); `NXN_VM_AUTO_COMMIT` and `nxn_vm_query` (Native 1.4)
 - [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_stream.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_stream.h): streaming reads of big files through a shared block cache
 - [Languages/c/native-kit/sdk/native/include/nexvyn/nxn_phys.h](Languages/c/native-kit/sdk/native/include/nexvyn/nxn_phys.h): 3D collision (SDK 1.15)

@@ -330,7 +330,7 @@ warnings that name the replacement; `STRICT_ERROR` (`NXC_STRICT=2`) makes them e
 
 ## Limits
 
-- Fastmem: a real data abort can go to the app first with `nxn_fault_handler_set` (`nxn_jit.h`, setting `native.windowedFaultHandler` plus `"fault"` in `app.json` `"grants"` when `"grants"` is present, `NXN_CAP_FAULT_HANDLER`) or through POSIX `sigaction` (`SIGSEGV` / `SIGBUS` with `SA_SIGINFO`, see [Hardware faults](#hardware-faults-sigsegv--sigbus)); the handler fixes the registers / `pc` and the thread goes on. Guard pages: `nxn_mem_guard` (`native.windowedGuardPages`). All stay off by default until verified on a console.
+- Fastmem: a real data abort can go to the app first with `nxn_fault_handler_set` (`nxn_jit.h`, setting `native.windowedFaultHandler` plus `"fault"` in `app.json` `"grants"` when `"grants"` is present, `NXN_CAP_FAULT_HANDLER`) or through POSIX `sigaction` (`SIGSEGV` / `SIGBUS` with `SA_SIGINFO`, see [Hardware faults](#hardware-faults-sigsegv--sigbus)); the handler fixes the registers / `pc` and the thread goes on. Guard pages: `nxn_mem_guard` (`native.windowedGuardPages`). All are on by default since OS 1.4.4 (an explicit `false` turns a path off; console verification is `NOT_RUN`).
 - Pipes and eventfds are for threads of one process. There is no `socketpair`, `epoll`, `timerfd`, `signalfd`, `inotify`.
 - Memory mappings are heap copies: a huge sparse reservation (a 4 GiB `PROT_NONE` address space) fails with `ENOMEM`, and file
   mappings take the file's size in RAM.
