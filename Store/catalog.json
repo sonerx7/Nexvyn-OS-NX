@@ -11094,13 +11094,13 @@
         "ko": "Xenia는 AArch64 JIT와 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• SD 카드(/xenia/roms)의 .xex 및 .iso 타이틀 실행\n• 성능 프리셋, FPS 제한, VSync, 비동기 셰이더, 자동 전체 화면 지원\n• 컨트롤러 및 터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 BIOS는 포함되어 있지 않습니다.",
         "zh": "Xenia 将基于 AArch64 JIT 与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 从 SD 卡（/xenia/roms）浏览并启动你自己的 .xex 与 .iso 文件\n• 支持性能预设、FPS 上限、垂直同步、异步着色器和自动全屏\n• 完整支持手柄与触控操作（L + R + Minus 返回菜单）\n• 不包含任何游戏或 BIOS。"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11904156,
-      "sha256": "943e5600f24e46a13945360d9efbc2e688e0baba9cf23e2f40b045e0cfe276a6",
+      "size": 11904158,
+      "sha256": "15901821b0cf0d7c0881ee6f3253931b5342aa9fef0d96bed0490e08df9674f4",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11125,14 +11125,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.1.0: Initial Nexvyn OS (Switch) release by sonerx7 — A64 JIT, Vulkan/GL launcher, SD ROM library, settings and auto-fullscreen gameplay.",
-        "tr": "0.1.0: sonerx7 tarafından ilk Nexvyn OS (Switch) sürümü — A64 JIT, Vulkan/GL başlatıcı, SD ROM kütüphanesi, ayarlar ve otomatik tam ekran.",
-        "de": "0.1.0: Erste Nexvyn OS (Switch)-Version von sonerx7 — A64 JIT, Vulkan/GL-Launcher, SD-ROM-Bibliothek und Auto-Vollbild.",
-        "es": "0.1.0: Primera versión para Nexvyn OS (Switch) por sonerx7 — JIT A64, lanzador Vulkan/GL, biblioteca SD y pantalla completa automática.",
-        "fr": "0.1.0 : Première version Nexvyn OS (Switch) par sonerx7 — JIT A64, lanceur Vulkan/GL, bibliothèque SD et plein écran automatique.",
-        "ja": "0.1.0: sonerx7 による Nexvyn OS (Switch) 初版リリース — A64 JIT、Vulkan/GL ランチャー、SD ROM ライブラリ、自動フルスクリーン対応。",
-        "ko": "0.1.0: sonerx7의 첫 Nexvyn OS (Switch) 릴리스 — A64 JIT, Vulkan/GL 런처, SD ROM 라이브러리 및 자동 전체 화면.",
-        "zh": "0.1.0: sonerx7 发布的 Nexvyn OS (Switch) 首个版本 — A64 JIT、Vulkan/GL 启动器、SD ROM 库与自动全屏。"
+        "en": "0.2.0: Modernized maximized windowed UI with proper system buttons, full 8-language localization, Help tab, built-in Anarch360 demo ROM, and refreshed Handheld screenshots.",
+        "tr": "0.2.0: Dolgulu sistem butonlarıyla yenilenmiş büyük pencere arayüzü, 8 dil çevirisi, Yardım sekmesi, dahili Anarch360 demo ROM ve yenilenmiş el modu ekran görüntüleri.",
+        "de": "0.2.0: Modernisierte Vollbildfenster-Oberfläche mit System-Schaltflächen, 8 Sprachen, Hilfe-Tab, integriertem Anarch360-Demo-ROM und neuen Handheld-Screenshots.",
+        "es": "0.2.0: Interfaz en ventana maximizada con botones del sistema, traducción a 8 idiomas, pestaña de Ayuda, ROM demo Anarch360 integrada y nuevas capturas Handheld.",
+        "fr": "0.2.0 : Interface fenêtrée maximisée avec boutons système, traduction en 8 langues, onglet Aide, ROM démo Anarch360 intégrée et nouvelles captures Handheld.",
+        "ja": "0.2.0: システムボタン対応の最大化ウィンドウUI、8言語対応、ヘルプタブ、Anarch360デモROM同梱、Handheldスクリーンショット更新。",
+        "ko": "0.2.0: 시스템 버튼이 적용된 최대화 창 UI, 8개 언어 지원, 도움말 탭, 내장 Anarch360 데모 ROM 및 Handheld 스크린샷 갱신.",
+        "zh": "0.2.0: 采用系统按钮样式的最大化窗口界面、8 语言本地化、帮助标签页、内置 Anarch360 演示 ROM 与全新掌机截图。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11147,6 +11147,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-02"

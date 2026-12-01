@@ -292,10 +292,14 @@
   "com.nexvyn.xenia": {
     "added": "2026-12-02",
     "updated": "2026-12-02",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "history": [
       {
         "version": "0.1.0",
+        "date": "2026-12-02"
+      },
+      {
+        "version": "0.2.0",
         "date": "2026-12-02"
       }
     ]
