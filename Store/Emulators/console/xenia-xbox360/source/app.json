@@ -1,14 +1,14 @@
 {
   "id": "com.nexvyn.xenia",
   "name": {
-    "en": "Xenia",
-    "tr": "Xenia",
-    "de": "Xenia",
-    "es": "Xenia",
-    "fr": "Xenia",
-    "ja": "Xenia",
-    "ko": "Xenia",
-    "zh": "Xenia"
+    "en": "Xenia (Xbox 360 Emulator)",
+    "tr": "Xenia (Xbox 360 Emulator)",
+    "de": "Xenia (Xbox 360 Emulator)",
+    "es": "Xenia (Xbox 360 Emulator)",
+    "fr": "Xenia (Xbox 360 Emulator)",
+    "ja": "Xenia (Xbox 360 Emulator)",
+    "ko": "Xenia (Xbox 360 Emulator)",
+    "zh": "Xenia (Xbox 360 Emulator)"
   },
   "description": {
     "en": "Xbox 360 emulator (A64 JIT + Vulkan) for Nexvyn OS on Switch. Port by sonerx7.",

@@ -11075,14 +11075,14 @@
     {
       "id": "com.nexvyn.xenia",
       "name": {
-        "en": "Xenia",
-        "tr": "Xenia",
-        "de": "Xenia",
-        "es": "Xenia",
-        "fr": "Xenia",
-        "ja": "Xenia",
-        "ko": "Xenia",
-        "zh": "Xenia"
+        "en": "Xenia (Xbox 360 Emulator)",
+        "tr": "Xenia (Xbox 360 Emulator)",
+        "de": "Xenia (Xbox 360 Emulator)",
+        "es": "Xenia (Xbox 360 Emulator)",
+        "fr": "Xenia (Xbox 360 Emulator)",
+        "ja": "Xenia (Xbox 360 Emulator)",
+        "ko": "Xenia (Xbox 360 Emulator)",
+        "zh": "Xenia (Xbox 360 Emulator)"
       },
       "description": {
         "en": "Xenia brings Xbox 360 emulation to Nexvyn OS on Switch using the Xenia Canary core with an AArch64 (A64) JIT recompiler and Vulkan / OpenGL presentation. Ported by sonerx7.\n\n• Browse your own .xex and .iso titles from SD card (/xenia/roms) or open any ROM file directly\n• Hardware-accelerated A64 JIT CPU backend with configurable performance presets, FPS cap, vsync, async shaders and auto-fullscreen gameplay\n• Full Joy-Con, Pro Controller and touch UI support with an instant Menu return combo (L + R + Minus)\n• No games, BIOS, or copyrighted system files are included — bring your own homebrew or legally dumped titles.",
@@ -11099,8 +11099,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11903838,
-      "sha256": "92dde3cab8d760cbc7bc998fc75eedba38e91969f7c3b63b03a0b6f497e9fd72",
+      "size": 11903852,
+      "sha256": "a810268f356fd4d67563f511992cd0ebf77e1f302694deb88f2941b2b0fa55f5",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
