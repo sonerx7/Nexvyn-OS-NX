@@ -1,0 +1,12 @@
+{
+  "app.title": "Xenia",
+  "app.description": "适用于 Nexvyn OS 的 Xbox 360 模拟器（A64 JIT + Vulkan）。",
+  "ui.play": "启动",
+  "ui.settings": "设置",
+  "ui.quit": "退出",
+  "ui.loading": "加载中...",
+  "ui.refresh": "刷新",
+  "files.open": "打开 ROM (.xex / .iso)",
+  "error.data_missing": "未找到 Xbox 360 ROM。请将 .xex/.iso 放入 sdmc:/xenia/roms 或选择文件。",
+  "error.data_incompatible": "不支持此 ROM 格式。"
+}

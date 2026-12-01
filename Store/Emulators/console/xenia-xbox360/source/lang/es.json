@@ -1,0 +1,12 @@
+{
+  "app.title": "Xenia",
+  "app.description": "Emulador de Xbox 360 (A64 JIT + Vulkan) para Nexvyn OS.",
+  "ui.play": "Iniciar",
+  "ui.settings": "Ajustes",
+  "ui.quit": "Salir",
+  "ui.loading": "Cargando...",
+  "ui.refresh": "Actualizar",
+  "files.open": "Abrir ROM (.xex / .iso)",
+  "error.data_missing": "No se encontró ninguna ROM de Xbox 360. Coloca .xex/.iso en sdmc:/xenia/roms o elige un archivo.",
+  "error.data_incompatible": "Este formato de ROM no es compatible."
+}

@@ -1,0 +1,12 @@
+{
+  "app.title": "Xenia",
+  "app.description": "Nexvyn OS용 Xbox 360 에뮬레이터(A64 JIT + Vulkan).",
+  "ui.play": "실행",
+  "ui.settings": "설정",
+  "ui.quit": "종료",
+  "ui.loading": "불러오는 중...",
+  "ui.refresh": "새로 고침",
+  "files.open": "ROM 열기 (.xex / .iso)",
+  "error.data_missing": "Xbox 360 ROM을 찾을 수 없습니다. sdmc:/xenia/roms에 넣거나 파일을 선택하세요.",
+  "error.data_incompatible": "이 ROM 형식은 지원되지 않습니다."
+}

@@ -8,3 +8,6 @@ Thumbs.db
 *.o
 /SDK/Languages/c/native-kit/sdk/native/lib/*.a
 /SDK/Languages/c/native-kit/sdk/native/lib/build/
+
+# Local emulator port workspaces (published outputs live under Store/)
+/Emulators/

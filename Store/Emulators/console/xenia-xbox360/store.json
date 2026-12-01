@@ -1,0 +1,53 @@
+{
+  "kind": "emulator",
+  "emuCategory": "console",
+  "license": "BSD-3-Clause",
+  "source": "https://github.com/xenia-canary/xenia-canary",
+  "author": "sonerx7",
+  "tech": "native",
+  "players": "1",
+  "features": [
+    "offline",
+    "controller",
+    "touch"
+  ],
+  "tags": [
+    "xbox360",
+    "xenia",
+    "emulator",
+    "console",
+    "vulkan",
+    "jit"
+  ],
+  "age": "everyone",
+  "subtitle": {
+    "en": "Xbox 360 Emulator · Switch · sonerx7",
+    "tr": "Xbox 360 Emülatörü · Switch · sonerx7",
+    "de": "Xbox 360-Emulator · Switch · sonerx7",
+    "es": "Emulador Xbox 360 · Switch · sonerx7",
+    "fr": "Émulateur Xbox 360 · Switch · sonerx7",
+    "ja": "Xbox 360 エミュレータ · Switch · sonerx7",
+    "ko": "Xbox 360 에뮬레이터 · Switch · sonerx7",
+    "zh": "Xbox 360 模拟器 · Switch · sonerx7"
+  },
+  "description": {
+    "en": "Xenia brings Xbox 360 emulation to Nexvyn OS on Switch using the Xenia Canary core with an AArch64 (A64) JIT recompiler and Vulkan / OpenGL presentation. Ported by sonerx7.\n\n• Browse your own .xex and .iso titles from SD card (/xenia/roms) or open any ROM file directly\n• Hardware-accelerated A64 JIT CPU backend with configurable performance presets, FPS cap, vsync, async shaders and auto-fullscreen gameplay\n• Full Joy-Con, Pro Controller and touch UI support with an instant Menu return combo (L + R + Minus)\n• No games, BIOS, or copyrighted system files are included — bring your own homebrew or legally dumped titles.",
+    "tr": "Xenia, AArch64 (A64) JIT yeniden derleyicisi ve Vulkan / OpenGL görüntüleme katmanıyla Xenia Canary çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• SD karttaki (/xenia/roms) kendi .xex ve .iso dosyalarınızı listeleyin veya doğrudan ROM seçip başlatın\n• Performans profilleri, FPS sınırı, VSync, asenkron shader ve otomatik tam ekran oyun moduyla donanım hızlandırmalı A64 JIT\n• Tam Joy-Con, Pro Controller ve dokunmatik arayüz desteği (oyundan menüye hızlı dönüş: L + R + Minus)\n• Pakette oyun, BIOS veya telifli sistem dosyası yoktur — kendi homebrew veya yasal oyun yedeklerinizi kullanın.",
+    "de": "Xenia bringt Xbox-360-Emulation auf Nexvyn OS für Switch mit dem Xenia-Canary-Kern, AArch64-JIT und Vulkan / OpenGL. Port von sonerx7.\n\n• Eigene .xex- und .iso-Titel von der SD-Karte (/xenia/roms) starten\n• A64-JIT mit Leistungsprofilen, FPS-Limit, VSync, Async-Shadern und Auto-Vollbild\n• Volle Controller- und Touch-Unterstützung (Menü-Kürzel: L + R + Minus)\n• Keine Spiele oder BIOS enthalten.",
+    "es": "Xenia lleva la emulación de Xbox 360 a Nexvyn OS en Switch con el núcleo Xenia Canary, JIT AArch64 y Vulkan / OpenGL. Port por sonerx7.\n\n• Carga tus propios archivos .xex e .iso desde la tarjeta SD (/xenia/roms)\n• JIT A64 con perfiles de rendimiento, límite de FPS, VSync, shaders asíncronos y pantalla completa automática\n• Soporte completo de mandos y pantalla táctil (volver al menú: L + R + Minus)\n• No incluye juegos ni BIOS.",
+    "fr": "Xenia apporte l'émulation Xbox 360 sur Nexvyn OS (Switch) avec le cœur Xenia Canary, le JIT AArch64 et Vulkan / OpenGL. Port par sonerx7.\n\n• Lancez vos propres titres .xex et .iso depuis la carte SD (/xenia/roms)\n• JIT A64 avec profils de performance, limite FPS, VSync, shaders asynchrones et plein écran automatique\n• Prise en charge complète des manettes et du tactile (retour menu : L + R + Minus)\n• Aucun jeu ni BIOS inclus.",
+    "ja": "Xenia は Xenia Canary コア（AArch64 JIT + Vulkan / OpenGL）を Switch 上の Nexvyn OS に移植した Xbox 360 エミュレータです。Port by sonerx7。\n\n• SDカード（/xenia/roms）の .xex / .iso タイトルを読み込んで起動\n• パフォーマンスプリセット、FPS上限、VSync、非同期シェーダー、自動フルスクリーン対応\n• コントローラーおよびタッチ操作に完全対応（L + R + Minus でメニューへ戻る）\n• ゲームやBIOSは含まれません。",
+    "ko": "Xenia는 AArch64 JIT와 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• SD 카드(/xenia/roms)의 .xex 및 .iso 타이틀 실행\n• 성능 프리셋, FPS 제한, VSync, 비동기 셰이더, 자동 전체 화면 지원\n• 컨트롤러 및 터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 BIOS는 포함되어 있지 않습니다.",
+    "zh": "Xenia 将基于 AArch64 JIT 与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 从 SD 卡（/xenia/roms）浏览并启动你自己的 .xex 与 .iso 文件\n• 支持性能预设、FPS 上限、垂直同步、异步着色器和自动全屏\n• 完整支持手柄与触控操作（L + R + Minus 返回菜单）\n• 不包含任何游戏或 BIOS。"
+  },
+  "changelog": {
+    "en": "0.1.0: Initial Nexvyn OS (Switch) release by sonerx7 — A64 JIT, Vulkan/GL launcher, SD ROM library, settings and auto-fullscreen gameplay.",
+    "tr": "0.1.0: sonerx7 tarafından ilk Nexvyn OS (Switch) sürümü — A64 JIT, Vulkan/GL başlatıcı, SD ROM kütüphanesi, ayarlar ve otomatik tam ekran.",
+    "de": "0.1.0: Erste Nexvyn OS (Switch)-Version von sonerx7 — A64 JIT, Vulkan/GL-Launcher, SD-ROM-Bibliothek und Auto-Vollbild.",
+    "es": "0.1.0: Primera versión para Nexvyn OS (Switch) por sonerx7 — JIT A64, lanzador Vulkan/GL, biblioteca SD y pantalla completa automática.",
+    "fr": "0.1.0 : Première version Nexvyn OS (Switch) par sonerx7 — JIT A64, lanceur Vulkan/GL, bibliothèque SD et plein écran automatique.",
+    "ja": "0.1.0: sonerx7 による Nexvyn OS (Switch) 初版リリース — A64 JIT、Vulkan/GL ランチャー、SD ROM ライブラリ、自動フルスクリーン対応。",
+    "ko": "0.1.0: sonerx7의 첫 Nexvyn OS (Switch) 릴리스 — A64 JIT, Vulkan/GL 런처, SD ROM 라이브러리 및 자동 전체 화면.",
+    "zh": "0.1.0: sonerx7 发布的 Nexvyn OS (Switch) 首个版本 — A64 JIT、Vulkan/GL 启动器、SD ROM 库与自动全屏。"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "com.nexvyn.xenia",
+  "name": {
+    "en": "Xenia",
+    "tr": "Xenia",
+    "de": "Xenia",
+    "es": "Xenia",
+    "fr": "Xenia",
+    "ja": "Xenia",
+    "ko": "Xenia",
+    "zh": "Xenia"
+  },
+  "description": {
+    "en": "Xbox 360 emulator (A64 JIT + Vulkan) for Nexvyn OS on Switch. Port by sonerx7.",
+    "tr": "Switch üzerindeki Nexvyn OS için Xbox 360 emülatörü (A64 JIT + Vulkan). Port: sonerx7.",
+    "de": "Xbox 360-Emulator (A64 JIT + Vulkan) für Nexvyn OS auf Switch. Port von sonerx7.",
+    "es": "Emulador de Xbox 360 (A64 JIT + Vulkan) para Nexvyn OS en Switch. Port por sonerx7.",
+    "fr": "Émulateur Xbox 360 (A64 JIT + Vulkan) pour Nexvyn OS sur Switch. Port par sonerx7.",
+    "ja": "Switch上のNexvyn OS向けXbox 360エミュレータ（A64 JIT + Vulkan）。Port by sonerx7.",
+    "ko": "Switch용 Nexvyn OS Xbox 360 에뮬레이터(A64 JIT + Vulkan). Port by sonerx7.",
+    "zh": "适用于 Switch 上 Nexvyn OS 的 Xbox 360 模拟器（A64 JIT + Vulkan）。Port by sonerx7."
+  },
+  "version": "0.1.0",
+  "category": "games",
+  "runtime": "native",
+  "mode": "window",
+  "minSdk": "1.16",
+  "targetSdk": "1.16",
+  "minNative": "1.5",
+  "targetNative": "1.5",
+  "main": "xenia.nxvmod",
+  "vulkan": true,
+  "gamepad": true,
+  "liveResize": true,
+  "grants": ["jit", "fault"],
+  "permissions": [],
+  "memory": 1536,
+  "mainStackKiB": 4096,
+  "loadingHint": true,
+  "fullscreenPause": true
+}

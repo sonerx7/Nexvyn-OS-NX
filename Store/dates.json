@@ -289,6 +289,17 @@
       }
     ]
   },
+  "com.nexvyn.xenia": {
+    "added": "2026-12-02",
+    "updated": "2026-12-02",
+    "version": "0.1.0",
+    "history": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-02"
+      }
+    ]
+  },
   "com.sonerx7.airhockey": {
     "added": "2026-10-29",
     "updated": "2026-11-01",
