@@ -11099,8 +11099,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 8234283,
-      "sha256": "0cf6eebea14b607cc1466687519342a3ecc76263abc35e2fd6d2386b0412c8ff",
+      "size": 11903838,
+      "sha256": "92dde3cab8d760cbc7bc998fc75eedba38e91969f7c3b63b03a0b6f497e9fd72",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
