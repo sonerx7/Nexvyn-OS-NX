@@ -11463,13 +11463,13 @@
         "ko": "Xenia는 AArch64 JIT와 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• SD 카드(/xenia/roms)의 .xex 및 .iso 타이틀 실행\n• 성능 프리셋, FPS 제한, VSync, 비동기 셰이더, 자동 전체 화면 지원\n• 컨트롤러 및 터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 BIOS는 포함되어 있지 않습니다.",
         "zh": "Xenia 将基于 AArch64 JIT 与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 从 SD 卡（/xenia/roms）浏览并启动你自己的 .xex 与 .iso 文件\n• 支持性能预设、FPS 上限、垂直同步、异步着色器和自动全屏\n• 完整支持手柄与触控操作（L + R + Minus 返回菜单）\n• 不包含任何游戏或 BIOS。"
       },
-      "version": "0.3.0",
+      "version": "0.4.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11899133,
-      "sha256": "3833738219451a6652596eb3367ec06839583fd84c389a622cba19fb7bcd841d",
+      "size": 11961699,
+      "sha256": "9b246387c55368710a4bc8b9dfba7ba96cbd20565680313b86c3faf4f3c68391",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11494,14 +11494,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.3.0: Fixed 0xc0000001 Setup failure & PPCContext compact VM translation (supports 384/320 MiB Compact VM + larger XEX titles), eliminated OpenGL idle spinlock & SD log spam for max FPS, rebuilt sidebar UI with full 8-language support, analog deadzone, stack/XMA/readback tuning and log viewer.",
-        "tr": "0.3.0: 0xc0000001 kurulum hatası ve PPCContext kompakt VM çevirisi düzeltildi (384/320 MiB Compact VM + büyük XEX desteği), gereksiz OpenGL döngüsü ve SD log yükü kaldırılarak FPS ciddi şekilde artırıldı; tam 8 dil desteği, yeni yan menülü arayüz, analog ölü bölge, XMA/stack/readback ayarları ve kayıt görüntüleyici eklendi.",
-        "de": "0.3.0: Setup-Fehler 0xc0000001 & PPCContext-VM-Übersetzung behoben (384/320 MiB Compact-VM + größere XEX-Titel), OpenGL-Leerlaufbremse & Log-Spam für maximale FPS entfernt, neue Seitenleisten-UI mit vollständiger 8-Sprachen-Unterstützung und erweiterten Einstellungen.",
-        "es": "0.3.0: Corregido el error 0xc0000001 y la traducción VM de PPCContext (VM compacta de 384/320 MiB), eliminado el bucle inactivo OpenGL y spam de registros para máximos FPS; nueva interfaz con barra lateral, 8 idiomas completos y ajustes avanzados.",
-        "fr": "0.3.0 : Correction de l'erreur 0xc0000001 et de la traduction VM PPCContext (VM compacte 384/320 Mio), suppression de la boucle OpenGL inutile et du spam de journaux pour des FPS maximaux, nouvelle interface latérale complète en 8 langues.",
-        "ja": "0.3.0: 0xc0000001 エラーと PPCContext 仮想メモリ変換を修正（384/320 MiB 対応）、OpenGL アイドル負荷とログ書込を削減して FPS を大幅向上、完全8言語対応の新サイドバーUIと詳細設定を追加。",
-        "ko": "0.3.0: 0xc0000001 오류 및 PPCContext VM 변환 수정(384/320 MiB 지원), OpenGL 유휴 스핀 및 로그 부하 제거로 FPS 대폭 향상, 완전한 8개 언어 지원과 새 사이드바 UI 및 세부 설정 추가.",
-        "zh": "0.3.0: 修复 0xc0000001 初始化错误与 PPCContext 内存映射（支持 384/320 MiB 紧凑 VM），移除 OpenGL 空转与日志 I/O 开销大幅提升帧率，全新侧边栏界面、完整 8 国语言与高级性能选项。"
+        "en": "0.4.0: Major CPU & 3D Vulkan performance release — added 4 MiB atomic A64 direct-mapped indirection cache (eliminates hot C++ ResolveFunction roundtrips), halved inline MMIO check instructions & auto-off on 4.5G hardware fault fastmem, skipped duplicate I-cache flushes & per-function unwind registration, -O3 Cortex-A57 build, Tegra X1 Vulkan optimizations (no stencil discard, immediate/mailbox present, multi-threaded pipelines, adaptive memory budget), controller rumble, stream prefetch, and suspend/resume/dock OS lifecycle events.",
+        "tr": "0.4.0: Büyük CPU ve 3D Vulkan performans güncellemesi — 4 MiB atomik A64 yönlendirme önbelleği (sık C++ ResolveFunction çağrılarını kaldırır), yarıya indirilen satır içi MMIO kontrolü ve 4.5G donanım fastmem modunda otomatik devre dışı bırakma, gereksiz I-cache temizleme ve per-fonksiyon unwind kaydının kaldırılması, -O3 Cortex-A57 optimizasyonu, Tegra X1 Vulkan iyileştirmeleri (stencil atlama, immediate/mailbox sunum, çoklu pipeline thread, uyarlanabilir bellek bütçesi), kol titreşimi (rumble), akış önbellekleme ve uyku/dock OS olay desteği.",
+        "de": "0.4.0: Großes CPU- & 3D-Vulkan-Leistungsupdate — atomarer 4-MiB-A64-Indirektionscache (vermeidet teure C++-ResolveFunction-Aufrufe), halbierte MMIO-Prüfungen & Automatik auf 4.5G-Hardware-Fastmem, doppelte Cache-Flushes & Unwind-Registrierung entfernt, -O3 Cortex-A57 Build, Tegra-X1-Vulkan-Tuning, Controller-Rumble, Stream-Prefetch und Suspend/Resume/Dock-OS-Events.",
+        "es": "0.4.0: Gran actualización de rendimiento CPU y Vulkan 3D — caché de indirección atómica A64 de 4 MiB (elimina llamadas C++ ResolveFunction), comprobaciones MMIO reducidas a la mitad y desactivadas automáticamente en VM 4.5G, caché JIT y unwind optimizados, compilación -O3 Cortex-A57, ajustes Vulkan Tegra X1, vibración del mando, prefetch de archivos y eventos OS de suspensión/dock.",
+        "fr": "0.4.0 : Mise à jour majeure des performances CPU et Vulkan 3D — cache d'indirection atomique A64 de 4 Mio, contrôles MMIO réduits de moitié et désactivés sur fastmem matériel 4.5G, suppression des flushes I-cache et unwind superflus, compilation -O3 Cortex-A57, optimisation Vulkan Tegra X1, vibrations manette, préchargement stream et gestion veille/dock Nexvyn OS.",
+        "ja": "0.4.0: CPU & 3D Vulkan 大幅高速化 — 4 MiB アトミック A64 インダイレクションキャッシュ実装、4.5G HW Fastmem 時 MMIO チェック自動省略と命令数半減、重複 I-cache フラッシュと毎関数 unwind 登録を削除、-O3 Cortex-A57 ビルド、Tegra X1 向け Vulkan 最適化、コントローラー振動・ストリーム先読み・スリープ/ドック対応。",
+        "ko": "0.4.0: CPU 및 3D Vulkan 대규모 성능 개선 — 4 MiB 원자적 A64 간접 호출 캐시 추가, 4.5G HW Fastmem 시 인라인 MMIO 검사 자동 비활성화 및 명령어 절반 축소, 중복 I-캐시 플러시 및 함수별 unwind 등록 제거, -O3 Cortex-A57 빌드, Tegra X1 Vulkan 최적화, 컨트롤러 진동, 스트림 프리페치 및 절전/독 OS 이벤트 지원.",
+        "zh": "0.4.0: 重大 CPU 与 3D Vulkan 性能更新 — 新增 4 MiB 原子 A64 间接调用缓存，精简内联 MMIO 检查并在 4.5G 硬件 Fastmem 下自动禁用，移除重复 I-cache 刷新与逐函数 unwind 注册，采用 -O3 Cortex-A57 优化构建，Tegra X1 Vulkan 调优、手柄震动、流式预读及休眠/底座系统事件支持。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11516,6 +11516,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.3.0",
           "date": "2026-12-02"

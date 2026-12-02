@@ -63,7 +63,7 @@
   "set.async_shaders": "Compilación asíncrona de shaders",
   "set.xma_thread": "Hilo XMA dedicado (No = Más rápido)",
   "set.stack_sync": "Sincronización de pila A64 (No = Más rápido)",
-  "set.inline_mmio": "Comprobaciones MMIO en línea (Sí = Rápido)",
+  "set.inline_mmio": "Forzar MMIO en línea (No = Rápido en 4.5G)",
   "set.cpu_boost": "Impulso CPU al cargar (OS 1.4+)",
   "set.audio": "Salida de audio (48 kHz)",
   "set.rumble": "Vibración del mando",

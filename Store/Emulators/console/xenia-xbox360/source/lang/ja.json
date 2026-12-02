@@ -63,7 +63,7 @@
   "set.async_shaders": "非同期シェーダーコンパイル",
   "set.xma_thread": "専用XMA音声スレッド (オフ = 高速)",
   "set.stack_sync": "A64スタック同期 (オフ = 高速)",
-  "set.inline_mmio": "インラインMMIOチェック (オン = 高速)",
+  "set.inline_mmio": "インラインMMIOを強制 (オフ = 4.5G高速)",
   "set.cpu_boost": "ロード時CPUブースト (OS 1.4+)",
   "set.audio": "オーディオ出力 (48 kHz)",
   "set.rumble": "コントローラー振動",

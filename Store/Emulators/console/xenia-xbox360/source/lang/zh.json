@@ -63,7 +63,7 @@
   "set.async_shaders": "异步着色器编译",
   "set.xma_thread": "独立 XMA 音频线程 (关 = 更快)",
   "set.stack_sync": "A64 栈同步 (关 = 更快)",
-  "set.inline_mmio": "内联 MMIO 检查 (开 = 更快)",
+  "set.inline_mmio": "强制内联 MMIO (关 = 4.5G 硬件极速)",
   "set.cpu_boost": "加载时 CPU 加速 (OS 1.4+)",
   "set.audio": "音频输出 (48 kHz)",
   "set.rumble": "手柄震动",

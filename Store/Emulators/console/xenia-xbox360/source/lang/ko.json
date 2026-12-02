@@ -63,7 +63,7 @@
   "set.async_shaders": "비동기 셰이더 컴파일",
   "set.xma_thread": "전용 XMA 오디오 스레드 (끔 = 빠름)",
   "set.stack_sync": "A64 스택 동기화 (끔 = 빠름)",
-  "set.inline_mmio": "인라인 MMIO 검사 (켬 = 빠름)",
+  "set.inline_mmio": "인라인 MMIO 강제 (끔 = 4.5G HW 고속)",
   "set.cpu_boost": "로딩 CPU 부스트 (OS 1.4+)",
   "set.audio": "오디오 출력 (48 kHz)",
   "set.rumble": "컨트롤러 진동",

@@ -63,7 +63,7 @@
   "set.async_shaders": "Compilation asynchrone des shaders",
   "set.xma_thread": "Thread XMA dédié (Non = Plus rapide)",
   "set.stack_sync": "Synchro pile A64 (Non = Plus rapide)",
-  "set.inline_mmio": "Vérifications MMIO en ligne (Oui = Rapide)",
+  "set.inline_mmio": "Forcer MMIO en ligne (Non = Rapide sur 4.5G)",
   "set.cpu_boost": "Boost CPU au chargement (OS 1.4+)",
   "set.audio": "Sortie audio (48 kHz)",
   "set.rumble": "Vibrations de la manette",

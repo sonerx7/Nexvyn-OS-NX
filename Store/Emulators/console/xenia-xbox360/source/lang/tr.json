@@ -63,7 +63,7 @@
   "set.async_shaders": "Asenkron Shader Derleme",
   "set.xma_thread": "Özel XMA Ses İş Parçacığı (Kapalı = Hızlı)",
   "set.stack_sync": "A64 Yığın Senkronizasyonu (Kapalı = Hızlı)",
-  "set.inline_mmio": "Satır İçi MMIO Kontrolü (Açık = Hızlı)",
+  "set.inline_mmio": "Zorunlu Satır İçi MMIO (Kapalı = 4.5G Hızlı)",
   "set.cpu_boost": "Yükleme CPU Hızlandırma (OS 1.4+)",
   "set.audio": "Ses Çıkışı (48 kHz)",
   "set.rumble": "Kontrolcü Titreşimi",

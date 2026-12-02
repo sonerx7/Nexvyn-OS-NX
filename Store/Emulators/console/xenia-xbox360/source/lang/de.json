@@ -63,7 +63,7 @@
   "set.async_shaders": "Asynchrone Shader-Kompilierung",
   "set.xma_thread": "Dedizierter XMA-Thread (Aus = Schneller)",
   "set.stack_sync": "A64-Stack-Synchronisation (Aus = Schneller)",
-  "set.inline_mmio": "Inline-MMIO-Prüfungen (Ein = Schneller)",
+  "set.inline_mmio": "Inline-MMIO erzwingen (Aus = 4.5G HW-Schnell)",
   "set.cpu_boost": "Lade-CPU-Boost (OS 1.4+)",
   "set.audio": "Audioausgabe (48 kHz)",
   "set.rumble": "Controller-Vibration",
