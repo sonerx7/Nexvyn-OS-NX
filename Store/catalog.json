@@ -9907,13 +9907,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。"
       },
-      "version": "0.4.1",
+      "version": "0.5.2",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 29235089,
-      "sha256": "8e8c27468ac2e91d717933068e28200adaaea0377dcd2670a9497bf5d5acd9a0",
+      "size": 37975121,
+      "sha256": "cdd61bec5bab86f1e65989c3d8881dff97edb82eea38153cb5b751f29279a163",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9937,16 +9937,16 @@
         "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.4.1: Fixed the top-left in-app launcher logo to use the official PPSSPP icon instead of the store icon.",
-        "tr": "0.4.1: Uygulama içi sol üst başlatıcı logosu mağaza ikonu yerine resmi PPSSPP logosu olacak şekilde düzeltildi.",
-        "de": "0.4.1: Das Logo oben links im Launcher verwendet nun das offizielle PPSSPP-Symbol.",
-        "es": "0.4.1: Se corrigió el logotipo superior izquierdo del lanzador para usar el icono oficial de PPSSPP.",
-        "fr": "0.4.1 : Correction du logo en haut à gauche du lanceur pour utiliser l'icône officielle de PPSSPP.",
-        "ja": "0.4.1: ランチャー左上のアプリ内ロゴを公式 PPSSPP アイコンに修正しました。",
-        "ko": "0.4.1: 런처 좌측 상단 앱 내부 로고를 공식 PPSSPP 아이콘으로 수정했습니다.",
-        "zh": "0.4.1：修复启动器左上角应用内图标，改为使用官方 PPSSPP 图标。"
+        "en": "0.5.2: Added embedded HLE BIOS + flash0 status and bundled 2 verified, removable open-source PSP homebrew games (Apotris PSP 4.1.0 2D & Phlipple 0.8.5 3D); added Library long-press (touch/mouse hold or Y hold / right-click) with confirmation modal to permanently delete games from storage plus a Restore Built-in Games option in System.",
+        "tr": "0.5.2: Gömülü HLE BIOS + flash0 sistem fontları doğrulaması ile birlikte 2 adet doğrulanmış ve silinebilir açık kaynak PSP oyunu eklendi (Apotris PSP 4.1.0 2D ve Phlipple 0.8.5 3D); Kütüphaneden kartın üzerine basılı tutarak (dokunmatik/fare veya Y tuşu / sağ tık) onay penceresiyle kalıcı oyun silme ve Sistem sekmesinden geri yükleme seçeneği eklendi.",
+        "de": "0.5.2: Integriertes HLE BIOS + flash0 und 2 entfernbare Open-Source-PSP-Spiele (Apotris PSP 4.1.0 2D & Phlipple 0.8.5 3D) hinzugefügt; Spiele lassen sich nun per Gedrückthalten in der Bibliothek mit Bestätigungsdialog löschen.",
+        "es": "0.5.2: Se añadió HLE BIOS + flash0 integrado junto con 2 juegos homebrew PSP open-source eliminables (Apotris PSP 4.1.0 2D y Phlipple 0.8.5 3D); ahora puedes mantener pulsada una tarjeta en la Biblioteca para eliminar cualquier juego.",
+        "fr": "0.5.2 : BIOS HLE + flash0 intégré et 2 jeux homebrew PSP open-source supprimables (Apotris PSP 4.1.0 2D et Phlipple 0.8.5 3D) ; appui long sur une carte dans la Bibliothèque pour supprimer un jeu avec confirmation.",
+        "ja": "0.5.2: 内蔵HLE BIOS＋flash0と削除可能な2本のオープンソースPSPゲーム（Apotris 2D・Phlipple 3D）を同梱し、ライブラリでの長押し削除確認ダイアログを追加しました。",
+        "ko": "0.5.2: 내장 HLE BIOS + flash0 및 삭제 가능한 오픈소스 2D/3D PSP 게임 2종(Apotris PSP 4.1.0, Phlipple 0.8.5)을 추가하고 라이브러리 길게 눌러 삭제 기능을 구현했습니다.",
+        "zh": "0.5.2：内置 HLE BIOS + flash0 字体并预置 2 款可删除的开源 2D/3D PSP 游戏（Apotris 2D 与 Phlipple 3D）；支持在游戏库长按卡片弹出确认框永久删除游戏。"
       },
-      "minNative": "1.5",
+      "minNative": "1.4",
       "kind": "emulator",
       "emuCategory": "handheld",
       "tech": "native",
@@ -9957,8 +9957,12 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-11-23",
+      "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.5.2",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.4.1",
           "date": "2026-11-23"

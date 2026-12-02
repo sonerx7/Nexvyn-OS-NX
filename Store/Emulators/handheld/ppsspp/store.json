@@ -42,13 +42,13 @@
     "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。"
   },
   "changelog": {
-    "en": "0.4.0: Completely redesigned launcher UI with cover art grid (automatic ISO/PBP ICON0/PIC1 extraction + external PNG support), full 8-language translations with live language switcher, 28+ graphics/CPU/audio/OS 1.4.4 Turbo FPS settings, recursive ISO/folder scanner, and RPCS3-style icon.",
-    "tr": "0.4.0: Kapak resimli oyun kütüphanesi (ISO/PBP içinden otomatik ICON0/PIC1 çıkarma + harici PNG desteği), canlı dil seçicili eksiksiz 8 dil çevirisi, 28+ grafik/CPU/ses/OS 1.4.4 Turbo FPS ayarı, özyinelemeli ISO/klasör tarayıcısı ve güncellenmiş ikon ile arayüz sıfırdan yenilendi.",
-    "de": "0.4.0: Komplett neu gestaltete Launcher-Oberfläche mit Cover-Art-Galerie, vollständigen 8-Sprachen-Übersetzungen, über 28 Einstellungen und OS 1.4.4 Turbo-FPS-Optimierungen.",
-    "es": "0.4.0: Interfaz completamente rediseñada con galería de carátulas, 8 idiomas completos, más de 28 ajustes y optimizaciones Turbo FPS para OS 1.4.4.",
-    "fr": "0.4.0 : Interface entièrement repensée avec galerie de jaquettes, traduction complète en 8 langues, plus de 28 paramètres et optimisations Turbo FPS OS 1.4.4.",
-    "ja": "0.4.0: カバーアート対応ゲームライブラリ、8言語完全翻訳、28以上の詳細設定、OS 1.4.4 Turbo FPS 最適化でランチャーUIを完全刷新。",
-    "ko": "0.4.0: 커버 아트 게임 라이브러리, 8개 언어 완전 번역, 28개 이상의 상세 설정 및 OS 1.4.4 Turbo FPS 최적화로 런처 UI를 전면 개편했습니다.",
-    "zh": "0.4.0：全新重制的封面游戏库界面、完整 8 种语言翻译、28+ 项详细设置以及 OS 1.4.4 Turbo FPS 优化。"
+    "en": "0.5.2: Added embedded HLE BIOS + flash0 status and bundled 2 verified, removable open-source PSP homebrew games (Apotris PSP 4.1.0 2D & Phlipple 0.8.5 3D); added Library long-press (touch/mouse hold or Y hold / right-click) with confirmation modal to permanently delete games from storage plus a Restore Built-in Games option in System.",
+    "tr": "0.5.2: Gömülü HLE BIOS + flash0 sistem fontları doğrulaması ile birlikte 2 adet doğrulanmış ve silinebilir açık kaynak PSP oyunu eklendi (Apotris PSP 4.1.0 2D ve Phlipple 0.8.5 3D); Kütüphaneden kartın üzerine basılı tutarak (dokunmatik/fare veya Y tuşu / sağ tık) onay penceresiyle kalıcı oyun silme ve Sistem sekmesinden geri yükleme seçeneği eklendi.",
+    "de": "0.5.2: Integriertes HLE BIOS + flash0 und 2 entfernbare Open-Source-PSP-Spiele (Apotris PSP 4.1.0 2D & Phlipple 0.8.5 3D) hinzugefügt; Spiele lassen sich nun per Gedrückthalten in der Bibliothek mit Bestätigungsdialog löschen.",
+    "es": "0.5.2: Se añadió HLE BIOS + flash0 integrado junto con 2 juegos homebrew PSP open-source eliminables (Apotris PSP 4.1.0 2D y Phlipple 0.8.5 3D); ahora puedes mantener pulsada una tarjeta en la Biblioteca para eliminar cualquier juego.",
+    "fr": "0.5.2 : BIOS HLE + flash0 intégré et 2 jeux homebrew PSP open-source supprimables (Apotris PSP 4.1.0 2D et Phlipple 0.8.5 3D) ; appui long sur une carte dans la Bibliothèque pour supprimer un jeu avec confirmation.",
+    "ja": "0.5.2: 内蔵HLE BIOS＋flash0と削除可能な2本のオープンソースPSPゲーム（Apotris 2D・Phlipple 3D）を同梱し、ライブラリでの長押し削除確認ダイアログを追加しました。",
+    "ko": "0.5.2: 내장 HLE BIOS + flash0 및 삭제 가능한 오픈소스 2D/3D PSP 게임 2종(Apotris PSP 4.1.0, Phlipple 0.8.5)을 추가하고 라이브러리 길게 눌러 삭제 기능을 구현했습니다.",
+    "zh": "0.5.2：内置 HLE BIOS + flash0 字体并预置 2 款可删除的开源 2D/3D PSP 游戏（Apotris 2D 与 Phlipple 3D）；支持在游戏库长按卡片弹出确认框永久删除游戏。"
   }
 }
