@@ -1,24 +1,24 @@
 {
   "id": "com.nexvyn.rpcs3",
   "name": {
-    "en": "RPCS3 (PS3 Emulator · Beta)",
-    "tr": "RPCS3 (PS3 Emülatörü · Beta)",
-    "de": "RPCS3 (PS3-Emulator · Beta)",
-    "es": "RPCS3 (Emulador PS3 · Beta)",
-    "fr": "RPCS3 (Émulateur PS3 · Beta)",
-    "ja": "RPCS3 (PS3 エミュレータ · Beta)",
-    "ko": "RPCS3 (PS3 에뮬레이터 · Beta)",
-    "zh": "RPCS3 (PS3 模拟器 · Beta)"
+    "en": "rpcs3 (Playstation 3 Emulator)",
+    "tr": "rpcs3 (Playstation 3 Emulator)",
+    "de": "rpcs3 (Playstation 3 Emulator)",
+    "es": "rpcs3 (Playstation 3 Emulator)",
+    "fr": "rpcs3 (Playstation 3 Emulator)",
+    "ja": "rpcs3 (Playstation 3 Emulator)",
+    "ko": "rpcs3 (Playstation 3 Emulator)",
+    "zh": "rpcs3 (Playstation 3 Emulator)"
   },
   "description": {
-    "en": "Experimental PlayStation 3 emulator (Beta) for Nexvyn OS on Switch based on RPCS3-Libretro with SPU LLVM JIT. Port by sonerx7.",
-    "tr": "SPU LLVM JIT destekli, RPCS3-Libretro tabanlı Switch Nexvyn OS için deneysel PlayStation 3 emülatörü (Beta). Port: sonerx7.",
-    "de": "Experimenteller PlayStation-3-Emulator (Beta) für Nexvyn OS auf Switch auf Basis von RPCS3-Libretro mit SPU-LLVM-JIT. Port von sonerx7.",
-    "es": "Emulador experimental de PlayStation 3 (Beta) para Nexvyn OS en Switch basado en RPCS3-Libretro con JIT SPU LLVM. Port por sonerx7.",
-    "fr": "Émulateur expérimental PlayStation 3 (Beta) pour Nexvyn OS sur Switch basé sur RPCS3-Libretro avec JIT SPU LLVM. Port par sonerx7.",
-    "ja": "SPU LLVM JIT 対応の RPCS3-Libretro ベース Switch Nexvyn OS 向け実験的 PlayStation 3 エミュレータ（Beta）。Port by sonerx7.",
-    "ko": "SPU LLVM JIT를 지원하는 RPCS3-Libretro 기반 Switch Nexvyn OS용 실험적 PlayStation 3 에뮬레이터(Beta). Port by sonerx7.",
-    "zh": "基于 RPCS3-Libretro 并支持 SPU LLVM JIT 的 Switch Nexvyn OS 实验性 PlayStation 3 模拟器（Beta）。Port by sonerx7."
+    "en": "Experimental PlayStation 3 emulator (Beta) for Nintendo Switch (Nexvyn OS) based on RPCS3-Libretro with SPU LLVM JIT. Ported by sonerx7 (github.com/sonerx7).",
+    "tr": "SPU LLVM JIT destekli, RPCS3-Libretro tabanlı Nintendo Switch (Nexvyn OS) için deneysel PlayStation 3 emülatörü (Beta). Portlayan: sonerx7 (github.com/sonerx7).",
+    "de": "Experimenteller PlayStation-3-Emulator (Beta) für Nintendo Switch (Nexvyn OS) auf Basis von RPCS3-Libretro mit SPU-LLVM-JIT. Port von sonerx7 (github.com/sonerx7).",
+    "es": "Emulador experimental de PlayStation 3 (Beta) para Nintendo Switch (Nexvyn OS) basado en RPCS3-Libretro con JIT SPU LLVM. Port por sonerx7 (github.com/sonerx7).",
+    "fr": "Émulateur expérimental PlayStation 3 (Beta) pour Nintendo Switch (Nexvyn OS) basé sur RPCS3-Libretro avec JIT SPU LLVM. Port par sonerx7 (github.com/sonerx7).",
+    "ja": "SPU LLVM JIT 対応の RPCS3-Libretro ベース Nintendo Switch（Nexvyn OS）向け実験的 PlayStation 3 エミュレータ（Beta）。Port by sonerx7 (github.com/sonerx7).",
+    "ko": "SPU LLVM JIT를 지원하는 RPCS3-Libretro 기반 Nintendo Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터(Beta). Port by sonerx7 (github.com/sonerx7).",
+    "zh": "基于 RPCS3-Libretro 并支持 SPU LLVM JIT 的 Nintendo Switch（Nexvyn OS）实验性 PlayStation 3 模拟器（Beta）。Port by sonerx7 (github.com/sonerx7)."
   },
   "version": "0.2.0",
   "author": "sonerx7",
