@@ -1,11 +1,11 @@
 # rpcs3 (Playstation 3 Emulator)
 
-**Ported for Nintendo Switch by [sonerx7](https://github.com/sonerx7)** — Experimental PlayStation 3 emulator (**Beta**, `SPU LLVM JIT + dual-mapped OS JIT`) for **Nintendo Switch** running **Nexvyn OS**.
+**Ported for Nintendo Switch by [sonerx7](https://github.com/sonerx7)** — Experimental PlayStation 3 emulator (**Beta**, `PPU + SPU LLVM JIT + dual-mapped OS JIT`) for **Nintendo Switch** running **Nexvyn OS**.
 
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.rpcs3` |
-| **Version** | `0.3.0` (Beta) |
+| **Version** | `0.4.0` (Beta) |
 | **Platform** | Nintendo Switch (Nexvyn OS 1.4.3+) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
@@ -14,16 +14,17 @@
 
 ## What it does
 
-RPCS3 (Beta) runs the RPCS3-Libretro core inside Nexvyn OS on Switch using dual-mapped RW/RX JIT memory (`nxn_jit_create`) and a cross-compiled AArch64 LLVM backend for the SPU recompiler.
+RPCS3 (Beta) runs the RPCS3-Libretro core inside Nexvyn OS on Switch using dual-mapped RW/RX JIT memory (`nxn_jit_create`) and a cross-compiled AArch64 LLVM backend for both Cell PPU and SPU recompilation.
 
-- **Native Launcher:** Manage your PS3 game library (`Games`, `Settings`, `System` tabs), inspect firmware status, and launch discs/packages with controller or touch input.
-- **Native 1.5 Integration:** Built for Nexvyn OS 1.4.3+ with `grants: ["jit", "fault"]` and `nxn_app_busy` heartbeat support.
-- **SPU LLVM Active:** AArch64 LLVM is statically linked for SPU code generation.
+- **Native Launcher:** Manage your PS3 game library (`Library`, `Settings`, `Controls`, `System`, `Help` tabs) in 8 live languages, inspect CPU/battery/firmware diagnostics, and launch discs/packages with controller or touch input.
+- **Native 1.5 Integration:** Built for Nexvyn OS 1.4.3+ with `grants: ["jit", "fault"]`, `mainStackKiB: 4096`, `nxn_power_perf_hint` CPU boost during loads/compilation, `NXN_DISPLAY_NO_VSYNC` unpaced RSX swap, `nxn_cpu_info_get` & `nxn_power_get` diagnostics, and `nxn_app_busy` heartbeat support.
+- **PPU + SPU LLVM Active:** AArch64 LLVM is statically linked for both PPU and SPU code generation (with persistent `.obj.gz` module caching and an optional PPU Interpreter toggle in Settings).
 
 ## Beta status and known limits
 
-- This is an **early Beta / experimental** release.
-- **PPU LLVM JIT is not yet enabled:** PPU currently runs on the interpreter, which is the main bottleneck. Heavy commercial titles may take a very long time to boot or remain on a black screen until PPU LLVM JIT and offline/cached precompilation are completed.
+- This is a **Beta / experimental** release.
+- **First-boot LLVM compilation:** First launch of a PS3 title compiles PPU and SPU modules into persistent `.obj.gz` caches on storage; subsequent boots reuse the compiled cache.
+- Commercial PS3 titles remain demanding on Switch hardware — performance and compatibility vary per title.
 - Requires **Nexvyn OS 1.4.3+** (`Native SDK 1.5`).
 
 ## Setup and supported data
