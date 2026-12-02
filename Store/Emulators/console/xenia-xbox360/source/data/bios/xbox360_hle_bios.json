@@ -1,0 +1,10 @@
+{
+  "mode": "embedded_hle",
+  "modules": [
+    "xboxkrnl.exe",
+    "xam.xex",
+    "xbdm.xex"
+  ],
+  "kernel_version": "2.0.17559.0",
+  "description": "Embedded Xenia HLE Xbox 360 Kernel/Flash BIOS runtime (zero external BIOS required)"
+}

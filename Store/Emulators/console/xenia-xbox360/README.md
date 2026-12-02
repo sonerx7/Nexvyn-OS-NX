@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.xenia` |
-| **Version** | `0.4.0` |
+| **Version** | `0.5.0` |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: Xenia Canary) |
@@ -21,8 +21,9 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 
 ## Setup and supported data
 
-- Place your own legally dumped `.xex` or `.iso` files in `sdmc:/xenia/roms/` (or pick a file via **Open ROM**).
-- No commercial games, BIOS, or copyrighted system files are included.
+- **Embedded HLE BIOS:** Xbox 360 kernel/flash HLE modules (`xboxkrnl.exe`, `xam.xex`) are built in (`data/bios/xbox360_hle_bios.json`); no external BIOS dump is required.
+- **Included Starter Games (Deletable):** Two verified open-source Xbox 360 titles (`anarch360.xex` 3D FPS and `neonbreak2d.xex` 2D arcade) are seeded to `sdmc:/xenia/roms/` on first launch. Press and hold any Library card (`0.75s`) or press **Delete ROM** in the details pane to permanently remove any game from disk, or restore them from **Settings -> Maintenance**.
+- Place your own `.xex`, `.iso`, `.zar`, or XBLA/XBLIG files in `sdmc:/xenia/roms/` (or pick any file via **Open ROM**).
 
 ## Controls and display modes
 
