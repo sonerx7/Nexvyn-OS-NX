@@ -120,7 +120,7 @@
   "inp.pressed": "Boutons Pressés",
   "inp.buttons_title": "Attribution des Boutons PSP",
   "inp.face_layout": "Disposition des Boutons",
-  "inp.layout_nin": "Nintendo (A=Rond, B=Croix)",
+  "inp.layout_nin": "Switch (A=Rond, B=Croix)",
   "inp.layout_west": "Occidental (A=Croix, B=Rond)",
   "inp.layout_custom": "Personnalisé",
   "inp.hotkeys_title": "Raccourcis, Analogique & Vibration",

@@ -1,5 +1,13 @@
 # Release notes / Changelog
 
+## [1.4.5]
+
+### Telemetry and Store statistics restored
+
+- Uses a Switch-compatible HTTPS endpoint for anonymous usage reports and Store statistics. Existing telemetry preferences and custom endpoints are preserved.
+- Adds startup time, previous session outcome, recovery indicators and upload errors to existing telemetry reports. No crash logs or connection IP addresses are stored.
+- Clean installation and update from 1.4.4 passed in the emulator, with settings and example user files preserved. Live reporting was verified in the emulator.
+- Native SDK 1.5, frozen ABI v1 and script SDK 1.16 remain compatible.
 ## [1.4.4] - 2026-12-02
 
 ### JIT, fault handler and guard pages on by default

@@ -1,6 +1,6 @@
 # PPSSPP (PSP Emulator · OS 1.4.4)
 
-PlayStation Portable emulator for Nexvyn OS on Nintendo Switch, ported from [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) by **sonerx7**.
+PlayStation Portable emulator for Nexvyn OS on Switch, ported from [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) by **sonerx7**.
 
 - **Version:** `0.5.2`
 - **Category:** Emulators / Handheld

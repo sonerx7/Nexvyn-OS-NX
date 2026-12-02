@@ -120,7 +120,7 @@
   "inp.pressed": "Gedrückte Tasten",
   "inp.buttons_title": "PSP Tastenbelegung",
   "inp.face_layout": "Tastenlayout",
-  "inp.layout_nin": "Nintendo (A=Kreis, B=Kreuz)",
+  "inp.layout_nin": "Switch (A=Kreis, B=Kreuz)",
   "inp.layout_west": "Westlich (A=Kreuz, B=Kreis)",
   "inp.layout_custom": "Benutzerdefiniert",
   "inp.hotkeys_title": "Hotkeys, Analog & Vibration",

@@ -120,7 +120,7 @@
   "inp.pressed": "Pressed Buttons",
   "inp.buttons_title": "PSP Face & Trigger Mapping",
   "inp.face_layout": "Face Button Layout",
-  "inp.layout_nin": "Nintendo (A=Circle, B=Cross)",
+  "inp.layout_nin": "Switch (A=Circle, B=Cross)",
   "inp.layout_west": "Western (A=Cross, B=Circle)",
   "inp.layout_custom": "Custom Mapping",
   "inp.hotkeys_title": "Hotkeys, Analog & Feedback",

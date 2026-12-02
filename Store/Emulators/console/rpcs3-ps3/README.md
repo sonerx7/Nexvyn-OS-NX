@@ -1,12 +1,12 @@
 # rpcs3 (Playstation 3 Emulator)
 
-**Ported for Nintendo Switch by [sonerx7](https://github.com/sonerx7)** — Experimental PlayStation 3 emulator (**Beta**, `PPU + SPU LLVM JIT + dual-mapped OS JIT`) for **Nintendo Switch** running **Nexvyn OS**.
+**Ported for Switch by [sonerx7](https://github.com/sonerx7)** — Experimental PlayStation 3 emulator (**Beta**, `PPU + SPU LLVM JIT + dual-mapped OS JIT`) for **Switch** running **Nexvyn OS**.
 
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.rpcs3` |
 | **Version** | `0.5.0` (Beta) |
-| **Platform** | Nintendo Switch (Nexvyn OS 1.4.4+) |
+| **Platform** | Switch (Nexvyn OS 1.4.4+) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Ported by** | [sonerx7](https://github.com/sonerx7) (`https://github.com/sonerx7`) · upstream: RPCS3-Libretro |

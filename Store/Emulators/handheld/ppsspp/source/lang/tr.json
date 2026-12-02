@@ -120,7 +120,7 @@
   "inp.pressed": "Basılı Tuşlar",
   "inp.buttons_title": "PSP Tuş ve Tetik Eşleme",
   "inp.face_layout": "Yüz Tuşu Düzeni",
-  "inp.layout_nin": "Nintendo (A=Daire, B=Çarpı)",
+  "inp.layout_nin": "Switch (A=Daire, B=Çarpı)",
   "inp.layout_west": "Batı (A=Çarpı, B=Daire)",
   "inp.layout_custom": "Özel Düzen",
   "inp.hotkeys_title": "Kısayollar, Analog ve Titreşim",

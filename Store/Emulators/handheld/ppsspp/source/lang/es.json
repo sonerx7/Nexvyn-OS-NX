@@ -120,7 +120,7 @@
   "inp.pressed": "Botones Pulsados",
   "inp.buttons_title": "Mapeo de Botones PSP",
   "inp.face_layout": "Disposición de Botones",
-  "inp.layout_nin": "Nintendo (A=Círculo, B=Cruz)",
+  "inp.layout_nin": "Switch (A=Círculo, B=Cruz)",
   "inp.layout_west": "Occidental (A=Cruz, B=Círculo)",
   "inp.layout_custom": "Personalizado",
   "inp.hotkeys_title": "Atajos, Analógico y Vibración",

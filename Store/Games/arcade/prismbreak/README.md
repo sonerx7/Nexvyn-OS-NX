@@ -36,7 +36,7 @@ enerjisi biriktir ve sıradaki bariyeri parçala.
 
 ## Validation
 
-Validated in Ryujinx 1.4.0 with Nexvyn OS 1.4.4 at 55-60 FPS. Automated scenarios passed the title, play, boost,
+Validated in the test emulator with Nexvyn OS 1.4.4 at 55-60 FPS. Automated scenarios passed the title, play, boost,
 settings, pause, game-over and retry screens with no Lua errors, crashes or blank frames. Real-hardware validation is
 still pending.
 
