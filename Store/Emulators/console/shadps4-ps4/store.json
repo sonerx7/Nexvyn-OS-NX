@@ -1,4 +1,5 @@
 {
+  "featured": true,
   "kind": "emulator",
   "emuCategory": "console",
   "license": "GPL-2.0-only",
@@ -42,13 +43,13 @@
     "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
   },
   "changelog": {
-    "en": "0.2.1 (Beta): Major startup & file-reading optimization (512 KiB read-ahead, zero-allocation fread/read/memcpy/memset, fast page-chunked guest cstr, non-blocking usleep during load, 250ms loading slices, 32x lighter HLE diagnostics, 1 MiB PKG unpack buffer + repeat-boot PKG cache, fgetc/fgets/feof/clearerr/rewind support) and disabled auto-fullscreen on launch by default.",
-    "tr": "0.2.1 (Beta): Büyük açılış ve dosya okuma hızlandırması (512 KiB önden okuma, bellek tahsissiz fread/read/memcpy/memset, hızlı sayfa bazlı string okuma, yüklemede VSync beklemeyen usleep, 250 ms yükleme dilimi, 32x hafifletilmiş HLE tanılama, 1 MiB PKG tamponu + tekrar açılış PKG önbelleği, fgetc/fgets/feof/clearerr/rewind desteği) ve başlatırken otomatik tam ekran varsayılan olarak kapatıldı.",
-    "de": "0.2.1 (Beta): Starke Start- und Dateilese-Optimierung (512 KiB Read-Ahead, allokationsfreies fread/read/memcpy/memset, schnelleres PKG-Entpacken mit Wiederholungs-Cache, fgetc/fgets/feof-Support) und Auto-Vollbild beim Start standardmäßig deaktiviert.",
-    "es": "0.2.1 (Beta): Gran optimización de arranque y lectura de archivos (lectura anticipada de 512 KiB, fread/read/memcpy/memset sin asignaciones, caché de PKG ya extraído, soporte fgetc/fgets/feof) y pantalla completa automática desactivada por defecto al iniciar.",
-    "fr": "0.2.1 (Bêta) : Optimisation majeure du démarrage et de la lecture de fichiers (prélecture 512 Kio, fread/read/memcpy/memset sans allocation, cache PKG déjà extrait, support fgetc/fgets/feof) et plein écran automatique désactivé par défaut au lancement.",
-    "ja": "0.2.1 (Beta): 起動とファイル読込を大幅最適化（512 KiB先読み、ゼロアロケーションfread/read/memcpy/memset、PKG再展開キャッシュ、fgetc/fgets/feof対応）および起動時の自動フルスクリーンを既定で無効化。",
-    "ko": "0.2.1 (Beta): 구동 및 파일 읽기 대폭 최적화(512 KiB 미리 읽기, 무할당 fread/read/memcpy/memset, PKG 재압축 해제 캐시, fgetc/fgets/feof 지원) 및 실행 시 자동 전체 화면 기본 비활성화.",
-    "zh": "0.2.1 (Beta)：大幅优化启动与文件读取速度（512 KiB 预读、零分配 fread/read/memcpy/memset、PKG 重复启动缓存、支持 fgetc/fgets/feof），并默认关闭启动时自动全屏。"
+    "en": "0.3.0 (Beta): Enabled Fast JIT Loops (g_jit_self_loops) by default for dramatic speedups in tight CPU/cache/decompression loops, O(1) GLES/memory/string HLE fast paths, zero-alloc GLES uniform/VBO streaming, working 50%/75%/100% GLES resolution scaling, 400ms loading slices, and a redesigned Boot Screen (cover art, live MIPS, status badges, Cancel button, console log box) + Library search & re-extract PKG button.",
+    "tr": "0.3.0 (Beta): Sıkı CPU/önbellek/açma döngüleri için Hızlı JIT Döngüleri (g_jit_self_loops) varsayılan olarak açıldı, GLES/bellek/string HLE çağrılarına O(1) hızlı yol eklendi, sıfır tahsisli GLES uniform/VBO aktarımı, gerçek 50%/75%/100% çözünürlük ölçekleme, 400 ms yükleme dilimi ve baştan tasarlanan yükleme ekranı (kapak resmi, canlı MIPS, durum rozetleri, İptal butonu, konsol günlüğü kutusu) + Kütüphane arama ve PKG yeniden açma butonu eklendi.",
+    "de": "0.3.0 (Beta): Schnelle JIT-Schleifen standardmäßig aktiviert, O(1)-HLE-Fastpaths, allokationsfreies GLES-Streaming, aktive 50%/75%/100%-Skalierung und neu gestalteter Boot-Screen mit Live-MIPS, Cover-Vorschau, Abbrechen-Button und Bibliothekssuche.",
+    "es": "0.3.0 (Beta): Bucles JIT rápidos activados por defecto, rutas rápidas O(1) en HLE, streaming GLES sin asignaciones, escalado de resolución real 50%/75%/100% y nueva pantalla de carga con carátula, MIPS en vivo, botón Cancelar y buscador en biblioteca.",
+    "fr": "0.3.0 (Bêta) : Boucles JIT rapides activées par défaut, chemins rapides HLE O(1), streaming GLES sans allocation, mise à l'échelle 50%/75%/100% active et nouvel écran de démarrage avec jaquette, MIPS en direct, bouton Annuler et barre de recherche.",
+    "ja": "0.3.0 (Beta): 高速JITループを既定で有効化、O(1) HLEファストパス、ゼロアロケーションGLES転送、50%/75%/100%解像度スケール対応、カバー・MIPS・キャンセルボタン付き新ブート画面とライブラリ検索を追加。",
+    "ko": "0.3.0 (Beta): 고속 JIT 루프 기본 활성화, O(1) HLE 패스트패스, 무할당 GLES 스트리밍, 50%/75%/100% 해상도 스케일 적용, 커버·실시간 MIPS·취소 버튼이 포함된 새 부트 화면 및 라이브러리 검색 추가.",
+    "zh": "0.3.0 (Beta)：默认开启快速 JIT 循环以大幅加速解压与缓存阶段，新增 O(1) HLE 快速路径、零分配 GLES 传输、真实 50%/75%/100% 分辨率缩放，以及带封面、实时 MIPS、取消按钮的全新启动界面与游戏库搜索。"
   }
 }

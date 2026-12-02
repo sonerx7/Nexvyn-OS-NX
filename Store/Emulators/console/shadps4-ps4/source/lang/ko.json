@@ -71,5 +71,9 @@
   "help.where_title": "설치, ROM 및 커버 아트",
   "help.where_body": "1. PS4 홈브류 .pkg 또는 eboot.bin을 sdmc:/shadps4/roms/에 복사하세요.\n2. 또는 'PKG / ELF 열기'로 직접 선택하세요.\n3. PKG의 icon0.png가 자동으로 표시되며, sdmc:/shadps4/covers/에 커스텀 커버를 넣을 수 있습니다.",
   "help.beta_title": "베타 안내 및 조작",
-  "help.beta_body": "Switch용 Nexvyn OS 초기 베타 PS4 에뮬레이터입니다. 게임 중 L + R + Minus를 누르면 런처로 돌아갑니다."
+  "help.beta_body": "Switch용 Nexvyn OS 초기 베타 PS4 에뮬레이터입니다. 게임 중 L + R + Minus를 누르면 런처로 돌아갑니다.",
+  "ui.search_hint": "타이틀 검색...",
+  "ui.btn.reextract": "PKG 다시 압축 해제 후 실행",
+  "ui.btn.cancel": "취소",
+  "set.fast_jit_loops": "고속 JIT 루프 (로딩 및 FPS 향상)"
 }

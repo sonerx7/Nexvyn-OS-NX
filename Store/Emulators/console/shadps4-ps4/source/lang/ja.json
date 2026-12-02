@@ -71,5 +71,9 @@
   "help.where_title": "セットアップ・ROM・カバーアート",
   "help.where_body": "1. PS4 Homebrew の .pkg または eboot.bin を sdmc:/shadps4/roms/ に配置します。\n2. または「PKG / ELF を開く」で直接選択します。\n3. PKG 内の icon0.png が自動表示されます。sdmc:/shadps4/covers/ に独自画像も置けます。",
   "help.beta_title": "ベータ版について",
-  "help.beta_body": "Switch 上の Nexvyn OS 向け早期ベータ PS4 エミュレータです。ゲーム中は L + R + Minus でいつでもメニューへ戻れます。"
+  "help.beta_body": "Switch 上の Nexvyn OS 向け早期ベータ PS4 エミュレータです。ゲーム中は L + R + Minus でいつでもメニューへ戻れます。",
+  "ui.search_hint": "タイトルを検索...",
+  "ui.btn.reextract": "PKG を再展開して起動",
+  "ui.btn.cancel": "キャンセル",
+  "set.fast_jit_loops": "高速 JIT ループ (読込・FPS向上)"
 }

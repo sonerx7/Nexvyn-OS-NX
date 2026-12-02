@@ -71,5 +71,9 @@
   "help.where_title": "Einrichtung, ROMs & Cover",
   "help.where_body": "1. Kopiere PS4-Homebrew .pkg oder eboot.bin in sdmc:/shadps4/roms/.\n2. Oder nutze 'PKG / ELF öffnen' in der Bibliothek.\n3. PKG-Cover (icon0.png) werden automatisch geladen; eigene Cover gehören in sdmc:/shadps4/covers/.",
   "help.beta_title": "Beta-Hinweis & Steuerung",
-  "help.beta_body": "Frühe Beta-Version für PS4-Homebrew auf Nexvyn OS (Switch). Drücke im Spiel jederzeit L + R + Minus, um zum Launcher zurückzukehren."
+  "help.beta_body": "Frühe Beta-Version für PS4-Homebrew auf Nexvyn OS (Switch). Drücke im Spiel jederzeit L + R + Minus, um zum Launcher zurückzukehren.",
+  "ui.search_hint": "Titel suchen...",
+  "ui.btn.reextract": "PKG neu entpacken & starten",
+  "ui.btn.cancel": "Abbrechen",
+  "set.fast_jit_loops": "Schnelle JIT-Schleifen (Mehr FPS & Speed)"
 }

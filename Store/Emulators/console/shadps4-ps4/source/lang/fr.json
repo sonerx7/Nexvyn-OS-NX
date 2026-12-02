@@ -71,5 +71,9 @@
   "help.where_title": "Installation, ROMs et Jaquettes",
   "help.where_body": "1. Copiez vos homebrews .pkg ou eboot.bin dans sdmc:/shadps4/roms/.\n2. Ou utilisez 'Ouvrir PKG / ELF'.\n3. Les jaquettes PKG (icon0.png) sont extraites automatiquement ; ajoutez des jaquettes dans sdmc:/shadps4/covers/.",
   "help.beta_title": "Statut Bêta et Commandes",
-  "help.beta_body": "Bêta précoce destinée aux homebrews PS4 sur Nexvyn OS (Switch). Appuyez sur L + R + Minus pour revenir au menu."
+  "help.beta_body": "Bêta précoce destinée aux homebrews PS4 sur Nexvyn OS (Switch). Appuyez sur L + R + Minus pour revenir au menu.",
+  "ui.search_hint": "Rechercher...",
+  "ui.btn.reextract": "Réextraire PKG et lancer",
+  "ui.btn.cancel": "Annuler",
+  "set.fast_jit_loops": "Boucles JIT rapides (Chargement & FPS)"
 }

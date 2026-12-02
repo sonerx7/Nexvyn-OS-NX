@@ -494,11 +494,11 @@
         "keyboard"
       ],
       "added": "2026-11-16",
-      "updated": "2026-11-16",
+      "updated": "2026-11-25",
       "history": [
         {
           "version": "1.2.0",
-          "date": "2026-11-16"
+          "date": "2026-11-25"
         }
       ]
     },
@@ -3402,11 +3402,11 @@
         "keyboard"
       ],
       "added": "2026-11-18",
-      "updated": "2026-11-18",
+      "updated": "2026-11-27",
       "history": [
         {
           "version": "4.2.0",
-          "date": "2026-11-18"
+          "date": "2026-11-27"
         }
       ]
     },
@@ -3964,24 +3964,24 @@
         "controller",
         "keyboard"
       ],
-      "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "added": "2026-11-28",
+      "updated": "2026-11-28",
       "history": [
         {
           "version": "1.1.0",
-          "date": "2026-11-30"
+          "date": "2026-11-28"
         },
         {
           "version": "1.0.2",
-          "date": "2026-11-30"
+          "date": "2026-11-28"
         },
         {
           "version": "1.0.1",
-          "date": "2026-11-30"
+          "date": "2026-11-28"
         },
         {
           "version": "1.0.0",
-          "date": "2026-11-30"
+          "date": "2026-11-28"
         }
       ]
     },
@@ -4657,11 +4657,11 @@
         "keyboard"
       ],
       "added": "2026-11-10",
-      "updated": "2026-11-11",
+      "updated": "2026-11-26",
       "history": [
         {
           "version": "0.12.0",
-          "date": "2026-11-11"
+          "date": "2026-11-26"
         },
         {
           "version": "0.11.0",
@@ -4792,12 +4792,12 @@
         "controller",
         "keyboard"
       ],
-      "added": "2026-11-27",
-      "updated": "2026-11-27",
+      "added": "2026-11-22",
+      "updated": "2026-11-22",
       "history": [
         {
           "version": "1.0.0",
-          "date": "2026-11-27"
+          "date": "2026-11-22"
         }
       ]
     },
@@ -5404,11 +5404,11 @@
         "keyboard"
       ],
       "added": "2026-11-15",
-      "updated": "2026-11-17",
+      "updated": "2026-11-24",
       "history": [
         {
           "version": "2.4.5",
-          "date": "2026-11-17"
+          "date": "2026-11-24"
         },
         {
           "version": "2.4.4",
@@ -7269,7 +7269,7 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/screenshots/5.jpg",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/screenshots/6.jpg"
       ],
-      "featured": true,
+      "featured": false,
       "license": "GPL-3.0-or-later",
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Games/sandbox/blockcraft",
       "runtime": "js",
@@ -7305,27 +7305,27 @@
         "keyboard"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-30",
+      "updated": "2026-11-21",
       "history": [
         {
           "version": "1.3.0",
-          "date": "2026-11-30"
+          "date": "2026-11-21"
         },
         {
           "version": "1.2.3",
-          "date": "2026-11-30"
+          "date": "2026-11-21"
         },
         {
           "version": "1.2.2",
-          "date": "2026-11-30"
+          "date": "2026-11-21"
         },
         {
           "version": "1.2.1",
-          "date": "2026-11-30"
+          "date": "2026-11-21"
         },
         {
           "version": "1.2.0",
-          "date": "2026-11-30"
+          "date": "2026-11-21"
         },
         {
           "version": "1.1.2",
@@ -9810,22 +9810,22 @@
         "zh": "Play! PS2 (PS2 模拟器)"
       },
       "description": {
-        "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, and homebrew .elf files — no BIOS file required (HLE)\n• AArch64 JIT CPU recompiler with Optimize/Performance presets, resolution scaling, and live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and Handheld touch overlay support\n• Beta release — active development; no games or copyrighted files are included.",
-        "tr": "Play! PS2 (Beta), AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle Play! HLE çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PS2 .iso, .cue/.bin, .chd, .cso ve homebrew .elf dosyalarınızı listeleyip başlatın — harici BIOS gerekmez (HLE)\n• Performans profilleri, çözünürlük ölçekleme ve canlı FPS/EE göstergesiyle AArch64 JIT\n• Tam Joy-Con, Pro Controller ve el modu dokunmatik tuş desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
-        "de": "Play! PS2 (Beta) bringt PlayStation-2-Emulation mit dem Play!-HLE-Kern, AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PS2-.iso-, .cue/.bin-, .chd-, .cso- und .elf-Dateien starten — kein BIOS erforderlich\n• AArch64-JIT mit Leistungsprofilen, Auflösungsskalierung und FPS-HUD\n• Volle Controller- und Touch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
-        "es": "Play! PS2 (Beta) lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con el núcleo Play! HLE, JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Carga tus archivos PS2 .iso, .cue/.bin, .chd, .cso y .elf — sin BIOS externo\n• JIT AArch64 con perfiles de rendimiento, escalado de resolución y HUD de FPS\n• Soporte completo de mandos y controles táctiles\n• Versión Beta — no incluye juegos.",
-        "fr": "Play! PS2 (Beta) apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec le cœur Play! HLE, JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lancez vos fichiers PS2 .iso, .cue/.bin, .chd, .cso et .elf — aucun BIOS requis\n• JIT AArch64 avec profils de performance, mise à l'échelle et HUD FPS\n• Prise en charge complète des manettes et du tactile\n• Version Bêta — aucun jeu inclus.",
-        "ja": "Play! PS2 (Beta) は Play! HLE コア（AArch64 JIT + OpenGL）を Switch 上の Nexvyn OS に移植した PlayStation 2 エミュレータのベータ版です。Port by sonerx7。\n\n• PS2 の .iso / .cue / .chd / .cso / .elf に対応（HLEのためBIOS不要）\n• パフォーマンスプリセット、解像度スケーリング、FPS HUD を備えた AArch64 JIT\n• コントローラーおよびタッチオーバーレイ対応\n• ベータ版 — ゲームデータは含まれません。",
-        "ko": "Play! PS2 (Beta)는 AArch64 JIT와 OpenGL 기반의 Play! HLE 코어를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .elf 파일 실행(HLE, BIOS 불필요)\n• 성능 프리셋, 해상도 스케일링, FPS HUD를 지원하는 AArch64 JIT\n• 컨트롤러 및 터치 오버레이 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
-        "zh": "Play! PS2 (Beta) 将基于 AArch64 JIT 与 OpenGL 的 Play! HLE 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PS2 .iso / .cue / .chd / .cso / .elf 文件，HLE 架构无需外部 BIOS\n• 支持性能预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持手柄与掌机触控覆盖层\n• Beta 测试版 — 不包含任何游戏。"
+        "en": "Play! PS2 brings PlayStation 2 emulation to Nexvyn OS on Switch using an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Windowed launcher with modern 5-tab UI (Library, Settings, Controls, System, Help), custom .png cover art, and PS2 DVD box art cards\n• Supports built-in Play! HLE BIOS or external 4 MB PS2 BIOS (.bin -> rom0:) with automatic region/ROMVER detection\n• Browse and launch .iso, .chd, .cso, .isz, .cue/.bin, and .elf files with 5 save-state slots and an in-game Quick Menu\n• Complete 8-language UI & live language switcher (EN, TR, DE, ES, FR, JA, KO, ZH)\n• No games or copyrighted BIOS files are included.",
+        "tr": "Play! PS2, AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle PlayStation 2 emülasyonunu Switch üzerindeki Nexvyn OS'a getirir. Port: sonerx7.\n\n• Pencere modunda başlayan modern 5 sekmeli arayüz (Kütüphane, Ayarlar, Kontroller, Sistem, Yardım), özel .png kapak resimleri ve PS2 DVD kutu tasarımı\n• Dahili Play! HLE BIOS veya harici 4 MB PS2 BIOS (.bin -> rom0:) seçimi ve otomatik bölge/ROMVER algılama\n• .iso, .chd, .cso, .isz, .cue/.bin ve .elf desteği, 5 hızlı kayıt slotu ve oyun içi Hızlı Menü\n• Eksiksiz 8 dil desteği ve canlı dil seçici (TR, EN, DE, ES, FR, JA, KO, ZH)\n• Pakette oyun veya telifli BIOS dosyası bulunmaz.",
+        "de": "Play! PS2 bringt PlayStation-2-Emulation mit AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Fenstermodus-Launcher mit 5 Tabs, .png-Covern, externer PS2-BIOS-Auswahl (.bin -> rom0), 5 Speicherplätzen und 8 Sprachen.\n• Keine Spiele oder BIOS-Dateien enthalten.",
+        "es": "Play! PS2 lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Lanzador en modo ventana con 5 pestañas, portadas .png, selector de BIOS PS2 (.bin -> rom0), 5 ranuras y 8 idiomas.\n• No incluye juegos ni archivos BIOS.",
+        "fr": "Play! PS2 apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lanceur en mode fenêtré à 5 onglets, jaquettes .png, sélection BIOS PS2 (.bin -> rom0), 5 emplacements et 8 langues.\n• Aucun jeu ni BIOS inclus.",
+        "ja": "Play! PS2 は AArch64 JIT と OpenGL で動作する Switch の Nexvyn OS 向け PlayStation 2 エミュレータです。Port by sonerx7。\n\n• ウィンドウ起動、5タブの新UI、カバーPNG対応、外部PS2 BIOS (.bin -> rom0) 選択、5スロット、8言語完全対応。\n• ゲームやBIOSファイルは含まれません。",
+        "ko": "Play! PS2는 AArch64 JIT와 OpenGL을 지원하는 Switch용 Nexvyn OS PlayStation 2 에뮬레이터입니다. Port by sonerx7.\n\n• 창 모드 시작, 5탭 현대적 UI, .png 커버 지원, 외부 PS2 BIOS (.bin -> rom0) 선택, 5개 슬롯 및 8개 언어 완벽 지원.\n• 게임이나 BIOS 파일은 포함되어 있지 않습니다.",
+        "zh": "Play! PS2 将基于 AArch64 JIT 与 OpenGL 的 PlayStation 2 模拟器带到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 窗口模式启动、全新 5 标签界面、自定义 .png 封面、外部 PS2 BIOS (.bin -> rom0) 选择、5 个存档槽位及完整 8 语言支持。\n• 不包含任何游戏或 BIOS 文件。"
       },
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3060590,
-      "sha256": "d8f37a073813732a2e4b7587b5c67aa361002134da88bc4d921720405b0f9fe1",
+      "size": 3182704,
+      "sha256": "c60a7c68be7c9d03893ce3d79848744d96be3fce45679ac2c7309f2aae8e5342",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -9839,26 +9839,26 @@
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/console/play-ps2",
       "targetSdk": "1.16",
       "subtitle": {
-        "en": "PlayStation 2 Emulator (Beta) · Switch · sonerx7",
-        "tr": "PlayStation 2 Emülatörü (Beta) · Switch · sonerx7",
-        "de": "PlayStation 2-Emulator (Beta) · Switch · sonerx7",
-        "es": "Emulador PlayStation 2 (Beta) · Switch · sonerx7",
-        "fr": "Émulateur PlayStation 2 (Beta) · Switch · sonerx7",
-        "ja": "PlayStation 2 エミュレータ (Beta) · Switch · sonerx7",
-        "ko": "PlayStation 2 에뮬레이터 (Beta) · Switch · sonerx7",
-        "zh": "PlayStation 2 模拟器 (Beta) · Switch · sonerx7"
+        "en": "PlayStation 2 Emulator · Switch · sonerx7",
+        "tr": "PlayStation 2 Emülatörü · Switch · sonerx7",
+        "de": "PlayStation 2-Emulator · Switch · sonerx7",
+        "es": "Emulador PlayStation 2 · Switch · sonerx7",
+        "fr": "Émulateur PlayStation 2 · Switch · sonerx7",
+        "ja": "PlayStation 2 エミュレータ · Switch · sonerx7",
+        "ko": "PlayStation 2 에뮬레이터 · Switch · sonerx7",
+        "zh": "PlayStation 2 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.1.0 (Beta): Initial Store release in Emulators (Console) with AArch64 JIT, OpenGL GS renderer, Handheld touch overlay, and Nexvyn OS launcher UI.",
-        "tr": "0.1.0 (Beta): AArch64 JIT, OpenGL GS görüntüleyici, el modu dokunmatik tuşlar ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (Konsol) kategorisinde ilk Beta mağaza sürümü.",
-        "de": "0.1.0 (Beta): Erste Beta-Veröffentlichung im Store mit AArch64-JIT, OpenGL-GS-Renderer und Touch-Overlay.",
-        "es": "0.1.0 (Beta): Primer lanzamiento Beta en la tienda con JIT AArch64, renderizador OpenGL GS y controles táctiles.",
-        "fr": "0.1.0 (Beta) : Première version Bêta sur la boutique avec JIT AArch64, rendu OpenGL GS et commandes tactiles.",
-        "ja": "0.1.0 (Beta): AArch64 JIT・OpenGL GS・タッチオーバーレイ対応の初回ベータ版リリース。",
-        "ko": "0.1.0 (Beta): AArch64 JIT, OpenGL GS 렌더러 및 터치 오버레이를 포함한 첫 베타 스토어 릴리스.",
-        "zh": "0.1.0 (Beta): 首个商店 Beta 版本，支持 AArch64 JIT、OpenGL GS 渲染器与掌机触控覆盖层。"
+        "en": "0.2.1: Speed preset by default (35%/50% EE Turbo clock, zero-stall GL pipeline, Guest PS2 FPS HUD), labeled Settings controls, windowed launch, external PS2 BIOS (.bin -> rom0) selection, .png cover art + PS2 DVD box art, and 8-language UI switcher.",
+        "tr": "0.2.1: Varsayılan Hız profili (%35/%50 EE Turbo hız, GL beklemesiz render hattı, Gerçek PS2 FPS HUD), etiketli Ayarlar arayüzü, pencere modunda başlangıç, harici PS2 BIOS (.bin -> rom0) seçimi, .png kapak resimleri ve 8 dil desteği.",
+        "de": "0.2.1: Standardmäßig Tempo-Profil (35%/50% EE-Turbo, optimierte GL-Pipeline, PS2-FPS-HUD), beschriftete Einstellungen, Fenstermodus, externe PS2-BIOS-Auswahl, .png-Cover und 8 Sprachen.",
+        "es": "0.2.1: Perfil Velocidad por defecto (reloj EE Turbo 35%/50%, pipeline GL optimizado, HUD FPS PS2), ajustes con etiquetas, modo ventana, BIOS PS2 externa, portadas .png y 8 idiomas.",
+        "fr": "0.2.1 : Profil Vitesse par défaut (horloge EE Turbo 35%/50%, pipeline GL sans blocage, HUD FPS PS2), paramètres étiquetés, mode fenêtré, BIOS PS2 externe, jaquettes .png et 8 langues.",
+        "ja": "0.2.1: 標準速度プリセット（35%/50% EEターボ、GL最適化、PS2実FPS表示）、ラベル付き設定UI、ウィンドウ起動、外部PS2 BIOS選択、カバーPNG、8言語ライブ切替。",
+        "ko": "0.2.1: 기본 속도 프리셋(35%/50% EE 터보, GL 파이프라인 최적화, PS2 FPS HUD), 레이블 설정 UI, 창 모드, 외부 PS2 BIOS 선택, .png 커버 및 8개 언어 전환.",
+        "zh": "0.2.1：默认速度预设（35%/50% EE 加速、零停顿 GL 管线、PS2 实际帧率 HUD）、带标签设置界面、窗口模式启动、外部 PS2 BIOS 选择、.png 封面及 8 语言切换。"
       },
-      "minNative": "1.5",
+      "minNative": "1.3",
       "kind": "emulator",
       "emuCategory": "console",
       "tech": "native",
@@ -9868,16 +9868,20 @@
         "controller"
       ],
       "players": "1",
-      "added": "2026-12-02",
-      "updated": "2026-12-02",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
       "history": [
         {
+          "version": "0.2.1",
+          "date": "2026-11-29"
+        },
+        {
           "version": "0.2.0",
-          "date": "2026-12-02"
+          "date": "2026-11-29"
         },
         {
           "version": "0.1.0",
-          "date": "2026-12-02"
+          "date": "2026-11-29"
         }
       ]
     },
@@ -9903,13 +9907,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。"
       },
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 29234861,
-      "sha256": "c81cea8d0871cd20a1eee5920d0771315d564fc4d41e5b48c9e142dd37938190",
+      "size": 29235089,
+      "sha256": "8e8c27468ac2e91d717933068e28200adaaea0377dcd2670a9497bf5d5acd9a0",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9933,14 +9937,14 @@
         "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.4.0: Completely redesigned launcher UI with cover art grid (automatic ISO/PBP ICON0/PIC1 extraction + external PNG support), full 8-language translations with live language switcher, 28+ graphics/CPU/audio/OS 1.4.4 Turbo FPS settings, recursive ISO/folder scanner, and RPCS3-style icon.",
-        "tr": "0.4.0: Kapak resimli oyun kütüphanesi (ISO/PBP içinden otomatik ICON0/PIC1 çıkarma + harici PNG desteği), canlı dil seçicili eksiksiz 8 dil çevirisi, 28+ grafik/CPU/ses/OS 1.4.4 Turbo FPS ayarı, özyinelemeli ISO/klasör tarayıcısı ve güncellenmiş ikon ile arayüz sıfırdan yenilendi.",
-        "de": "0.4.0: Komplett neu gestaltete Launcher-Oberfläche mit Cover-Art-Galerie, vollständigen 8-Sprachen-Übersetzungen, über 28 Einstellungen und OS 1.4.4 Turbo-FPS-Optimierungen.",
-        "es": "0.4.0: Interfaz completamente rediseñada con galería de carátulas, 8 idiomas completos, más de 28 ajustes y optimizaciones Turbo FPS para OS 1.4.4.",
-        "fr": "0.4.0 : Interface entièrement repensée avec galerie de jaquettes, traduction complète en 8 langues, plus de 28 paramètres et optimisations Turbo FPS OS 1.4.4.",
-        "ja": "0.4.0: カバーアート対応ゲームライブラリ、8言語完全翻訳、28以上の詳細設定、OS 1.4.4 Turbo FPS 最適化でランチャーUIを完全刷新。",
-        "ko": "0.4.0: 커버 아트 게임 라이브러리, 8개 언어 완전 번역, 28개 이상의 상세 설정 및 OS 1.4.4 Turbo FPS 최적화로 런처 UI를 전면 개편했습니다.",
-        "zh": "0.4.0：全新重制的封面游戏库界面、完整 8 种语言翻译、28+ 项详细设置以及 OS 1.4.4 Turbo FPS 优化。"
+        "en": "0.4.1: Fixed the top-left in-app launcher logo to use the official PPSSPP icon instead of the store icon.",
+        "tr": "0.4.1: Uygulama içi sol üst başlatıcı logosu mağaza ikonu yerine resmi PPSSPP logosu olacak şekilde düzeltildi.",
+        "de": "0.4.1: Das Logo oben links im Launcher verwendet nun das offizielle PPSSPP-Symbol.",
+        "es": "0.4.1: Se corrigió el logotipo superior izquierdo del lanzador para usar el icono oficial de PPSSPP.",
+        "fr": "0.4.1 : Correction du logo en haut à gauche du lanceur pour utiliser l'icône officielle de PPSSPP.",
+        "ja": "0.4.1: ランチャー左上のアプリ内ロゴを公式 PPSSPP アイコンに修正しました。",
+        "ko": "0.4.1: 런처 좌측 상단 앱 내부 로고를 공식 PPSSPP 아이콘으로 수정했습니다.",
+        "zh": "0.4.1：修复启动器左上角应用内图标，改为使用官方 PPSSPP 图标。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -9952,20 +9956,24 @@
         "controller"
       ],
       "players": "1",
-      "added": "2026-12-02",
-      "updated": "2026-12-02",
+      "added": "2026-11-23",
+      "updated": "2026-11-23",
       "history": [
         {
+          "version": "0.4.1",
+          "date": "2026-11-23"
+        },
+        {
           "version": "0.4.0",
-          "date": "2026-12-02"
+          "date": "2026-11-23"
         },
         {
           "version": "0.3.0",
-          "date": "2026-12-02"
+          "date": "2026-11-23"
         },
         {
           "version": "0.2.0",
-          "date": "2026-12-02"
+          "date": "2026-11-23"
         }
       ]
     },
@@ -10481,20 +10489,20 @@
         "controller"
       ],
       "players": "1",
-      "added": "2026-12-02",
-      "updated": "2026-12-02",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
       "history": [
         {
           "version": "0.3.0",
-          "date": "2026-12-02"
+          "date": "2026-11-30"
         },
         {
           "version": "0.2.1",
-          "date": "2026-12-02"
+          "date": "2026-11-30"
         },
         {
           "version": "0.2.0",
-          "date": "2026-12-02"
+          "date": "2026-11-30"
         }
       ]
     },
@@ -10520,13 +10528,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 4957246,
-      "sha256": "3bd1003dd7b02557fb63310ac6e8927321518919dee82e78485db9fb8a61cd63",
+      "size": 4962181,
+      "sha256": "7c9640a8f93b38f48c25b1d0399ce06099ce383f47f0413910d36adf71b6a4cf",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10537,7 +10545,7 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/2.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/3.png"
       ],
-      "featured": false,
+      "featured": true,
       "license": "GPL-2.0-only",
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/console/shadps4-ps4",
       "targetSdk": "1.16",
@@ -10552,14 +10560,14 @@
         "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.1 (Beta): Major startup & file-reading optimization (512 KiB read-ahead, zero-allocation fread/read/memcpy/memset, fast page-chunked guest cstr, non-blocking usleep during load, 250ms loading slices, 32x lighter HLE diagnostics, 1 MiB PKG unpack buffer + repeat-boot PKG cache, fgetc/fgets/feof/clearerr/rewind support) and disabled auto-fullscreen on launch by default.",
-        "tr": "0.2.1 (Beta): Büyük açılış ve dosya okuma hızlandırması (512 KiB önden okuma, bellek tahsissiz fread/read/memcpy/memset, hızlı sayfa bazlı string okuma, yüklemede VSync beklemeyen usleep, 250 ms yükleme dilimi, 32x hafifletilmiş HLE tanılama, 1 MiB PKG tamponu + tekrar açılış PKG önbelleği, fgetc/fgets/feof/clearerr/rewind desteği) ve başlatırken otomatik tam ekran varsayılan olarak kapatıldı.",
-        "de": "0.2.1 (Beta): Starke Start- und Dateilese-Optimierung (512 KiB Read-Ahead, allokationsfreies fread/read/memcpy/memset, schnelleres PKG-Entpacken mit Wiederholungs-Cache, fgetc/fgets/feof-Support) und Auto-Vollbild beim Start standardmäßig deaktiviert.",
-        "es": "0.2.1 (Beta): Gran optimización de arranque y lectura de archivos (lectura anticipada de 512 KiB, fread/read/memcpy/memset sin asignaciones, caché de PKG ya extraído, soporte fgetc/fgets/feof) y pantalla completa automática desactivada por defecto al iniciar.",
-        "fr": "0.2.1 (Bêta) : Optimisation majeure du démarrage et de la lecture de fichiers (prélecture 512 Kio, fread/read/memcpy/memset sans allocation, cache PKG déjà extrait, support fgetc/fgets/feof) et plein écran automatique désactivé par défaut au lancement.",
-        "ja": "0.2.1 (Beta): 起動とファイル読込を大幅最適化（512 KiB先読み、ゼロアロケーションfread/read/memcpy/memset、PKG再展開キャッシュ、fgetc/fgets/feof対応）および起動時の自動フルスクリーンを既定で無効化。",
-        "ko": "0.2.1 (Beta): 구동 및 파일 읽기 대폭 최적화(512 KiB 미리 읽기, 무할당 fread/read/memcpy/memset, PKG 재압축 해제 캐시, fgetc/fgets/feof 지원) 및 실행 시 자동 전체 화면 기본 비활성화.",
-        "zh": "0.2.1 (Beta)：大幅优化启动与文件读取速度（512 KiB 预读、零分配 fread/read/memcpy/memset、PKG 重复启动缓存、支持 fgetc/fgets/feof），并默认关闭启动时自动全屏。"
+        "en": "0.3.0 (Beta): Enabled Fast JIT Loops (g_jit_self_loops) by default for dramatic speedups in tight CPU/cache/decompression loops, O(1) GLES/memory/string HLE fast paths, zero-alloc GLES uniform/VBO streaming, working 50%/75%/100% GLES resolution scaling, 400ms loading slices, and a redesigned Boot Screen (cover art, live MIPS, status badges, Cancel button, console log box) + Library search & re-extract PKG button.",
+        "tr": "0.3.0 (Beta): Sıkı CPU/önbellek/açma döngüleri için Hızlı JIT Döngüleri (g_jit_self_loops) varsayılan olarak açıldı, GLES/bellek/string HLE çağrılarına O(1) hızlı yol eklendi, sıfır tahsisli GLES uniform/VBO aktarımı, gerçek 50%/75%/100% çözünürlük ölçekleme, 400 ms yükleme dilimi ve baştan tasarlanan yükleme ekranı (kapak resmi, canlı MIPS, durum rozetleri, İptal butonu, konsol günlüğü kutusu) + Kütüphane arama ve PKG yeniden açma butonu eklendi.",
+        "de": "0.3.0 (Beta): Schnelle JIT-Schleifen standardmäßig aktiviert, O(1)-HLE-Fastpaths, allokationsfreies GLES-Streaming, aktive 50%/75%/100%-Skalierung und neu gestalteter Boot-Screen mit Live-MIPS, Cover-Vorschau, Abbrechen-Button und Bibliothekssuche.",
+        "es": "0.3.0 (Beta): Bucles JIT rápidos activados por defecto, rutas rápidas O(1) en HLE, streaming GLES sin asignaciones, escalado de resolución real 50%/75%/100% y nueva pantalla de carga con carátula, MIPS en vivo, botón Cancelar y buscador en biblioteca.",
+        "fr": "0.3.0 (Bêta) : Boucles JIT rapides activées par défaut, chemins rapides HLE O(1), streaming GLES sans allocation, mise à l'échelle 50%/75%/100% active et nouvel écran de démarrage avec jaquette, MIPS en direct, bouton Annuler et barre de recherche.",
+        "ja": "0.3.0 (Beta): 高速JITループを既定で有効化、O(1) HLEファストパス、ゼロアロケーションGLES転送、50%/75%/100%解像度スケール対応、カバー・MIPS・キャンセルボタン付き新ブート画面とライブラリ検索を追加。",
+        "ko": "0.3.0 (Beta): 고속 JIT 루프 기본 활성화, O(1) HLE 패스트패스, 무할당 GLES 스트리밍, 50%/75%/100% 해상도 스케일 적용, 커버·실시간 MIPS·취소 버튼이 포함된 새 부트 화면 및 라이브러리 검색 추가.",
+        "zh": "0.3.0 (Beta)：默认开启快速 JIT 循环以大幅加速解压与缓存阶段，新增 O(1) HLE 快速路径、零分配 GLES 传输、真实 50%/75%/100% 分辨率缩放，以及带封面、实时 MIPS、取消按钮的全新启动界面与游戏库搜索。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10571,24 +10579,28 @@
         "controller"
       ],
       "players": "1",
-      "added": "2026-12-02",
-      "updated": "2026-12-02",
+      "added": "2026-12-01",
+      "updated": "2026-12-01",
       "history": [
         {
+          "version": "0.3.0",
+          "date": "2026-12-01"
+        },
+        {
           "version": "0.2.1",
-          "date": "2026-12-02"
+          "date": "2026-12-01"
         },
         {
           "version": "0.2.0",
-          "date": "2026-12-02"
+          "date": "2026-12-01"
         },
         {
           "version": "0.1.1",
-          "date": "2026-12-02"
+          "date": "2026-12-01"
         },
         {
           "version": "0.1.0",
-          "date": "2026-12-02"
+          "date": "2026-12-01"
         }
       ]
     },
@@ -11447,13 +11459,13 @@
         "ko": "Xenia는 AArch64 JIT와 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• SD 카드(/xenia/roms)의 .xex 및 .iso 타이틀 실행\n• 성능 프리셋, FPS 제한, VSync, 비동기 셰이더, 자동 전체 화면 지원\n• 컨트롤러 및 터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 BIOS는 포함되어 있지 않습니다.",
         "zh": "Xenia 将基于 AArch64 JIT 与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 从 SD 卡（/xenia/roms）浏览并启动你自己的 .xex 与 .iso 文件\n• 支持性能预设、FPS 上限、垂直同步、异步着色器和自动全屏\n• 完整支持手柄与触控操作（L + R + Minus 返回菜单）\n• 不包含任何游戏或 BIOS。"
       },
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11908946,
-      "sha256": "51f7add3e3c08ba6dbd59fe7df87b1f1de65c34596548b4b3a02b6046fe45209",
+      "size": 11899120,
+      "sha256": "96de372930bc04b735505b6ae4c8390162c4cbbe658d5fb275b5da4a9beb6564",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11478,14 +11490,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.1: Expanded Compact VM up to 512/384 MiB (128 MiB XEX heap + up to 256 MiB physical RAM) and raised app memory profile to 2048 MiB to fix 0xc0000225 on large XEX titles.",
-        "tr": "0.2.1: Büyük XEX oyunlarındaki 0xc0000225 hatasını gidermek için Compact VM 512/384 MiB'a (128 MiB XEX + 256 MiB'a kadar fiziksel RAM) ve bellek profili 2048 MiB'a çıkarıldı.",
-        "de": "0.2.1: Compact-VM auf bis zu 512/384 MiB (128 MiB XEX + bis zu 256 MiB RAM) und Speicherprofil auf 2048 MiB erweitert (behebt 0xc0000225 bei großen XEX-Titeln).",
-        "es": "0.2.1: VM compacta ampliada hasta 512/384 MiB (128 MiB XEX + hasta 256 MiB RAM física) y perfil de memoria a 2048 MiB para corregir 0xc0000225 en XEX grandes.",
-        "fr": "0.2.1 : VM compacte étendue jusqu'à 512/384 Mio (128 Mio XEX + jusqu'à 256 Mio RAM physique) et profil mémoire porté à 2048 Mio pour corriger 0xc0000225.",
-        "ja": "0.2.1: 大容量XEXでの 0xc0000225 エラー対策として Compact VM を最大 512/384 MiB（XEX 128 MiB + 物理RAM最大256 MiB）、メモリ上限を 2048 MiB に拡張。",
-        "ko": "0.2.1: 대용량 XEX의 0xc0000225 오류 해결을 위해 Compact VM을 최대 512/384 MiB(XEX 128 MiB + 물리 RAM 최대 256 MiB), 메모리 프로필을 2048 MiB로 확장.",
-        "zh": "0.2.1: 将 Compact VM 扩展至最高 512/384 MiB（128 MiB XEX + 最高 256 MiB 物理内存），内存配置提升至 2048 MiB，修复大型 XEX 的 0xc0000225 错误。"
+        "en": "0.3.0: Fixed 0xc0000001 Setup failure & PPCContext compact VM translation (supports 384/320 MiB Compact VM + larger XEX titles), eliminated OpenGL idle spinlock & SD log spam for max FPS, rebuilt sidebar UI with full 8-language support, analog deadzone, stack/XMA/readback tuning and log viewer.",
+        "tr": "0.3.0: 0xc0000001 kurulum hatası ve PPCContext kompakt VM çevirisi düzeltildi (384/320 MiB Compact VM + büyük XEX desteği), gereksiz OpenGL döngüsü ve SD log yükü kaldırılarak FPS ciddi şekilde artırıldı; tam 8 dil desteği, yeni yan menülü arayüz, analog ölü bölge, XMA/stack/readback ayarları ve kayıt görüntüleyici eklendi.",
+        "de": "0.3.0: Setup-Fehler 0xc0000001 & PPCContext-VM-Übersetzung behoben (384/320 MiB Compact-VM + größere XEX-Titel), OpenGL-Leerlaufbremse & Log-Spam für maximale FPS entfernt, neue Seitenleisten-UI mit vollständiger 8-Sprachen-Unterstützung und erweiterten Einstellungen.",
+        "es": "0.3.0: Corregido el error 0xc0000001 y la traducción VM de PPCContext (VM compacta de 384/320 MiB), eliminado el bucle inactivo OpenGL y spam de registros para máximos FPS; nueva interfaz con barra lateral, 8 idiomas completos y ajustes avanzados.",
+        "fr": "0.3.0 : Correction de l'erreur 0xc0000001 et de la traduction VM PPCContext (VM compacte 384/320 Mio), suppression de la boucle OpenGL inutile et du spam de journaux pour des FPS maximaux, nouvelle interface latérale complète en 8 langues.",
+        "ja": "0.3.0: 0xc0000001 エラーと PPCContext 仮想メモリ変換を修正（384/320 MiB 対応）、OpenGL アイドル負荷とログ書込を削減して FPS を大幅向上、完全8言語対応の新サイドバーUIと詳細設定を追加。",
+        "ko": "0.3.0: 0xc0000001 오류 및 PPCContext VM 변환 수정(384/320 MiB 지원), OpenGL 유휴 스핀 및 로그 부하 제거로 FPS 대폭 향상, 완전한 8개 언어 지원과 새 사이드바 UI 및 세부 설정 추가.",
+        "zh": "0.3.0: 修复 0xc0000001 初始化错误与 PPCContext 内存映射（支持 384/320 MiB 紧凑 VM），移除 OpenGL 空转与日志 I/O 开销大幅提升帧率，全新侧边栏界面、完整 8 国语言与高级性能选项。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11500,6 +11512,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.2.1",
           "date": "2026-12-02"

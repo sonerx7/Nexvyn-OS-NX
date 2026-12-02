@@ -71,5 +71,9 @@
   "help.where_title": "设置、ROM 与封面",
   "help.where_body": "1. 将 PS4 自制 .pkg 或 eboot.bin 放入 sdmc:/shadps4/roms/。\n2. 或点击“打开 PKG / ELF”直接浏览 SD 卡。\n3. PKG 封面 (icon0.png) 会自动提取，也可在 sdmc:/shadps4/covers/ 放置自定义封面。",
   "help.beta_title": "测试版说明与控制",
-  "help.beta_body": "Switch 上 Nexvyn OS 的早期测试版 PS4 模拟器。游戏中随时按 L + R + Minus 返回启动器。"
+  "help.beta_body": "Switch 上 Nexvyn OS 的早期测试版 PS4 模拟器。游戏中随时按 L + R + Minus 返回启动器。",
+  "ui.search_hint": "搜索游戏...",
+  "ui.btn.reextract": "重新解压 PKG 并启动",
+  "ui.btn.cancel": "取消",
+  "set.fast_jit_loops": "快速 JIT 循环 (加速加载与提升 FPS)"
 }

@@ -71,5 +71,9 @@
   "help.where_title": "Setup, ROMs & Cover Art",
   "help.where_body": "1. Copy PS4 homebrew .pkg or eboot.bin/.elf files to sdmc:/shadps4/roms/ (or sdmc:/ps4/roms/ or sdmc:/switch/shadps4/games/).\n2. Or use 'Open PKG / ELF' in the Library tab to pick any file directly from your SD card.\n3. Cover art is extracted automatically from PKG files (icon0.png). You can also add custom PNG/JPG covers under sdmc:/shadps4/covers/<filename>.png.",
   "help.beta_title": "Beta Status & Controls",
-  "help.beta_body": "shadPS4-NX is an early Beta PlayStation 4 emulator for Nexvyn OS on Switch (Blink x86_64->ARM64 JIT + Orbis HLE + OpenGL 4.3).\n- Currently targeted at PS4 homebrew; commercial PS4 titles are not expected to be playable yet.\n- Press L + R + Minus at any time during emulation to return to this launcher.\n- First boot of a PKG unpacks files and compiles shaders, which may take a moment."
+  "help.beta_body": "shadPS4-NX is an early Beta PlayStation 4 emulator for Nexvyn OS on Switch (Blink x86_64->ARM64 JIT + Orbis HLE + OpenGL 4.3).\n- Currently targeted at PS4 homebrew; commercial PS4 titles are not expected to be playable yet.\n- Press L + R + Minus at any time during emulation to return to this launcher.\n- First boot of a PKG unpacks files and compiles shaders, which may take a moment.",
+  "ui.search_hint": "Search titles...",
+  "ui.btn.reextract": "Re-extract PKG & Play",
+  "ui.btn.cancel": "Cancel",
+  "set.fast_jit_loops": "Fast JIT Loops (Boost Loading & FPS)"
 }

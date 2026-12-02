@@ -71,5 +71,9 @@
   "help.where_title": "Kurulum, ROM ve Kapak Resimleri",
   "help.where_body": "1. PS4 homebrew .pkg veya eboot.bin/.elf dosyalarını sdmc:/shadps4/roms/ (veya sdmc:/ps4/roms/ ya da sdmc:/switch/shadps4/games/) klasörüne kopyalayın.\n2. Veya Kütüphane sekmesindeki 'PKG / ELF Aç' butonuyla SD karttaki herhangi bir dosyayı doğrudan seçin.\n3. Kapak resimleri PKG içinden (icon0.png) otomatik okunur. Özel kapaklar için sdmc:/shadps4/covers/<ad>.png koyabilirsiniz.",
   "help.beta_title": "Beta Durumu ve Kontroller",
-  "help.beta_body": "shadPS4-NX, Switch üzerindeki Nexvyn OS için erken Beta PlayStation 4 emülatörüdür (Blink x86_64->ARM64 JIT + Orbis HLE + OpenGL 4.3).\n- Şu an PS4 homebrew testleri içindir; ticari PS4 oyunları henüz oynanabilir değildir.\n- Oyun içindeyken istediğiniz zaman L + R + Minus tuşlarına basarak menüye dönebilirsiniz.\n- İlk açılışta PKG açma ve shader derleme biraz zaman alabilir."
+  "help.beta_body": "shadPS4-NX, Switch üzerindeki Nexvyn OS için erken Beta PlayStation 4 emülatörüdür (Blink x86_64->ARM64 JIT + Orbis HLE + OpenGL 4.3).\n- Şu an PS4 homebrew testleri içindir; ticari PS4 oyunları henüz oynanabilir değildir.\n- Oyun içindeyken istediğiniz zaman L + R + Minus tuşlarına basarak menüye dönebilirsiniz.\n- İlk açılışta PKG açma ve shader derleme biraz zaman alabilir.",
+  "ui.search_hint": "Oyun ara...",
+  "ui.btn.reextract": "PKG Yeniden Aç & Başlat",
+  "ui.btn.cancel": "İptal / Dön",
+  "set.fast_jit_loops": "Hızlı JIT Döngüleri (Yükleme ve FPS Artışı)"
 }
