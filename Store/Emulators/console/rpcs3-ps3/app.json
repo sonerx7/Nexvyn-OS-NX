@@ -20,7 +20,7 @@
     "ko": "SPU LLVM JIT를 지원하는 RPCS3-Libretro 기반 Nintendo Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터(Beta). Port by sonerx7 (github.com/sonerx7).",
     "zh": "基于 RPCS3-Libretro 并支持 SPU LLVM JIT 的 Nintendo Switch（Nexvyn OS）实验性 PlayStation 3 模拟器（Beta）。Port by sonerx7 (github.com/sonerx7)."
   },
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": "sonerx7",
   "category": "games",
   "runtime": "native",

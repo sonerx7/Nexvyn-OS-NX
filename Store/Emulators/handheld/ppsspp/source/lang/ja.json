@@ -32,5 +32,17 @@
   "sec.game_folder": "PSP ゲーム・自作ソフト",
   "files.open": "フォルダを選択",
   "files.pick_rom": "ファイルを選択",
-  "files.none": "このフォルダに PSP ISO/CSO/PBP が見つかりません。"
+  "files.none": "このフォルダに PSP ISO/CSO/PBP が見つかりません。",
+  "tab.library": "ライブラリ",
+  "tab.settings": "設定 & FPS",
+  "sec.quick_games": "クイック起動",
+  "sec.graphics": "グラフィック & FPS向上",
+  "sec.engine": "OS 1.4.4 エンジン・CPU・音声",
+  "opt.profile": "パフォーマンスプロファイル",
+  "opt.skip_readback": "GPUリードバックをスキップ",
+  "opt.mt_render": "マルチスレッド描画",
+  "filter.all": "すべて",
+  "ui.refresh": "更新",
+  "ui.select": "選択",
+  "status.selected": "選択中"
 }

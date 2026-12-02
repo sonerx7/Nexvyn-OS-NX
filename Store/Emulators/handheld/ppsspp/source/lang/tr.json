@@ -32,5 +32,17 @@
   "sec.game_folder": "PSP oyunları ve homebrew",
   "files.open": "Klasör seç",
   "files.pick_rom": "Dosya seç",
-  "files.none": "Bu klasörde PSP ISO/CSO/PBP dosyası bulunamadı."
+  "files.none": "Bu klasörde veya alt klasörlerde PSP .iso, .cso, .chd, .pbp, .elf ya da .prx dosyası bulunamadı.",
+  "tab.library": "Kütüphane",
+  "tab.settings": "Ayarlar & FPS",
+  "sec.quick_games": "Hızlı Başlat",
+  "sec.graphics": "Grafik & FPS Hızlandırma",
+  "sec.engine": "OS 1.4.4 Motor, CPU & Ses",
+  "opt.profile": "Performans Profili",
+  "opt.skip_readback": "GPU Readback Atla (Max FPS)",
+  "opt.mt_render": "Çoklu İş Parçacıklı Render",
+  "filter.all": "Tümü",
+  "ui.refresh": "Yenile",
+  "ui.select": "Seç",
+  "status.selected": "Seçili"
 }

@@ -32,5 +32,17 @@
   "sec.game_folder": "PSP 游戏与自制程序",
   "files.open": "选择文件夹",
   "files.pick_rom": "选择文件",
-  "files.none": "此文件夹中未找到 PSP ISO/CSO/PBP 文件。"
+  "files.none": "此文件夹中未找到 PSP ISO/CSO/PBP 文件。",
+  "tab.library": "游戏库",
+  "tab.settings": "设置与帧率",
+  "sec.quick_games": "快速启动",
+  "sec.graphics": "图形与帧率优化",
+  "sec.engine": "OS 1.4.4 引擎、CPU 与音频",
+  "opt.profile": "性能配置",
+  "opt.skip_readback": "跳过 GPU 回读（高帧率）",
+  "opt.mt_render": "多线程渲染",
+  "filter.all": "全部",
+  "ui.refresh": "刷新",
+  "ui.select": "选择",
+  "status.selected": "已选择"
 }

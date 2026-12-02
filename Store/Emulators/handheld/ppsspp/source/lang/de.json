@@ -32,5 +32,17 @@
   "sec.game_folder": "PSP-Spiele & Homebrew",
   "files.open": "Ordner wählen",
   "files.pick_rom": "Datei wählen",
-  "files.none": "Keine PSP-ISO/CSO/PBP-Dateien in diesem Ordner gefunden."
+  "files.none": "Keine PSP-ISO/CSO/PBP-Dateien in diesem Ordner gefunden.",
+  "tab.library": "Bibliothek",
+  "tab.settings": "Einstellungen & FPS",
+  "sec.quick_games": "Schnellstart",
+  "sec.graphics": "Grafik & FPS-Boost",
+  "sec.engine": "OS 1.4.4 Engine, CPU & Audio",
+  "opt.profile": "Leistungsprofil",
+  "opt.skip_readback": "GPU-Readback überspringen",
+  "opt.mt_render": "Multithread-Rendering",
+  "filter.all": "Alle PSP",
+  "ui.refresh": "Aktualisieren",
+  "ui.select": "Auswählen",
+  "status.selected": "Ausgewählt"
 }

@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.rpcs3` |
-| **Version** | `0.2.1` (Beta) |
+| **Version** | `0.3.0` (Beta) |
 | **Platform** | Nintendo Switch (Nexvyn OS 1.4.3+) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |

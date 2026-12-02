@@ -17,37 +17,38 @@
     "emulator",
     "handheld",
     "beta",
-    "jit"
+    "jit",
+    "turbo"
   ],
   "age": "everyone",
   "subtitle": {
-    "en": "PSP Emulator (Beta) · Switch · sonerx7",
-    "tr": "PSP Emülatörü (Beta) · Switch · sonerx7",
-    "de": "PSP-Emulator (Beta) · Switch · sonerx7",
-    "es": "Emulador PSP (Beta) · Switch · sonerx7",
-    "fr": "Émulateur PSP (Beta) · Switch · sonerx7",
-    "ja": "PSP エミュレータ (Beta) · Switch · sonerx7",
-    "ko": "PSP 에뮬레이터 (Beta) · Switch · sonerx7",
-    "zh": "PSP 模拟器 (Beta) · Switch · sonerx7"
+    "en": "PSP Emulator (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "tr": "PSP Emülatörü (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "de": "PSP-Emulator (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "es": "Emulador PSP (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "fr": "Émulateur PSP (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "ja": "PSP エミュレータ (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "ko": "PSP 에뮬레이터 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+    "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
   },
   "description": {
-    "en": "PPSSPP (Beta) brings PlayStation Portable emulation to Nexvyn OS on Switch using the upstream PPSSPP core with an ARM64 JIT recompiler, OpenGL/GLES3 rendering, and FFmpeg media decoding. Ported by sonerx7.\n\n• Browse and launch your own PSP .iso, .cso, .pbp (EBOOT.PBP), .elf, and .prx files — no external BIOS required\n• Hardware-accelerated ARM64 JIT CPU core with quick performance profiles and full PPSSPP in-app settings\n• Full Joy-Con, Pro Controller, rumble, and multitouch support\n• Beta release — active development; no games or copyrighted files are included.",
-    "tr": "PPSSPP (Beta), ARM64 JIT yeniden derleyicisi, OpenGL/GLES3 grafik motoru ve FFmpeg medya çözücüsüyle PPSSPP çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PSP .iso, .cso, .pbp (EBOOT.PBP), .elf ve .prx dosyalarınızı listeleyip başlatın — harici BIOS gerekmez\n• Hızlı performans profilleri ve tam PPSSPP içi ayarlarla donanım hızlandırmalı ARM64 JIT çekirdeği\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
-    "de": "PPSSPP (Beta) bringt PlayStation-Portable-Emulation mit ARM64-JIT, OpenGL/GLES3 und FFmpeg auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PSP-.iso-, .cso-, .pbp-, .elf- und .prx-Dateien starten — kein BIOS erforderlich\n• ARM64-JIT mit Leistungsprofilen und vollen PPSSPP-Einstellungen\n• Volle Controller-, Rumble- und Multitouch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
-    "es": "PPSSPP (Beta) lleva la emulación de PlayStation Portable a Nexvyn OS en Switch con JIT ARM64, OpenGL/GLES3 y FFmpeg. Port por sonerx7.\n\n• Ejecuta tus propios archivos .iso, .cso, .pbp, .elf y .prx de PSP — sin BIOS externo\n• JIT ARM64 con perfiles de rendimiento y ajustes completos de PPSSPP\n• Soporte completo de mandos, vibración y multitáctil\n• Versión Beta — no incluye juegos.",
-    "fr": "PPSSPP (Beta) apporte l'émulation PlayStation Portable sur Nexvyn OS (Switch) avec JIT ARM64, OpenGL/GLES3 et FFmpeg. Port par sonerx7.\n\n• Lancez vos fichiers PSP .iso, .cso, .pbp, .elf et .prx — aucun BIOS requis\n• JIT ARM64 avec profils de performance et réglages complets PPSSPP\n• Prise en charge complète des manettes, vibrations et multitouch\n• Version Bêta — aucun jeu inclus.",
-    "ja": "PPSSPP (Beta) は ARM64 JIT、OpenGL/GLES3、FFmpeg に対応した PlayStation Portable エミュレータを Switch 上の Nexvyn OS に移植したベータ版です。Port by sonerx7。\n\n• PSP の .iso / .cso / .pbp / .elf / .prx ファイルに対応（BIOS不要）\n• パフォーマンスプリセットと PPSSPP 内蔵設定に対応した ARM64 JIT\n• コントローラー、振動、マルチタッチに対応\n• ベータ版 — ゲームデータは含まれません。",
-    "ko": "PPSSPP (Beta)는 ARM64 JIT, OpenGL/GLES3, FFmpeg를 지원하는 PlayStation Portable 에뮬레이터를 Switch용 Nexvyn OS로 이식한 베타 버전입니다. Port by sonerx7.\n\n• PSP .iso, .cso, .pbp, .elf, .prx 파일 실행(BIOS 불필요)\n• 성능 프리셋과 PPSSPP 전체 설정을 지원하는 ARM64 JIT\n• 컨트롤러, 진동, 멀티터치 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
-    "zh": "PPSSPP (Beta) 将支持 ARM64 JIT、OpenGL/GLES3 与 FFmpeg 的 PlayStation Portable 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PSP .iso / .cso / .pbp / .elf / .prx 文件，无需外部 BIOS\n• 支持性能预设与完整 PPSSPP 设置的 ARM64 JIT 核心\n• 完整支持手柄、震动与多点触控\n• Beta 测试版 — 不包含任何游戏。"
+    "en": "PPSSPP brings PlayStation Portable emulation to Nexvyn OS 1.4.4 on Switch with ARM64 JIT + Vertex Decoder JIT, OpenGL/GLES3 multi-threaded rendering, GPU readback skipping, and FFmpeg media decoding. Ported by sonerx7.\n\n• Recursive folder scanner & auto-discovery for PSP .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf, and .prx files — no external BIOS required\n• OS 1.4.4 Turbo FPS engine: ARM64 JIT + Fault grants, Skip GPU Readback, Multi-Threaded Render, Separate SAS Audio Thread, Fast Memory, Disk Shader Cache, and real VSync/Swap-Interval control\n• Redesigned Nexvyn OS launcher UI with Quick Launch strip, unlimited 3-column Library gallery, and full performance controls\n• Full Joy-Con, Pro Controller, rumble, and multitouch support — no games or copyrighted files are included.",
+    "tr": "PPSSPP, ARM64 JIT + Vertex Decoder JIT, çoklu iş parçacıklı OpenGL/GLES3 render, GPU readback atlama ve FFmpeg medya çözücüsüyle PlayStation Portable emülasyonunu Switch üzerindeki Nexvyn OS 1.4.4'e getirir. sonerx7 tarafından port edilmiştir.\n\n• PSP .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf ve .prx dosyaları için alt klasör destekli özyinelemeli tarayıcı ve otomatik keşif — harici BIOS gerekmez\n• OS 1.4.4 Turbo FPS motoru: ARM64 JIT + Fault yetkileri, GPU Readback Atlama, Çoklu İş Parçacıklı Render, Ayrı SAS Ses Thread'i, Hızlı Bellek, Disk Shader Önbelleği ve gerçek VSync/Swap-Interval kontrolü\n• Hızlı Başlat şeridi, sınırsız 3 sütunlu Kütüphane galerisi ve gelişmiş performans ayarlarıyla yenilenmiş Nexvyn OS arayüzü\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği — pakette oyun veya telifli dosya yoktur.",
+    "de": "PPSSPP bringt PlayStation-Portable-Emulation mit ARM64-JIT, Multithread-OpenGL/GLES3, GPU-Readback-Skip und FFmpeg auf Nexvyn OS 1.4.4 für Switch. Port von sonerx7.",
+    "es": "PPSSPP lleva la emulación de PlayStation Portable a Nexvyn OS 1.4.4 en Switch con JIT ARM64, render multihilo OpenGL/GLES3, omisión de lectura GPU y FFmpeg. Port por sonerx7.",
+    "fr": "PPSSPP apporte l'émulation PlayStation Portable sur Nexvyn OS 1.4.4 (Switch) avec JIT ARM64, rendu multithread OpenGL/GLES3 et FFmpeg. Port par sonerx7.",
+    "ja": "PPSSPP は ARM64 JIT、マルチスレッド OpenGL/GLES3、GPU リードバックスキップ、FFmpeg に対応した Switch 上の Nexvyn OS 1.4.4 向け PSP エミュレータです。Port by sonerx7。",
+    "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, GPU 리드백 스킵 및 FFmpeg를 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.",
+    "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、跳过 GPU 回读与 FFmpeg 的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。"
   },
   "changelog": {
-    "en": "0.2.0 (Beta): Initial Store release in Emulators (Handheld) with ARM64 JIT, OpenGL/GLES3 backend, FFmpeg media support, and Nexvyn OS launcher UI.",
-    "tr": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3 grafik motoru, FFmpeg medya desteği ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (El Konsolu) kategorisinde ilk Beta mağaza sürümü.",
-    "de": "0.2.0 (Beta): Erste Beta-Veröffentlichung im Store mit ARM64-JIT, OpenGL/GLES3, FFmpeg und Nexvyn-OS-Launcher.",
-    "es": "0.2.0 (Beta): Primer lanzamiento Beta en la tienda con JIT ARM64, OpenGL/GLES3, FFmpeg y lanzador de Nexvyn OS.",
-    "fr": "0.2.0 (Beta) : Première version Bêta sur la boutique avec JIT ARM64, OpenGL/GLES3, FFmpeg et lanceur Nexvyn OS.",
-    "ja": "0.2.0 (Beta): ARM64 JIT・OpenGL/GLES3・FFmpeg・Nexvyn OS ランチャー対応の初回ベータ版リリース。",
-    "ko": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3, FFmpeg 및 Nexvyn OS 런처를 포함한 첫 베타 스토어 릴리스.",
-    "zh": "0.2.0 (Beta): 首个商店 Beta 版本，支持 ARM64 JIT、OpenGL/GLES3、FFmpeg 与 Nexvyn OS 启动器界面。"
+    "en": "0.3.0: Fixed recursive ISO/CSO/CHD/PBP folder scanning & trailing-slash bug, synced folder path to PPSSPP menu, added OS 1.4.4 Turbo FPS optimizations (Native 1.5 JIT/fault grants, Skip GPU Readback, Multi-Threaded Render, Separate SAS Audio Thread, Vertex JIT, Fast Memory, Shader Cache, real VSync swap interval), redesigned launcher UI, and updated icon.",
+    "tr": "0.3.0: Alt klasör destekli ISO/CSO/CHD/PBP tarama ve yol birleştirme hatası düzeltildi, seçilen klasör PPSSPP iç menüsüne aktarıldı, OS 1.4.4 Turbo FPS optimizasyonları eklendi (Native 1.5 JIT/fault yetkileri, GPU Readback Atlama, Çoklu İş Parçacıklı Render, Ayrı SAS Ses Thread'i, Vertex JIT, Fast Memory, Shader Cache, gerçek VSync swap-interval), başlatıcı arayüzü yenilendi ve ikon güncellendi.",
+    "de": "0.3.0: Rekursiver ISO/CSO/CHD/PBP-Scanner behoben, OS 1.4.4 Turbo-FPS-Optimierungen, überarbeitete Launcher-Oberfläche und aktualisiertes Symbol.",
+    "es": "0.3.0: Escáner recursivo de ISO/CSO/CHD/PBP corregido, optimizaciones Turbo FPS para OS 1.4.4, interfaz renovada e icono actualizado.",
+    "fr": "0.3.0 : Correction du scanner récursif ISO/CSO/CHD/PBP, optimisations Turbo FPS OS 1.4.4, interface repensée et icône mise à jour.",
+    "ja": "0.3.0: 再帰的 ISO/CSO/CHD/PBP スキャン修正、OS 1.4.4 Turbo FPS 最適化、ランチャー UI 刷新、アイコン更新。",
+    "ko": "0.3.0: 재귀 ISO/CSO/CHD/PBP 스캐너 수정, OS 1.4.4 Turbo FPS 최적화, 런처 UI 개선 및 아이콘 업데이트.",
+    "zh": "0.3.0：修复递归 ISO/CSO/CHD/PBP 文件夹扫描问题，新增 OS 1.4.4 Turbo FPS 优化，全新启动器界面并更新图标。"
   }
 }

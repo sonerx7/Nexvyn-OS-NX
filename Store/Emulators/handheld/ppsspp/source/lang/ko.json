@@ -32,5 +32,17 @@
   "sec.game_folder": "PSP 게임 및 홈브류",
   "files.open": "폴더 선택",
   "files.pick_rom": "파일 선택",
-  "files.none": "이 폴더에서 PSP ISO/CSO/PBP 파일을 찾지 못했습니다."
+  "files.none": "이 폴더에서 PSP ISO/CSO/PBP 파일을 찾지 못했습니다.",
+  "tab.library": "라이브러리",
+  "tab.settings": "설정 & FPS",
+  "sec.quick_games": "빠른 실행",
+  "sec.graphics": "그래픽 & FPS 부스트",
+  "sec.engine": "OS 1.4.4 엔진, CPU & 오디오",
+  "opt.profile": "성능 프로필",
+  "opt.skip_readback": "GPU 리드백 건너뛰기",
+  "opt.mt_render": "멀티스레드 렌더링",
+  "filter.all": "전체",
+  "ui.refresh": "새로고침",
+  "ui.select": "선택",
+  "status.selected": "선택됨"
 }

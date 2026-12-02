@@ -9824,8 +9824,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3035458,
-      "sha256": "6cf19bf01d069313d93a23fa080b2a604b5429108e1180206ca3afa75784e27b",
+      "size": 3060590,
+      "sha256": "d8f37a073813732a2e4b7587b5c67aa361002134da88bc4d921720405b0f9fe1",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -10429,7 +10429,7 @@
         "ko": "rpcs3 (Playstation 3 Emulator · Beta)는 RPCS3-Libretro 코어, 듀얼 매핑 JIT, AArch64 SPU LLVM 리컴파일러를 탑재한 Nintendo Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터입니다. Nintendo Switch 이식: sonerx7 (https://github.com/sonerx7).\n\n• 초기 베타: 네이티브 런처, 펌웨어 관리, SPU LLVM JIT 활성화; PPU LLVM JIT는 개발 중(현재 PPU 인터프리터 동작)\n• Nintendo Switch / Nexvyn OS 1.4.3+(Native SDK 1.5) 필요\n• 게임 및 PS3 펌웨어는 포함되어 있지 않습니다.",
         "zh": "rpcs3 (Playstation 3 Emulator · Beta) 将基于 RPCS3-Libretro、双映射 JIT 与 AArch64 SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Nintendo Switch（Nexvyn OS）。Nintendo Switch 移植作者：sonerx7 (https://github.com/sonerx7)。\n\n• 早期 Beta 版本：原生启动器、固件管理与 SPU LLVM JIT 已启用；PPU LLVM JIT 仍在开发中（当前 PPU 运行于解释器）\n• 需要 Nintendo Switch / Nexvyn OS 1.4.3+（Native SDK 1.5）\n• 不包含任何游戏或 PS3 固件。"
       },
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/icon.png",
@@ -10443,8 +10443,8 @@
       "featured": false,
       "license": "GPL-2.0-only",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/rpcs3-ps3.nxvapp",
-      "size": 50532807,
-      "sha256": "8c6d86014ed9e2e45af08da10d3b1d1d68fa7370d94221a89805962c67d4125f",
+      "size": 50541743,
+      "sha256": "72f96c99e949e8ca857bd3b1ad25dd57ecfab2634b47177c63c4a457bd696689",
       "minSdk": "1.16",
       "targetSdk": "1.16",
       "subtitle": {
@@ -10458,14 +10458,14 @@
         "zh": "PlayStation 3 模拟器（Beta）· Nintendo Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.1 (Beta): Fixed windowed launch failure by removing disallowed nxn_thread_hint_request import (passes nxwin_imports check-win), redesigned launcher UI (RPCS3 emblem hero, game search/filter, scrollable library & log, quick performance presets, SPU LLVM default, Help tab), and updated to the official RPCS3 icon.",
-        "tr": "0.2.1 (Beta): Pencereli açılış hatasına yol açan nxn_thread_hint_request çağrısı kaldırıldı (check-win PASS), launcher arayüzü yenilendi (RPCS3 amblemli üst kart, oyun arama/filtreleme, kaydırılabilir kitaplık ve günlük, hızlı performans profilleri, varsayılan SPU LLVM, Yardım sekmesi) ve resmi RPCS3 ikonu eklendi.",
-        "de": "0.2.1 (Beta): Startfehler im Fenstermodus behoben (nxn_thread_hint_request entfernt, check-win PASS), überarbeitete Launcher-Oberfläche mit Suchfilter, Schnellprofilen und Hilfe-Tab sowie offizielles RPCS3-Symbol.",
-        "es": "0.2.1 (Beta): Corregido el error de inicio en ventana (nxn_thread_hint_request eliminado, check-win PASS), interfaz del lanzador renovada con filtro de búsqueda, perfiles rápidos, pestaña de Ayuda e icono oficial de RPCS3.",
-        "fr": "0.2.1 (Beta) : Correction du démarrage en mode fenêtré (nxn_thread_hint_request supprimé, check-win PASS), interface du lanceur modernisée avec filtre, profils rapides, onglet Aide et icône officielle RPCS3.",
-        "ja": "0.2.1 (Beta): ウィンドウ起動エラーを修正（nxn_thread_hint_request を削除、check-win PASS）、ランチャーUI刷新（検索・プリセット・ヘルプタブ）および公式RPCS3アイコンを採用。",
-        "ko": "0.2.1 (Beta): 창 모드 실행 오류 수정(nxn_thread_hint_request 제거, check-win PASS), 런처 UI 개편(검색, 빠른 프리셋, 도움말 탭) 및 공식 RPCS3 아이콘 적용.",
-        "zh": "0.2.1 (Beta)：修复窗口模式启动失败问题（移除 nxn_thread_hint_request，通过 check-win 检查），全面升级启动器界面（搜索过滤、快捷预设、帮助标签页），并更换为官方 RPCS3 图标。"
+        "en": "0.3.0 (Beta): Completely rebuilt modern UI (maximized windowed mode, compact violet RPCS3 top bar, 5 tabs: Library / Settings / Controls / System / Help), cover-card game grid with live search, live 8-language selector (Auto, TR, EN, DE, ES, FR, JA, KO, ZH), and 15+ real RSX/Cell settings (profiles, resolution scale, frame limit, anisotropic filter, shader quality, MSAA, ZCull, SPU decoder/block size/threads/cache/loop detection, clocks scale, auto-fullscreen).",
+        "tr": "0.3.0 (Beta): Sıfırdan modern arayüz (büyük pencere açılışı, kompakt mor RPCS3 üst barı, 5 sekme: Kitaplık / Ayarlar / Kontroller / Sistem / Yardım), canlı aramalı kapak kartı kitaplığı, anında değişen 8 dil seçici (Otomatik, TR, EN, DE, ES, FR, JA, KO, ZH) ve 15+ gerçek RSX/Cell ayarı (performans profilleri, çözünürlük ölçeği, FPS sınırı, anizotropik filtre, shader kalitesi, MSAA, ZCull, SPU çözücü/blok boyutu/parçacık/önbellek/döngü algılama, saat ölçeği, otomatik tam ekran).",
+        "de": "0.3.0 (Beta): Komplett neu entwickelte moderne Oberfläche (5 Tabs, Cover-Karten-Bibliothek mit Suche, Live-Sprachauswahl für 8 Sprachen) und über 15 echte RSX-/Cell-Einstellungen.",
+        "es": "0.3.0 (Beta): Interfaz moderna reconstruida desde cero (5 pestañas, cuadrícula de juegos con búsqueda, selector en vivo de 8 idiomas) y más de 15 ajustes reales de RSX/Cell.",
+        "fr": "0.3.0 (Beta) : Interface moderne entièrement refaite (5 onglets, grille de jeux avec recherche, sélecteur en direct de 8 langues) et plus de 15 paramètres RSX/Cell réels.",
+        "ja": "0.3.0 (Beta): モダンUIを完全刷新（5タブ、検索付きカバーグリッド、8言語ライブ切替）および15以上のRSX/Cell設定を追加。",
+        "ko": "0.3.0 (Beta): 모던 UI 전면 개편(5개 탭, 검색 지원 커버 그리드, 8개 언어 실시간 전환) 및 15개 이상의 실제 RSX/Cell 설정 추가.",
+        "zh": "0.3.0 (Beta)：全新重构现代界面（5 个标签页、带搜索的封面卡片库、8 种语言实时切换）以及 15 项以上完整 RSX/Cell 设置。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10480,6 +10480,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.2.1",
           "date": "2026-12-02"
