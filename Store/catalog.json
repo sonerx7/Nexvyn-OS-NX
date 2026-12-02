@@ -11413,13 +11413,13 @@
         "ko": "Xenia는 AArch64 JIT와 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• SD 카드(/xenia/roms)의 .xex 및 .iso 타이틀 실행\n• 성능 프리셋, FPS 제한, VSync, 비동기 셰이더, 자동 전체 화면 지원\n• 컨트롤러 및 터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 BIOS는 포함되어 있지 않습니다.",
         "zh": "Xenia 将基于 AArch64 JIT 与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 从 SD 卡（/xenia/roms）浏览并启动你自己的 .xex 与 .iso 文件\n• 支持性能预设、FPS 上限、垂直同步、异步着色器和自动全屏\n• 完整支持手柄与触控操作（L + R + Minus 返回菜单）\n• 不包含任何游戏或 BIOS。"
       },
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11904157,
-      "sha256": "8eb98b9cc009cf27ba613458ad3318bf638e22b3f3e22696fea5ebd05006584c",
+      "size": 11909280,
+      "sha256": "702ecef8d3238b14802f72514a166994d9cc677abcc3482595c8f03b5a9a8385",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11444,14 +11444,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.0: Modernized maximized windowed UI with proper system buttons, full 8-language localization, Help tab, built-in Anarch360 demo ROM, and refreshed Handheld screenshots.",
-        "tr": "0.2.0: Dolgulu sistem butonlarıyla yenilenmiş büyük pencere arayüzü, 8 dil çevirisi, Yardım sekmesi, dahili Anarch360 demo ROM ve yenilenmiş el modu ekran görüntüleri.",
-        "de": "0.2.0: Modernisierte Vollbildfenster-Oberfläche mit System-Schaltflächen, 8 Sprachen, Hilfe-Tab, integriertem Anarch360-Demo-ROM und neuen Handheld-Screenshots.",
-        "es": "0.2.0: Interfaz en ventana maximizada con botones del sistema, traducción a 8 idiomas, pestaña de Ayuda, ROM demo Anarch360 integrada y nuevas capturas Handheld.",
-        "fr": "0.2.0 : Interface fenêtrée maximisée avec boutons système, traduction en 8 langues, onglet Aide, ROM démo Anarch360 intégrée et nouvelles captures Handheld.",
-        "ja": "0.2.0: システムボタン対応の最大化ウィンドウUI、8言語対応、ヘルプタブ、Anarch360デモROM同梱、Handheldスクリーンショット更新。",
-        "ko": "0.2.0: 시스템 버튼이 적용된 최대화 창 UI, 8개 언어 지원, 도움말 탭, 내장 Anarch360 데모 ROM 및 Handheld 스크린샷 갱신.",
-        "zh": "0.2.0: 采用系统按钮样式的最大化窗口界面、8 语言本地化、帮助标签页、内置 Anarch360 演示 ROM 与全新掌机截图。"
+        "en": "0.2.1: Expanded Compact VM up to 512/384 MiB (128 MiB XEX heap + up to 256 MiB physical RAM) and raised app memory profile to 2048 MiB to fix 0xc0000225 on large XEX titles.",
+        "tr": "0.2.1: Büyük XEX oyunlarındaki 0xc0000225 hatasını gidermek için Compact VM 512/384 MiB'a (128 MiB XEX + 256 MiB'a kadar fiziksel RAM) ve bellek profili 2048 MiB'a çıkarıldı.",
+        "de": "0.2.1: Compact-VM auf bis zu 512/384 MiB (128 MiB XEX + bis zu 256 MiB RAM) und Speicherprofil auf 2048 MiB erweitert (behebt 0xc0000225 bei großen XEX-Titeln).",
+        "es": "0.2.1: VM compacta ampliada hasta 512/384 MiB (128 MiB XEX + hasta 256 MiB RAM física) y perfil de memoria a 2048 MiB para corregir 0xc0000225 en XEX grandes.",
+        "fr": "0.2.1 : VM compacte étendue jusqu'à 512/384 Mio (128 Mio XEX + jusqu'à 256 Mio RAM physique) et profil mémoire porté à 2048 Mio pour corriger 0xc0000225.",
+        "ja": "0.2.1: 大容量XEXでの 0xc0000225 エラー対策として Compact VM を最大 512/384 MiB（XEX 128 MiB + 物理RAM最大256 MiB）、メモリ上限を 2048 MiB に拡張。",
+        "ko": "0.2.1: 대용량 XEX의 0xc0000225 오류 해결을 위해 Compact VM을 최대 512/384 MiB(XEX 128 MiB + 물리 RAM 최대 256 MiB), 메모리 프로필을 2048 MiB로 확장.",
+        "zh": "0.2.1: 将 Compact VM 扩展至最高 512/384 MiB（128 MiB XEX + 最高 256 MiB 物理内存），内存配置提升至 2048 MiB，修复大型 XEX 的 0xc0000225 错误。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11466,6 +11466,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.2.1",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.2.0",
           "date": "2026-12-02"
