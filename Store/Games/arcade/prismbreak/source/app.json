@@ -1,0 +1,43 @@
+{
+  "id": "com.sonerx7.prismbreak",
+  "name": {
+    "en": "Prismbreak",
+    "tr": "Prizma Akını",
+    "de": "Prismbreak",
+    "es": "Prismbreak",
+    "fr": "Prismbreak",
+    "ja": "プリズムブレイク",
+    "ko": "프리즘브레이크",
+    "zh": "棱镜突破"
+  },
+  "description": {
+    "en": "A neon 3D hover-runner: carve through a crystal storm, chain shards and break the light barrier.",
+    "tr": "Neon bir 3B hover-koşusu: kristal fırtınasını yar, parçaları zincirle ve ışık bariyerini kır.",
+    "de": "Ein Neon-3D-Hover-Runner: durch einen Kristallsturm gleiten, Splitter sammeln und die Lichtbarriere durchbrechen.",
+    "es": "Un hover-runner 3D de neón: atraviesa una tormenta de cristal, encadena fragmentos y rompe la barrera de luz.",
+    "fr": "Un hover-runner 3D néon : fendez une tempête de cristal, enchaînez les éclats et brisez la barrière de lumière.",
+    "ja": "ネオン3Dホバーランナー。クリスタルの嵐を駆け抜け、欠片をつなぎ、光の障壁を破れ。",
+    "ko": "네온 3D 호버 러너. 크리스탈 폭풍을 가르고 파편을 연결해 빛의 장벽을 부숴라.",
+    "zh": "霓虹3D悬浮跑酷：穿越水晶风暴，串联碎片，冲破光之屏障。"
+  },
+  "version": "1.0.0",
+  "author": "sonerx7",
+  "homepage": "https://github.com/sonerx7/Nexvyn-OS-NX",
+  "license": "GPL-3.0-or-later",
+  "category": "games",
+  "icon": "icon.png",
+  "runtime": "lua",
+  "main": "main.lua",
+  "minSdk": "1.9",
+  "targetSdk": "1.15",
+  "singleInstance": true,
+  "gamepad": true,
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "minWidth": 640,
+    "minHeight": 360,
+    "resizable": true
+  },
+  "permissions": []
+}
