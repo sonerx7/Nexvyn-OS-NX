@@ -1,0 +1,34 @@
+{
+  "kind": "game",
+  "genre": "platforms",
+  "features": ["offline", "touch", "controller", "keyboard"],
+  "tags": ["tetris", "platformer", "roguelike", "mario", "blocks", "climb"],
+  "age": "everyone",
+  "subtitle": {
+    "en": "Build a tower, climb it, escape the lava.",
+    "tr": "Kule kur, tırman, lavdan kaç.",
+    "de": "Bau einen Turm, klettere, fliehe vor Lava.",
+    "es": "Construye, trepa y escapa de la lava.",
+    "fr": "Bâtis une tour, grimpe, fuis la lave.",
+    "ja": "塔を建て、登り、溶岩から逃げろ。",
+    "ko": "탑을 쌓고 오르고 용암을 탈출하세요.",
+    "zh": "建塔、攀爬、逃离岩浆。"
+  },
+  "description": {
+    "en": "Tetro Knight mixes a falling-block tower with a side-scrolling climb. Build a tower with seven tetrominoes, hold a piece, read the next five, then press Enter and climb the structure you made. Collect coins to open the golden door, stomp goombas and stay ahead of the rising lava. Clear floors to pick one of three upgrades and descend deeper.\n\n• Build phase with SRS rotation, hold, ghost and next queue\n• Platforming climb with coins, goombas, lava and a golden door\n• Roguelike floors and ten upgrades\n• Controller, keyboard, touch and mouse\n• Eight languages, fully offline",
+    "tr": "Tetro Knight, düşen blok kulesini yandan kaydırmalı bir tırmanışla birleştirir. Yedi tetrominodan kule kur, bir parçayı tut, sıradaki beşi gör; sonra Enter'a bas ve kurduğun yapıya tırman. Altın kapıyı açmak için para topla, goombaları ez ve yükselen lavın önünde kal. Katları bitir, üç yükseltmeden birini seç ve daha derine in.\n\n• SRS dönüşü, tutma, hayalet taş ve sıradaki beşli ile inşa\n• Para, goomba, lav ve altın kapıyla platform tırmanışı\n• Roguelike katlar ve on yükseltme\n• Kumanda, klavye, dokunmatik ve fare\n• Sekiz dil, tamamen çevrimdışı",
+    "de": "Tetro Knight verbindet einen Turm aus fallenden Blöcken mit einem Kletter-Abschnitt. Baue aus sieben Tetrominos einen Turm, halte einen Stein, sieh die nächsten fünf und drücke dann Enter, um dein Bauwerk zu besteigen. Sammle Münzen für die goldene Tür, tritt auf Goombas und bleib vor der steigenden Lava. Räume Etagen für eine von drei Verbesserungen und steig tiefer.\n\n• Baustufe mit SRS-Rotation, Halten, Geisterstein und Vorschau\n• Kletterpassage mit Münzen, Goombas, Lava und goldener Tür\n• Roguelike-Etagen und zehn Verbesserungen\n• Controller, Tastatur, Touch und Maus\n• Acht Sprachen, komplett offline",
+    "es": "Tetro Knight mezcla una torre de bloques que caen con una ascensión lateral. Construye una torre con siete tetrominós, guarda una pieza, mira las cinco siguientes y pulsa Enter para trepar por lo que has construido. Recoge monedas para abrir la puerta dorada, pisa goombas y no dejes que te alcance la lava. Supera pisos para elegir una de tres mejoras y baja más.\n\n• Fase de construcción con rotación SRS, reserva, fantasma y cola\n• Ascensión de plataformas con monedas, goombas, lava y puerta dorada\n• Pisos roguelike y diez mejoras\n• Mando, teclado, táctil y ratón\n• Ocho idiomas, totalmente sin conexión",
+    "fr": "Tetro Knight mêle une tour de blocs qui tombent à une ascension en plateforme. Bâtissez une tour avec sept tétriminos, gardez une pièce, lisez les cinq suivantes, puis appuyez sur Entrée pour grimper votre construction. Ramassez des pièces pour ouvrir la porte dorée, écrasez les goombas et gardez l'avance sur la lave. Terminez un étage pour choisir une des trois améliorations et descendre plus loin.\n\n• Phase de construction avec rotation SRS, réserve, fantôme et file\n• Ascension plateforme avec pièces, goombas, lave et porte dorée\n• Étages roguelike et dix améliorations\n• Manette, clavier, tactile et souris\n• Huit langues, entièrement hors ligne",
+    "ja": "Tetro Knight は落ちものの塔と横スクロールの登攀を組み合わせたゲームです。7種のテトリミノで塔を建て、1つをホールドし、次の5個を見て、Enterで自分の塔を登ります。コインを集めて金色の扉を開き、グンバを踏み、迫る溶岩から逃げましょう。フロアをクリアすると3つの強化から1つを選び、さらに深く進めます。\n\n• SRS回転、ホールド、ゴースト、ネクスト付きの建築\n• コイン、グンバ、溶岩、金色の扉のある平台アクション\n• ローグライクのフロアと10種の強化\n• コントローラー、キーボード、タッチ、マウス\n• 8言語対応、完全オフライン",
+    "ko": "Tetro Knight는 떨어지는 블록 탑과 횡스크롤 등반을 결합했습니다. 일곱 테트로미노로 탑을 쌓고, 하나를 보관하고, 다음 다섯 개를 본 뒤 Enter로 직접 만든 탑을 오르세요. 코인을 모아 황금 문을 열고, 굼바를 밟고, 다가오는 용암보다 앞서가세요. 층을 클리어하면 세 가지 강화 중 하나를 골라 더 깊이 내려갑니다.\n\n• SRS 회전, 보관, 고스트, 다음 큐가 있는 건설\n• 코인, 굼바, 용암, 황금 문이 있는 플랫폼 등반\n• 로그라이크 층과 10가지 강화\n• 컨트롤러, 키보드, 터치, 마우스\n• 8개 언어, 완전 오프라인",
+    "zh": "Tetro Knight 把落块高塔与横版攀爬结合在一起。用七种方块建起高塔，暂存一个方块，查看接下来的五个，然后按 Enter 攀爬你亲手搭出的结构。收集金币打开金色之门，踩扁蘑菇怪，赶在上涨的岩浆前行动。通关一层后从三项强化中选择一项，继续深入。\n\n• 带 SRS 旋转、暂存、幽灵与预览的建造阶段\n• 含金币、蘑菇怪、岩浆与金色之门的平台攀爬\n• Roguelike 楼层与十种强化\n• 手柄、键盘、触屏与鼠标\n• 八种语言，完全离线"
+  },
+  "shots": [
+    ["wait 2.5"],
+    ["key enter", "wait 1.2", "key left", "wait 0.3", "key up", "wait 0.2", "key space", "wait 0.5"],
+    ["key left", "key space", "wait 0.3", "key right", "key space", "wait 0.3", "key down", "key space", "wait 0.6"],
+    ["key enter", "wait 1.2"],
+    ["key right", "wait 0.5", "key up", "wait 0.8"]
+  ]
+}

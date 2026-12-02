@@ -1,0 +1,42 @@
+{
+  "id": "com.sonerx7.tetroknight",
+  "name": {
+    "en": "Tetro Knight",
+    "tr": "Tetro Knight",
+    "de": "Tetro Knight",
+    "es": "Tetro Knight",
+    "fr": "Tetro Knight",
+    "ja": "Tetro Knight",
+    "ko": "Tetro Knight",
+    "zh": "Tetro Knight"
+  },
+  "description": {
+    "en": "Build a tower from falling blocks, then climb it as a knight: collect coins, open the golden door, dodge goombas and outrun the lava. Pick an upgrade and go deeper.",
+    "tr": "Düşen bloklardan kule kur, sonra şövalyeyle tırman: para topla, altın kapıyı aç, goombalardan kaç ve lavdan uzak dur. Bir yükseltme seç, daha derine in.",
+    "de": "Baue aus fallenden Blöcken einen Turm und klettere als Ritter hinauf: sammle Münzen, öffne die goldene Tür, weiche Goombas aus und entkomme der Lava. Wähle eine Verbesserung und steig tiefer.",
+    "es": "Construye una torre con bloques que caen y trepa como caballero: recoge monedas, abre la puerta dorada, esquiva goombas y escapa de la lava. Elige una mejora y baja más.",
+    "fr": "Bâtis une tour avec des blocs qui tombent, puis grimpe en chevalier : ramasse des pièces, ouvre la porte dorée, évite les goombas et échappe à la lave. Choisis une amélioration et descends plus loin.",
+    "ja": "落ちてくるブロックで塔を建て、騎士で登ろう。コインを集め、金色の扉を開き、グンバを避けて溶岩から逃げる。強化を選んでさらに深く。",
+    "ko": "떨어지는 블록으로 탑을 쌓고 기사로 올라가세요. 코인을 모으고 황금 문을 열고 굼바를 피해 용암에서 탈출하세요. 강화를 골라 더 깊이 내려가세요.",
+    "zh": "用落下的方块建起高塔，然后化身骑士攀爬：收集金币、打开金色之门、躲开蘑菇怪并逃离岩浆。选择强化，继续深入。"
+  },
+  "version": "1.0.0",
+  "author": "Soner Çakır (sonerx7)",
+  "homepage": "https://github.com/sonerx7",
+  "category": "games",
+  "icon": "icon.png",
+  "main": "main.lua",
+  "minSdk": "1.13",
+  "targetSdk": "1.16",
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "minWidth": 800,
+    "minHeight": 520,
+    "resizable": true
+  },
+  "singleInstance": true,
+  "gamepad": true,
+  "permissions": [],
+  "license": "MIT"
+}
