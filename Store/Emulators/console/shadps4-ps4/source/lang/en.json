@@ -87,5 +87,11 @@
   "ui.menu.file": "File",
   "ui.menu.emu": "Emulation",
   "ui.menu.tools": "Tools",
-  "ui.menu.return": "Return to Launcher"
+  "ui.menu.return": "Return to Launcher",
+  "ui.status.deleted": "Removed from library",
+  "ui.status.delete_fail": "Could not delete file",
+  "ui.lib.hold_deleting": "Hold to delete...",
+  "ui.lib.hold_hint": "Tip: Hold any game card (~1s) to permanently delete it from your library.",
+  "set.restore_bundled": "Restore Bundled Games",
+  "set.bundled_restored": "Bundled 2D & 3D games restored"
 }

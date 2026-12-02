@@ -3360,8 +3360,8 @@
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/blender-nx/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/blender-nx/blender-nx.nxvapp",
-      "size": 1029098,
-      "sha256": "e0e807a59864603b6bb40feacb47f40e375b60faa7f07de51ff3e26b44b5b665",
+      "size": 1029068,
+      "sha256": "7f887e0f95b5c97f1253d421fbcf9597b9cc5849b67834ce020a61bb13a82d50",
       "minSdk": "1.13",
       "permissions": [
         "files"
@@ -7269,7 +7269,7 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/screenshots/5.jpg",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/sandbox/blockcraft/screenshots/6.jpg"
       ],
-      "featured": false,
+      "featured": true,
       "license": "GPL-3.0-or-later",
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Games/sandbox/blockcraft",
       "runtime": "js",
@@ -9810,22 +9810,22 @@
         "zh": "Play! PS2 (PS2 模拟器)"
       },
       "description": {
-        "en": "Play! PS2 brings PlayStation 2 emulation to Nexvyn OS on Switch using an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Windowed launcher with modern 5-tab UI (Library, Settings, Controls, System, Help), custom .png cover art, and PS2 DVD box art cards\n• Supports built-in Play! HLE BIOS or external 4 MB PS2 BIOS (.bin -> rom0:) with automatic region/ROMVER detection\n• Browse and launch .iso, .chd, .cso, .isz, .cue/.bin, and .elf files with 5 save-state slots and an in-game Quick Menu\n• Complete 8-language UI & live language switcher (EN, TR, DE, ES, FR, JA, KO, ZH)\n• No games or copyrighted BIOS files are included.",
-        "tr": "Play! PS2, AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle PlayStation 2 emülasyonunu Switch üzerindeki Nexvyn OS'a getirir. Port: sonerx7.\n\n• Pencere modunda başlayan modern 5 sekmeli arayüz (Kütüphane, Ayarlar, Kontroller, Sistem, Yardım), özel .png kapak resimleri ve PS2 DVD kutu tasarımı\n• Dahili Play! HLE BIOS veya harici 4 MB PS2 BIOS (.bin -> rom0:) seçimi ve otomatik bölge/ROMVER algılama\n• .iso, .chd, .cso, .isz, .cue/.bin ve .elf desteği, 5 hızlı kayıt slotu ve oyun içi Hızlı Menü\n• Eksiksiz 8 dil desteği ve canlı dil seçici (TR, EN, DE, ES, FR, JA, KO, ZH)\n• Pakette oyun veya telifli BIOS dosyası bulunmaz.",
-        "de": "Play! PS2 bringt PlayStation-2-Emulation mit AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Fenstermodus-Launcher mit 5 Tabs, .png-Covern, externer PS2-BIOS-Auswahl (.bin -> rom0), 5 Speicherplätzen und 8 Sprachen.\n• Keine Spiele oder BIOS-Dateien enthalten.",
-        "es": "Play! PS2 lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Lanzador en modo ventana con 5 pestañas, portadas .png, selector de BIOS PS2 (.bin -> rom0), 5 ranuras y 8 idiomas.\n• No incluye juegos ni archivos BIOS.",
-        "fr": "Play! PS2 apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lanceur en mode fenêtré à 5 onglets, jaquettes .png, sélection BIOS PS2 (.bin -> rom0), 5 emplacements et 8 langues.\n• Aucun jeu ni BIOS inclus.",
-        "ja": "Play! PS2 は AArch64 JIT と OpenGL で動作する Switch の Nexvyn OS 向け PlayStation 2 エミュレータです。Port by sonerx7。\n\n• ウィンドウ起動、5タブの新UI、カバーPNG対応、外部PS2 BIOS (.bin -> rom0) 選択、5スロット、8言語完全対応。\n• ゲームやBIOSファイルは含まれません。",
-        "ko": "Play! PS2는 AArch64 JIT와 OpenGL을 지원하는 Switch용 Nexvyn OS PlayStation 2 에뮬레이터입니다. Port by sonerx7.\n\n• 창 모드 시작, 5탭 현대적 UI, .png 커버 지원, 외부 PS2 BIOS (.bin -> rom0) 선택, 5개 슬롯 및 8개 언어 완벽 지원.\n• 게임이나 BIOS 파일은 포함되어 있지 않습니다.",
-        "zh": "Play! PS2 将基于 AArch64 JIT 与 OpenGL 的 PlayStation 2 模拟器带到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 窗口模式启动、全新 5 标签界面、自定义 .png 封面、外部 PS2 BIOS (.bin -> rom0) 选择、5 个存档槽位及完整 8 语言支持。\n• 不包含任何游戏或 BIOS 文件。"
+        "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, and homebrew .elf files — no BIOS file required (HLE)\n• AArch64 JIT CPU recompiler with Optimize/Performance presets, resolution scaling, and live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and Handheld touch overlay support\n• Beta release — active development; no games or copyrighted files are included.",
+        "tr": "Play! PS2 (Beta), AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle Play! HLE çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PS2 .iso, .cue/.bin, .chd, .cso ve homebrew .elf dosyalarınızı listeleyip başlatın — harici BIOS gerekmez (HLE)\n• Performans profilleri, çözünürlük ölçekleme ve canlı FPS/EE göstergesiyle AArch64 JIT\n• Tam Joy-Con, Pro Controller ve el modu dokunmatik tuş desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
+        "de": "Play! PS2 (Beta) bringt PlayStation-2-Emulation mit dem Play!-HLE-Kern, AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PS2-.iso-, .cue/.bin-, .chd-, .cso- und .elf-Dateien starten — kein BIOS erforderlich\n• AArch64-JIT mit Leistungsprofilen, Auflösungsskalierung und FPS-HUD\n• Volle Controller- und Touch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
+        "es": "Play! PS2 (Beta) lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con el núcleo Play! HLE, JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Carga tus archivos PS2 .iso, .cue/.bin, .chd, .cso y .elf — sin BIOS externo\n• JIT AArch64 con perfiles de rendimiento, escalado de resolución y HUD de FPS\n• Soporte completo de mandos y controles táctiles\n• Versión Beta — no incluye juegos.",
+        "fr": "Play! PS2 (Beta) apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec le cœur Play! HLE, JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lancez vos fichiers PS2 .iso, .cue/.bin, .chd, .cso et .elf — aucun BIOS requis\n• JIT AArch64 avec profils de performance, mise à l'échelle et HUD FPS\n• Prise en charge complète des manettes et du tactile\n• Version Bêta — aucun jeu inclus.",
+        "ja": "Play! PS2 (Beta) は Play! HLE コア（AArch64 JIT + OpenGL）を Switch 上の Nexvyn OS に移植した PlayStation 2 エミュレータのベータ版です。Port by sonerx7。\n\n• PS2 の .iso / .cue / .chd / .cso / .elf に対応（HLEのためBIOS不要）\n• パフォーマンスプリセット、解像度スケーリング、FPS HUD を備えた AArch64 JIT\n• コントローラーおよびタッチオーバーレイ対応\n• ベータ版 — ゲームデータは含まれません。",
+        "ko": "Play! PS2 (Beta)는 AArch64 JIT와 OpenGL 기반의 Play! HLE 코어를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .elf 파일 실행(HLE, BIOS 불필요)\n• 성능 프리셋, 해상도 스케일링, FPS HUD를 지원하는 AArch64 JIT\n• 컨트롤러 및 터치 오버레이 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
+        "zh": "Play! PS2 (Beta) 将基于 AArch64 JIT 与 OpenGL 的 Play! HLE 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PS2 .iso / .cue / .chd / .cso / .elf 文件，HLE 架构无需外部 BIOS\n• 支持性能预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持手柄与掌机触控覆盖层\n• Beta 测试版 — 不包含任何游戏。"
       },
-      "version": "0.2.1",
+      "version": "0.2.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3182704,
-      "sha256": "c60a7c68be7c9d03893ce3d79848744d96be3fce45679ac2c7309f2aae8e5342",
+      "size": 3060492,
+      "sha256": "9513652c11f7374f84639b2de7c888fda6310329b65be3220bc3a75132deafa9",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -9839,26 +9839,26 @@
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/console/play-ps2",
       "targetSdk": "1.16",
       "subtitle": {
-        "en": "PlayStation 2 Emulator · Switch · sonerx7",
-        "tr": "PlayStation 2 Emülatörü · Switch · sonerx7",
-        "de": "PlayStation 2-Emulator · Switch · sonerx7",
-        "es": "Emulador PlayStation 2 · Switch · sonerx7",
-        "fr": "Émulateur PlayStation 2 · Switch · sonerx7",
-        "ja": "PlayStation 2 エミュレータ · Switch · sonerx7",
-        "ko": "PlayStation 2 에뮬레이터 · Switch · sonerx7",
-        "zh": "PlayStation 2 模拟器 · Switch · sonerx7"
+        "en": "PlayStation 2 Emulator (Beta) · Switch · sonerx7",
+        "tr": "PlayStation 2 Emülatörü (Beta) · Switch · sonerx7",
+        "de": "PlayStation 2-Emulator (Beta) · Switch · sonerx7",
+        "es": "Emulador PlayStation 2 (Beta) · Switch · sonerx7",
+        "fr": "Émulateur PlayStation 2 (Beta) · Switch · sonerx7",
+        "ja": "PlayStation 2 エミュレータ (Beta) · Switch · sonerx7",
+        "ko": "PlayStation 2 에뮬레이터 (Beta) · Switch · sonerx7",
+        "zh": "PlayStation 2 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.1: Speed preset by default (35%/50% EE Turbo clock, zero-stall GL pipeline, Guest PS2 FPS HUD), labeled Settings controls, windowed launch, external PS2 BIOS (.bin -> rom0) selection, .png cover art + PS2 DVD box art, and 8-language UI switcher.",
-        "tr": "0.2.1: Varsayılan Hız profili (%35/%50 EE Turbo hız, GL beklemesiz render hattı, Gerçek PS2 FPS HUD), etiketli Ayarlar arayüzü, pencere modunda başlangıç, harici PS2 BIOS (.bin -> rom0) seçimi, .png kapak resimleri ve 8 dil desteği.",
-        "de": "0.2.1: Standardmäßig Tempo-Profil (35%/50% EE-Turbo, optimierte GL-Pipeline, PS2-FPS-HUD), beschriftete Einstellungen, Fenstermodus, externe PS2-BIOS-Auswahl, .png-Cover und 8 Sprachen.",
-        "es": "0.2.1: Perfil Velocidad por defecto (reloj EE Turbo 35%/50%, pipeline GL optimizado, HUD FPS PS2), ajustes con etiquetas, modo ventana, BIOS PS2 externa, portadas .png y 8 idiomas.",
-        "fr": "0.2.1 : Profil Vitesse par défaut (horloge EE Turbo 35%/50%, pipeline GL sans blocage, HUD FPS PS2), paramètres étiquetés, mode fenêtré, BIOS PS2 externe, jaquettes .png et 8 langues.",
-        "ja": "0.2.1: 標準速度プリセット（35%/50% EEターボ、GL最適化、PS2実FPS表示）、ラベル付き設定UI、ウィンドウ起動、外部PS2 BIOS選択、カバーPNG、8言語ライブ切替。",
-        "ko": "0.2.1: 기본 속도 프리셋(35%/50% EE 터보, GL 파이프라인 최적화, PS2 FPS HUD), 레이블 설정 UI, 창 모드, 외부 PS2 BIOS 선택, .png 커버 및 8개 언어 전환.",
-        "zh": "0.2.1：默认速度预设（35%/50% EE 加速、零停顿 GL 管线、PS2 实际帧率 HUD）、带标签设置界面、窗口模式启动、外部 PS2 BIOS 选择、.png 封面及 8 语言切换。"
+        "en": "0.1.0 (Beta): Initial Store release in Emulators (Console) with AArch64 JIT, OpenGL GS renderer, Handheld touch overlay, and Nexvyn OS launcher UI.",
+        "tr": "0.1.0 (Beta): AArch64 JIT, OpenGL GS görüntüleyici, el modu dokunmatik tuşlar ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (Konsol) kategorisinde ilk Beta mağaza sürümü.",
+        "de": "0.1.0 (Beta): Erste Beta-Veröffentlichung im Store mit AArch64-JIT, OpenGL-GS-Renderer und Touch-Overlay.",
+        "es": "0.1.0 (Beta): Primer lanzamiento Beta en la tienda con JIT AArch64, renderizador OpenGL GS y controles táctiles.",
+        "fr": "0.1.0 (Beta) : Première version Bêta sur la boutique avec JIT AArch64, rendu OpenGL GS et commandes tactiles.",
+        "ja": "0.1.0 (Beta): AArch64 JIT・OpenGL GS・タッチオーバーレイ対応の初回ベータ版リリース。",
+        "ko": "0.1.0 (Beta): AArch64 JIT, OpenGL GS 렌더러 및 터치 오버레이를 포함한 첫 베타 스토어 릴리스.",
+        "zh": "0.1.0 (Beta): 首个商店 Beta 版本，支持 AArch64 JIT、OpenGL GS 渲染器与掌机触控覆盖层。"
       },
-      "minNative": "1.3",
+      "minNative": "1.5",
       "kind": "emulator",
       "emuCategory": "console",
       "tech": "native",
@@ -9869,8 +9869,12 @@
       ],
       "players": "1",
       "added": "2026-11-29",
-      "updated": "2026-11-29",
+      "updated": "2026-12-03",
       "history": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-03"
+        },
         {
           "version": "0.2.1",
           "date": "2026-11-29"
@@ -9912,8 +9916,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 37975121,
-      "sha256": "cdd61bec5bab86f1e65989c3d8881dff97edb82eea38153cb5b751f29279a163",
+      "size": 37963536,
+      "sha256": "d2cde7da09ab93bd45b47d5c6cf15f10480b0bbbfa464feb639b6b9d8818a924",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -10498,20 +10502,20 @@
       "updated": "2026-12-02",
       "history": [
         {
-          "version": "0.4.0",
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "version": "0.4.0"
         },
         {
-          "version": "0.3.0",
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "version": "0.3.0"
         },
         {
-          "version": "0.2.1",
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "version": "0.2.1"
         },
         {
-          "version": "0.2.0",
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "version": "0.2.0"
         }
       ]
     },
@@ -10537,13 +10541,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.4.0",
+      "version": "0.5.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 4970022,
-      "sha256": "3f14c9afb5aaae3f645686e8f735545c0a7d29004b518a0be7bcb7acd7ff03ed",
+      "size": 5108169,
+      "sha256": "a0b39bb38b4f223f4742fd34e84693fed36a45723c00052265acb4eec0102d54",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10569,14 +10573,14 @@
         "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.4.0 (Beta): Full Nexvyn OS Native 1.5 integration! Added 48kHz stereo sceAudioOut output via nxn_audio & UI SFX, DualShock 4 scePadSetVibration via nxn_rumble, OS top menu bar (nxn_menu) + dynamic window title/unsaved dot, persistent ROM folder grants (NXN_PICK_REMEMBER), OS Savedata slot backup/restore (nxn_save_*), live Battery % / Docked pill (NXN_EVENT_POWER), and live OS language sync (NXN_EVENT_LANGUAGE).",
-        "tr": "0.4.0 (Beta): Tam Nexvyn OS Native 1.5 entegrasyonu! nxn_audio ile 48kHz stereo sceAudioOut ses çıkışı ve arayüz efektleri, nxn_rumble ile DualShock 4 titreşim desteği, OS üst menü çubuğu (nxn_menu) + dinamik pencere başlığı, kalıcı ROM klasör izinleri (NXN_PICK_REMEMBER), OS kayıt yedeği alma/geri yükleme (nxn_save_*), canlı Pil % / Dock durumu göstergesi ve anlık OS dil senkronizasyonu eklendi.",
-        "de": "0.4.0 (Beta): Vollständige Nexvyn OS Native 1.5-Integration: 48-kHz-Audio über nxn_audio, DualShock-4-Vibration (nxn_rumble), OS-Menüleiste (nxn_menu), dauerhafte ROM-Ordnerfreigaben, Spielstand-Backup/-Wiederherstellung, Live-Akku-/Dock-Status und Live-Sprachsynchronisation.",
-        "es": "0.4.0 (Beta): Integración completa con Nexvyn OS Native 1.5: audio estéreo 48kHz (nxn_audio) y efectos UI, vibración scePadSetVibration (nxn_rumble), barra de menú del sistema (nxn_menu), carpetas ROM persistentes, respaldo/restauración de partidas, indicador de batería/dock y sincronización de idioma.",
-        "fr": "0.4.0 (Bêta) : Intégration complète Nexvyn OS Native 1.5 : audio 48kHz via nxn_audio et effets UI, vibration scePadSetVibration (nxn_rumble), barre de menus OS (nxn_menu), dossiers ROM persistants, sauvegarde/restauration (nxn_save_*), indicateur batterie/dock en direct et synchronisation de langue.",
-        "ja": "0.4.0 (Beta): Nexvyn OS Native 1.5 完全統合。nxn_audio による48kHzステレオ音声出力とUI効果音、nxn_rumble振動、OSメニューバー・動的タイトル、永続ROMフォルダ許可、セーブデータのバックアップ/復元、バッテリー/ドック状態表示、言語即時同期に対応。",
-        "ko": "0.4.0 (Beta): Nexvyn OS Native 1.5 완전 통합. nxn_audio 48kHz 스테레오 오디오 및 UI 효과음, nxn_rumble 진동, OS 상단 메뉴 바(nxn_menu) 및 창 제목 동기화, 영구 ROM 폴더 권한, 세이브 백업/복원, 실시간 배터리/독 표시 및 언어 실시간 동기화 추가.",
-        "zh": "0.4.0 (Beta)：全面集成 Nexvyn OS Native 1.5：通过 nxn_audio 实现 48kHz 立体声音频输出与界面音效，nxn_rumble 手柄震动，OS 顶部菜单栏与动态标题栏，持久 ROM 文件夹授权，存档槽备份/恢复，实时电量/底座状态显示及系统语言实时同步。"
+        "en": "0.5.0 (Beta): Embedded Orbis HLE BIOS 14.02 (no external BIOS needed), bundled 2 tested playable PS4 homebrew titles (Neon Pong 2D & Cyber Prism 3D) with custom covers and hold-to-delete (~1s) library management + Restore Bundled Games option, and major CPU/GPU speedups: 2048-entry Blink TLB, deeper JIT path chaining, O(1) direct HLE dispatch cache, 128-entry page cache, -O3 core compilation, and zero-CPU GPU texture swizzle.",
+        "tr": "0.5.0 (Beta): Gömülü Orbis HLE BIOS 14.02 (harici BIOS gerektirmez), kapaklı ve test edilmiş 2 dahili oynanabilir PS4 oyunu (Neon Pong 2D & Cyber Prism 3D), kütüphanede karta ~1 sn basılı tutarak silme + Dahili Oyunları Geri Yükle özelliği ve büyük hız artışı: 2048 girişli Blink TLB, derinleştirilmiş JIT yol bağlama, O(1) doğrudan HLE çağrı önbelleği, 128 girişli sayfa önbelleği, -O3 çekirdek derleme ve sıfır CPU piksel dönüşümü.",
+        "de": "0.5.0 (Beta): Integriertes Orbis HLE BIOS 14.02 (kein externes BIOS nötig), 2 getestete 2D- & 3D-Spiele (Neon Pong 2D & Cyber Prism 3D) mit Gedrückthalten-zum-Löschen sowie große Performance-Upgrades (2048-Entry-TLB, O(1)-HLE-Dispatch, -O3-Optimierung).",
+        "es": "0.5.0 (Beta): Orbis HLE BIOS 14.02 integrado (sin BIOS externo), 2 juegos PS4 2D y 3D probados (Neon Pong 2D y Cyber Prism 3D) con borrado manteniendo pulsado y grandes mejoras de rendimiento (TLB de 2048 entradas, despacho HLE O(1), -O3).",
+        "fr": "0.5.0 (Bêta) : BIOS Orbis HLE 14.02 intégré (aucun BIOS externe requis), 2 jeux 2D/3D inclus et testés (Neon Pong 2D & Cyber Prism 3D) avec suppression par appui long (~1s) et optimisations majeures (TLB 2048 entrées, dispatch HLE O(1), -O3).",
+        "ja": "0.5.0 (Beta): 内蔵 Orbis HLE BIOS 14.02（外部BIOS不要）、動作確認済み2D/3Dゲーム2本（Neon Pong 2D & Cyber Prism 3D）と長押し削除機能、2048エントリTLB・O(1) HLEディスパッチ・-O3最適化による大幅高速化を追加。",
+        "ko": "0.5.0 (Beta): 내장 Orbis HLE BIOS 14.02(외부 BIOS 불필요), 검증된 2D·3D 내장 게임 2종(Neon Pong 2D & Cyber Prism 3D), 길게 눌러 삭제 기능 및 2048 엔트리 TLB·O(1) HLE 디스패치·-O3 고속화 적용.",
+        "zh": "0.5.0 (Beta)：内置 Orbis HLE BIOS 14.02（无需外部 BIOS），内置 2 款已验证可玩的 2D/3D PS4 游戏（Neon Pong 2D 与 Cyber Prism 3D）并支持长按约 1 秒删除及一键恢复，同时带来 2048 项 TLB、O(1) 直接 HLE 分发、-O3 编译与 GPU 零拷贝色彩转换等重大性能优化。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10589,8 +10593,12 @@
       ],
       "players": "1",
       "added": "2026-12-01",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "history": [
+        {
+          "version": "0.5.0",
+          "date": "2026-12-03"
+        },
         {
           "version": "0.4.0",
           "date": "2026-12-02"
@@ -11477,8 +11485,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11961699,
-      "sha256": "9b246387c55368710a4bc8b9dfba7ba96cbd20565680313b86c3faf4f3c68391",
+      "size": 11961593,
+      "sha256": "551b2cf67c48854ba19f96a3a164bcf415edfaf042c6d6269f44c7fde2f9e96d",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11523,11 +11531,11 @@
       ],
       "players": "1",
       "added": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "history": [
         {
           "version": "0.4.0",
-          "date": "2026-12-02"
+          "date": "2026-12-03"
         },
         {
           "version": "0.3.0",

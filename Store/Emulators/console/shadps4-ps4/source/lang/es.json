@@ -87,5 +87,11 @@
   "ui.menu.file": "Archivo",
   "ui.menu.emu": "Emulacion",
   "ui.menu.tools": "Herramientas",
-  "ui.menu.return": "Volver al Lanzador"
+  "ui.menu.return": "Volver al Lanzador",
+  "ui.status.deleted": "Eliminado de la biblioteca",
+  "ui.status.delete_fail": "No se pudo eliminar el archivo",
+  "ui.lib.hold_deleting": "Mantén para borrar...",
+  "ui.lib.hold_hint": "Consejo: Mantén pulsada ~1s cualquier tarjeta para borrarla permanentemente.",
+  "set.restore_bundled": "Restaurar juegos incluidos",
+  "set.bundled_restored": "Juegos 2D y 3D incluidos restaurados"
 }

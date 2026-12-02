@@ -87,5 +87,11 @@
   "ui.menu.file": "파일",
   "ui.menu.emu": "에뮬레이션",
   "ui.menu.tools": "도구",
-  "ui.menu.return": "런처로 돌아가기"
+  "ui.menu.return": "런처로 돌아가기",
+  "ui.status.deleted": "라이브러리에서 삭제됨",
+  "ui.status.delete_fail": "파일을 삭제할 수 없습니다",
+  "ui.lib.hold_deleting": "길게 눌러 삭제...",
+  "ui.lib.hold_hint": "팁: 게임 카드를 약 1초간 길게 누르면 영구 삭제됩니다.",
+  "set.restore_bundled": "내장 게임 복원",
+  "set.bundled_restored": "내장 2D 및 3D 게임이 복원되었습니다"
 }

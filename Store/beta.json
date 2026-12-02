@@ -17,8 +17,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/bochs/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/bochs/bochs.nxvapp",
-      "size": 2399212,
-      "sha256": "10b9d9e8fcac18ae92340c49dd9390d0177673c57c0f55568c5d5d908feea453",
+      "size": 2398854,
+      "sha256": "4e145babffbb75d309e6ea6156c26875099b98be38f30f7045c7a0384c471da4",
       "minSdk": "1.10",
       "permissions": [
         "files",
@@ -55,7 +55,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     },
     {
       "id": "com.nexvyn.emu.dosbox",
@@ -105,7 +105,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     },
     {
       "id": "com.sonerx7.portmarket",
@@ -165,7 +165,7 @@
         "keyboard"
       ],
       "beta": true,
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     },
     {
       "id": "com.sonerx7.redalert2",
@@ -243,7 +243,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     },
     {
       "id": "com.nexvyn.emu.tinyemu",
@@ -294,7 +294,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     }
   ]
 }

@@ -87,5 +87,11 @@
   "ui.menu.file": "Dosya",
   "ui.menu.emu": "Oykunum",
   "ui.menu.tools": "Araclar",
-  "ui.menu.return": "Baslaticiya Don"
+  "ui.menu.return": "Baslaticiya Don",
+  "ui.status.deleted": "Kütüphaneden silindi",
+  "ui.status.delete_fail": "Dosya silinemedi",
+  "ui.lib.hold_deleting": "Siliniyor...",
+  "ui.lib.hold_hint": "İpucu: Herhangi bir oyun kartının üzerine ~1 saniye basılı tutarak kalıcı olarak silebilirsiniz.",
+  "set.restore_bundled": "Dahili Oyunları Geri Yükle",
+  "set.bundled_restored": "Dahili 2D ve 3D oyunlar geri yüklendi"
 }

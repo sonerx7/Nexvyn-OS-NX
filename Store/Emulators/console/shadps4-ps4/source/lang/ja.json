@@ -87,5 +87,11 @@
   "ui.menu.file": "ファイル",
   "ui.menu.emu": "エミュレーション",
   "ui.menu.tools": "ツール",
-  "ui.menu.return": "ランチャーへ戻る"
+  "ui.menu.return": "ランチャーへ戻る",
+  "ui.status.deleted": "ライブラリから削除しました",
+  "ui.status.delete_fail": "ファイルを削除できませんでした",
+  "ui.lib.hold_deleting": "長押しで削除...",
+  "ui.lib.hold_hint": "ヒント: ゲームカードを約1秒長押しすると完全に削除できます。",
+  "set.restore_bundled": "内蔵ゲームを復元",
+  "set.bundled_restored": "内蔵2D・3Dゲームを復元しました"
 }

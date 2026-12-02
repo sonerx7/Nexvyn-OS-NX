@@ -87,5 +87,11 @@
   "ui.menu.file": "文件",
   "ui.menu.emu": "模拟",
   "ui.menu.tools": "工具",
-  "ui.menu.return": "返回启动器"
+  "ui.menu.return": "返回启动器",
+  "ui.status.deleted": "已从游戏库删除",
+  "ui.status.delete_fail": "无法删除文件",
+  "ui.lib.hold_deleting": "长按删除...",
+  "ui.lib.hold_hint": "提示：长按任意游戏卡片约 1 秒即可永久删除。",
+  "set.restore_bundled": "恢复内置游戏",
+  "set.bundled_restored": "已恢复内置 2D 和 3D 游戏"
 }

@@ -87,5 +87,11 @@
   "ui.menu.file": "Datei",
   "ui.menu.emu": "Emulation",
   "ui.menu.tools": "Werkzeuge",
-  "ui.menu.return": "Zum Launcher"
+  "ui.menu.return": "Zum Launcher",
+  "ui.status.deleted": "Aus Bibliothek entfernt",
+  "ui.status.delete_fail": "Datei konnte nicht gelöscht werden",
+  "ui.lib.hold_deleting": "Halten zum Löschen...",
+  "ui.lib.hold_hint": "Tipp: Spielkarte ~1s gedrückt halten, um sie dauerhaft zu löschen.",
+  "set.restore_bundled": "Integrierte Spiele wiederherstellen",
+  "set.bundled_restored": "Integrierte 2D- & 3D-Spiele wiederhergestellt"
 }

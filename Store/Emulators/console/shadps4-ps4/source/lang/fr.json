@@ -87,5 +87,11 @@
   "ui.menu.file": "Fichier",
   "ui.menu.emu": "Emulation",
   "ui.menu.tools": "Outils",
-  "ui.menu.return": "Retour au Lanceur"
+  "ui.menu.return": "Retour au Lanceur",
+  "ui.status.deleted": "Supprimé de la bibliothèque",
+  "ui.status.delete_fail": "Impossible de supprimer le fichier",
+  "ui.lib.hold_deleting": "Maintenir pour supprimer...",
+  "ui.lib.hold_hint": "Astuce : Maintenez une carte ~1s pour la supprimer définitivement.",
+  "set.restore_bundled": "Restaurer les jeux inclus",
+  "set.bundled_restored": "Jeux 2D & 3D inclus restaurés"
 }
