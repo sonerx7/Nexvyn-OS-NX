@@ -9800,14 +9800,14 @@
     {
       "id": "com.nexvyn.play-ps2",
       "name": {
-        "en": "Play! PS2 (PS2 Emulator · Beta)",
-        "tr": "Play! PS2 (PS2 Emülatörü · Beta)",
-        "de": "Play! PS2 (PS2-Emulator · Beta)",
-        "es": "Play! PS2 (Emulador PS2 · Beta)",
-        "fr": "Play! PS2 (Émulateur PS2 · Beta)",
-        "ja": "Play! PS2 (PS2 エミュレータ · Beta)",
-        "ko": "Play! PS2 (PS2 에뮬레이터 · Beta)",
-        "zh": "Play! PS2 (PS2 模拟器 · Beta)"
+        "en": "Play! PS2 (PS2 Emulator)",
+        "tr": "Play! PS2 (PS2 Emülatörü)",
+        "de": "Play! PS2 (PS2-Emulator)",
+        "es": "Play! PS2 (Emulador PS2)",
+        "fr": "Play! PS2 (Émulateur PS2)",
+        "ja": "Play! PS2 (PS2 エミュレータ)",
+        "ko": "Play! PS2 (PS2 에뮬레이터)",
+        "zh": "Play! PS2 (PS2 模拟器)"
       },
       "description": {
         "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, and homebrew .elf files — no BIOS file required (HLE)\n• AArch64 JIT CPU recompiler with Optimize/Performance presets, resolution scaling, and live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and Handheld touch overlay support\n• Beta release — active development; no games or copyrighted files are included.",
@@ -9819,15 +9819,17 @@
         "ko": "Play! PS2 (Beta)는 AArch64 JIT와 OpenGL 기반의 Play! HLE 코어를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .elf 파일 실행(HLE, BIOS 불필요)\n• 성능 프리셋, 해상도 스케일링, FPS HUD를 지원하는 AArch64 JIT\n• 컨트롤러 및 터치 오버레이 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
         "zh": "Play! PS2 (Beta) 将基于 AArch64 JIT 与 OpenGL 的 Play! HLE 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PS2 .iso / .cue / .chd / .cso / .elf 文件，HLE 架构无需外部 BIOS\n• 支持性能预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持手柄与掌机触控覆盖层\n• Beta 测试版 — 不包含任何游戏。"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3016723,
-      "sha256": "0a58556b893fc828abe38b29dfcdde3a30667619c616df0497f6851fe151162c",
+      "size": 3035458,
+      "sha256": "6cf19bf01d069313d93a23fa080b2a604b5429108e1180206ca3afa75784e27b",
       "minSdk": "1.16",
-      "permissions": [],
+      "permissions": [
+        "files"
+      ],
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/1.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/2.png"
@@ -9856,7 +9858,7 @@
         "ko": "0.1.0 (Beta): AArch64 JIT, OpenGL GS 렌더러 및 터치 오버레이를 포함한 첫 베타 스토어 릴리스.",
         "zh": "0.1.0 (Beta): 首个商店 Beta 版本，支持 AArch64 JIT、OpenGL GS 渲染器与掌机触控覆盖层。"
       },
-      "minNative": "1.3",
+      "minNative": "1.5",
       "kind": "emulator",
       "emuCategory": "console",
       "tech": "native",
@@ -9870,6 +9872,10 @@
       "updated": "2026-12-02",
       "history": [
         {
+          "version": "0.2.0",
+          "date": "2026-12-02"
+        },
+        {
           "version": "0.1.0",
           "date": "2026-12-02"
         }
@@ -9878,32 +9884,32 @@
     {
       "id": "com.nexvyn.ppsspp",
       "name": {
-        "en": "PPSSPP (PSP Emulator · Beta)",
-        "tr": "PPSSPP (PSP Emülatörü · Beta)",
-        "de": "PPSSPP (PSP-Emulator · Beta)",
-        "es": "PPSSPP (Emulador PSP · Beta)",
-        "fr": "PPSSPP (Émulateur PSP · Beta)",
-        "ja": "PPSSPP (PSP エミュレータ · Beta)",
-        "ko": "PPSSPP (PSP 에뮬레이터 · Beta)",
-        "zh": "PPSSPP (PSP 模拟器 · Beta)"
+        "en": "PPSSPP",
+        "tr": "PPSSPP",
+        "de": "PPSSPP",
+        "es": "PPSSPP",
+        "fr": "PPSSPP",
+        "ja": "PPSSPP",
+        "ko": "PPSSPP",
+        "zh": "PPSSPP"
       },
       "description": {
-        "en": "PPSSPP (Beta) brings PlayStation Portable emulation to Nexvyn OS on Switch using the upstream PPSSPP core with an ARM64 JIT recompiler, OpenGL/GLES3 rendering, and FFmpeg media decoding. Ported by sonerx7.\n\n• Browse and launch your own PSP .iso, .cso, .pbp (EBOOT.PBP), .elf, and .prx files — no external BIOS required\n• Hardware-accelerated ARM64 JIT CPU core with quick performance profiles and full PPSSPP in-app settings\n• Full Joy-Con, Pro Controller, rumble, and multitouch support\n• Beta release — active development; no games or copyrighted files are included.",
-        "tr": "PPSSPP (Beta), ARM64 JIT yeniden derleyicisi, OpenGL/GLES3 grafik motoru ve FFmpeg medya çözücüsüyle PPSSPP çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PSP .iso, .cso, .pbp (EBOOT.PBP), .elf ve .prx dosyalarınızı listeleyip başlatın — harici BIOS gerekmez\n• Hızlı performans profilleri ve tam PPSSPP içi ayarlarla donanım hızlandırmalı ARM64 JIT çekirdeği\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
-        "de": "PPSSPP (Beta) bringt PlayStation-Portable-Emulation mit ARM64-JIT, OpenGL/GLES3 und FFmpeg auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PSP-.iso-, .cso-, .pbp-, .elf- und .prx-Dateien starten — kein BIOS erforderlich\n• ARM64-JIT mit Leistungsprofilen und vollen PPSSPP-Einstellungen\n• Volle Controller-, Rumble- und Multitouch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
-        "es": "PPSSPP (Beta) lleva la emulación de PlayStation Portable a Nexvyn OS en Switch con JIT ARM64, OpenGL/GLES3 y FFmpeg. Port por sonerx7.\n\n• Ejecuta tus propios archivos .iso, .cso, .pbp, .elf y .prx de PSP — sin BIOS externo\n• JIT ARM64 con perfiles de rendimiento y ajustes completos de PPSSPP\n• Soporte completo de mandos, vibración y multitáctil\n• Versión Beta — no incluye juegos.",
-        "fr": "PPSSPP (Beta) apporte l'émulation PlayStation Portable sur Nexvyn OS (Switch) avec JIT ARM64, OpenGL/GLES3 et FFmpeg. Port par sonerx7.\n\n• Lancez vos fichiers PSP .iso, .cso, .pbp, .elf et .prx — aucun BIOS requis\n• JIT ARM64 avec profils de performance et réglages complets PPSSPP\n• Prise en charge complète des manettes, vibrations et multitouch\n• Version Bêta — aucun jeu inclus.",
-        "ja": "PPSSPP (Beta) は ARM64 JIT、OpenGL/GLES3、FFmpeg に対応した PlayStation Portable エミュレータを Switch 上の Nexvyn OS に移植したベータ版です。Port by sonerx7。\n\n• PSP の .iso / .cso / .pbp / .elf / .prx ファイルに対応（BIOS不要）\n• パフォーマンスプリセットと PPSSPP 内蔵設定に対応した ARM64 JIT\n• コントローラー、振動、マルチタッチに対応\n• ベータ版 — ゲームデータは含まれません。",
-        "ko": "PPSSPP (Beta)는 ARM64 JIT, OpenGL/GLES3, FFmpeg를 지원하는 PlayStation Portable 에뮬레이터를 Switch용 Nexvyn OS로 이식한 베타 버전입니다. Port by sonerx7.\n\n• PSP .iso, .cso, .pbp, .elf, .prx 파일 실행(BIOS 불필요)\n• 성능 프리셋과 PPSSPP 전체 설정을 지원하는 ARM64 JIT\n• 컨트롤러, 진동, 멀티터치 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
-        "zh": "PPSSPP (Beta) 将支持 ARM64 JIT、OpenGL/GLES3 与 FFmpeg 的 PlayStation Portable 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PSP .iso / .cso / .pbp / .elf / .prx 文件，无需外部 BIOS\n• 支持性能预设与完整 PPSSPP 设置的 ARM64 JIT 核心\n• 完整支持手柄、震动与多点触控\n• Beta 测试版 — 不包含任何游戏。"
+        "en": "PPSSPP brings PlayStation Portable emulation to Nexvyn OS 1.4.4 on Switch with ARM64 JIT + Vertex Decoder JIT, OpenGL/GLES3 multi-threaded rendering, GPU readback skipping, and FFmpeg media decoding. Ported by sonerx7.\n\n• Recursive folder scanner & auto-discovery for PSP .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf, and .prx files — no external BIOS required\n• OS 1.4.4 Turbo FPS engine: ARM64 JIT + Fault grants, Skip GPU Readback, Multi-Threaded Render, Separate SAS Audio Thread, Fast Memory, Disk Shader Cache, and real VSync/Swap-Interval control\n• Redesigned Nexvyn OS launcher UI with Quick Launch strip, unlimited 3-column Library gallery, and full performance controls\n• Full Joy-Con, Pro Controller, rumble, and multitouch support — no games or copyrighted files are included.",
+        "tr": "PPSSPP, ARM64 JIT + Vertex Decoder JIT, çoklu iş parçacıklı OpenGL/GLES3 render, GPU readback atlama ve FFmpeg medya çözücüsüyle PlayStation Portable emülasyonunu Switch üzerindeki Nexvyn OS 1.4.4'e getirir. sonerx7 tarafından port edilmiştir.\n\n• PSP .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf ve .prx dosyaları için alt klasör destekli özyinelemeli tarayıcı ve otomatik keşif — harici BIOS gerekmez\n• OS 1.4.4 Turbo FPS motoru: ARM64 JIT + Fault yetkileri, GPU Readback Atlama, Çoklu İş Parçacıklı Render, Ayrı SAS Ses Thread'i, Hızlı Bellek, Disk Shader Önbelleği ve gerçek VSync/Swap-Interval kontrolü\n• Hızlı Başlat şeridi, sınırsız 3 sütunlu Kütüphane galerisi ve gelişmiş performans ayarlarıyla yenilenmiş Nexvyn OS arayüzü\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği — pakette oyun veya telifli dosya yoktur.",
+        "de": "PPSSPP bringt PlayStation-Portable-Emulation mit ARM64-JIT, Multithread-OpenGL/GLES3, GPU-Readback-Skip und FFmpeg auf Nexvyn OS 1.4.4 für Switch. Port von sonerx7.",
+        "es": "PPSSPP lleva la emulación de PlayStation Portable a Nexvyn OS 1.4.4 en Switch con JIT ARM64, render multihilo OpenGL/GLES3, omisión de lectura GPU y FFmpeg. Port por sonerx7.",
+        "fr": "PPSSPP apporte l'émulation PlayStation Portable sur Nexvyn OS 1.4.4 (Switch) avec JIT ARM64, rendu multithread OpenGL/GLES3 et FFmpeg. Port par sonerx7.",
+        "ja": "PPSSPP は ARM64 JIT、マルチスレッド OpenGL/GLES3、GPU リードバックスキップ、FFmpeg に対応した Switch 上の Nexvyn OS 1.4.4 向け PSP エミュレータです。Port by sonerx7。",
+        "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, GPU 리드백 스킵 및 FFmpeg를 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.",
+        "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、跳过 GPU 回读与 FFmpeg 的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。"
       },
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 29168034,
-      "sha256": "34348ec353dc6ae66f99ae25df9d5340a06b5af926348163fb2bd1edc55e9460",
+      "size": 29149673,
+      "sha256": "867074aa6fd6f44537ad033d560e9bd713c39b6b14828793c54b00e804313221",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9917,26 +9923,26 @@
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/handheld/ppsspp",
       "targetSdk": "1.16",
       "subtitle": {
-        "en": "PSP Emulator (Beta) · Switch · sonerx7",
-        "tr": "PSP Emülatörü (Beta) · Switch · sonerx7",
-        "de": "PSP-Emulator (Beta) · Switch · sonerx7",
-        "es": "Emulador PSP (Beta) · Switch · sonerx7",
-        "fr": "Émulateur PSP (Beta) · Switch · sonerx7",
-        "ja": "PSP エミュレータ (Beta) · Switch · sonerx7",
-        "ko": "PSP 에뮬레이터 (Beta) · Switch · sonerx7",
-        "zh": "PSP 模拟器 (Beta) · Switch · sonerx7"
+        "en": "PSP Emulator (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "tr": "PSP Emülatörü (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "de": "PSP-Emulator (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "es": "Emulador PSP (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "fr": "Émulateur PSP (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "ja": "PSP エミュレータ (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "ko": "PSP 에뮬레이터 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
+        "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.0 (Beta): Initial Store release in Emulators (Handheld) with ARM64 JIT, OpenGL/GLES3 backend, FFmpeg media support, and Nexvyn OS launcher UI.",
-        "tr": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3 grafik motoru, FFmpeg medya desteği ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (El Konsolu) kategorisinde ilk Beta mağaza sürümü.",
-        "de": "0.2.0 (Beta): Erste Beta-Veröffentlichung im Store mit ARM64-JIT, OpenGL/GLES3, FFmpeg und Nexvyn-OS-Launcher.",
-        "es": "0.2.0 (Beta): Primer lanzamiento Beta en la tienda con JIT ARM64, OpenGL/GLES3, FFmpeg y lanzador de Nexvyn OS.",
-        "fr": "0.2.0 (Beta) : Première version Bêta sur la boutique avec JIT ARM64, OpenGL/GLES3, FFmpeg et lanceur Nexvyn OS.",
-        "ja": "0.2.0 (Beta): ARM64 JIT・OpenGL/GLES3・FFmpeg・Nexvyn OS ランチャー対応の初回ベータ版リリース。",
-        "ko": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3, FFmpeg 및 Nexvyn OS 런처를 포함한 첫 베타 스토어 릴리스.",
-        "zh": "0.2.0 (Beta): 首个商店 Beta 版本，支持 ARM64 JIT、OpenGL/GLES3、FFmpeg 与 Nexvyn OS 启动器界面。"
+        "en": "0.3.0: Fixed recursive ISO/CSO/CHD/PBP folder scanning & trailing-slash bug, synced folder path to PPSSPP menu, added OS 1.4.4 Turbo FPS optimizations (Native 1.5 JIT/fault grants, Skip GPU Readback, Multi-Threaded Render, Separate SAS Audio Thread, Vertex JIT, Fast Memory, Shader Cache, real VSync swap interval), redesigned launcher UI, and updated icon.",
+        "tr": "0.3.0: Alt klasör destekli ISO/CSO/CHD/PBP tarama ve yol birleştirme hatası düzeltildi, seçilen klasör PPSSPP iç menüsüne aktarıldı, OS 1.4.4 Turbo FPS optimizasyonları eklendi (Native 1.5 JIT/fault yetkileri, GPU Readback Atlama, Çoklu İş Parçacıklı Render, Ayrı SAS Ses Thread'i, Vertex JIT, Fast Memory, Shader Cache, gerçek VSync swap-interval), başlatıcı arayüzü yenilendi ve ikon güncellendi.",
+        "de": "0.3.0: Rekursiver ISO/CSO/CHD/PBP-Scanner behoben, OS 1.4.4 Turbo-FPS-Optimierungen, überarbeitete Launcher-Oberfläche und aktualisiertes Symbol.",
+        "es": "0.3.0: Escáner recursivo de ISO/CSO/CHD/PBP corregido, optimizaciones Turbo FPS para OS 1.4.4, interfaz renovada e icono actualizado.",
+        "fr": "0.3.0 : Correction du scanner récursif ISO/CSO/CHD/PBP, optimisations Turbo FPS OS 1.4.4, interface repensée et icône mise à jour.",
+        "ja": "0.3.0: 再帰的 ISO/CSO/CHD/PBP スキャン修正、OS 1.4.4 Turbo FPS 最適化、ランチャー UI 刷新、アイコン更新。",
+        "ko": "0.3.0: 재귀 ISO/CSO/CHD/PBP 스캐너 수정, OS 1.4.4 Turbo FPS 최적화, 런처 UI 개선 및 아이콘 업데이트.",
+        "zh": "0.3.0：修复递归 ISO/CSO/CHD/PBP 文件夹扫描问题，新增 OS 1.4.4 Turbo FPS 优化，全新启动器界面并更新图标。"
       },
-      "minNative": "1.1",
+      "minNative": "1.5",
       "kind": "emulator",
       "emuCategory": "handheld",
       "tech": "native",
@@ -9949,6 +9955,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.2.0",
           "date": "2026-12-02"
@@ -10502,13 +10512,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.1.1",
+      "version": "0.2.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 4429242,
-      "sha256": "10d2cb6292d1397cb37a91562593814e71b189e4913aa756bca2a4b88251e72f",
+      "size": 4951399,
+      "sha256": "4d1b16f5c72ee5287b92aee08278e505eb9d619eadbbf5af3461267d4bb0c43e",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10534,14 +10544,14 @@
         "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.1.1 (Beta): Fixed out-of-memory launch error on Switch (reduced memory budget from 2816 MiB to 1536 MiB), enabled live window resize, added Open PKG/ELF file picker, expanded SD card ROM scan paths (/shadps4/roms, /ps4/roms), and polished launcher UI with BETA badge.",
-        "tr": "0.1.1 (Beta): Switch'te yetersiz bellek açılış hatası düzeltildi (bellek gereksinimi 2816 MiB'den 1536 MiB'e düşürüldü), canlı pencere boyutlandırma açıldı, PKG/ELF dosya seçici eklendi, SD kart tarama yolları genişletildi (/shadps4/roms, /ps4/roms) ve BETA rozetli arayüz cilalandı.",
-        "de": "0.1.1 (Beta): Startfehler wegen zu wenig Speicher behoben (1536 MiB statt 2816 MiB), Live-Resize aktiviert, PKG/ELF-Dateiauswahl hinzugefügt und SD-Suchpfade erweitert.",
-        "es": "0.1.1 (Beta): Corregido el error de memoria insuficiente al iniciar en Switch (1536 MiB en lugar de 2816 MiB), redimensionado en vivo, selector de archivos PKG/ELF y rutas SD ampliadas.",
-        "fr": "0.1.1 (Bêta) : Correction de l'erreur de mémoire insuffisante au lancement (1536 Mio au lieu de 2816 Mio), redimensionnement en direct, sélecteur de fichiers PKG/ELF et chemins SD étendus.",
-        "ja": "0.1.1 (Beta): Switch起動時のメモリ不足エラーを修正（2816 MiB→1536 MiB）、ライブサイズ変更対応、PKG/ELFファイルピッカー追加、SDスキャンパス拡張。",
-        "ko": "0.1.1 (Beta): Switch 실행 시 메모리 부족 오류 수정(2816 MiB→1536 MiB), 실시간 창 크기 조절 지원, PKG/ELF 파일 선택기 추가 및 SD 스캔 경로 확장.",
-        "zh": "0.1.1 (Beta)：修复 Switch 启动时内存不足错误（2816 MiB 降至 1536 MiB），启用实时窗口缩放，新增 PKG/ELF 文件选择器并扩展 SD 卡扫描路径。"
+        "en": "0.2.0 (Beta): Rebuilt modern 5-tab UI from scratch (Cover Art Game Library with automatic PKG icon0.png + external covers, 2-column Settings with presets/scale/FPS/aspect/CPU/live 8-language switcher, Controls, System, Help), and fixed guest SEGV_MAPERR (code=4 segv=1) crashes via MAP_FIXED backing and 64 KiB demand-mapping.",
+        "tr": "0.2.0 (Beta): Modern 5 sekmeli arayüz sıfırdan yenilendi (otomatik PKG icon0.png + harici kapak resimli Oyun Kütüphanesi, profil/ölçek/FPS/en-boy/CPU ve canlı 8 dil seçicili zengin Ayarlar, Kontroller, Sistem, Yardım) ve oyun dosyası okurken oluşan SEGV_MAPERR (code=4 segv=1) çökmesi MAP_FIXED ve 64 KiB demand-map ile düzeltildi.",
+        "de": "0.2.0 (Beta): Komplett neue 5-Tab-Oberfläche (Cover-Art-Bibliothek mit automatischem PKG-icon0.png, umfangreiche Einstellungen mit Live-8-Sprachen-Auswahl, Steuerung, System, Hilfe) sowie Fix für SEGV_MAPERR-Abstürze.",
+        "es": "0.2.0 (Beta): Interfaz moderna de 5 pestañas rediseñada desde cero (biblioteca con carátulas PKG icon0.png, ajustes completos con selector de 8 idiomas en vivo, Controles, Sistema, Ayuda) y corrección de fallos SEGV_MAPERR.",
+        "fr": "0.2.0 (Bêta) : Nouvelle interface moderne à 5 onglets (bibliothèque avec jaquettes PKG icon0.png, paramètres complets avec sélecteur 8 langues en direct, Commandes, Système, Aide) et correction des crashs SEGV_MAPERR.",
+        "ja": "0.2.0 (Beta): 5タブのモダンUIを刷新（PKG icon0.png自動カバー表示のゲームライブラリ、8言語ライブ切替付き詳細設定、操作、システム、ヘルプ）およびSEGV_MAPERRクラッシュ修正。",
+        "ko": "0.2.0 (Beta): 5탭 모던 UI 전면 개편(PKG icon0.png 자동 커버 게임 라이브러리, 실시간 8개 언어 전환 및 상세 설정, 컨트롤, 시스템, 도움말) 및 SEGV_MAPERR 충돌 수정.",
+        "zh": "0.2.0 (Beta)：全新重构 5 标签现代界面（支持自动提取 PKG icon0.png 封面的游戏库、实时 8 语言切换与丰富设置、控制、系统、帮助），并修复 SEGV_MAPERR 崩溃问题。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10556,6 +10566,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.1.1",
           "date": "2026-12-02"

@@ -191,10 +191,14 @@
   "com.nexvyn.play-ps2": {
     "added": "2026-12-02",
     "updated": "2026-12-02",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "history": [
       {
         "version": "0.1.0",
+        "date": "2026-12-02"
+      },
+      {
+        "version": "0.2.0",
         "date": "2026-12-02"
       }
     ]
@@ -303,10 +307,14 @@
   "com.nexvyn.ppsspp": {
     "added": "2026-12-02",
     "updated": "2026-12-02",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "history": [
       {
         "version": "0.2.0",
+        "date": "2026-12-02"
+      },
+      {
+        "version": "0.3.0",
         "date": "2026-12-02"
       }
     ]
@@ -329,7 +337,7 @@
   "com.nexvyn.shadps4": {
     "added": "2026-12-02",
     "updated": "2026-12-02",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "history": [
       {
         "version": "0.1.0",
@@ -337,6 +345,10 @@
       },
       {
         "version": "0.1.1",
+        "date": "2026-12-02"
+      },
+      {
+        "version": "0.2.0",
         "date": "2026-12-02"
       }
     ]

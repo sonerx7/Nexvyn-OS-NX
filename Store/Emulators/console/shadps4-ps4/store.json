@@ -42,13 +42,13 @@
     "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
   },
   "changelog": {
-    "en": "0.1.1 (Beta): Fixed out-of-memory launch error on Switch (reduced memory budget from 2816 MiB to 1536 MiB), enabled live window resize, added Open PKG/ELF file picker, expanded SD card ROM scan paths (/shadps4/roms, /ps4/roms), and polished launcher UI with BETA badge.",
-    "tr": "0.1.1 (Beta): Switch'te yetersiz bellek açılış hatası düzeltildi (bellek gereksinimi 2816 MiB'den 1536 MiB'e düşürüldü), canlı pencere boyutlandırma açıldı, PKG/ELF dosya seçici eklendi, SD kart tarama yolları genişletildi (/shadps4/roms, /ps4/roms) ve BETA rozetli arayüz cilalandı.",
-    "de": "0.1.1 (Beta): Startfehler wegen zu wenig Speicher behoben (1536 MiB statt 2816 MiB), Live-Resize aktiviert, PKG/ELF-Dateiauswahl hinzugefügt und SD-Suchpfade erweitert.",
-    "es": "0.1.1 (Beta): Corregido el error de memoria insuficiente al iniciar en Switch (1536 MiB en lugar de 2816 MiB), redimensionado en vivo, selector de archivos PKG/ELF y rutas SD ampliadas.",
-    "fr": "0.1.1 (Bêta) : Correction de l'erreur de mémoire insuffisante au lancement (1536 Mio au lieu de 2816 Mio), redimensionnement en direct, sélecteur de fichiers PKG/ELF et chemins SD étendus.",
-    "ja": "0.1.1 (Beta): Switch起動時のメモリ不足エラーを修正（2816 MiB→1536 MiB）、ライブサイズ変更対応、PKG/ELFファイルピッカー追加、SDスキャンパス拡張。",
-    "ko": "0.1.1 (Beta): Switch 실행 시 메모리 부족 오류 수정(2816 MiB→1536 MiB), 실시간 창 크기 조절 지원, PKG/ELF 파일 선택기 추가 및 SD 스캔 경로 확장.",
-    "zh": "0.1.1 (Beta)：修复 Switch 启动时内存不足错误（2816 MiB 降至 1536 MiB），启用实时窗口缩放，新增 PKG/ELF 文件选择器并扩展 SD 卡扫描路径。"
+    "en": "0.2.0 (Beta): Rebuilt modern 5-tab UI from scratch (Cover Art Game Library with automatic PKG icon0.png + external covers, 2-column Settings with presets/scale/FPS/aspect/CPU/live 8-language switcher, Controls, System, Help), and fixed guest SEGV_MAPERR (code=4 segv=1) crashes via MAP_FIXED backing and 64 KiB demand-mapping.",
+    "tr": "0.2.0 (Beta): Modern 5 sekmeli arayüz sıfırdan yenilendi (otomatik PKG icon0.png + harici kapak resimli Oyun Kütüphanesi, profil/ölçek/FPS/en-boy/CPU ve canlı 8 dil seçicili zengin Ayarlar, Kontroller, Sistem, Yardım) ve oyun dosyası okurken oluşan SEGV_MAPERR (code=4 segv=1) çökmesi MAP_FIXED ve 64 KiB demand-map ile düzeltildi.",
+    "de": "0.2.0 (Beta): Komplett neue 5-Tab-Oberfläche (Cover-Art-Bibliothek mit automatischem PKG-icon0.png, umfangreiche Einstellungen mit Live-8-Sprachen-Auswahl, Steuerung, System, Hilfe) sowie Fix für SEGV_MAPERR-Abstürze.",
+    "es": "0.2.0 (Beta): Interfaz moderna de 5 pestañas rediseñada desde cero (biblioteca con carátulas PKG icon0.png, ajustes completos con selector de 8 idiomas en vivo, Controles, Sistema, Ayuda) y corrección de fallos SEGV_MAPERR.",
+    "fr": "0.2.0 (Bêta) : Nouvelle interface moderne à 5 onglets (bibliothèque avec jaquettes PKG icon0.png, paramètres complets avec sélecteur 8 langues en direct, Commandes, Système, Aide) et correction des crashs SEGV_MAPERR.",
+    "ja": "0.2.0 (Beta): 5タブのモダンUIを刷新（PKG icon0.png自動カバー表示のゲームライブラリ、8言語ライブ切替付き詳細設定、操作、システム、ヘルプ）およびSEGV_MAPERRクラッシュ修正。",
+    "ko": "0.2.0 (Beta): 5탭 모던 UI 전면 개편(PKG icon0.png 자동 커버 게임 라이브러리, 실시간 8개 언어 전환 및 상세 설정, 컨트롤, 시스템, 도움말) 및 SEGV_MAPERR 충돌 수정.",
+    "zh": "0.2.0 (Beta)：全新重构 5 标签现代界面（支持自动提取 PKG icon0.png 封面的游戏库、实时 8 语言切换与丰富设置、控制、系统、帮助），并修复 SEGV_MAPERR 崩溃问题。"
   }
 }
