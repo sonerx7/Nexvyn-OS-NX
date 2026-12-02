@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 192,
+  "count": 196,
   "apps": [
     {
       "id": "aichat",
@@ -9798,6 +9798,164 @@
       ]
     },
     {
+      "id": "com.nexvyn.play-ps2",
+      "name": {
+        "en": "Play! PS2 (PS2 Emulator · Beta)",
+        "tr": "Play! PS2 (PS2 Emülatörü · Beta)",
+        "de": "Play! PS2 (PS2-Emulator · Beta)",
+        "es": "Play! PS2 (Emulador PS2 · Beta)",
+        "fr": "Play! PS2 (Émulateur PS2 · Beta)",
+        "ja": "Play! PS2 (PS2 エミュレータ · Beta)",
+        "ko": "Play! PS2 (PS2 에뮬레이터 · Beta)",
+        "zh": "Play! PS2 (PS2 模拟器 · Beta)"
+      },
+      "description": {
+        "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, and homebrew .elf files — no BIOS file required (HLE)\n• AArch64 JIT CPU recompiler with Optimize/Performance presets, resolution scaling, and live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and Handheld touch overlay support\n• Beta release — active development; no games or copyrighted files are included.",
+        "tr": "Play! PS2 (Beta), AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle Play! HLE çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PS2 .iso, .cue/.bin, .chd, .cso ve homebrew .elf dosyalarınızı listeleyip başlatın — harici BIOS gerekmez (HLE)\n• Performans profilleri, çözünürlük ölçekleme ve canlı FPS/EE göstergesiyle AArch64 JIT\n• Tam Joy-Con, Pro Controller ve el modu dokunmatik tuş desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
+        "de": "Play! PS2 (Beta) bringt PlayStation-2-Emulation mit dem Play!-HLE-Kern, AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PS2-.iso-, .cue/.bin-, .chd-, .cso- und .elf-Dateien starten — kein BIOS erforderlich\n• AArch64-JIT mit Leistungsprofilen, Auflösungsskalierung und FPS-HUD\n• Volle Controller- und Touch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
+        "es": "Play! PS2 (Beta) lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con el núcleo Play! HLE, JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Carga tus archivos PS2 .iso, .cue/.bin, .chd, .cso y .elf — sin BIOS externo\n• JIT AArch64 con perfiles de rendimiento, escalado de resolución y HUD de FPS\n• Soporte completo de mandos y controles táctiles\n• Versión Beta — no incluye juegos.",
+        "fr": "Play! PS2 (Beta) apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec le cœur Play! HLE, JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lancez vos fichiers PS2 .iso, .cue/.bin, .chd, .cso et .elf — aucun BIOS requis\n• JIT AArch64 avec profils de performance, mise à l'échelle et HUD FPS\n• Prise en charge complète des manettes et du tactile\n• Version Bêta — aucun jeu inclus.",
+        "ja": "Play! PS2 (Beta) は Play! HLE コア（AArch64 JIT + OpenGL）を Switch 上の Nexvyn OS に移植した PlayStation 2 エミュレータのベータ版です。Port by sonerx7。\n\n• PS2 の .iso / .cue / .chd / .cso / .elf に対応（HLEのためBIOS不要）\n• パフォーマンスプリセット、解像度スケーリング、FPS HUD を備えた AArch64 JIT\n• コントローラーおよびタッチオーバーレイ対応\n• ベータ版 — ゲームデータは含まれません。",
+        "ko": "Play! PS2 (Beta)는 AArch64 JIT와 OpenGL 기반의 Play! HLE 코어를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .elf 파일 실행(HLE, BIOS 불필요)\n• 성능 프리셋, 해상도 스케일링, FPS HUD를 지원하는 AArch64 JIT\n• 컨트롤러 및 터치 오버레이 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
+        "zh": "Play! PS2 (Beta) 将基于 AArch64 JIT 与 OpenGL 的 Play! HLE 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PS2 .iso / .cue / .chd / .cso / .elf 文件，HLE 架构无需外部 BIOS\n• 支持性能预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持手柄与掌机触控覆盖层\n• Beta 测试版 — 不包含任何游戏。"
+      },
+      "version": "0.1.0",
+      "author": "",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
+      "size": 3016723,
+      "sha256": "0a58556b893fc828abe38b29dfcdde3a30667619c616df0497f6851fe151162c",
+      "minSdk": "1.16",
+      "permissions": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "BSD-2-Clause",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/console/play-ps2",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "PlayStation 2 Emulator (Beta) · Switch · sonerx7",
+        "tr": "PlayStation 2 Emülatörü (Beta) · Switch · sonerx7",
+        "de": "PlayStation 2-Emulator (Beta) · Switch · sonerx7",
+        "es": "Emulador PlayStation 2 (Beta) · Switch · sonerx7",
+        "fr": "Émulateur PlayStation 2 (Beta) · Switch · sonerx7",
+        "ja": "PlayStation 2 エミュレータ (Beta) · Switch · sonerx7",
+        "ko": "PlayStation 2 에뮬레이터 (Beta) · Switch · sonerx7",
+        "zh": "PlayStation 2 模拟器 (Beta) · Switch · sonerx7"
+      },
+      "changelog": {
+        "en": "0.1.0 (Beta): Initial Store release in Emulators (Console) with AArch64 JIT, OpenGL GS renderer, Handheld touch overlay, and Nexvyn OS launcher UI.",
+        "tr": "0.1.0 (Beta): AArch64 JIT, OpenGL GS görüntüleyici, el modu dokunmatik tuşlar ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (Konsol) kategorisinde ilk Beta mağaza sürümü.",
+        "de": "0.1.0 (Beta): Erste Beta-Veröffentlichung im Store mit AArch64-JIT, OpenGL-GS-Renderer und Touch-Overlay.",
+        "es": "0.1.0 (Beta): Primer lanzamiento Beta en la tienda con JIT AArch64, renderizador OpenGL GS y controles táctiles.",
+        "fr": "0.1.0 (Beta) : Première version Bêta sur la boutique avec JIT AArch64, rendu OpenGL GS et commandes tactiles.",
+        "ja": "0.1.0 (Beta): AArch64 JIT・OpenGL GS・タッチオーバーレイ対応の初回ベータ版リリース。",
+        "ko": "0.1.0 (Beta): AArch64 JIT, OpenGL GS 렌더러 및 터치 오버레이를 포함한 첫 베타 스토어 릴리스.",
+        "zh": "0.1.0 (Beta): 首个商店 Beta 版本，支持 AArch64 JIT、OpenGL GS 渲染器与掌机触控覆盖层。"
+      },
+      "minNative": "1.3",
+      "kind": "emulator",
+      "emuCategory": "console",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller"
+      ],
+      "players": "1",
+      "added": "2026-12-02",
+      "updated": "2026-12-02",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "com.nexvyn.ppsspp",
+      "name": {
+        "en": "PPSSPP (PSP Emulator · Beta)",
+        "tr": "PPSSPP (PSP Emülatörü · Beta)",
+        "de": "PPSSPP (PSP-Emulator · Beta)",
+        "es": "PPSSPP (Emulador PSP · Beta)",
+        "fr": "PPSSPP (Émulateur PSP · Beta)",
+        "ja": "PPSSPP (PSP エミュレータ · Beta)",
+        "ko": "PPSSPP (PSP 에뮬레이터 · Beta)",
+        "zh": "PPSSPP (PSP 模拟器 · Beta)"
+      },
+      "description": {
+        "en": "PPSSPP (Beta) brings PlayStation Portable emulation to Nexvyn OS on Switch using the upstream PPSSPP core with an ARM64 JIT recompiler, OpenGL/GLES3 rendering, and FFmpeg media decoding. Ported by sonerx7.\n\n• Browse and launch your own PSP .iso, .cso, .pbp (EBOOT.PBP), .elf, and .prx files — no external BIOS required\n• Hardware-accelerated ARM64 JIT CPU core with quick performance profiles and full PPSSPP in-app settings\n• Full Joy-Con, Pro Controller, rumble, and multitouch support\n• Beta release — active development; no games or copyrighted files are included.",
+        "tr": "PPSSPP (Beta), ARM64 JIT yeniden derleyicisi, OpenGL/GLES3 grafik motoru ve FFmpeg medya çözücüsüyle PPSSPP çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PSP .iso, .cso, .pbp (EBOOT.PBP), .elf ve .prx dosyalarınızı listeleyip başlatın — harici BIOS gerekmez\n• Hızlı performans profilleri ve tam PPSSPP içi ayarlarla donanım hızlandırmalı ARM64 JIT çekirdeği\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
+        "de": "PPSSPP (Beta) bringt PlayStation-Portable-Emulation mit ARM64-JIT, OpenGL/GLES3 und FFmpeg auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PSP-.iso-, .cso-, .pbp-, .elf- und .prx-Dateien starten — kein BIOS erforderlich\n• ARM64-JIT mit Leistungsprofilen und vollen PPSSPP-Einstellungen\n• Volle Controller-, Rumble- und Multitouch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
+        "es": "PPSSPP (Beta) lleva la emulación de PlayStation Portable a Nexvyn OS en Switch con JIT ARM64, OpenGL/GLES3 y FFmpeg. Port por sonerx7.\n\n• Ejecuta tus propios archivos .iso, .cso, .pbp, .elf y .prx de PSP — sin BIOS externo\n• JIT ARM64 con perfiles de rendimiento y ajustes completos de PPSSPP\n• Soporte completo de mandos, vibración y multitáctil\n• Versión Beta — no incluye juegos.",
+        "fr": "PPSSPP (Beta) apporte l'émulation PlayStation Portable sur Nexvyn OS (Switch) avec JIT ARM64, OpenGL/GLES3 et FFmpeg. Port par sonerx7.\n\n• Lancez vos fichiers PSP .iso, .cso, .pbp, .elf et .prx — aucun BIOS requis\n• JIT ARM64 avec profils de performance et réglages complets PPSSPP\n• Prise en charge complète des manettes, vibrations et multitouch\n• Version Bêta — aucun jeu inclus.",
+        "ja": "PPSSPP (Beta) は ARM64 JIT、OpenGL/GLES3、FFmpeg に対応した PlayStation Portable エミュレータを Switch 上の Nexvyn OS に移植したベータ版です。Port by sonerx7。\n\n• PSP の .iso / .cso / .pbp / .elf / .prx ファイルに対応（BIOS不要）\n• パフォーマンスプリセットと PPSSPP 内蔵設定に対応した ARM64 JIT\n• コントローラー、振動、マルチタッチに対応\n• ベータ版 — ゲームデータは含まれません。",
+        "ko": "PPSSPP (Beta)는 ARM64 JIT, OpenGL/GLES3, FFmpeg를 지원하는 PlayStation Portable 에뮬레이터를 Switch용 Nexvyn OS로 이식한 베타 버전입니다. Port by sonerx7.\n\n• PSP .iso, .cso, .pbp, .elf, .prx 파일 실행(BIOS 불필요)\n• 성능 프리셋과 PPSSPP 전체 설정을 지원하는 ARM64 JIT\n• 컨트롤러, 진동, 멀티터치 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
+        "zh": "PPSSPP (Beta) 将支持 ARM64 JIT、OpenGL/GLES3 与 FFmpeg 的 PlayStation Portable 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PSP .iso / .cso / .pbp / .elf / .prx 文件，无需外部 BIOS\n• 支持性能预设与完整 PPSSPP 设置的 ARM64 JIT 核心\n• 完整支持手柄、震动与多点触控\n• Beta 测试版 — 不包含任何游戏。"
+      },
+      "version": "0.2.0",
+      "author": "",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
+      "size": 29168034,
+      "sha256": "34348ec353dc6ae66f99ae25df9d5340a06b5af926348163fb2bd1edc55e9460",
+      "minSdk": "1.16",
+      "permissions": [
+        "network"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/handheld/ppsspp",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "PSP Emulator (Beta) · Switch · sonerx7",
+        "tr": "PSP Emülatörü (Beta) · Switch · sonerx7",
+        "de": "PSP-Emulator (Beta) · Switch · sonerx7",
+        "es": "Emulador PSP (Beta) · Switch · sonerx7",
+        "fr": "Émulateur PSP (Beta) · Switch · sonerx7",
+        "ja": "PSP エミュレータ (Beta) · Switch · sonerx7",
+        "ko": "PSP 에뮬레이터 (Beta) · Switch · sonerx7",
+        "zh": "PSP 模拟器 (Beta) · Switch · sonerx7"
+      },
+      "changelog": {
+        "en": "0.2.0 (Beta): Initial Store release in Emulators (Handheld) with ARM64 JIT, OpenGL/GLES3 backend, FFmpeg media support, and Nexvyn OS launcher UI.",
+        "tr": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3 grafik motoru, FFmpeg medya desteği ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (El Konsolu) kategorisinde ilk Beta mağaza sürümü.",
+        "de": "0.2.0 (Beta): Erste Beta-Veröffentlichung im Store mit ARM64-JIT, OpenGL/GLES3, FFmpeg und Nexvyn-OS-Launcher.",
+        "es": "0.2.0 (Beta): Primer lanzamiento Beta en la tienda con JIT ARM64, OpenGL/GLES3, FFmpeg y lanzador de Nexvyn OS.",
+        "fr": "0.2.0 (Beta) : Première version Bêta sur la boutique avec JIT ARM64, OpenGL/GLES3, FFmpeg et lanceur Nexvyn OS.",
+        "ja": "0.2.0 (Beta): ARM64 JIT・OpenGL/GLES3・FFmpeg・Nexvyn OS ランチャー対応の初回ベータ版リリース。",
+        "ko": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3, FFmpeg 및 Nexvyn OS 런처를 포함한 첫 베타 스토어 릴리스.",
+        "zh": "0.2.0 (Beta): 首个商店 Beta 版本，支持 ARM64 JIT、OpenGL/GLES3、FFmpeg 与 Nexvyn OS 启动器界面。"
+      },
+      "minNative": "1.1",
+      "kind": "emulator",
+      "emuCategory": "handheld",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller"
+      ],
+      "players": "1",
+      "added": "2026-12-02",
+      "updated": "2026-12-02",
+      "history": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
       "id": "racer",
       "name": {
         "en": "Racer",
@@ -10236,6 +10394,167 @@
         {
           "version": "1.0",
           "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "com.nexvyn.rpcs3",
+      "name": {
+        "en": "RPCS3 (PS3 Emulator · Beta)",
+        "tr": "RPCS3 (PS3 Emülatörü · Beta)",
+        "de": "RPCS3 (PS3-Emulator · Beta)",
+        "es": "RPCS3 (Emulador PS3 · Beta)",
+        "fr": "RPCS3 (Émulateur PS3 · Beta)",
+        "ja": "RPCS3 (PS3 エミュレータ · Beta)",
+        "ko": "RPCS3 (PS3 에뮬레이터 · Beta)",
+        "zh": "RPCS3 (PS3 模拟器 · Beta)"
+      },
+      "description": {
+        "en": "RPCS3 (Beta) brings experimental PlayStation 3 emulation to Nexvyn OS on Switch using the RPCS3-Libretro core with dual-mapped OS JIT memory and an AArch64 SPU LLVM recompiler. Ported by sonerx7.\n\n• Early Beta build: native launcher, PS3 firmware management, library scanner, and SPU LLVM JIT are active; PPU LLVM JIT is still in progress (PPU currently runs on the interpreter, so heavy retail games are very slow or stay on a black screen during boot)\n• Uses Nexvyn OS 1.4.3+ Native SDK 1.5 with dual-mapped RW/RX JIT memory (`grants: [\"jit\", \"fault\"]`)\n• Full Joy-Con, Pro Controller, and touch launcher support\n• No games, PS3 firmware (PUP), or copyrighted system files are included — bring your own legally dumped titles and official firmware.",
+        "tr": "RPCS3 (Beta), çift eşlemeli OS JIT belleği ve AArch64 SPU LLVM yeniden derleyicisiyle RPCS3-Libretro çekirdeğini Switch üzerindeki Nexvyn OS'a getiren deneysel PlayStation 3 emülatörüdür. sonerx7 tarafından port edilmiştir.\n\n• Erken Beta sürümü: yerel başlatıcı, PS3 firmware yönetimi, kütüphane tarayıcısı ve SPU LLVM JIT aktiftir; PPU LLVM JIT geliştirme aşamasındadır (PPU şu an yorumlayıcıda çalıştığından ağır ticari oyunlar çok yavaştır veya açılışta siyah ekranda kalabilir)\n• Çift eşlemeli RW/RX JIT belleği (`grants: [\"jit\", \"fault\"]`) ile Nexvyn OS 1.4.3+ Native SDK 1.5 kullanır\n• Tam Joy-Con, Pro Controller ve dokunmatik başlatıcı desteği\n• Pakette oyun, PS3 firmware (PUP) veya telifli sistem dosyası yoktur — kendi yasal oyun yedeklerinizi ve resmi firmware dosyanızı kullanın.",
+        "de": "RPCS3 (Beta) bringt experimentelle PlayStation-3-Emulation mit RPCS3-Libretro, Dual-Mapped-JIT und AArch64-SPU-LLVM auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Frühe Beta: Nativer Launcher, Firmware-Verwaltung und SPU-LLVM-JIT sind aktiv; PPU-LLVM-JIT ist noch in Arbeit (PPU läuft im Interpreter)\n• Erfordert Nexvyn OS 1.4.3+ (Native SDK 1.5)\n• Keine Spiele oder PS3-Firmware enthalten.",
+        "es": "RPCS3 (Beta) lleva la emulación experimental de PlayStation 3 a Nexvyn OS en Switch con RPCS3-Libretro, JIT de doble mapeo y recompilador SPU LLVM AArch64. Port por sonerx7.\n\n• Beta temprana: lanzador nativo, gestión de firmware y SPU LLVM JIT activos; PPU LLVM JIT aún en desarrollo (PPU corre en intérprete)\n• Requiere Nexvyn OS 1.4.3+ (Native SDK 1.5)\n• No incluye juegos ni firmware de PS3.",
+        "fr": "RPCS3 (Beta) apporte l'émulation expérimentale PlayStation 3 sur Nexvyn OS (Switch) avec RPCS3-Libretro, JIT double-mappé et recompilateur SPU LLVM AArch64. Port par sonerx7.\n\n• Bêta précoce : lanceur natif, gestion du firmware et SPU LLVM JIT actifs ; PPU LLVM JIT en cours de développement (PPU en interpréteur)\n• Nécessite Nexvyn OS 1.4.3+ (Native SDK 1.5)\n• Aucun jeu ni firmware PS3 inclus.",
+        "ja": "RPCS3（Beta）は RPCS3-Libretro コア、デュアルマップ JIT、AArch64 SPU LLVM を採用した Switch 上の Nexvyn OS 向け実験的 PlayStation 3 エミュレータです。Port by sonerx7。\n\n• 初期ベータ版：ネイティブランチャー、ファームウェア管理、SPU LLVM JIT が動作中。PPU LLVM JIT は開発中（現在はインタプリタ動作）\n• Nexvyn OS 1.4.3+（Native SDK 1.5）必須\n• ゲームやPS3ファームウェアは含まれません。",
+        "ko": "RPCS3(Beta)는 RPCS3-Libretro 코어, 듀얼 매핑 JIT, AArch64 SPU LLVM 리컴파일러를 탑재한 Switch용 Nexvyn OS 실험적 PlayStation 3 에뮬레이터입니다. Port by sonerx7.\n\n• 초기 베타: 네이티브 런처, 펌웨어 관리, SPU LLVM JIT 활성화; PPU LLVM JIT는 개발 중(현재 PPU 인터프리터 동작)\n• Nexvyn OS 1.4.3+(Native SDK 1.5) 필요\n• 게임 및 PS3 펌웨어는 포함되어 있지 않습니다.",
+        "zh": "RPCS3（Beta）将基于 RPCS3-Libretro、双映射 JIT 与 AArch64 SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 早期 Beta 版本：原生启动器、固件管理与 SPU LLVM JIT 已启用；PPU LLVM JIT 仍在开发中（当前 PPU 运行于解释器）\n• 需要 Nexvyn OS 1.4.3+（Native SDK 1.5）\n• 不包含任何游戏或 PS3 固件。"
+      },
+      "version": "0.2.0",
+      "author": "sonerx7",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/icon.png",
+      "permissions": [
+        "network"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-only",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/rpcs3-ps3.nxvapp",
+      "size": 50539520,
+      "sha256": "e21d3318b14bedd9d4493ccad56693d5cfaa8f24b7c8b4dbb952b76d00c188d2",
+      "minSdk": "1.16",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "PlayStation 3 Emulator (Beta) · Switch · sonerx7",
+        "tr": "PlayStation 3 Emülatörü (Beta) · Switch · sonerx7",
+        "de": "PlayStation-3-Emulator (Beta) · Switch · sonerx7",
+        "es": "Emulador PlayStation 3 (Beta) · Switch · sonerx7",
+        "fr": "Émulateur PlayStation 3 (Beta) · Switch · sonerx7",
+        "ja": "PlayStation 3 エミュレータ（Beta）· Switch · sonerx7",
+        "ko": "PlayStation 3 에뮬레이터(Beta) · Switch · sonerx7",
+        "zh": "PlayStation 3 模拟器（Beta）· Switch · sonerx7"
+      },
+      "changelog": {
+        "en": "0.2.0 (Beta): Initial public Beta release on Nexvyn OS 1.4.3+ (Native SDK 1.5) with dual-mapped OS JIT memory, AArch64 LLVM linked for SPU recompiler, native launcher UI, and 8-language localization. PPU LLVM JIT is in progress.",
+        "tr": "0.2.0 (Beta): Nexvyn OS 1.4.3+ (Native SDK 1.5) için ilk genel Beta sürümü; çift eşlemeli OS JIT belleği, SPU yeniden derleyicisi için AArch64 LLVM entegrasyonu, yerel başlatıcı arayüzü ve 8 dil desteği. PPU LLVM JIT geliştirme aşamasındadır.",
+        "de": "0.2.0 (Beta): Erste öffentliche Beta für Nexvyn OS 1.4.3+ (Native SDK 1.5) mit Dual-Mapped-JIT, AArch64-SPU-LLVM, nativem Launcher und 8 Sprachen. PPU-LLVM-JIT in Arbeit.",
+        "es": "0.2.0 (Beta): Primera beta pública para Nexvyn OS 1.4.3+ (Native SDK 1.5) con memoria JIT de doble mapeo, SPU LLVM AArch64, lanzador nativo y 8 idiomas. PPU LLVM JIT en progreso.",
+        "fr": "0.2.0 (Beta) : Première bêta publique pour Nexvyn OS 1.4.3+ (Native SDK 1.5) avec JIT double-mappé, SPU LLVM AArch64, lanceur natif et 8 langues. PPU LLVM JIT en cours.",
+        "ja": "0.2.0 (Beta): Nexvyn OS 1.4.3+（Native SDK 1.5）向け初回公開ベータ。デュアルマップJIT、AArch64 SPU LLVM、ネイティブランチャー、8言語対応。PPU LLVM JITは開発中。",
+        "ko": "0.2.0 (Beta): Nexvyn OS 1.4.3+(Native SDK 1.5) 최초 공개 베타. 듀얼 매핑 JIT, AArch64 SPU LLVM, 네이티브 런처 및 8개 언어 지원. PPU LLVM JIT 개발 중.",
+        "zh": "0.2.0 (Beta)：面向 Nexvyn OS 1.4.3+（Native SDK 1.5）的首个公开 Beta 版本，包含双映射 JIT、AArch64 SPU LLVM、原生启动器与 8 语言支持。PPU LLVM JIT 开发中。"
+      },
+      "minNative": "1.5",
+      "kind": "emulator",
+      "emuCategory": "console",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller"
+      ],
+      "players": "1",
+      "added": "2026-12-02",
+      "updated": "2026-12-02",
+      "history": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "com.nexvyn.shadps4",
+      "name": {
+        "en": "shadPS4 (Playstation 4 Emulator)",
+        "tr": "shadPS4 (Playstation 4 Emulator)",
+        "de": "shadPS4 (Playstation 4 Emulator)",
+        "es": "shadPS4 (Playstation 4 Emulator)",
+        "fr": "shadPS4 (Playstation 4 Emulator)",
+        "ja": "shadPS4 (Playstation 4 Emulator)",
+        "ko": "shadPS4 (Playstation 4 Emulator)",
+        "zh": "shadPS4 (Playstation 4 Emulator)"
+      },
+      "description": {
+        "en": "Early Beta build of shadPS4-NX bringing experimental PlayStation 4 emulation to Nexvyn OS on Switch using an x86_64-to-ARM64 Blink JIT engine, Orbis HLE layer, and GLES-to-OpenGL 4.3 bridge. Ported by sonerx7.\n\n• BETA NOTICE: Actively in development — currently aimed at PS4 homebrew (.pkg / eboot.bin) and early testing; commercial retail PS4 games are not expected to be playable yet.\n• Browse and launch your own PS4 homebrew PKG / eboot.bin packages from SD card\n• Blink x86_64 JIT recompiler on ARM64 with Orbis HLE, GLES-to-OpenGL 4.3 rendering, and gamepad / touch UI support (return to menu: L + R + Minus)\n• No games, firmware, or copyrighted files are included — bring your own homebrew or legally dumped titles.",
+        "tr": "shadPS4-NX'in erken Beta sürümü; x86_64'ten ARM64'e Blink JIT motoru, Orbis HLE katmanı ve GLES-OpenGL 4.3 köprüsü ile Switch üzerindeki Nexvyn OS'a deneysel PlayStation 4 emülasyonu getirir. sonerx7 tarafından port edilmiştir.\n\n• BETA NOTU: Aktif geliştirme aşamasındadır — şu an PS4 homebrew (.pkg / eboot.bin) ve erken testler içindir; ticari PS4 oyunlarının çalışması henüz beklenmez.\n• SD karttaki kendi PS4 homebrew PKG / eboot.bin dosyalarınızı listeleyip başlatın\n• ARM64 üzerinde Blink x86_64 JIT, Orbis HLE, GLES-OpenGL 4.3 görüntüleme ve tam kontrolcü / dokunmatik arayüz desteği (menüye dönüş: L + R + Minus)\n• Pakette oyun, firmware veya telifli dosya yoktur — kendi homebrew veya yasal yedeklerinizi kullanın.",
+        "de": "Frühe Beta-Version von shadPS4-NX für experimentelle PlayStation-4-Emulation auf Nexvyn OS (Switch) mit Blink x86_64-zu-ARM64-JIT, Orbis HLE und GLES-zu-OpenGL-4.3-Brücke. Port von sonerx7.\n\n• BETA-HINWEIS: In aktiver Entwicklung — derzeit für PS4-Homebrew (.pkg / eboot.bin) gedacht; kommerzielle PS4-Spiele sind noch nicht spielbar.\n• Eigene PS4-Homebrew-PKGs / eboot.bin von der SD-Karte starten\n• Controller- und Touch-Unterstützung (Menü: L + R + Minus)\n• Keine Spiele oder Firmware enthalten.",
+        "es": "Versión Beta temprana de shadPS4-NX que lleva emulación experimental de PlayStation 4 a Nexvyn OS en Switch con Blink JIT x86_64 a ARM64, Orbis HLE y puente GLES a OpenGL 4.3. Port por sonerx7.\n\n• AVISO BETA: En desarrollo activo — orientado actualmente a homebrew de PS4 (.pkg / eboot.bin); los juegos comerciales de PS4 aún no son jugables.\n• Inicia tus propios paquetes homebrew PKG / eboot.bin desde la tarjeta SD\n• Soporte de mandos y pantalla táctil (volver al menú: L + R + Minus)\n• No incluye juegos ni firmware.",
+        "fr": "Version Bêta précoce de shadPS4-NX apportant une émulation expérimentale de PlayStation 4 sur Nexvyn OS (Switch) avec Blink JIT x86_64 vers ARM64, Orbis HLE et pont GLES vers OpenGL 4.3. Port par sonerx7.\n\n• AVIS BÊTA : En développement actif — destiné actuellement aux homebrews PS4 (.pkg / eboot.bin) ; les jeux commerciaux PS4 ne sont pas encore jouables.\n• Lancez vos propres fichiers PKG / eboot.bin homebrew depuis la carte SD\n• Prise en charge manette et tactile (retour menu : L + R + Minus)\n• Aucun jeu ni firmware inclus.",
+        "ja": "Blink x86_64→ARM64 JIT、Orbis HLE、GLES→OpenGL 4.3ブリッジを用いて Switch 上の Nexvyn OS に実験的な PlayStation 4 エミュレーションをもたらす shadPS4-NX 早期ベータ版です。Port by sonerx7。\n\n• ベータ版注意：開発中であり、現在は PS4 Homebrew（.pkg / eboot.bin）のテスト向けです。市販 PS4 タイトルは未対応です。\n• SDカードの自作 PKG / eboot.bin を一覧表示して起動\n• コントローラーおよびタッチ対応（L + R + Minus でメニューへ戻る）\n• ゲームやファームウェアは含まれません。",
+        "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
+        "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
+      },
+      "version": "0.1.0",
+      "author": "",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
+      "size": 4427825,
+      "sha256": "a280d973cfc5e01d70bdb6d8769f19715424dead3696731905dc495b668ecb84",
+      "minSdk": "1.16",
+      "permissions": [
+        "files",
+        "network"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/3.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/console/shadps4-ps4",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "PlayStation 4 Emulator (Beta) · Switch · sonerx7",
+        "tr": "PlayStation 4 Emülatörü (Beta) · Switch · sonerx7",
+        "de": "PlayStation-4-Emulator (Beta) · Switch · sonerx7",
+        "es": "Emulador PlayStation 4 (Beta) · Switch · sonerx7",
+        "fr": "Émulateur PlayStation 4 (Bêta) · Switch · sonerx7",
+        "ja": "PlayStation 4 エミュレータ (Beta) · Switch · sonerx7",
+        "ko": "PlayStation 4 에뮬레이터 (Beta) · Switch · sonerx7",
+        "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
+      },
+      "changelog": {
+        "en": "0.1.0 (Beta): Initial public beta release on Nexvyn OS 1.4.3+ (Native 1.5). Includes Blink x86_64-to-ARM64 JIT, Orbis HLE, GLES-to-OpenGL 4.3 bridge, in-app UDP loopback sockets, loading performance hints, and 8-language UI.",
+        "tr": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5) için ilk herkese açık beta sürümü. Blink x86_64→ARM64 JIT, Orbis HLE, GLES-OpenGL 4.3 köprüsü, uygulama içi UDP loopback soketleri, yükleme performans ipuçları ve 8 dil desteği içerir.",
+        "de": "0.1.0 (Beta): Erste öffentliche Beta für Nexvyn OS 1.4.3+ (Native 1.5) mit Blink x86_64-zu-ARM64-JIT, Orbis HLE, GLES-OpenGL-4.3-Brücke und 8 Sprachen.",
+        "es": "0.1.0 (Beta): Primera beta pública para Nexvyn OS 1.4.3+ (Native 1.5) con Blink JIT x86_64 a ARM64, Orbis HLE, puente GLES-OpenGL 4.3 y 8 idiomas.",
+        "fr": "0.1.0 (Bêta) : Première bêta publique pour Nexvyn OS 1.4.3+ (Native 1.5) avec Blink JIT x86_64 vers ARM64, Orbis HLE, pont GLES-OpenGL 4.3 et 8 langues.",
+        "ja": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5) 向け初回パブリックベータ。Blink JIT、Orbis HLE、GLES-OpenGL 4.3ブリッジ、8言語対応を収録。",
+        "ko": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5)용 첫 공개 베타. Blink JIT, Orbis HLE, GLES-OpenGL 4.3 브리지, 8개 언어 UI 포함.",
+        "zh": "0.1.0 (Beta)：面向 Nexvyn OS 1.4.3+ (Native 1.5) 的首个公开测试版，包含 Blink JIT、Orbis HLE、GLES-OpenGL 4.3 桥接与 8 语言界面。"
+      },
+      "minNative": "1.5",
+      "kind": "emulator",
+      "emuCategory": "console",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller"
+      ],
+      "players": "1",
+      "added": "2026-12-02",
+      "updated": "2026-12-02",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-02"
         }
       ]
     },

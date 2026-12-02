@@ -1,0 +1,54 @@
+{
+  "kind": "emulator",
+  "emuCategory": "console",
+  "license": "BSD-2-Clause",
+  "source": "https://github.com/jpd002/Play-",
+  "author": "sonerx7",
+  "tech": "native",
+  "players": "1",
+  "features": [
+    "offline",
+    "controller",
+    "touch"
+  ],
+  "tags": [
+    "ps2",
+    "playstation2",
+    "play",
+    "emulator",
+    "console",
+    "beta",
+    "jit"
+  ],
+  "age": "everyone",
+  "subtitle": {
+    "en": "PlayStation 2 Emulator (Beta) · Switch · sonerx7",
+    "tr": "PlayStation 2 Emülatörü (Beta) · Switch · sonerx7",
+    "de": "PlayStation 2-Emulator (Beta) · Switch · sonerx7",
+    "es": "Emulador PlayStation 2 (Beta) · Switch · sonerx7",
+    "fr": "Émulateur PlayStation 2 (Beta) · Switch · sonerx7",
+    "ja": "PlayStation 2 エミュレータ (Beta) · Switch · sonerx7",
+    "ko": "PlayStation 2 에뮬레이터 (Beta) · Switch · sonerx7",
+    "zh": "PlayStation 2 模拟器 (Beta) · Switch · sonerx7"
+  },
+  "description": {
+    "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, and homebrew .elf files — no BIOS file required (HLE)\n• AArch64 JIT CPU recompiler with Optimize/Performance presets, resolution scaling, and live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and Handheld touch overlay support\n• Beta release — active development; no games or copyrighted files are included.",
+    "tr": "Play! PS2 (Beta), AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle Play! HLE çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PS2 .iso, .cue/.bin, .chd, .cso ve homebrew .elf dosyalarınızı listeleyip başlatın — harici BIOS gerekmez (HLE)\n• Performans profilleri, çözünürlük ölçekleme ve canlı FPS/EE göstergesiyle AArch64 JIT\n• Tam Joy-Con, Pro Controller ve el modu dokunmatik tuş desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
+    "de": "Play! PS2 (Beta) bringt PlayStation-2-Emulation mit dem Play!-HLE-Kern, AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PS2-.iso-, .cue/.bin-, .chd-, .cso- und .elf-Dateien starten — kein BIOS erforderlich\n• AArch64-JIT mit Leistungsprofilen, Auflösungsskalierung und FPS-HUD\n• Volle Controller- und Touch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
+    "es": "Play! PS2 (Beta) lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con el núcleo Play! HLE, JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Carga tus archivos PS2 .iso, .cue/.bin, .chd, .cso y .elf — sin BIOS externo\n• JIT AArch64 con perfiles de rendimiento, escalado de resolución y HUD de FPS\n• Soporte completo de mandos y controles táctiles\n• Versión Beta — no incluye juegos.",
+    "fr": "Play! PS2 (Beta) apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec le cœur Play! HLE, JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lancez vos fichiers PS2 .iso, .cue/.bin, .chd, .cso et .elf — aucun BIOS requis\n• JIT AArch64 avec profils de performance, mise à l'échelle et HUD FPS\n• Prise en charge complète des manettes et du tactile\n• Version Bêta — aucun jeu inclus.",
+    "ja": "Play! PS2 (Beta) は Play! HLE コア（AArch64 JIT + OpenGL）を Switch 上の Nexvyn OS に移植した PlayStation 2 エミュレータのベータ版です。Port by sonerx7。\n\n• PS2 の .iso / .cue / .chd / .cso / .elf に対応（HLEのためBIOS不要）\n• パフォーマンスプリセット、解像度スケーリング、FPS HUD を備えた AArch64 JIT\n• コントローラーおよびタッチオーバーレイ対応\n• ベータ版 — ゲームデータは含まれません。",
+    "ko": "Play! PS2 (Beta)는 AArch64 JIT와 OpenGL 기반의 Play! HLE 코어를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .elf 파일 실행(HLE, BIOS 불필요)\n• 성능 프리셋, 해상도 스케일링, FPS HUD를 지원하는 AArch64 JIT\n• 컨트롤러 및 터치 오버레이 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
+    "zh": "Play! PS2 (Beta) 将基于 AArch64 JIT 与 OpenGL 的 Play! HLE 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PS2 .iso / .cue / .chd / .cso / .elf 文件，HLE 架构无需外部 BIOS\n• 支持性能预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持手柄与掌机触控覆盖层\n• Beta 测试版 — 不包含任何游戏。"
+  },
+  "changelog": {
+    "en": "0.1.0 (Beta): Initial Store release in Emulators (Console) with AArch64 JIT, OpenGL GS renderer, Handheld touch overlay, and Nexvyn OS launcher UI.",
+    "tr": "0.1.0 (Beta): AArch64 JIT, OpenGL GS görüntüleyici, el modu dokunmatik tuşlar ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (Konsol) kategorisinde ilk Beta mağaza sürümü.",
+    "de": "0.1.0 (Beta): Erste Beta-Veröffentlichung im Store mit AArch64-JIT, OpenGL-GS-Renderer und Touch-Overlay.",
+    "es": "0.1.0 (Beta): Primer lanzamiento Beta en la tienda con JIT AArch64, renderizador OpenGL GS y controles táctiles.",
+    "fr": "0.1.0 (Beta) : Première version Bêta sur la boutique avec JIT AArch64, rendu OpenGL GS et commandes tactiles.",
+    "ja": "0.1.0 (Beta): AArch64 JIT・OpenGL GS・タッチオーバーレイ対応の初回ベータ版リリース。",
+    "ko": "0.1.0 (Beta): AArch64 JIT, OpenGL GS 렌더러 및 터치 오버레이를 포함한 첫 베타 스토어 릴리스.",
+    "zh": "0.1.0 (Beta): 首个商店 Beta 版本，支持 AArch64 JIT、OpenGL GS 渲染器与掌机触控覆盖层。"
+  }
+}

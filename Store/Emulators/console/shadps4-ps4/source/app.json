@@ -1,0 +1,42 @@
+{
+  "id": "com.nexvyn.shadps4",
+  "name": {
+    "en": "shadPS4 (Playstation 4 Emulator)",
+    "tr": "shadPS4 (Playstation 4 Emulator)",
+    "de": "shadPS4 (Playstation 4 Emulator)",
+    "es": "shadPS4 (Playstation 4 Emulator)",
+    "fr": "shadPS4 (Playstation 4 Emulator)",
+    "ja": "shadPS4 (Playstation 4 Emulator)",
+    "ko": "shadPS4 (Playstation 4 Emulator)",
+    "zh": "shadPS4 (Playstation 4 Emulator)"
+  },
+  "description": {
+    "en": "Early beta PlayStation 4 emulator (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) for Nexvyn OS on Switch. Port by sonerx7.",
+    "tr": "Switch üzerindeki Nexvyn OS için erken beta PlayStation 4 emülatörü (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3). Port: sonerx7.",
+    "de": "Frühe Beta eines PlayStation-4-Emulators (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) für Nexvyn OS auf Switch. Port von sonerx7.",
+    "es": "Beta temprana del emulador de PlayStation 4 (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) para Nexvyn OS en Switch. Port por sonerx7.",
+    "fr": "Bêta précoce d'émulateur PlayStation 4 (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) pour Nexvyn OS sur Switch. Port par sonerx7.",
+    "ja": "Switch上のNexvyn OS向け早期ベータ PlayStation 4エミュレータ（x86_64 Blink JIT + Orbis HLE + OpenGL 4.3）。Port by sonerx7.",
+    "ko": "Switch용 Nexvyn OS 초기 베타 PlayStation 4 에뮬레이터(x86_64 Blink JIT + Orbis HLE + OpenGL 4.3). Port by sonerx7.",
+    "zh": "适用于 Switch 上 Nexvyn OS 的早期测试版 PlayStation 4 模拟器（x86_64 Blink JIT + Orbis HLE + OpenGL 4.3）。Port by sonerx7."
+  },
+  "version": "0.1.0",
+  "category": "games",
+  "runtime": "native",
+  "mode": "window",
+  "minSdk": "1.16",
+  "targetSdk": "1.16",
+  "minNative": "1.5",
+  "targetNative": "1.5",
+  "main": "shadps4.nxvmod",
+  "gamepad": true,
+  "permissions": [
+    "files",
+    "network"
+  ],
+  "memory": 2816,
+  "mainStackKiB": 4096,
+  "loadingHint": true,
+  "fullscreenPause": true,
+  "grants": ["jit", "fault"]
+}

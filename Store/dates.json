@@ -188,6 +188,17 @@
       }
     ]
   },
+  "com.nexvyn.play-ps2": {
+    "added": "2026-12-02",
+    "updated": "2026-12-02",
+    "version": "0.1.0",
+    "history": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-02"
+      }
+    ]
+  },
   "com.nexvyn.port.chocolatedoom": {
     "added": "2026-11-10",
     "updated": "2026-11-10",
@@ -286,6 +297,39 @@
       {
         "version": "1.0.1",
         "date": "2026-11-10"
+      }
+    ]
+  },
+  "com.nexvyn.ppsspp": {
+    "added": "2026-12-02",
+    "updated": "2026-12-02",
+    "version": "0.2.0",
+    "history": [
+      {
+        "version": "0.2.0",
+        "date": "2026-12-02"
+      }
+    ]
+  },
+  "com.nexvyn.rpcs3": {
+    "added": "2026-12-02",
+    "updated": "2026-12-02",
+    "version": "0.2.0",
+    "history": [
+      {
+        "version": "0.2.0",
+        "date": "2026-12-02"
+      }
+    ]
+  },
+  "com.nexvyn.shadps4": {
+    "added": "2026-12-02",
+    "updated": "2026-12-02",
+    "version": "0.1.0",
+    "history": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-02"
       }
     ]
   },

@@ -1,0 +1,53 @@
+{
+  "kind": "emulator",
+  "emuCategory": "handheld",
+  "license": "GPL-2.0-or-later",
+  "source": "https://github.com/hrydgard/ppsspp",
+  "author": "sonerx7",
+  "tech": "native",
+  "players": "1",
+  "features": [
+    "offline",
+    "controller",
+    "touch"
+  ],
+  "tags": [
+    "psp",
+    "ppsspp",
+    "emulator",
+    "handheld",
+    "beta",
+    "jit"
+  ],
+  "age": "everyone",
+  "subtitle": {
+    "en": "PSP Emulator (Beta) · Switch · sonerx7",
+    "tr": "PSP Emülatörü (Beta) · Switch · sonerx7",
+    "de": "PSP-Emulator (Beta) · Switch · sonerx7",
+    "es": "Emulador PSP (Beta) · Switch · sonerx7",
+    "fr": "Émulateur PSP (Beta) · Switch · sonerx7",
+    "ja": "PSP エミュレータ (Beta) · Switch · sonerx7",
+    "ko": "PSP 에뮬레이터 (Beta) · Switch · sonerx7",
+    "zh": "PSP 模拟器 (Beta) · Switch · sonerx7"
+  },
+  "description": {
+    "en": "PPSSPP (Beta) brings PlayStation Portable emulation to Nexvyn OS on Switch using the upstream PPSSPP core with an ARM64 JIT recompiler, OpenGL/GLES3 rendering, and FFmpeg media decoding. Ported by sonerx7.\n\n• Browse and launch your own PSP .iso, .cso, .pbp (EBOOT.PBP), .elf, and .prx files — no external BIOS required\n• Hardware-accelerated ARM64 JIT CPU core with quick performance profiles and full PPSSPP in-app settings\n• Full Joy-Con, Pro Controller, rumble, and multitouch support\n• Beta release — active development; no games or copyrighted files are included.",
+    "tr": "PPSSPP (Beta), ARM64 JIT yeniden derleyicisi, OpenGL/GLES3 grafik motoru ve FFmpeg medya çözücüsüyle PPSSPP çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PSP .iso, .cso, .pbp (EBOOT.PBP), .elf ve .prx dosyalarınızı listeleyip başlatın — harici BIOS gerekmez\n• Hızlı performans profilleri ve tam PPSSPP içi ayarlarla donanım hızlandırmalı ARM64 JIT çekirdeği\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
+    "de": "PPSSPP (Beta) bringt PlayStation-Portable-Emulation mit ARM64-JIT, OpenGL/GLES3 und FFmpeg auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PSP-.iso-, .cso-, .pbp-, .elf- und .prx-Dateien starten — kein BIOS erforderlich\n• ARM64-JIT mit Leistungsprofilen und vollen PPSSPP-Einstellungen\n• Volle Controller-, Rumble- und Multitouch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
+    "es": "PPSSPP (Beta) lleva la emulación de PlayStation Portable a Nexvyn OS en Switch con JIT ARM64, OpenGL/GLES3 y FFmpeg. Port por sonerx7.\n\n• Ejecuta tus propios archivos .iso, .cso, .pbp, .elf y .prx de PSP — sin BIOS externo\n• JIT ARM64 con perfiles de rendimiento y ajustes completos de PPSSPP\n• Soporte completo de mandos, vibración y multitáctil\n• Versión Beta — no incluye juegos.",
+    "fr": "PPSSPP (Beta) apporte l'émulation PlayStation Portable sur Nexvyn OS (Switch) avec JIT ARM64, OpenGL/GLES3 et FFmpeg. Port par sonerx7.\n\n• Lancez vos fichiers PSP .iso, .cso, .pbp, .elf et .prx — aucun BIOS requis\n• JIT ARM64 avec profils de performance et réglages complets PPSSPP\n• Prise en charge complète des manettes, vibrations et multitouch\n• Version Bêta — aucun jeu inclus.",
+    "ja": "PPSSPP (Beta) は ARM64 JIT、OpenGL/GLES3、FFmpeg に対応した PlayStation Portable エミュレータを Switch 上の Nexvyn OS に移植したベータ版です。Port by sonerx7。\n\n• PSP の .iso / .cso / .pbp / .elf / .prx ファイルに対応（BIOS不要）\n• パフォーマンスプリセットと PPSSPP 内蔵設定に対応した ARM64 JIT\n• コントローラー、振動、マルチタッチに対応\n• ベータ版 — ゲームデータは含まれません。",
+    "ko": "PPSSPP (Beta)는 ARM64 JIT, OpenGL/GLES3, FFmpeg를 지원하는 PlayStation Portable 에뮬레이터를 Switch용 Nexvyn OS로 이식한 베타 버전입니다. Port by sonerx7.\n\n• PSP .iso, .cso, .pbp, .elf, .prx 파일 실행(BIOS 불필요)\n• 성능 프리셋과 PPSSPP 전체 설정을 지원하는 ARM64 JIT\n• 컨트롤러, 진동, 멀티터치 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
+    "zh": "PPSSPP (Beta) 将支持 ARM64 JIT、OpenGL/GLES3 与 FFmpeg 的 PlayStation Portable 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PSP .iso / .cso / .pbp / .elf / .prx 文件，无需外部 BIOS\n• 支持性能预设与完整 PPSSPP 设置的 ARM64 JIT 核心\n• 完整支持手柄、震动与多点触控\n• Beta 测试版 — 不包含任何游戏。"
+  },
+  "changelog": {
+    "en": "0.2.0 (Beta): Initial Store release in Emulators (Handheld) with ARM64 JIT, OpenGL/GLES3 backend, FFmpeg media support, and Nexvyn OS launcher UI.",
+    "tr": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3 grafik motoru, FFmpeg medya desteği ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (El Konsolu) kategorisinde ilk Beta mağaza sürümü.",
+    "de": "0.2.0 (Beta): Erste Beta-Veröffentlichung im Store mit ARM64-JIT, OpenGL/GLES3, FFmpeg und Nexvyn-OS-Launcher.",
+    "es": "0.2.0 (Beta): Primer lanzamiento Beta en la tienda con JIT ARM64, OpenGL/GLES3, FFmpeg y lanzador de Nexvyn OS.",
+    "fr": "0.2.0 (Beta) : Première version Bêta sur la boutique avec JIT ARM64, OpenGL/GLES3, FFmpeg et lanceur Nexvyn OS.",
+    "ja": "0.2.0 (Beta): ARM64 JIT・OpenGL/GLES3・FFmpeg・Nexvyn OS ランチャー対応の初回ベータ版リリース。",
+    "ko": "0.2.0 (Beta): ARM64 JIT, OpenGL/GLES3, FFmpeg 및 Nexvyn OS 런처를 포함한 첫 베타 스토어 릴리스.",
+    "zh": "0.2.0 (Beta): 首个商店 Beta 版本，支持 ARM64 JIT、OpenGL/GLES3、FFmpeg 与 Nexvyn OS 启动器界面。"
+  }
+}

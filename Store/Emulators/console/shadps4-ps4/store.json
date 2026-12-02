@@ -1,0 +1,54 @@
+{
+  "kind": "emulator",
+  "emuCategory": "console",
+  "license": "GPL-2.0-only",
+  "source": "https://github.com/shadps4-emu/shadPS4",
+  "author": "sonerx7",
+  "tech": "native",
+  "players": "1",
+  "features": [
+    "offline",
+    "controller",
+    "touch"
+  ],
+  "tags": [
+    "ps4",
+    "playstation4",
+    "shadps4",
+    "emulator",
+    "console",
+    "beta",
+    "jit"
+  ],
+  "age": "everyone",
+  "subtitle": {
+    "en": "PlayStation 4 Emulator (Beta) · Switch · sonerx7",
+    "tr": "PlayStation 4 Emülatörü (Beta) · Switch · sonerx7",
+    "de": "PlayStation-4-Emulator (Beta) · Switch · sonerx7",
+    "es": "Emulador PlayStation 4 (Beta) · Switch · sonerx7",
+    "fr": "Émulateur PlayStation 4 (Bêta) · Switch · sonerx7",
+    "ja": "PlayStation 4 エミュレータ (Beta) · Switch · sonerx7",
+    "ko": "PlayStation 4 에뮬레이터 (Beta) · Switch · sonerx7",
+    "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
+  },
+  "description": {
+    "en": "Early Beta build of shadPS4-NX bringing experimental PlayStation 4 emulation to Nexvyn OS on Switch using an x86_64-to-ARM64 Blink JIT engine, Orbis HLE layer, and GLES-to-OpenGL 4.3 bridge. Ported by sonerx7.\n\n• BETA NOTICE: Actively in development — currently aimed at PS4 homebrew (.pkg / eboot.bin) and early testing; commercial retail PS4 games are not expected to be playable yet.\n• Browse and launch your own PS4 homebrew PKG / eboot.bin packages from SD card\n• Blink x86_64 JIT recompiler on ARM64 with Orbis HLE, GLES-to-OpenGL 4.3 rendering, and gamepad / touch UI support (return to menu: L + R + Minus)\n• No games, firmware, or copyrighted files are included — bring your own homebrew or legally dumped titles.",
+    "tr": "shadPS4-NX'in erken Beta sürümü; x86_64'ten ARM64'e Blink JIT motoru, Orbis HLE katmanı ve GLES-OpenGL 4.3 köprüsü ile Switch üzerindeki Nexvyn OS'a deneysel PlayStation 4 emülasyonu getirir. sonerx7 tarafından port edilmiştir.\n\n• BETA NOTU: Aktif geliştirme aşamasındadır — şu an PS4 homebrew (.pkg / eboot.bin) ve erken testler içindir; ticari PS4 oyunlarının çalışması henüz beklenmez.\n• SD karttaki kendi PS4 homebrew PKG / eboot.bin dosyalarınızı listeleyip başlatın\n• ARM64 üzerinde Blink x86_64 JIT, Orbis HLE, GLES-OpenGL 4.3 görüntüleme ve tam kontrolcü / dokunmatik arayüz desteği (menüye dönüş: L + R + Minus)\n• Pakette oyun, firmware veya telifli dosya yoktur — kendi homebrew veya yasal yedeklerinizi kullanın.",
+    "de": "Frühe Beta-Version von shadPS4-NX für experimentelle PlayStation-4-Emulation auf Nexvyn OS (Switch) mit Blink x86_64-zu-ARM64-JIT, Orbis HLE und GLES-zu-OpenGL-4.3-Brücke. Port von sonerx7.\n\n• BETA-HINWEIS: In aktiver Entwicklung — derzeit für PS4-Homebrew (.pkg / eboot.bin) gedacht; kommerzielle PS4-Spiele sind noch nicht spielbar.\n• Eigene PS4-Homebrew-PKGs / eboot.bin von der SD-Karte starten\n• Controller- und Touch-Unterstützung (Menü: L + R + Minus)\n• Keine Spiele oder Firmware enthalten.",
+    "es": "Versión Beta temprana de shadPS4-NX que lleva emulación experimental de PlayStation 4 a Nexvyn OS en Switch con Blink JIT x86_64 a ARM64, Orbis HLE y puente GLES a OpenGL 4.3. Port por sonerx7.\n\n• AVISO BETA: En desarrollo activo — orientado actualmente a homebrew de PS4 (.pkg / eboot.bin); los juegos comerciales de PS4 aún no son jugables.\n• Inicia tus propios paquetes homebrew PKG / eboot.bin desde la tarjeta SD\n• Soporte de mandos y pantalla táctil (volver al menú: L + R + Minus)\n• No incluye juegos ni firmware.",
+    "fr": "Version Bêta précoce de shadPS4-NX apportant une émulation expérimentale de PlayStation 4 sur Nexvyn OS (Switch) avec Blink JIT x86_64 vers ARM64, Orbis HLE et pont GLES vers OpenGL 4.3. Port par sonerx7.\n\n• AVIS BÊTA : En développement actif — destiné actuellement aux homebrews PS4 (.pkg / eboot.bin) ; les jeux commerciaux PS4 ne sont pas encore jouables.\n• Lancez vos propres fichiers PKG / eboot.bin homebrew depuis la carte SD\n• Prise en charge manette et tactile (retour menu : L + R + Minus)\n• Aucun jeu ni firmware inclus.",
+    "ja": "Blink x86_64→ARM64 JIT、Orbis HLE、GLES→OpenGL 4.3ブリッジを用いて Switch 上の Nexvyn OS に実験的な PlayStation 4 エミュレーションをもたらす shadPS4-NX 早期ベータ版です。Port by sonerx7。\n\n• ベータ版注意：開発中であり、現在は PS4 Homebrew（.pkg / eboot.bin）のテスト向けです。市販 PS4 タイトルは未対応です。\n• SDカードの自作 PKG / eboot.bin を一覧表示して起動\n• コントローラーおよびタッチ対応（L + R + Minus でメニューへ戻る）\n• ゲームやファームウェアは含まれません。",
+    "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
+    "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
+  },
+  "changelog": {
+    "en": "0.1.0 (Beta): Initial public beta release on Nexvyn OS 1.4.3+ (Native 1.5). Includes Blink x86_64-to-ARM64 JIT, Orbis HLE, GLES-to-OpenGL 4.3 bridge, in-app UDP loopback sockets, loading performance hints, and 8-language UI.",
+    "tr": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5) için ilk herkese açık beta sürümü. Blink x86_64→ARM64 JIT, Orbis HLE, GLES-OpenGL 4.3 köprüsü, uygulama içi UDP loopback soketleri, yükleme performans ipuçları ve 8 dil desteği içerir.",
+    "de": "0.1.0 (Beta): Erste öffentliche Beta für Nexvyn OS 1.4.3+ (Native 1.5) mit Blink x86_64-zu-ARM64-JIT, Orbis HLE, GLES-OpenGL-4.3-Brücke und 8 Sprachen.",
+    "es": "0.1.0 (Beta): Primera beta pública para Nexvyn OS 1.4.3+ (Native 1.5) con Blink JIT x86_64 a ARM64, Orbis HLE, puente GLES-OpenGL 4.3 y 8 idiomas.",
+    "fr": "0.1.0 (Bêta) : Première bêta publique pour Nexvyn OS 1.4.3+ (Native 1.5) avec Blink JIT x86_64 vers ARM64, Orbis HLE, pont GLES-OpenGL 4.3 et 8 langues.",
+    "ja": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5) 向け初回パブリックベータ。Blink JIT、Orbis HLE、GLES-OpenGL 4.3ブリッジ、8言語対応を収録。",
+    "ko": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5)용 첫 공개 베타. Blink JIT, Orbis HLE, GLES-OpenGL 4.3 브리지, 8개 언어 UI 포함.",
+    "zh": "0.1.0 (Beta)：面向 Nexvyn OS 1.4.3+ (Native 1.5) 的首个公开测试版，包含 Blink JIT、Orbis HLE、GLES-OpenGL 4.3 桥接与 8 语言界面。"
+  }
+}

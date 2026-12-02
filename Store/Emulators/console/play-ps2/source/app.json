@@ -1,0 +1,37 @@
+{
+  "id": "com.nexvyn.play-ps2",
+  "name": {
+    "en": "Play! PS2 (PS2 Emulator · Beta)",
+    "tr": "Play! PS2 (PS2 Emülatörü · Beta)",
+    "de": "Play! PS2 (PS2-Emulator · Beta)",
+    "es": "Play! PS2 (Emulador PS2 · Beta)",
+    "fr": "Play! PS2 (Émulateur PS2 · Beta)",
+    "ja": "Play! PS2 (PS2 エミュレータ · Beta)",
+    "ko": "Play! PS2 (PS2 에뮬레이터 · Beta)",
+    "zh": "Play! PS2 (PS2 模拟器 · Beta)"
+  },
+  "description": {
+    "en": "PlayStation 2 emulator (Play! AArch64 JIT + OpenGL) for Nexvyn OS on Switch (Beta). Port by sonerx7.",
+    "tr": "Switch üzerindeki Nexvyn OS için PlayStation 2 emülatörü (Play! AArch64 JIT + OpenGL · Beta). Port: sonerx7.",
+    "de": "PlayStation 2-Emulator (Play! AArch64 JIT + OpenGL) für Nexvyn OS auf Switch (Beta). Port von sonerx7.",
+    "es": "Emulador de PlayStation 2 (Play! JIT AArch64 + OpenGL) para Nexvyn OS en Switch (Beta). Port por sonerx7.",
+    "fr": "Émulateur PlayStation 2 (Play! JIT AArch64 + OpenGL) pour Nexvyn OS sur Switch (Beta). Port par sonerx7.",
+    "ja": "Switch上のNexvyn OS向けPlayStation 2エミュレータ（Play! AArch64 JIT + OpenGL · Beta）。Port by sonerx7。",
+    "ko": "Switch용 Nexvyn OS PlayStation 2 에뮬레이터(Play! AArch64 JIT + OpenGL · Beta). Port by sonerx7.",
+    "zh": "适用于 Switch 上 Nexvyn OS 的 PlayStation 2 模拟器（Play! AArch64 JIT + OpenGL · Beta）。Port by sonerx7。"
+  },
+  "version": "0.1.0",
+  "category": "games",
+  "runtime": "native",
+  "mode": "fullscreen",
+  "minSdk": "1.16",
+  "targetSdk": "1.16",
+  "minNative": "1.3",
+  "targetNative": "1.3",
+  "main": "play-ps2.nxvmod",
+  "gamepad": true,
+  "permissions": [],
+  "memory": 1280,
+  "loadingHint": true,
+  "fullscreenPause": true
+}

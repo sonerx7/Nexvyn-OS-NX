@@ -1,0 +1,44 @@
+# shadPS4 (Playstation 4 Emulator)
+
+**Port by sonerx7** — Early Beta PlayStation 4 emulator (`x86_64 Blink JIT + Orbis HLE + OpenGL 4.3`) ported for **Nexvyn OS** on **Switch**.
+
+> **Beta Status:** This is an early experimental beta release. It can boot selected PS4 homebrew titles (such as OpenArena / ioquake3 menus and 2D SDL2 homebrew), but gameplay completeness, GPU coverage, and performance are still under active development. Commercial retail PS4 titles are not supported yet.
+
+| Property | Value |
+| :--- | :--- |
+| **ID** | `com.nexvyn.shadps4` |
+| **Version** | `0.1.0` (Beta) |
+| **Category** | `Emulators / console` |
+| **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
+| **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
+| **License** | `GPL-2.0-only` |
+
+## What it does
+
+shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`) inside Nexvyn OS on Switch using the Blink x86_64-to-ARM64 JIT engine, an Orbis OS HLE layer, and a GLES-to-OpenGL 4.3 rendering bridge.
+
+- **Library & Launcher:** Scans your PS4 homebrew packages on SD card with Library, Settings, and System tabs.
+- **x86_64 -> ARM64 Execution:** Uses Blink JIT with AVX extensions, sparse guest memory, and Orbis HLE (libc, threading, filesystem, pad input, in-app UDP loopback sockets).
+- **Native 1.5 Integration:** Uses `grants: ["jit", "fault"]`, `nxn_app_busy`, and `nxn_power_perf_hint` during heavy loading phases.
+
+## Setup and supported data
+
+- Place your own PS4 homebrew `.pkg` or extracted `eboot.bin` files on SD card and tap **Rescan** in the launcher.
+- No games, firmware, keys, or copyrighted system files are included.
+
+## Controls and display modes
+
+- **Navigation & Input:** Joy-Con, Pro Controller, and touch UI support.
+- **Menu Return:** Press **`L + R + Minus`** (or tap **Menu**) to return to the launcher window.
+
+## Version, requirements and known issues
+
+- Requires **Nexvyn OS 1.4.3+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
+- **Known limits (0.1.0 Beta):**
+  - Experimental beta focused on PS4 homebrew testing; commercial PS4 games are not expected to boot or run.
+  - Full 3D map gameplay and audio/touchpad paths are still being validated and expanded.
+
+## Licenses and credits
+
+- **Upstream:** [shadPS4](https://github.com/shadps4-emu/shadPS4) (GPL-2.0), [Blink](https://github.com/jart/blink) (ISC), Dear ImGui (MIT), Mbed TLS, zlib. See `source/LICENSE` and `source/NOTICE.md`.
+- **Nexvyn OS Switch Port:** Ported and packaged by **sonerx7**.
