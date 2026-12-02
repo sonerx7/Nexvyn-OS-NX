@@ -75,5 +75,17 @@
   "ui.search_hint": "Buscar títulos...",
   "ui.btn.reextract": "Reextraer PKG e iniciar",
   "ui.btn.cancel": "Cancelar",
-  "set.fast_jit_loops": "Bucles JIT rápidos (Más carga y FPS)"
+  "set.fast_jit_loops": "Bucles JIT rápidos (Más carga y FPS)",
+  "ui.btn.add_folder": "Anadir Carpeta",
+  "ui.status.folder_added": "Carpeta de ROM guardada",
+  "set.audio": "Salida de Audio y Efectos",
+  "ctrl.rumble": "Vibracion del Mando",
+  "set.backup_saves": "Respaldar Partida (Ranura 1)",
+  "set.restore_saves": "Restaurar Partida (Ranura 1)",
+  "set.save_backed_up": "Partida respaldada en Ranura 1",
+  "set.save_restored": "Partida restaurada desde Ranura 1",
+  "ui.menu.file": "Archivo",
+  "ui.menu.emu": "Emulacion",
+  "ui.menu.tools": "Herramientas",
+  "ui.menu.return": "Volver al Lanzador"
 }

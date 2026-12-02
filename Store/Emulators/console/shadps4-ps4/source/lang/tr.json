@@ -75,5 +75,17 @@
   "ui.search_hint": "Oyun ara...",
   "ui.btn.reextract": "PKG Yeniden Aç & Başlat",
   "ui.btn.cancel": "İptal / Dön",
-  "set.fast_jit_loops": "Hızlı JIT Döngüleri (Yükleme ve FPS Artışı)"
+  "set.fast_jit_loops": "Hızlı JIT Döngüleri (Yükleme ve FPS Artışı)",
+  "ui.btn.add_folder": "Klasor Ekle",
+  "ui.status.folder_added": "ROM klasoru kalici olarak eklendi",
+  "set.audio": "Ses Cikisi ve Arayuz Efektleri",
+  "ctrl.rumble": "Kontrolcu Titresimi",
+  "set.backup_saves": "Kayitlari Yedekle (Slot 1)",
+  "set.restore_saves": "Kayitlari Geri Yukle (Slot 1)",
+  "set.save_backed_up": "Kayit verisi Slot 1'e yedeklendi",
+  "set.save_restored": "Kayit verisi Slot 1'den geri yuklendi",
+  "ui.menu.file": "Dosya",
+  "ui.menu.emu": "Oykunum",
+  "ui.menu.tools": "Araclar",
+  "ui.menu.return": "Baslaticiya Don"
 }

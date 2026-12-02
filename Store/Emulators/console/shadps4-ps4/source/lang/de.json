@@ -75,5 +75,17 @@
   "ui.search_hint": "Titel suchen...",
   "ui.btn.reextract": "PKG neu entpacken & starten",
   "ui.btn.cancel": "Abbrechen",
-  "set.fast_jit_loops": "Schnelle JIT-Schleifen (Mehr FPS & Speed)"
+  "set.fast_jit_loops": "Schnelle JIT-Schleifen (Mehr FPS & Speed)",
+  "ui.btn.add_folder": "Ordner hinzufugen",
+  "ui.status.folder_added": "ROM-Ordner dauerhaft gespeichert",
+  "set.audio": "Audioausgabe & UI-Sound",
+  "ctrl.rumble": "Controller-Vibration",
+  "set.backup_saves": "Spielstand sichern (Slot 1)",
+  "set.restore_saves": "Spielstand wiederherstellen (Slot 1)",
+  "set.save_backed_up": "Spielstand in Slot 1 gesichert",
+  "set.save_restored": "Spielstand aus Slot 1 wiederhergestellt",
+  "ui.menu.file": "Datei",
+  "ui.menu.emu": "Emulation",
+  "ui.menu.tools": "Werkzeuge",
+  "ui.menu.return": "Zum Launcher"
 }

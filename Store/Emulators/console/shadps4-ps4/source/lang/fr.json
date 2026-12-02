@@ -75,5 +75,17 @@
   "ui.search_hint": "Rechercher...",
   "ui.btn.reextract": "Réextraire PKG et lancer",
   "ui.btn.cancel": "Annuler",
-  "set.fast_jit_loops": "Boucles JIT rapides (Chargement & FPS)"
+  "set.fast_jit_loops": "Boucles JIT rapides (Chargement & FPS)",
+  "ui.btn.add_folder": "Ajouter Dossier",
+  "ui.status.folder_added": "Dossier ROM memorise",
+  "set.audio": "Sortie Audio & Effets UI",
+  "ctrl.rumble": "Vibration Manette",
+  "set.backup_saves": "Sauvegarder Donnees (Slot 1)",
+  "set.restore_saves": "Restaurer Donnees (Slot 1)",
+  "set.save_backed_up": "Sauvegarde copiee dans Slot 1",
+  "set.save_restored": "Sauvegarde restauree depuis Slot 1",
+  "ui.menu.file": "Fichier",
+  "ui.menu.emu": "Emulation",
+  "ui.menu.tools": "Outils",
+  "ui.menu.return": "Retour au Lanceur"
 }

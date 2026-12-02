@@ -75,5 +75,17 @@
   "ui.search_hint": "タイトルを検索...",
   "ui.btn.reextract": "PKG を再展開して起動",
   "ui.btn.cancel": "キャンセル",
-  "set.fast_jit_loops": "高速 JIT ループ (読込・FPS向上)"
+  "set.fast_jit_loops": "高速 JIT ループ (読込・FPS向上)",
+  "ui.btn.add_folder": "フォルダ追加",
+  "ui.status.folder_added": "ROMフォルダを記憶しました",
+  "set.audio": "オーディオ出力と効果音",
+  "ctrl.rumble": "コントローラー振動",
+  "set.backup_saves": "セーブをバックアップ (スロット1)",
+  "set.restore_saves": "セーブを復元 (スロット1)",
+  "set.save_backed_up": "スロット1にバックアップしました",
+  "set.save_restored": "スロット1から復元しました",
+  "ui.menu.file": "ファイル",
+  "ui.menu.emu": "エミュレーション",
+  "ui.menu.tools": "ツール",
+  "ui.menu.return": "ランチャーへ戻る"
 }

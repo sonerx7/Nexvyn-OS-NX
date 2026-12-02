@@ -75,5 +75,17 @@
   "ui.search_hint": "搜索游戏...",
   "ui.btn.reextract": "重新解压 PKG 并启动",
   "ui.btn.cancel": "取消",
-  "set.fast_jit_loops": "快速 JIT 循环 (加速加载与提升 FPS)"
+  "set.fast_jit_loops": "快速 JIT 循环 (加速加载与提升 FPS)",
+  "ui.btn.add_folder": "添加文件夹",
+  "ui.status.folder_added": "已记住 ROM 文件夹",
+  "set.audio": "音频输出与界面音效",
+  "ctrl.rumble": "手柄震动反馈",
+  "set.backup_saves": "备份存档 (槽位 1)",
+  "set.restore_saves": "恢复存档 (槽位 1)",
+  "set.save_backed_up": "已备份存档至槽位 1",
+  "set.save_restored": "已从槽位 1 恢复存档",
+  "ui.menu.file": "文件",
+  "ui.menu.emu": "模拟",
+  "ui.menu.tools": "工具",
+  "ui.menu.return": "返回启动器"
 }

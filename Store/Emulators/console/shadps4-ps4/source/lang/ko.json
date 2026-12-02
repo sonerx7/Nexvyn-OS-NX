@@ -75,5 +75,17 @@
   "ui.search_hint": "타이틀 검색...",
   "ui.btn.reextract": "PKG 다시 압축 해제 후 실행",
   "ui.btn.cancel": "취소",
-  "set.fast_jit_loops": "고속 JIT 루프 (로딩 및 FPS 향상)"
+  "set.fast_jit_loops": "고속 JIT 루프 (로딩 및 FPS 향상)",
+  "ui.btn.add_folder": "폴더 추가",
+  "ui.status.folder_added": "ROM 폴더가 저장되었습니다",
+  "set.audio": "오디오 출력 및 UI 효과음",
+  "ctrl.rumble": "컨트롤러 진동",
+  "set.backup_saves": "세이브 백업 (슬롯 1)",
+  "set.restore_saves": "세이브 복원 (슬롯 1)",
+  "set.save_backed_up": "슬롯 1에 세이브 백업 완료",
+  "set.save_restored": "슬롯 1에서 세이브 복원 완료",
+  "ui.menu.file": "파일",
+  "ui.menu.emu": "에뮬레이션",
+  "ui.menu.tools": "도구",
+  "ui.menu.return": "런처로 돌아가기"
 }
