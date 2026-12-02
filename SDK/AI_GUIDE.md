@@ -323,10 +323,21 @@ python tools/nxv_native package projects/notes          # -> projects/notes/buil
 
 ### 7.1 The system
 
-Get `NexvynOS.nro` from the releases of this repository. Copy it to `sdmc:/switch/` on the console's SD card, or open
-it in a PC emulator that runs homebrew `.nro` files. This SDK does not provide, link or support an emulator, keys or
-firmware: use your own. Use a separate emulator profile for tests so your real saves stay untouched.
-Always start from one current `NexvynOS.nro`; old copies in the same folder can be started by mistake.
+Get `NexvynOS.nro` from the releases of this repository. Copy it to `sdmc:/switch/` on the console's SD card, or run
+tests in the single PC test environment (`_test_env/`).
+
+- **One folder `_test_env/` and parallel slots:** Managed by `SDK/Tools/nxvtest/testenv.py` (`nxvtest.py env ...` forwards to it; in the OS
+  repo it is `tools/testenv.py`), `_test_env/` holds both emulator test builds (standard `emulator` and Vulkan
+  `emulator-vulkan`; pick with `NEXVYN_TEST_FLAVOR=vulkan`), their portable SD cards, the current `NexvynOS.nro`, big
+  inputs, and run evidence. Each job acquires its own slot (`_test_env/slots/<flavor>-<n>/`) so several jobs run side by side without collisions; `testenv.py slots` lists them. Every emulator starts minimized without focus (click its taskbar button to watch it). Nothing else on the PC is used or written; never use an emulator outside `_test_env/`.
+- **Consent gate before first setup:** Before setting up `_test_env/` for the first time, tell the user which
+  emulator builds will be downloaded or copied (keys and firmware are never provided or linked by Nexvyn; the user
+  names their own emulator data folder with `--data-from`), ask for consent, and only after a yes run
+  `python SDK/Tools/nxvtest/testenv.py setup --yes --data-from <dir>`. A non-interactive run without `--yes` refuses.
+- **Latest `NexvynOS.nro`:** Always test on the latest published release NRO (public SDK: `testenv.py nro --check` exits 1 when outdated, `testenv.py nro --update --yes` downloads and checks SHA-256) or the current source build (OS repo). An old NRO is allowed only for an update-path test (`--allow-old` / `NEXVYN_ALLOW_OLD_NRO=1`).
+- **Keep it clean:** Stage big inputs once with `testenv.py stage SRC SD_REL` (no per-test copies of ISOs, ROMs, or
+  NROs). Keep only the current `NexvynOS.nro` and prune old runs, logs and temp files with `testenv.py clean`. The test
+  SD is disposable (`testenv.py reset-sd`).
 
 ### 7.2 Install an app
 
@@ -366,7 +377,7 @@ Commands: `wait`, `setup <lang>`, `unlock`, `launch <appId> [arg]`, `close`, `cl
 `dark 0|1|2`, `lang <code>`, `langreq <code>`, `sleep`, `wake`, `stats [label]`, `log <message>`, `exit`.
 The full table and the screenshot and log rules are in [Guides/TEST_WORKFLOW.md](Guides/TEST_WORKFLOW.md).
 
-- Screenshots land in `<SD>/NexvynOS/autoshots/<name>.png`. Look at one or two key ones; do not scan dozens.
+- Screenshots land in `<SD>/NexvynOS/autoshots/<name>.png`. After a run, list the key screenshots with `testenv.py shots [RUN]` (or `nxvtest.py env shots`), open them with the image reader, and state in your final answer what the final screen shows (window or app, readable text, errors, blank areas); a run without looking is not a pass. Do not scan dozens of images.
 - Logs: `<SD>/NexvynOS/System/Logs/system.log`, `System/Logs/Apps/<app id>.log` (what your app printed,
   errors, refused permissions, native `nxn_log` and stdout/stderr), `System/Logs/Crashes/` (native crash reports).
 - Search logs for `not responding`, `stopped`, `stall`, `fps`, `FAIL`, `error`; add `log` marks to cut by step.

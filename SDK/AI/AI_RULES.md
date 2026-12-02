@@ -32,7 +32,7 @@ Read this file before writing any Nexvyn app. Short rules first, reasons after. 
 8. Handle touch, controller (single or pair), handheld and docked modes, windowed and full-screen. Check `sys.online()` before a request and show a friendly message when offline.
 9. Handle the first launch (no network, no settings, default theme) and an update from an older version (settings and data kept, a new default never overwrites an old setting).
 10. Give every game its own art direction (palette, type, layout, motion). Games do not copy the OS menu look. Games build their own menus from SDK building blocks.
-11. Test with the SDK test tool (`nxvtest`, section 6). Read `result.json` and at least one or two key screenshots. Do not claim success without a PASS.
+11. Test with the SDK test tool (`nxvtest`, section 6) inside the single `_test_env/` folder (`SDK/Tools/nxvtest/testenv.py` / `nxvtest.py env ...`; `tools/testenv.py` in the OS repo). Ask the user's consent before running `setup --yes` (with their own keys/firmware via `--data-from`), and never use an emulator elsewhere on the PC. Read `result.json` and at least one or two key screenshots. Do not claim success without a PASS.
 12. Store the app's icon as a real picture of the app (not a flat symbol on a gradient). Use the Store screenshot rules from the kit.
 13. Use plain ASCII identifiers. Comments in English.
 14. Tell the user, in the user's language, what you changed and what you did not test.
@@ -110,15 +110,16 @@ Each step ends with a visible result. Repeat the loop after every change.
 2. **Package.** Pack the app folder into a `.nxvapp` with the SDK packer (`python tools/nxvapp_pack.py MyApp.nxvapp`, as in the SDK reference section 1). Native and library packages use the same packer with the kit's options. Check that `manifest.sha256` is written.
 3. **Install for test.** Copy the `.nxvapp` folder or zip to the SD card folder the SDK reference names (`sdmc:/NexvynOS/Applications/`). Reopen the Launcher.
 4. **Write a scenario.** One JSON file in your project's `tests/` folder. See `SDK/Guides/AutomatedTesting.md` section 3. Add `expect_log` lines your app prints at start and at each action.
-5. **Run the test.** `python SDK/Tools/nxvtest/nxvtest.py run tests/start.json`. Only one emulator run at a time. Exit code 0 is PASS, 1 is FAIL, 2 is a setup problem.
+5. **Run the test.** `python SDK/Tools/nxvtest/nxvtest.py run tests/start.json`. Each job gets its own emulator slot (`testenv.py slots`) so parallel jobs run side by side without collisions, and starts minimized without taking focus (click its taskbar button to watch). Exit code 0 is PASS, 1 is FAIL, 2 is a setup problem.
 6. **Read the result.** Open `result.json` in the run folder. Check `result`, every `checks[*].ok` and `detail`, `not_responding`, `crash_lines`, `app_errors`. Read `app.log` for your own prints.
-7. **Look at screenshots.** Open one or two key screenshots (start screen and the screen after the main action). Do not scan every file.
+7. **Look at screenshots.** Run `testenv.py shots` (or open the key screenshots printed by `nxvtest.py run`) with the image reader and state in your final answer what the final screen shows (window or app, readable text, errors, blank areas); a run without looking is not a pass. Do not scan dozens of files.
 8. **Fix and repeat** from step 1 until PASS and the screenshots look right.
 9. **Test both user paths.** Update path (old settings and data kept) and fresh install (first launch, no network). Both must pass.
 10. **Publish.** Upload only the `.nxvapp` package and its store text. Keep source code and test scenarios private. The Store entry needs an English description and `lang` files for each language you ship. Do not publish builds that failed any step above.
 
 Notes for the loop:
-- Run the test tool in the background when another run is waiting. Do not poll it in a tight loop.
+- All emulator tests use the single `_test_env/` folder (standard and Vulkan builds, per-job slots via `testenv.py slots`, minimized launch—click taskbar button to watch, SD cards, current `NexvynOS.nro`, staged big inputs via `testenv.py stage`, and run evidence). Before first setup, tell the user what emulator builds will be downloaded/copied (user supplies keys/firmware via `--data-from`), ask consent, and only after yes run `setup --yes`. Always test on the latest release `NexvynOS.nro` (`testenv.py nro --check` / `nro --update --yes` in the public SDK, or current source build in the OS repo; old NRO only for update-path tests). Prune old NROs, logs and runs with `testenv.py clean`; treat the test SD as disposable (`testenv.py reset-sd`). Never use an emulator outside `_test_env/`.
+- Parallel jobs run in separate slots under `_test_env/slots/`; when waiting on a background run, do not poll it in a tight loop.
 - Keep each scenario short; `time_limit` defaults to 90 s. The tool stops the emulator after each run.
 - Never leave test scenarios, tokens or emulator paths in the packaged app.
 

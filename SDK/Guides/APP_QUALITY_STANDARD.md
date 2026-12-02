@@ -96,11 +96,13 @@ Capture from the packaged build, not from a mock-up. Capture both handheld and d
 ## 9. Packaging and store listing
 
 - **MUST** Use a stable reverse-domain `id` and a `MAJOR.MINOR.PATCH` `version`. Raise the version for every update: the OS replaces a package of the same id only when the version is higher.
+- **MUST** Every update raises the version in `store.json`, `app.json` and the package together, and all three are equal. Check with `python SDK/Tools/nxv/app_version_check.py --store <Store folder>`; it also compares the package with its git HEAD copy and with `catalog.json`.
 - **MUST** Set `minSdk` and `targetNative` from the APIs you really use. Never invent a manifest key.
 - **MUST** The package passes `nxv check` and installs on a clean system and over the previous version, with user data and saves kept.
 - **MUST** Do not ship keys, credentials, personal paths or other people's data in the package, logs or screenshots.
 - **MUST** Do not bundle content you have no right to redistribute. Say where users obtain required data.
 - **MUST** Store listing: an English name and description at least; three to five real screenshots from the same release, cropped to the app, main task first; no desktop, accounts, notifications or debug overlays.
+- **MUST** Store screenshots are taken in handheld mode with the app window in full-screen window mode (maximized to the whole screen), unless the developer asks for something else. `"shotMode": {"docked": true, "window": "normal"}` in `store.json` overrides it per item.
 - **MUST** The description states what the app does, what data it needs, and its known limits. No claim the build does not meet.
 - **SHOULD** Provide the description in the other supported locales. Keep the icon true to the app, not a placeholder.
 - **SHOULD** Keep a changelog entry per version.

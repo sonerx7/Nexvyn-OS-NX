@@ -73,6 +73,7 @@ Available in Lua, JavaScript, Python (`nxui.*`) and Native C/C++ (`nxn_nxui_*` i
 - **Validate Bundle:** `python SDK/Tools/nxv/nxv.py check <bundle_folder>`
 - **Package `.nxvapp`:** `python SDK/Tools/nxv/nxv.py pack <bundle_folder>`
 - **Build Native `.nxvmod`:** `python SDK/Languages/c/native-kit/tools/nxv_native build <project_folder>`
+- **Test in Emulator (`_test_env/`):** Ask user consent first (name emulator downloads/copies; user supplies keys/firmware via `--data-from`), then `python SDK/Tools/nxvtest/testenv.py setup --yes --data-from <dir>` (or `nxvtest.py env setup --yes ...`; OS repo: `tools/testenv.py`), keep `NexvynOS.nro` on the latest release (`testenv.py nro --check` / `nro --update --yes`; OS repo uses current source build; old NRO only for update-path tests), run `python SDK/Tools/nxvtest/nxvtest.py run <scenario.json>` (each job gets its own slot via `slots` so parallel runs work side by side, and starts minimized without focus—click taskbar button to watch), open the key screenshots (`testenv.py shots`) and state in your final answer what the final screen shows (a run without looking is not a pass), and prune with `testenv.py clean`. Never use an emulator outside `_test_env/`.
 
 ## 6. Copy-Paste Starter Map (Templates A-F in `SDK/AI/system-prompt.md`)
 - **Template A (Lua 5.4.7 NXUI Utility):** `app.json` + `main.lua` + `lang/en.json`

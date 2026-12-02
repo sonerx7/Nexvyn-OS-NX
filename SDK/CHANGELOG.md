@@ -5,6 +5,14 @@ where marked, from the headers and tools in this folder. Browser, App Market and
 the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.4.4**, SDK **1.16**,
 Native SDK **1.5**, native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
 
+## Tools update after 1.4.4 (2026-12-02)
+
+- **Test environment:** all emulator tests now run in one folder, `_test_env/` (`SDK/Tools/nxvtest/testenv.py`, also reachable as `nxvtest.py env ...`). It holds the standard and the Vulkan-compatible emulator, every SD card, the NRO under test and the evidence; nothing else on the PC is used. Setup downloads the emulator builds (sha256 checked) after the user agrees; keys and firmware are copied once from a data folder you name and are never part of a download.
+- **Parallel runs:** every run takes its own emulator slot (own data, SD card and lock), so several runs at once never collide. Emulators start minimized without taking the focus.
+- **Latest release only:** `nxvtest.py` refuses an NRO that is not the latest release (`testenv.py nro --update`); `--allow-old` is for a test of the update path.
+- **Review the screenshots:** after a run the tool lists the key screenshots; open them and describe the final screen in your report (`testenv.py shots`).
+- **Versions and store screenshots:** `SDK/Tools/nxv/app_version_check.py` checks that `store.json`, `app.json` and the package carry the same, higher version. Store screenshots default to handheld mode with a full-screen app window (`"shotMode"` in `store.json` overrides).
+
 ## 1.4.4 (Native SDK 1.5)
 
 - JIT (`NXN_CAP_JIT`), the app fault handler (`NXN_CAP_FAULT_HANDLER`, `NXN_VM_AUTO_COMMIT`, write-watch) and guard pages (`NXN_CAP_GUARD_PAGES`) are on by default: the settings `native.windowedJit`, `native.windowedFaultHandler` and `native.windowedGuardPages` default to on, and `false` still turns a path off. `"grants"` in `app.json` still requires the matching entry. Keep checking capability bits and keep a fallback. No API or ABI change.

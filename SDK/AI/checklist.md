@@ -108,6 +108,7 @@ Give this file to the assistant together with `system-prompt.md`, or paste it at
 - [ ] I answered in the user's language; the app's texts are in English plus the languages the user asked for.
 - [ ] I said how to check it (`python SDK/Tools/nxv/nxv.py check <folder>`) and
       how to run it (copy to `sdmc:/NexvynOS/Applications/<Name>.nxvapp/`, or Studio → Run).
+- [ ] Emulator test (if run): used only `_test_env/` (`SDK/Tools/nxvtest/testenv.py` / `nxvtest.py env ...`; OS repo `tools/testenv.py`), asked user consent before `setup --yes` (keys/firmware from user's `--data-from`), ran in its own slot (`slots`) minimized without focus (click taskbar button to watch), tested on the latest release `NexvynOS.nro` (`nro --check` / `nro --update --yes`, or current source build in OS repo; old NRO only for update-path tests), staged big inputs once (`stage`), opened the key screenshots (`shots`) and stated in the final answer what the final screen shows (a run without looking is not a pass), cleaned old NROs/runs (`clean`), and never used an emulator outside `_test_env/`.
 - [ ] I listed what I am unsure about instead of guessing silently.
 - [ ] For a store submission: `store.json` with `subtitle` / `description` in English at least (more languages when
       wanted), `kind`, `tags` and `shots` (5 recommended) using only `wait`, `wclick`, `wmove`, `key`, `hold`, `dpad`, `text`, `dark`.

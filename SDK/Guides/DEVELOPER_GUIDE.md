@@ -102,6 +102,25 @@ Check fresh installation, update preservation, offline behavior and close/reopen
 Record host, emulator and physical-device results separately. A screenshot does
 not prove input correctness, and emulator frame rate is not console performance.
 
+### Test environment
+
+All PC emulator tests use one folder, `_test_env/` (managed by `SDK/Tools/nxvtest/testenv.py` and `nxvtest.py env ...`
+in the public SDK, or `tools/testenv.py` in the OS repo). It holds both test emulators (`emulator/` and
+`emulator-vulkan/`, selected via `NEXVYN_TEST_FLAVOR=vulkan`), their portable SD cards, the current `NexvynOS.nro`, staged
+big inputs, and run evidence. Nothing else on the PC is used or written; never use an emulator outside `_test_env/`.
+
+Before testing the first time, tell the user which emulator builds will be downloaded or copied (the user supplies
+their own keys and firmware via `--data-from`; Nexvyn never provides or links them), ask consent, and only after a yes
+run `setup --yes` (non-interactive runs without `--yes` refuse). Each job gets its own slot under `_test_env/slots/`
+so several jobs run side by side without collisions (`testenv.py slots` lists them), and every emulator starts minimized
+without focus (click its taskbar button to watch). Always test on the latest release `NexvynOS.nro` (public SDK:
+`testenv.py nro --check` / `nro --update --yes`) or the current source build (OS repo); an old NRO is allowed only
+for an update-path test (`--allow-old` / `NEXVYN_ALLOW_OLD_NRO=1`). After a run, print key screenshots with
+`testenv.py shots [RUN]`, open them with the image reader, and state in your final answer what the final screen shows
+(window or app, readable text, errors, blank areas); a run without looking is not a pass. Stage one copy of each big
+input (`testenv.py stage` — no per-test copies of ISOs, ROMs, or `.nro` files), keep only the current `NexvynOS.nro`
+and prune old runs/logs with `testenv.py clean`, and treat the test SD as disposable (`testenv.py reset-sd`).
+
 ## Package for the App Market
 
 Keep a stable app ID, original port identity and appropriate category/kind/genre.

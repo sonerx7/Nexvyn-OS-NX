@@ -6,16 +6,32 @@ for AI coding assistants that run the loop for you (see [`AI/tasks/test-on-emula
 
 ## 1. Set up the PC emulator
 
-1. Download the PC emulator of your choice that can run Switch homebrew, and set it up with your own keys and
-   firmware. Nexvyn does not provide, link or support those files.
-2. Start it once by hand and check that a homebrew `.nro` opens.
-3. Pick a separate emulator folder for tests so your own save data stays untouched. Note where its virtual SD card
-   folder is: that is the `<SD>` root in this guide.
+All PC emulator testing uses one folder, `_test_env/` (under the project root, or `NEXVYN_TEST_ENV`; a git worktree uses its main checkout's `_test_env/`). It holds every test emulator (`_test_env/emulator/` for the standard emulator build and `_test_env/emulator-vulkan/` for the Vulkan-compatible build), per-job emulator slots (`_test_env/slots/<flavor>-<n>/`, hard-linked with their own portable data and SD card), the current `NexvynOS.nro` (`_test_env/nro/`), staged big inputs (`_test_env/inputs/`), run evidence (`_test_env/runs/`), and temp/lock files (`_test_env/tmp/`). Nothing else on the PC is used or written.
+
+Before testing the first time, tell the user which files will be downloaded or copied (the standard emulator build and/or the Vulkan-compatible build; keys and firmware are always supplied by the user — Nexvyn never provides, links or supports them), ask for the user's consent, and only after a yes run setup with `--yes`:
+
+- Public SDK: `python SDK/Tools/nxvtest/testenv.py setup --yes --data-from <emulator-data-folder>` (or `python SDK/Tools/nxvtest/nxvtest.py env setup --yes ...`)
+- OS source repo: `python tools/testenv.py setup --yes --data-from <emulator-data-folder>`
+
+Pass `--emulator <dir|zip>` and/or `--emulator-vulkan <dir|zip>` when supplying local emulator builds. A non-interactive run without `--yes` refuses to proceed (that is the consent gate). Setup copies the emulators into `_test_env/` and imports keys, firmware and settings once from the the emulator data folder the user names (`--data-from`).
+
+Test-environment rules and commands (`SDK/Tools/nxvtest/testenv.py`, or `tools/testenv.py` in the OS repo; `nxvtest.py env ...` forwards to `testenv.py`):
+
+- **Never use an emulator outside `_test_env/`.** No external data folders, desktop copies, or overrides pointing outside `_test_env/` are allowed (`NEXVYN_TEST_FLAVOR=vulkan` selects `_test_env/emulator-vulkan/`, the default is `emulator`).
+- `status`: check where `_test_env/` is, what is installed, and disk usage (`python tools/testenv.py status`).
+- `slots`: list the parallel emulator slots (`python tools/testenv.py slots`). Each running job gets its own slot under `_test_env/slots/` so several jobs run side by side without collisions; every emulator starts minimized without taking focus (click its taskbar button to watch it).
+- `nro --check` / `nro --update --yes`: check or download (SHA-256 checked) the latest release `NexvynOS.nro` into `_test_env/nro/` (`nro --check` exits 1 when outdated). Always test on the latest release NRO (public SDK) or the current build of the source (OS repo); an old NRO is allowed only for an update-path test (`--allow-old` in `nxvtest.py`, or `NEXVYN_ALLOW_OLD_NRO=1`).
+- `shots [RUN]`: print the key screenshots of a run so you can open them and describe what the final screen shows.
+- `stage SRC SD_REL [--flavor F]`: keep one copy of each big input (ISO, ROM) in `_test_env/inputs/` and hard-link it onto the test SD; never make per-test copies of ISOs, ROMs, or `.nro` files.
+- `clean [--keep-runs N]`: keep only the current `NexvynOS.nro` and remove temp files, logs and old runs.
+- `reset-sd [--flavor F]`: empty the test SD card of one emulator (the test SD is disposable).
+
+The SD card root `<SD>` in this guide is `_test_env/emulator/portable/sdcard` (or `_test_env/emulator-vulkan/portable/sdcard` when `NEXVYN_TEST_FLAVOR=vulkan`).
 
 ## 2. Copy the files
 
-- The system: copy `NexvynOS.nro` (one single, current file; old copies in the folder you open can be started by
-  mistake) to `<SD>/switch/`, or open it directly from the emulator's menu.
+- The system: always test on the latest release `NexvynOS.nro` (public SDK: `testenv.py nro --check` / `nro --update --yes`, stored in `_test_env/nro/`) or the current source build (OS repo); an old NRO is allowed only for an update-path test (`--allow-old` / `NEXVYN_ALLOW_OLD_NRO=1`). Keep only the single current `NexvynOS.nro` in `_test_env/nro/` and `<SD>/switch/`; `testenv.py clean` removes old copies so an outdated `.nro` is never started by mistake.
+- Big inputs (ISOs, ROMs): stage once with `testenv.py stage SRC SD_REL` instead of copying per test.
 - Your app: build and package it, then copy the `.nxvapp` to `<SD>/NexvynOS/Applications/` (or run
   `python SDK/Tools/nxv/nxv.py install <folder> --sd <SD>`; native apps: `python tools/nxv_native run <app> --sd <SD>`
   from the kit folder). An unsigned package installs with a warning.
@@ -33,7 +49,7 @@ for AI coding assistants that run the loop for you (see [`AI/tasks/test-on-emula
 └── Users/<name>/           the user's files
 ```
 
-Remove `autorun.txt` when you are done, or the next boot runs it again.
+`<SD>` lives inside `_test_env/<flavor>/portable/sdcard` and is disposable (`testenv.py reset-sd`). Remove `autorun.txt` when you are done, or the next boot runs it again.
 
 ## 3. The autorun script
 
@@ -95,8 +111,7 @@ Notes:
 
 ## 4. Screenshots and logs
 
-- Screenshots: `shot <name>` writes `<SD>/NexvynOS/autoshots/<name>.png`. Take one at each important step. Look at the
-  one or two key pictures yourself; do not try to scan dozens of images.
+- Screenshots: `shot <name>` writes `<SD>/NexvynOS/autoshots/<name>.png`. Take one at each important step. After a run, list the key screenshots with `testenv.py shots [RUN]`, open them with the image reader, and state in your final answer what the final screen shows (window or app, readable text, errors, blank areas); a run without looking is not a pass. Do not try to scan dozens of images.
 - Take Store screenshots with the system language set to English (`lang en`).
 - Logs: `<SD>/NexvynOS/System/Logs/system.log` (system and runtime lines, `stats`, `stall`, `perf`),
   `System/Logs/Apps/<app id>.log` (what your app printed) and `System/Logs/Crashes/` (crash reports with addresses).
@@ -170,15 +185,13 @@ resources must not grow. A hang or a growing number is a bug. Do it again in gro
   restore changed settings, empty `autoshots/` after you moved what you need. A test must leave the profile as it found it.
 - **Keep sessions short** (under about 60 seconds each). Long sessions make the emulator's memory grow and hide real
   numbers.
-- **Start the emulator minimized**, without taking window focus, so it never jumps in front of whatever you are doing.
-- **One emulator at a time, one script at a time.** If several people or agents share a machine, take a lock first (a
-  lock file next to the SD folder, with the owner and time), wait for it without spending effort, and release it in a
-  `finally`. Kill a stuck emulator only if it is yours.
-- Never use your real accounts, keys or save data in a test profile.
+- **Start the emulator minimized**, without taking window focus, so it never jumps in front of whatever you are doing (click its taskbar button to watch it).
+- **Parallel jobs use separate slots.** Each job gets its own slot under `_test_env/slots/` (hard-linked emulator, own portable data and SD card, released on exit), so several jobs run side by side without collisions; `testenv.py slots` lists them. Kill a stuck emulator only if it belongs to your slot in `_test_env/`.
+- Never use your real accounts, keys or save data in a test profile, and never use an emulator outside `_test_env/`.
 
-### Parallel emulator instances
+### Emulator flavors in `_test_env/`
 
-All emulator tests default to the primary install (instance A), guarded by the shared lock. A second, fully isolated portable install (instance B, audio output off, with its own firmware, keys, `Config.json` and SD card) lets two functional sessions run in parallel. Select it with `NEXVYN_RYU_INSTANCE=B` (for example `NEXVYN_RYU_INSTANCE=B python tests/html5/run_ryu.py canvas-shadow`), and override its folder with `NEXVYN_RYU_B_DIR` (helper: `tools/ryu_env.py`). Instance B uses its own separate lock file; instance A ignores B's processes and vice versa. B's SD starts empty (`sdcard/switch/NexvynOS.nro` only), so a test that needs apps or packages copies them in (copy the current `NexvynOS.nro` there or pass `NRO=...`). With the console profile (`NEXVYN_CONSOLE_PROFILE=1`), B uses separate P-cores by default (`NEXVYN_CONSOLE_MASK=0x5500`; A uses `0x55`); set `NEXVYN_CONSOLE_MASK` to override. Parallel runs still share CPU, caches and GPU, so run performance measurements alone and use parallel sessions for functional tests only.
+All emulator tests run through `tools/ryu_env.py` against `_test_env/` (each job acquires its own slot and starts minimized without focus; click its taskbar button to watch). Set `NEXVYN_TEST_FLAVOR=vulkan` to run the Vulkan-compatible build in `_test_env/emulator-vulkan/` instead of the default `_test_env/emulator/`. External installs and legacy overrides pointing outside `_test_env/` are refused. With the console profile (`NEXVYN_CONSOLE_PROFILE=1`), `NEXVYN_CONSOLE_MASK` can override the CPU affinity mask.
 
 ## 10. Public tools
 

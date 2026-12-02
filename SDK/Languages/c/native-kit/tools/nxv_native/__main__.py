@@ -619,7 +619,7 @@ def cmd_run(a):
                 raise
             die("pass --sd with the SD card root, or set NEXVYN_SD")
     if not os.path.isdir(sd):
-        die("SD card folder not found: %s (pass --sd)" % sd)
+        die("SD card folder not found: %s (pass --sd, or set up the test env: python tools/testenv.py setup)" % sd)
     dest = os.path.join(sd, "NexvynOS", "Applications", os.path.basename(stage))
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     if os.path.isdir(dest):
@@ -794,7 +794,7 @@ def main():
     p.set_defaults(fn=cmd_package)
     p = sub.add_parser("run", help="copy the bundle to the emulator SD card (does not start the emulator)")
     p.add_argument("dir", nargs="?")
-    p.add_argument("--sd", help="SD card root (or set NEXVYN_SD)")
+    p.add_argument("--sd", help="SD card root (default: the test env SD card when it exists, else required)")
     p.add_argument("--windowed", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--exclusive", action="store_true", help=argparse.SUPPRESS)
     p.set_defaults(fn=cmd_run)

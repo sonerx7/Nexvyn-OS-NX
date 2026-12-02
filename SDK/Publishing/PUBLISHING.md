@@ -125,6 +125,7 @@ sandboxed, so users are asked once more.
 }
 ```
 
+- Every update raises the version in `store.json`, `app.json` and the package together (check with `python SDK/Tools/nxv/app_version_check.py`); store screenshots default to handheld mode with a full-screen app window, and `"shotMode": {"docked": true, "window": "normal"}` overrides that per item.
 - `subtitle` (at most 45 characters) and `description`: **English is required**; add any other language you
   like (Turkish, German, French, Spanish, Japanese, Chinese, Korean). Missing languages fall back to English.
 - `kind`: `app`, `game`, `demo`, `port`, `emulator` or `template`. `emuCategory` (for `emulator`): `handheld`, `console`, `pc`, `arcade`, `multi` or `other` (string or list; derived from folder under `Store/Emulators/<subcat>/` when omitted). `tags`: lower-case search words. `featured` is set by the maintainer.

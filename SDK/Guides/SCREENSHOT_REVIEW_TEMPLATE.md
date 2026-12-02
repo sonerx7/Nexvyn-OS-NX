@@ -58,6 +58,8 @@ PASS needs the expected content. The main-task shots must show the real main tas
 
 Check each image for:
 
+- Store screenshots: handheld mode and the app window full screen, unless the developer asked for another mode (`shotMode` in `store.json`). Name the mode used.
+- Version: `store.json`, `app.json` and the package carry the same `MAJOR.MINOR.PATCH` version, higher than the previous release (`python SDK/Tools/nxv/app_version_check.py`).
 - Correct resolution and aspect for the mode (handheld or docked). Not stretched, not cropped.
 - No cut or overlapping UI. Text is readable at the chosen text scale and in the chosen locale.
 - HUD present in the main task.

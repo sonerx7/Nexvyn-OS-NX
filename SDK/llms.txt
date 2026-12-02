@@ -126,6 +126,7 @@
 ## Tools
 
 - [Tools/nxv/nxv.py](Tools/nxv/nxv.py): CLI: new, create, check, build, pack, icon, install, push
+- [Tools/nxvtest/nxvtest.py](Tools/nxvtest/nxvtest.py) / `Tools/nxvtest/testenv.py`: isolated `_test_env/` for all emulator tests (standard and Vulkan builds, per-job parallel slots via `slots`, minimized launch—click taskbar button to watch, latest release NRO via `nro --check` / `nro --update --yes` or current source build, staged inputs, runs); ask user consent before `setup --yes` (keys/firmware from user's `--data-from`), open key screenshots (`shots`) and state what the final screen shows (a run without looking is not a pass), never use an emulator elsewhere
 - [Tools/nxv/nxv_i18n.py](Tools/nxv/nxv_i18n.py): eight-locale checker and pseudo-localizer: --check <bundle>, --pseudo <text>
 - [Tools/nxv/nxv_create.py](Tools/nxv/nxv_create.py): unified project creator with runtime recommendation (nxv.py create)
 - [Languages/c/native-kit/tools/nxv_native/](Languages/c/native-kit/tools/nxv_native/): native CLI: new, build, lib, check-lib, check-win, check-design, shader, package, run, symbolize, doctor

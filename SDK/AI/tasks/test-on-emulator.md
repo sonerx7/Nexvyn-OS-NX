@@ -1,18 +1,30 @@
 # Task: test my app in the emulator until it passes
 
-Send after `system-prompt.md` + the language pack, once the app files exist. The assistant needs a terminal on a PC that
-has an emulator installation that already runs homebrew (the user provides it; never ask for, download or describe keys,
-firmware or system files).
+Send after `system-prompt.md` + the language pack, once the app files exist. All emulator tests run inside the single
+`_test_env/` folder managed by `SDK/Tools/nxvtest/testenv.py` (or `nxvtest.py env ...`; `tools/testenv.py` in the OS
+repo). Never use an emulator anywhere else on the PC, and never provide or link keys or firmware (the user supplies
+their own).
 
 ```text
 Test my Nexvyn OS app automatically with SDK/Tools/nxvtest and fix what fails. Loop until the run is PASS.
 
-Setup (once):
+Ask consent & Setup (once):
 1. Read SDK/Tools/nxvtest/README.md and SDK/Guides/AutomatedTesting.md.
-2. If nxvtest.json does not exist, ask me for the path of the emulator program and run:
-   python SDK/Tools/nxvtest/nxvtest.py init --emulator-exe "<path>" --os-nro latest --app "<my app folder>"
+2. Check if the test env exists: python SDK/Tools/nxvtest/testenv.py status (or nxvtest.py env status).
+3. If _test_env/ is not set up yet, tell me which files will be downloaded or copied (the standard and/or
+   Vulkan emulator builds; I supply my own keys and firmware from an existing emulator data folder, Nexvyn never
+   provides or links them) and ask for my consent plus the emulator data folder path (--data-from, and --emulator /
+   --emulator-vulkan if local).
+4. Only after I say yes, run setup with --yes (a non-interactive run without --yes refuses: that is the consent gate):
+   python SDK/Tools/nxvtest/testenv.py setup --yes --data-from "<emulator-data-folder>"
+   (or: python SDK/Tools/nxvtest/nxvtest.py env setup --yes --data-from "<emulator-data-folder>")
+   Never use an emulator outside _test_env/. Keep only one copy of any big input via `testenv.py stage SRC SD_REL`.
+5. Ensure the latest NexvynOS.nro is used:
+   python SDK/Tools/nxvtest/testenv.py nro --check   (if outdated, run `nro --update --yes` with my consent, or use --os-nro latest)
+   Always test on the latest release NRO (public SDK) or the current build (OS repo); use an old NRO only for an update-path test (`--allow-old` / `NEXVYN_ALLOW_OLD_NRO=1`).
+6. Initialize nxvtest if nxvtest.json does not exist:
+   python SDK/Tools/nxvtest/nxvtest.py init --os-nro latest --app "<my app folder>"
    then: python SDK/Tools/nxvtest/nxvtest.py setup
-   If setup says there is no emulator data to copy, ask me for the emulator's data folder (emulator_data_template).
 
 Write the scenario (tests/start.json, then one more per feature):
 - First step: {"launch": "<the app id from app.json>"}, then {"wait": 3}.
@@ -26,7 +38,11 @@ Write the scenario (tests/start.json, then one more per feature):
 - End with {"expect_no_crash": true} and {"max_not_responding": 0}.
 - Keep every scenario under 60 seconds of waiting.
 
-Run: python SDK/Tools/nxvtest/nxvtest.py run tests/start.json   (one emulator at a time; never run two runs in parallel)
+Run:
+- python SDK/Tools/nxvtest/nxvtest.py run tests/start.json   (each job gets its own emulator slot in _test_env/ so parallel jobs run side by side without colliding; every emulator starts minimized without focus—click its taskbar button to watch; check active slots with `testenv.py slots`; set NEXVYN_TEST_FLAVOR=vulkan for the Vulkan build)
+
+Clean (after testing):
+- Run python SDK/Tools/nxvtest/testenv.py clean (or nxvtest.py env clean) to remove temp files, logs, old runs and old NexvynOS.nro copies (keeps only the current NexvynOS.nro). The test SD is disposable (testenv.py reset-sd).
 
 Read the result:
 - The exit code: 0 = PASS, 1 = FAIL, 2 = setup problem (fix the setup, it is not an app failure).
@@ -36,8 +52,7 @@ Read the result:
   error, traceback, not responding), do not read them top to bottom.
 
 Screenshot rules:
-- Open at most two key screenshots per run, as images, and only to check what the checks cannot: layout, clipped or
-  overlapping text, the right screen. Do not scan every file and do not try to read text out of pictures.
+- Run `python SDK/Tools/nxvtest/testenv.py shots` (or `nxvtest.py env shots`, or use the key screenshots printed by `nxvtest.py run`) and open them with the image reader to check layout, clipped or overlapping text, errors, blank areas, and the right screen. Do not scan dozens of files.
 - A picture that passes "not blank" can still be wrong; if the screen looks wrong, fix the app, and add a log line or
   a screenshot comparison that would have caught it.
 
@@ -49,8 +64,9 @@ Fix and loop:
 - After each fix run the same scenario again. Stop after the run is PASS twice in a row, or after 5 rounds without
   progress: then report what you tried and what still fails.
 
-Finish with: the scenario files, the last result summary (PASS or FAIL per check), the screenshot names you looked
-at, and what the tool cannot tell (looks, taste, console speed: say that a test on a real console is still needed).
+Describe what you saw (required last step):
+- Open the key screenshots printed by `testenv.py shots` (or `nxvtest.py run`) with the image reader and state in your final answer what the final screen shows (which window or app, readable text, errors, blank areas). A run without looking is not a pass.
+- Finish with: the scenario files, the last result summary (PASS or FAIL per check), the screenshot names you looked at and what the final screen shows, and what the tool cannot tell (looks, taste, console speed: say that a test on a real console is still needed).
 ```
 
 Notes for the person using this prompt:

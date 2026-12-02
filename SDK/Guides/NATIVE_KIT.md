@@ -98,8 +98,11 @@ python tools/nxv_native run mygame --sd <SD card root>  # copies the bundle to <
   as "needs a newer Nexvyn OS" instead of reading it as a script, so the packer refuses a native package without it.
 - `python tools/nxv.py pack --delta old.nxvapp new.nxvapp` (source checkout only) makes a delta package (only the files that changed; the new
   package packed with `--stamp`) for the App Market's optional delta updates (`NXVAPP_FORMAT.md` 5c).
-- `run` only copies files. It never starts an emulator or Nexvyn; you do that. Default SD root:
-  `<emulator-profile>/sdcard`.
+- `run` only copies files. It never starts an emulator or Nexvyn; you do that. Default SD root: the test env SD card
+  (`_test_env/<flavor>/portable/sdcard`, set up after user consent with `tools/testenv.py setup --yes` in the OS repo
+  or `SDK/Tools/nxvtest/testenv.py setup --yes` in the public SDK). Never use an emulator outside `_test_env/`.
+  Each emulator job acquires its own slot (`testenv.py slots`) so parallel jobs run side by side, and starts minimized
+  without focus (click its taskbar button to watch). Always test on the latest release `NexvynOS.nro` (`testenv.py nro --check` / `nro --update --yes` in the public SDK, or the current source build in the OS repo; old NRO only for an update-path test). After a run, open the key screenshots (`testenv.py shots`) and state in your final answer what the final screen shows; a run without looking is not a pass.
 - Project layout: `CMakeLists.txt`, `src/`, `app.json`, `icon.png`. Optional `data/` and `romfs/` folders are packed
   next to the module.
 
