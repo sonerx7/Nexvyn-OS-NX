@@ -41,13 +41,13 @@
     "zh": "Xenia 将基于 AArch64 JIT 与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 从 SD 卡（/xenia/roms）浏览并启动你自己的 .xex 与 .iso 文件\n• 支持性能预设、FPS 上限、垂直同步、异步着色器和自动全屏\n• 完整支持手柄与触控操作（L + R + Minus 返回菜单）\n• 不包含任何游戏或 BIOS。"
   },
   "changelog": {
-    "en": "0.2.1: Expanded Compact VM up to 512/384 MiB (128 MiB XEX heap + up to 256 MiB physical RAM) and raised app memory profile to 2048 MiB to fix 0xc0000225 on large XEX titles.",
-    "tr": "0.2.1: Büyük XEX oyunlarındaki 0xc0000225 hatasını gidermek için Compact VM 512/384 MiB'a (128 MiB XEX + 256 MiB'a kadar fiziksel RAM) ve bellek profili 2048 MiB'a çıkarıldı.",
-    "de": "0.2.1: Compact-VM auf bis zu 512/384 MiB (128 MiB XEX + bis zu 256 MiB RAM) und Speicherprofil auf 2048 MiB erweitert (behebt 0xc0000225 bei großen XEX-Titeln).",
-    "es": "0.2.1: VM compacta ampliada hasta 512/384 MiB (128 MiB XEX + hasta 256 MiB RAM física) y perfil de memoria a 2048 MiB para corregir 0xc0000225 en XEX grandes.",
-    "fr": "0.2.1 : VM compacte étendue jusqu'à 512/384 Mio (128 Mio XEX + jusqu'à 256 Mio RAM physique) et profil mémoire porté à 2048 Mio pour corriger 0xc0000225.",
-    "ja": "0.2.1: 大容量XEXでの 0xc0000225 エラー対策として Compact VM を最大 512/384 MiB（XEX 128 MiB + 物理RAM最大256 MiB）、メモリ上限を 2048 MiB に拡張。",
-    "ko": "0.2.1: 대용량 XEX의 0xc0000225 오류 해결을 위해 Compact VM을 최대 512/384 MiB(XEX 128 MiB + 물리 RAM 최대 256 MiB), 메모리 프로필을 2048 MiB로 확장.",
-    "zh": "0.2.1: 将 Compact VM 扩展至最高 512/384 MiB（128 MiB XEX + 最高 256 MiB 物理内存），内存配置提升至 2048 MiB，修复大型 XEX 的 0xc0000225 错误。"
+    "en": "0.3.0: Fixed 0xc0000001 Setup failure & PPCContext compact VM translation (supports 384/320 MiB Compact VM + larger XEX titles), eliminated OpenGL idle spinlock & SD log spam for max FPS, rebuilt sidebar UI with full 8-language support, analog deadzone, stack/XMA/readback tuning and log viewer.",
+    "tr": "0.3.0: 0xc0000001 kurulum hatası ve PPCContext kompakt VM çevirisi düzeltildi (384/320 MiB Compact VM + büyük XEX desteği), gereksiz OpenGL döngüsü ve SD log yükü kaldırılarak FPS ciddi şekilde artırıldı; tam 8 dil desteği, yeni yan menülü arayüz, analog ölü bölge, XMA/stack/readback ayarları ve kayıt görüntüleyici eklendi.",
+    "de": "0.3.0: Setup-Fehler 0xc0000001 & PPCContext-VM-Übersetzung behoben (384/320 MiB Compact-VM + größere XEX-Titel), OpenGL-Leerlaufbremse & Log-Spam für maximale FPS entfernt, neue Seitenleisten-UI mit vollständiger 8-Sprachen-Unterstützung und erweiterten Einstellungen.",
+    "es": "0.3.0: Corregido el error 0xc0000001 y la traducción VM de PPCContext (VM compacta de 384/320 MiB), eliminado el bucle inactivo OpenGL y spam de registros para máximos FPS; nueva interfaz con barra lateral, 8 idiomas completos y ajustes avanzados.",
+    "fr": "0.3.0 : Correction de l'erreur 0xc0000001 et de la traduction VM PPCContext (VM compacte 384/320 Mio), suppression de la boucle OpenGL inutile et du spam de journaux pour des FPS maximaux, nouvelle interface latérale complète en 8 langues.",
+    "ja": "0.3.0: 0xc0000001 エラーと PPCContext 仮想メモリ変換を修正（384/320 MiB 対応）、OpenGL アイドル負荷とログ書込を削減して FPS を大幅向上、完全8言語対応の新サイドバーUIと詳細設定を追加。",
+    "ko": "0.3.0: 0xc0000001 오류 및 PPCContext VM 변환 수정(384/320 MiB 지원), OpenGL 유휴 스핀 및 로그 부하 제거로 FPS 대폭 향상, 완전한 8개 언어 지원과 새 사이드바 UI 및 세부 설정 추가.",
+    "zh": "0.3.0: 修复 0xc0000001 初始化错误与 PPCContext 内存映射（支持 384/320 MiB 紧凑 VM），移除 OpenGL 空转与日志 I/O 开销大幅提升帧率，全新侧边栏界面、完整 8 国语言与高级性能选项。"
   }
 }
