@@ -34,7 +34,7 @@
   "liveResize": true,
   "grants": ["jit", "fault"],
   "permissions": [],
-  "memory": 2048,
+  "memory": 1536,
   "mainStackKiB": 4096,
   "loadingHint": true,
   "fullscreenPause": true

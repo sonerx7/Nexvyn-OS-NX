@@ -10419,7 +10419,7 @@
         "ko": "rpcs3 (Playstation 3 Emulator · Beta)는 RPCS3-Libretro 코어, 듀얼 매핑 JIT, AArch64 SPU LLVM 리컴파일러를 탑재한 Nintendo Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터입니다. Nintendo Switch 이식: sonerx7 (https://github.com/sonerx7).\n\n• 초기 베타: 네이티브 런처, 펌웨어 관리, SPU LLVM JIT 활성화; PPU LLVM JIT는 개발 중(현재 PPU 인터프리터 동작)\n• Nintendo Switch / Nexvyn OS 1.4.3+(Native SDK 1.5) 필요\n• 게임 및 PS3 펌웨어는 포함되어 있지 않습니다.",
         "zh": "rpcs3 (Playstation 3 Emulator · Beta) 将基于 RPCS3-Libretro、双映射 JIT 与 AArch64 SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Nintendo Switch（Nexvyn OS）。Nintendo Switch 移植作者：sonerx7 (https://github.com/sonerx7)。\n\n• 早期 Beta 版本：原生启动器、固件管理与 SPU LLVM JIT 已启用；PPU LLVM JIT 仍在开发中（当前 PPU 运行于解释器）\n• 需要 Nintendo Switch / Nexvyn OS 1.4.3+（Native SDK 1.5）\n• 不包含任何游戏或 PS3 固件。"
       },
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/icon.png",
@@ -10433,8 +10433,8 @@
       "featured": false,
       "license": "GPL-2.0-only",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/rpcs3-ps3.nxvapp",
-      "size": 50539516,
-      "sha256": "8cbfdae62527298dc69ff6a47cc44a9bff973aa51b07bd250f111fd45b6ed792",
+      "size": 50532807,
+      "sha256": "8c6d86014ed9e2e45af08da10d3b1d1d68fa7370d94221a89805962c67d4125f",
       "minSdk": "1.16",
       "targetSdk": "1.16",
       "subtitle": {
@@ -10448,14 +10448,14 @@
         "zh": "PlayStation 3 模拟器（Beta）· Nintendo Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.2.0 (Beta): Initial public Beta release on Nexvyn OS 1.4.3+ (Native SDK 1.5) with dual-mapped OS JIT memory, AArch64 LLVM linked for SPU recompiler, native launcher UI, and 8-language localization. PPU LLVM JIT is in progress.",
-        "tr": "0.2.0 (Beta): Nexvyn OS 1.4.3+ (Native SDK 1.5) için ilk genel Beta sürümü; çift eşlemeli OS JIT belleği, SPU yeniden derleyicisi için AArch64 LLVM entegrasyonu, yerel başlatıcı arayüzü ve 8 dil desteği. PPU LLVM JIT geliştirme aşamasındadır.",
-        "de": "0.2.0 (Beta): Erste öffentliche Beta für Nexvyn OS 1.4.3+ (Native SDK 1.5) mit Dual-Mapped-JIT, AArch64-SPU-LLVM, nativem Launcher und 8 Sprachen. PPU-LLVM-JIT in Arbeit.",
-        "es": "0.2.0 (Beta): Primera beta pública para Nexvyn OS 1.4.3+ (Native SDK 1.5) con memoria JIT de doble mapeo, SPU LLVM AArch64, lanzador nativo y 8 idiomas. PPU LLVM JIT en progreso.",
-        "fr": "0.2.0 (Beta) : Première bêta publique pour Nexvyn OS 1.4.3+ (Native SDK 1.5) avec JIT double-mappé, SPU LLVM AArch64, lanceur natif et 8 langues. PPU LLVM JIT en cours.",
-        "ja": "0.2.0 (Beta): Nexvyn OS 1.4.3+（Native SDK 1.5）向け初回公開ベータ。デュアルマップJIT、AArch64 SPU LLVM、ネイティブランチャー、8言語対応。PPU LLVM JITは開発中。",
-        "ko": "0.2.0 (Beta): Nexvyn OS 1.4.3+(Native SDK 1.5) 최초 공개 베타. 듀얼 매핑 JIT, AArch64 SPU LLVM, 네이티브 런처 및 8개 언어 지원. PPU LLVM JIT 개발 중.",
-        "zh": "0.2.0 (Beta)：面向 Nexvyn OS 1.4.3+（Native SDK 1.5）的首个公开 Beta 版本，包含双映射 JIT、AArch64 SPU LLVM、原生启动器与 8 语言支持。PPU LLVM JIT 开发中。"
+        "en": "0.2.1 (Beta): Fixed windowed launch failure by removing disallowed nxn_thread_hint_request import (passes nxwin_imports check-win), redesigned launcher UI (RPCS3 emblem hero, game search/filter, scrollable library & log, quick performance presets, SPU LLVM default, Help tab), and updated to the official RPCS3 icon.",
+        "tr": "0.2.1 (Beta): Pencereli açılış hatasına yol açan nxn_thread_hint_request çağrısı kaldırıldı (check-win PASS), launcher arayüzü yenilendi (RPCS3 amblemli üst kart, oyun arama/filtreleme, kaydırılabilir kitaplık ve günlük, hızlı performans profilleri, varsayılan SPU LLVM, Yardım sekmesi) ve resmi RPCS3 ikonu eklendi.",
+        "de": "0.2.1 (Beta): Startfehler im Fenstermodus behoben (nxn_thread_hint_request entfernt, check-win PASS), überarbeitete Launcher-Oberfläche mit Suchfilter, Schnellprofilen und Hilfe-Tab sowie offizielles RPCS3-Symbol.",
+        "es": "0.2.1 (Beta): Corregido el error de inicio en ventana (nxn_thread_hint_request eliminado, check-win PASS), interfaz del lanzador renovada con filtro de búsqueda, perfiles rápidos, pestaña de Ayuda e icono oficial de RPCS3.",
+        "fr": "0.2.1 (Beta) : Correction du démarrage en mode fenêtré (nxn_thread_hint_request supprimé, check-win PASS), interface du lanceur modernisée avec filtre, profils rapides, onglet Aide et icône officielle RPCS3.",
+        "ja": "0.2.1 (Beta): ウィンドウ起動エラーを修正（nxn_thread_hint_request を削除、check-win PASS）、ランチャーUI刷新（検索・プリセット・ヘルプタブ）および公式RPCS3アイコンを採用。",
+        "ko": "0.2.1 (Beta): 창 모드 실행 오류 수정(nxn_thread_hint_request 제거, check-win PASS), 런처 UI 개편(검색, 빠른 프리셋, 도움말 탭) 및 공식 RPCS3 아이콘 적용.",
+        "zh": "0.2.1 (Beta)：修复窗口模式启动失败问题（移除 nxn_thread_hint_request，通过 check-win 检查），全面升级启动器界面（搜索过滤、快捷预设、帮助标签页），并更换为官方 RPCS3 图标。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10470,6 +10470,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.2.1",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.2.0",
           "date": "2026-12-02"
@@ -11422,8 +11426,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11909277,
-      "sha256": "14c26c4368da862379afed5f9c4591f6764a1e33b605b74b4e4606222193c31d",
+      "size": 11908946,
+      "sha256": "51f7add3e3c08ba6dbd59fe7df87b1f1de65c34596548b4b3a02b6046fe45209",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
