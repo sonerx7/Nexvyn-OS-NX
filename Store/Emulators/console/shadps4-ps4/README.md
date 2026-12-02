@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.1.0` (Beta) |
+| **Version** | `0.1.1` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |

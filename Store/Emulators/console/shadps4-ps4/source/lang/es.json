@@ -29,5 +29,6 @@
   "ui.boot.note": "Los pasos se cuentan a partir de las llamadas propias del juego. Leer archivos y la primera imagen suelen ser la parte lenta.",
   "ui.boot.halted": "El juego se detuvo: %s",
   "ui.boot.step.unpack": "Desempaquetando paquete",
-  "ui.boot.unpack": "%.1f de %.1f MB, %u archivos"
+  "ui.boot.unpack": "%.1f de %.1f MB, %u archivos",
+  "ui.btn.open": "Abrir PKG / ELF"
 }

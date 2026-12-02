@@ -29,5 +29,6 @@
   "ui.boot.note": "Steps are counted from the game's own calls. Reading files and the first picture are usually the slow part.",
   "ui.boot.halted": "The game stopped: %s",
   "ui.boot.step.unpack": "Unpacking package",
-  "ui.boot.unpack": "%.1f of %.1f MB, %u files"
+  "ui.boot.unpack": "%.1f of %.1f MB, %u files",
+  "ui.btn.open": "Open PKG / ELF"
 }

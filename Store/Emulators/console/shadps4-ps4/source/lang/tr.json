@@ -29,5 +29,6 @@
   "ui.boot.note": "Adımlar oyunun kendi çağrılarından sayılır. Dosya okuma ve ilk görüntü genelde en yavaş kısımdır.",
   "ui.boot.halted": "Oyun durdu: %s",
   "ui.boot.step.unpack": "Paket açılıyor",
-  "ui.boot.unpack": "%.1f / %.1f MB, %u dosya"
+  "ui.boot.unpack": "%.1f / %.1f MB, %u dosya",
+  "ui.btn.open": "PKG / ELF Aç"
 }

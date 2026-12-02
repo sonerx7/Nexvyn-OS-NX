@@ -10498,13 +10498,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 4427825,
-      "sha256": "a280d973cfc5e01d70bdb6d8769f19715424dead3696731905dc495b668ecb84",
+      "size": 4429242,
+      "sha256": "10d2cb6292d1397cb37a91562593814e71b189e4913aa756bca2a4b88251e72f",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10530,14 +10530,14 @@
         "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.1.0 (Beta): Initial public beta release on Nexvyn OS 1.4.3+ (Native 1.5). Includes Blink x86_64-to-ARM64 JIT, Orbis HLE, GLES-to-OpenGL 4.3 bridge, in-app UDP loopback sockets, loading performance hints, and 8-language UI.",
-        "tr": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5) için ilk herkese açık beta sürümü. Blink x86_64→ARM64 JIT, Orbis HLE, GLES-OpenGL 4.3 köprüsü, uygulama içi UDP loopback soketleri, yükleme performans ipuçları ve 8 dil desteği içerir.",
-        "de": "0.1.0 (Beta): Erste öffentliche Beta für Nexvyn OS 1.4.3+ (Native 1.5) mit Blink x86_64-zu-ARM64-JIT, Orbis HLE, GLES-OpenGL-4.3-Brücke und 8 Sprachen.",
-        "es": "0.1.0 (Beta): Primera beta pública para Nexvyn OS 1.4.3+ (Native 1.5) con Blink JIT x86_64 a ARM64, Orbis HLE, puente GLES-OpenGL 4.3 y 8 idiomas.",
-        "fr": "0.1.0 (Bêta) : Première bêta publique pour Nexvyn OS 1.4.3+ (Native 1.5) avec Blink JIT x86_64 vers ARM64, Orbis HLE, pont GLES-OpenGL 4.3 et 8 langues.",
-        "ja": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5) 向け初回パブリックベータ。Blink JIT、Orbis HLE、GLES-OpenGL 4.3ブリッジ、8言語対応を収録。",
-        "ko": "0.1.0 (Beta): Nexvyn OS 1.4.3+ (Native 1.5)용 첫 공개 베타. Blink JIT, Orbis HLE, GLES-OpenGL 4.3 브리지, 8개 언어 UI 포함.",
-        "zh": "0.1.0 (Beta)：面向 Nexvyn OS 1.4.3+ (Native 1.5) 的首个公开测试版，包含 Blink JIT、Orbis HLE、GLES-OpenGL 4.3 桥接与 8 语言界面。"
+        "en": "0.1.1 (Beta): Fixed out-of-memory launch error on Switch (reduced memory budget from 2816 MiB to 1536 MiB), enabled live window resize, added Open PKG/ELF file picker, expanded SD card ROM scan paths (/shadps4/roms, /ps4/roms), and polished launcher UI with BETA badge.",
+        "tr": "0.1.1 (Beta): Switch'te yetersiz bellek açılış hatası düzeltildi (bellek gereksinimi 2816 MiB'den 1536 MiB'e düşürüldü), canlı pencere boyutlandırma açıldı, PKG/ELF dosya seçici eklendi, SD kart tarama yolları genişletildi (/shadps4/roms, /ps4/roms) ve BETA rozetli arayüz cilalandı.",
+        "de": "0.1.1 (Beta): Startfehler wegen zu wenig Speicher behoben (1536 MiB statt 2816 MiB), Live-Resize aktiviert, PKG/ELF-Dateiauswahl hinzugefügt und SD-Suchpfade erweitert.",
+        "es": "0.1.1 (Beta): Corregido el error de memoria insuficiente al iniciar en Switch (1536 MiB en lugar de 2816 MiB), redimensionado en vivo, selector de archivos PKG/ELF y rutas SD ampliadas.",
+        "fr": "0.1.1 (Bêta) : Correction de l'erreur de mémoire insuffisante au lancement (1536 Mio au lieu de 2816 Mio), redimensionnement en direct, sélecteur de fichiers PKG/ELF et chemins SD étendus.",
+        "ja": "0.1.1 (Beta): Switch起動時のメモリ不足エラーを修正（2816 MiB→1536 MiB）、ライブサイズ変更対応、PKG/ELFファイルピッカー追加、SDスキャンパス拡張。",
+        "ko": "0.1.1 (Beta): Switch 실행 시 메모리 부족 오류 수정(2816 MiB→1536 MiB), 실시간 창 크기 조절 지원, PKG/ELF 파일 선택기 추가 및 SD 스캔 경로 확장.",
+        "zh": "0.1.1 (Beta)：修复 Switch 启动时内存不足错误（2816 MiB 降至 1536 MiB），启用实时窗口缩放，新增 PKG/ELF 文件选择器并扩展 SD 卡扫描路径。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10552,6 +10552,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-02",
       "history": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-02"
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-02"
@@ -11418,8 +11422,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 11909280,
-      "sha256": "702ecef8d3238b14802f72514a166994d9cc677abcc3482595c8f03b5a9a8385",
+      "size": 11909277,
+      "sha256": "14c26c4368da862379afed5f9c4591f6764a1e33b605b74b4e4606222193c31d",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [

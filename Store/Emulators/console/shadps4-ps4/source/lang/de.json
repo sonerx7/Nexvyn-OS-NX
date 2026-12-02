@@ -29,5 +29,6 @@
   "ui.boot.note": "Schritte werden anhand der eigenen Aufrufe des Spiels gezählt. Das Lesen der Dateien und das erste Bild dauern meist am längsten.",
   "ui.boot.halted": "Das Spiel wurde beendet: %s",
   "ui.boot.step.unpack": "Paket wird entpackt",
-  "ui.boot.unpack": "%.1f von %.1f MB, %u Dateien"
+  "ui.boot.unpack": "%.1f von %.1f MB, %u Dateien",
+  "ui.btn.open": "PKG / ELF öffnen"
 }

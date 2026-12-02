@@ -29,5 +29,6 @@
   "ui.boot.note": "手順はゲーム自身の呼び出しから数えます。ファイルの読み込みと最初の画面表示が通常は最も時間がかかります。",
   "ui.boot.halted": "ゲームが停止しました: %s",
   "ui.boot.step.unpack": "パッケージを展開中",
-  "ui.boot.unpack": "%.1f / %.1f MB、%u 個のファイル"
+  "ui.boot.unpack": "%.1f / %.1f MB、%u 個のファイル",
+  "ui.btn.open": "PKG / ELF を開く"
 }

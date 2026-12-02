@@ -29,5 +29,6 @@
   "ui.boot.note": "단계는 게임 자체의 호출을 기준으로 집계됩니다. 파일 읽기와 첫 화면 표시가 보통 가장 오래 걸립니다.",
   "ui.boot.halted": "게임이 중단되었습니다: %s",
   "ui.boot.step.unpack": "패키지 압축 해제 중",
-  "ui.boot.unpack": "%.1f / %.1f MB, 파일 %u개"
+  "ui.boot.unpack": "%.1f / %.1f MB, 파일 %u개",
+  "ui.btn.open": "PKG / ELF 열기"
 }

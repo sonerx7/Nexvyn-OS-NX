@@ -29,5 +29,6 @@
   "ui.boot.note": "步骤根据游戏自身的调用计数。通常读取文件和首帧画面最慢。",
   "ui.boot.halted": "游戏已停止：%s",
   "ui.boot.step.unpack": "正在解包软件包",
-  "ui.boot.unpack": "%.1f / %.1f MB，%u 个文件"
+  "ui.boot.unpack": "%.1f / %.1f MB，%u 个文件",
+  "ui.btn.open": "打开 PKG / ELF"
 }
