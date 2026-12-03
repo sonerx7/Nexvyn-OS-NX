@@ -9902,22 +9902,22 @@
         "zh": "PPSSPP"
       },
       "description": {
-        "en": "PPSSPP brings PlayStation Portable emulation to Nexvyn OS 1.4.4 on Switch with ARM64 JIT + Vertex Decoder JIT, OpenGL/GLES3 multi-threaded rendering, GPU readback skipping, and FFmpeg media decoding. Ported by sonerx7.\n\n• Modern Xenia-style Game Library with automatic PSP ICON0/PIC1 cover art & PARAM.SFO Title ID extraction from ISO/PBP files (plus external .png covers)\n• Recursive folder scanner & auto-discovery for .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf, and .prx files\n• Complete 8-language UI & in-app language switcher (Turkish, English, German, Spanish, French, Japanese, Korean, Chinese) synced with PPSSPP core\n• 28+ graphics, CPU, audio & OS 1.4.4 Turbo FPS settings: Skip GPU Readback, Multi-Threaded Render, Separate SAS Thread, Vertex JIT, xBRZ scaling, Bloom Hack, PSP CPU Clock, and RAM ISO caching\n• Full Joy-Con, Pro Controller, rumble, and multitouch support — no games or copyrighted files are included.",
-        "tr": "PPSSPP, ARM64 JIT + Vertex Decoder JIT, çoklu iş parçacıklı OpenGL/GLES3 render, GPU readback atlama ve FFmpeg medya çözücüsüyle PlayStation Portable emülasyonunu Switch üzerindeki Nexvyn OS 1.4.4'e getirir. sonerx7 tarafından port edilmiştir.\n\n• ISO/PBP dosyalarından otomatik PSP ICON0/PIC1 kapak resmi ve PARAM.SFO oyun kodu çıkaran modern Oyun Kütüphanesi (harici .png kapak desteğiyle)\n• .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf ve .prx dosyaları için alt klasör destekli özyinelemeli tarayıcı ve otomatik keşif\n• PPSSPP çekirdeğiyle senkronize eksiksiz 8 dil desteği ve canlı dil seçici (Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, Japonca, Korece, Çince)\n• 28'den fazla grafik, CPU, ses ve OS 1.4.4 Turbo FPS ayarı: GPU Readback Atlama, Çoklu İş Parçacıklı Render, Ayrı SAS Ses Thread'i, Vertex JIT, xBRZ ölçekleme, Bloom Hızlandırma, PSP CPU Saat Hızı ve RAM'de ISO önbellekleme\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği — pakette oyun veya telifli dosya yoktur.",
-        "de": "PPSSPP bringt PlayStation-Portable-Emulation mit ARM64-JIT, Multithread-OpenGL/GLES3, GPU-Readback-Skip, automatischen ISO/PBP-Covern, 8 Sprachen und über 28 Einstellungen auf Nexvyn OS 1.4.4 für Switch. Port von sonerx7.",
-        "es": "PPSSPP lleva la emulación de PlayStation Portable a Nexvyn OS 1.4.4 en Switch con JIT ARM64, render multihilo OpenGL/GLES3, carátulas automáticas ISO/PBP, 8 idiomas y más de 28 ajustes. Port por sonerx7.",
-        "fr": "PPSSPP apporte l'émulation PlayStation Portable sur Nexvyn OS 1.4.4 (Switch) avec JIT ARM64, rendu multithread OpenGL/GLES3, jaquettes ISO/PBP automatiques, 8 langues et plus de 28 réglages. Port par sonerx7.",
-        "ja": "PPSSPP は ARM64 JIT、マルチスレッド OpenGL/GLES3、自動 ISO/PBP カバーアート、8言語対応、28以上の設定を備えた Switch 上の Nexvyn OS 1.4.4 向け PSP エミュレータです。Port by sonerx7。",
-        "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.",
-        "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。"
+        "en": "PPSSPP brings PlayStation Portable emulation to Nexvyn OS 1.4.4 on Switch with ARM64 JIT + Vertex Decoder JIT, OpenGL/GLES3 multi-threaded rendering, GPU readback skipping, and FFmpeg media decoding. Ported by sonerx7.\n\n• Modern Xenia-style Game Library with automatic PSP ICON0/PIC1 cover art & PARAM.SFO Title ID extraction from ISO/PBP files (plus external .png covers)\n• Recursive folder scanner & auto-discovery for .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf, and .prx files\n• Complete 8-language UI & in-app language switcher (Turkish, English, German, Spanish, French, Japanese, Korean, Chinese) synced with PPSSPP core\n• 28+ graphics, CPU, audio & OS 1.4.4 Turbo FPS settings: Skip GPU Readback, Multi-Threaded Render, Separate SAS Thread, Vertex JIT, xBRZ scaling, Bloom Hack, PSP CPU Clock, and RAM ISO caching\n• Full Joy-Con, Pro Controller, rumble, and multitouch support — no games or copyrighted files are included.\n• Crash-free launcher teardown, correct built-in game seeding, pre-reserved 24 MB ARM64 JIT, normal power mode after load, a complete USB keyboard map (Z/X/A/S, Q/W, arrows, Space/Enter/Esc/Tab) and an Interpreter (Compatibility) CPU mode.",
+        "tr": "PPSSPP, ARM64 JIT + Vertex Decoder JIT, çoklu iş parçacıklı OpenGL/GLES3 render, GPU readback atlama ve FFmpeg medya çözücüsüyle PlayStation Portable emülasyonunu Switch üzerindeki Nexvyn OS 1.4.4'e getirir. sonerx7 tarafından port edilmiştir.\n\n• ISO/PBP dosyalarından otomatik PSP ICON0/PIC1 kapak resmi ve PARAM.SFO oyun kodu çıkaran modern Oyun Kütüphanesi (harici .png kapak desteğiyle)\n• .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf ve .prx dosyaları için alt klasör destekli özyinelemeli tarayıcı ve otomatik keşif\n• PPSSPP çekirdeğiyle senkronize eksiksiz 8 dil desteği ve canlı dil seçici (Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, Japonca, Korece, Çince)\n• 28'den fazla grafik, CPU, ses ve OS 1.4.4 Turbo FPS ayarı: GPU Readback Atlama, Çoklu İş Parçacıklı Render, Ayrı SAS Ses Thread'i, Vertex JIT, xBRZ ölçekleme, Bloom Hızlandırma, PSP CPU Saat Hızı ve RAM'de ISO önbellekleme\n• Tam Joy-Con, Pro Controller, titreşim ve çoklu dokunmatik desteği — pakette oyun veya telifli dosya yoktur.\n• Çökmesiz başlatıcı kapatma, doğru yerleşik oyun kopyalama, önceden ayrılmış 24 MB ARM64 JIT, yükleme sonrası normal güç modu, tam USB klavye haritası (Z/X/A/S, Q/W, yön tuşları, Space/Enter/Esc/Tab) ve Yorumlayıcı (Uyumluluk) CPU modu.",
+        "de": "PPSSPP bringt PlayStation-Portable-Emulation mit ARM64-JIT, Multithread-OpenGL/GLES3, GPU-Readback-Skip, automatischen ISO/PBP-Covern, 8 Sprachen und über 28 Einstellungen auf Nexvyn OS 1.4.4 für Switch. Port von sonerx7.\n• Absturzfreies Launcher-Aufräumen, korrektes Seed der mitgelieferten Spiele, vorab reservierte 24 MB ARM64-JIT, normaler Energiemodus nach dem Laden, vollständige USB-Tastaturbelegung und Interpreter-Kompatibilitätsmodus.",
+        "es": "PPSSPP lleva la emulación de PlayStation Portable a Nexvyn OS 1.4.4 en Switch con JIT ARM64, render multihilo OpenGL/GLES3, carátulas automáticas ISO/PBP, 8 idiomas y más de 28 ajustes. Port por sonerx7.\n• Cierre seguro del lanzador, copia correcta de juegos incluidos, 24 MB de JIT ARM64 reservados, modo de energía normal tras cargar, mapa completo de teclado USB y modo de intérprete compatible.",
+        "fr": "PPSSPP apporte l'émulation PlayStation Portable sur Nexvyn OS 1.4.4 (Switch) avec JIT ARM64, rendu multithread OpenGL/GLES3, jaquettes ISO/PBP automatiques, 8 langues et plus de 28 réglages. Port par sonerx7.\n• Fermeture sûre du lanceur, copie correcte des jeux intégrés, 24 Mo de JIT ARM64 réservés, mode d’alimentation normal après chargement, mappage clavier USB complet et mode interpréteur compatible.",
+        "ja": "PPSSPP は ARM64 JIT、マルチスレッド OpenGL/GLES3、自動 ISO/PBP カバーアート、8言語対応、28以上の設定を備えた Switch 上の Nexvyn OS 1.4.4 向け PSP エミュレータです。Port by sonerx7。\n• 安全なランチャー終了、同梱ゲームの正しいコピー、24MB ARM64 JITの事前予約、読み込み後の通常電力モード、完全なUSBキーボードマップ、互換インタープリターモード。",
+        "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.",
+        "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。"
       },
-      "version": "0.5.2",
+      "version": "0.5.3",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 37963536,
-      "sha256": "d2cde7da09ab93bd45b47d5c6cf15f10480b0bbbfa464feb639b6b9d8818a924",
+      "size": 37977850,
+      "sha256": "97b53ef0364f0934b96b7ab96b43c18a7bdefa6287e5145cff1680ba6f2ce492",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9941,15 +9941,16 @@
         "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.5.2: Added embedded HLE BIOS + flash0 status and bundled 2 verified, removable open-source PSP homebrew games (Apotris PSP 4.1.0 2D & Phlipple 0.8.5 3D); added Library long-press (touch/mouse hold or Y hold / right-click) with confirmation modal to permanently delete games from storage plus a Restore Built-in Games option in System.",
-        "tr": "0.5.2: Gömülü HLE BIOS + flash0 sistem fontları doğrulaması ile birlikte 2 adet doğrulanmış ve silinebilir açık kaynak PSP oyunu eklendi (Apotris PSP 4.1.0 2D ve Phlipple 0.8.5 3D); Kütüphaneden kartın üzerine basılı tutarak (dokunmatik/fare veya Y tuşu / sağ tık) onay penceresiyle kalıcı oyun silme ve Sistem sekmesinden geri yükleme seçeneği eklendi.",
-        "de": "0.5.2: Integriertes HLE BIOS + flash0 und 2 entfernbare Open-Source-PSP-Spiele (Apotris PSP 4.1.0 2D & Phlipple 0.8.5 3D) hinzugefügt; Spiele lassen sich nun per Gedrückthalten in der Bibliothek mit Bestätigungsdialog löschen.",
-        "es": "0.5.2: Se añadió HLE BIOS + flash0 integrado junto con 2 juegos homebrew PSP open-source eliminables (Apotris PSP 4.1.0 2D y Phlipple 0.8.5 3D); ahora puedes mantener pulsada una tarjeta en la Biblioteca para eliminar cualquier juego.",
-        "fr": "0.5.2 : BIOS HLE + flash0 intégré et 2 jeux homebrew PSP open-source supprimables (Apotris PSP 4.1.0 2D et Phlipple 0.8.5 3D) ; appui long sur une carte dans la Bibliothèque pour supprimer un jeu avec confirmation.",
-        "ja": "0.5.2: 内蔵HLE BIOS＋flash0と削除可能な2本のオープンソースPSPゲーム（Apotris 2D・Phlipple 3D）を同梱し、ライブラリでの長押し削除確認ダイアログを追加しました。",
-        "ko": "0.5.2: 내장 HLE BIOS + flash0 및 삭제 가능한 오픈소스 2D/3D PSP 게임 2종(Apotris PSP 4.1.0, Phlipple 0.8.5)을 추가하고 라이브러리 길게 눌러 삭제 기능을 구현했습니다.",
-        "zh": "0.5.2：内置 HLE BIOS + flash0 字体并预置 2 款可删除的开源 2D/3D PSP 游戏（Apotris 2D 与 Phlipple 3D）；支持在游戏库长按卡片弹出确认框永久删除游戏。"
+        "en": "0.5.3: Fixed the launcher crash when starting a game or quitting (safe ImGui teardown), fixed built-in game seeding so Apotris and Phlipple are complete, reserved 24 MB of JIT code memory before core init for stable ARM64 JIT, restored normal power mode after loading for better FPS, added a full USB keyboard map (Z/X/A/S, Q/W, arrows, Space/Enter/Esc/Tab), and added an Interpreter (Compatibility) CPU mode.",
+        "tr": "0.5.3: Oyun başlatırken veya çıkarken oluşan çökme giderildi (güvenli ImGui kapatma), yerleşik oyunların (Apotris ve Phlipple) eksiksiz kopyalanması düzeltildi, çekirdek başlamadan 24 MB JIT kod belleği ayrılarak ARM64 JIT kararlı hale getirildi, yükleme sonrası normal güç moduna dönülerek FPS iyileştirildi, tam USB klavye haritası (Z/X/A/S, Q/W, yön tuşları, Space/Enter/Esc/Tab) ve Yorumlayıcı (Uyumluluk) CPU modu eklendi.",
+        "de": "0.5.3: Absturz beim Starten/Beenden behoben (sicheres ImGui-Aufräumen), Seed der mitgelieferten Spiele korrigiert, 24 MB JIT-Code vor der Kerninitialisierung reserviert, normaler Energiemodus nach dem Laden für bessere FPS, vollständige USB-Tastaturbelegung und Interpreter-Kompatibilitätsmodus.",
+        "es": "0.5.3: Corregido el cierre seguro de ImGui al iniciar o salir, el copiado completo de los juegos incluidos, 24 MB de memoria JIT reservados antes del núcleo para un ARM64 JIT estable, modo de energía normal tras cargar para mejorar los FPS, mapa completo de teclado USB y modo de intérprete compatible.",
+        "fr": "0.5.3 : Correctif du crash au lancement/à la fermeture (fermeture ImGui sûre), copie complète des jeux intégrés, 24 Mo de mémoire JIT réservés avant le cœur, mode d’alimentation normal après chargement pour de meilleurs FPS, mappage clavier USB complet et mode interpréteur compatible.",
+        "ja": "0.5.3: ゲーム起動時と終了時のクラッシュを修正（安全なImGui終了）、同梱ゲームの完全コピーを修正、コア初期化前に24MBのJITコードメモリを予約してARM64 JITを安定化、読み込み後の通常電力モードでFPSを改善、USBキーボードマップと互換インタープリターモードを追加。",
+        "ko": "0.5.3: 게임 실행/종료 시 크래시 수정(안전한 ImGui 종료), 내장 게임 복사 수정, 코어 초기화 전 24MB JIT 코드 메모리 예약으로 ARM64 JIT 안정화, 로딩 후 일반 전원 모드로 FPS 개선, USB 키보드 매핑과 호환 인터프리터 모드 추가.",
+        "zh": "0.5.3：修复启动游戏和退出时的崩溃（安全销毁 ImGui）、修复内置游戏复制不完整、核心初始化前预留 24 MB JIT 代码内存以稳定 ARM64 JIT、加载后恢复普通功耗模式提升 FPS、新增完整 USB 键盘映射与兼容解释器模式。"
       },
+      "minOs": "1.4.4",
       "minNative": "1.4",
       "kind": "emulator",
       "emuCategory": "handheld",
@@ -9957,12 +9958,17 @@
       "features": [
         "offline",
         "touch",
-        "controller"
+        "controller",
+        "keyboard"
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "history": [
+        {
+          "version": "0.5.3",
+          "date": "2026-12-04"
+        },
         {
           "version": "0.5.2",
           "date": "2026-12-02"

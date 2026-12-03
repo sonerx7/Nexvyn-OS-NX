@@ -148,5 +148,8 @@
   "sys.bios": "PSP BIOS / Sistem",
   "sys.bios_embedded": "Dahili HLE BIOS + flash0",
   "sys.restore_games": "Dahili 2D/3D Oyunları Geri Yükle",
-  "sys.games_restored": "Dahili oyunlar (Apotris 2D & Phlipple 3D) geri yüklendi."
+  "sys.games_restored": "Dahili oyunlar (Apotris 2D & Phlipple 3D) geri yüklendi.",
+  "inp.keyboard_title": "USB Klavye",
+  "inp.keyboard_enable": "Klavye girişini etkinleştir",
+  "inp.keyboard_help": "Z Çapraz, X Yuvarlak, A Kare, S Üçgen, Q/W L/R, Yön Tuşları D-Pad, Boşluk Başlat, Enter Seç, Esc Duraklat, Tab Hızlı İleri."
 }

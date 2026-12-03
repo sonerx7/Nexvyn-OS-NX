@@ -148,5 +148,8 @@
   "sys.bios": "PSP BIOS / 系统",
   "sys.bios_embedded": "内置 HLE BIOS + flash0",
   "sys.restore_games": "恢复内置 2D/3D 游戏",
-  "sys.games_restored": "已恢复内置游戏 (Apotris 2D & Phlipple 3D)。"
+  "sys.games_restored": "已恢复内置游戏 (Apotris 2D & Phlipple 3D)。",
+  "inp.keyboard_title": "USB 键盘",
+  "inp.keyboard_enable": "启用键盘输入",
+  "inp.keyboard_help": "Z 叉、X 圆、A 方、S 三角、Q/W L/R、方向键 D-Pad、空格 开始、Enter 选择、Esc 暂停、Tab 快进。"
 }

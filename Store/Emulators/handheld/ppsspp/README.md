@@ -2,7 +2,7 @@
 
 PlayStation Portable emulator for Nexvyn OS on Switch, ported from [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) by **sonerx7**.
 
-- **Version:** `0.5.2`
+- **Version:** `0.5.3`
 - **Category:** Emulators / Handheld
 - **Core:** PPSSPP (ARM64 JIT + Vertex JIT + OpenGL/GLES3 + FFmpeg)
 - **Built-in System & Games:** Embedded HLE PSP BIOS + `flash0` system fonts + 2 removable open-source PSP homebrew games (**Apotris PSP 4.1.0** 2D & **Phlipple 0.8.5** 3D)
@@ -11,3 +11,13 @@ PlayStation Portable emulator for Nexvyn OS on Switch, ported from [hrydgard/pps
 - **License:** GPL-2.0-or-later
 
 > No commercial games or copyrighted Sony BIOS dumps are included. Bring your own homebrew or legally dumped PSP titles; built-in open-source 2D/3D homebrew games can be deleted anytime via long-press in the Library.
+
+## 0.5.3
+
+- Fixed the crash when starting a game or quitting: the launcher now tears down ImGui/GL safely and keeps the context for the next launch.
+- Fixed built-in game seeding so Apotris and Phlipple are copied completely (POSIX recursive copy, no libstdc++ filesystem gaps).
+- Reserved 24 MB of ARM64 JIT code memory before PPSSPP core init (prevents the 6 MB fallback and the "no code memory" path).
+- Restored normal power mode after loading for better sustained FPS.
+- Added a full USB keyboard map: Z/X/A/S face buttons, Q/W triggers, arrows D-Pad, Space Start, Enter Select, Esc Pause, Tab Fast-forward; toggle in Controls.
+- Added Interpreter (Compatibility) CPU mode for titles that do not run with ARM64 JIT.
+

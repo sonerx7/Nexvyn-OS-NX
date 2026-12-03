@@ -148,5 +148,8 @@
   "sys.bios": "BIOS PSP / Système",
   "sys.bios_embedded": "HLE BIOS intégré + flash0",
   "sys.restore_games": "Restaurer les jeux 2D/3D intégrés",
-  "sys.games_restored": "Jeux intégrés (Apotris 2D & Phlipple 3D) restaurés."
+  "sys.games_restored": "Jeux intégrés (Apotris 2D & Phlipple 3D) restaurés.",
+  "inp.keyboard_title": "Clavier USB",
+  "inp.keyboard_enable": "Activer l'entrée clavier",
+  "inp.keyboard_help": "Z Croix, X Cercle, A Carré, S Triangle, Q/W L/R, Flèches D-Pad, Espace Start, Entrée Select, Échap Pause, Tab Avance rapide."
 }
