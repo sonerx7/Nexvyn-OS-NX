@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.6.1` (Beta) |
+| **Version** | `0.7.0` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
@@ -34,8 +34,9 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.4.3+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.6.1 Beta):**
+- **Known limits (0.7.0 Beta):**
   - Experimental beta focused on PS4 homebrew testing; commercial PS4 games are not expected to boot or run.
+  - Native SDK 1.5 / OS 1.4.7: the Blink JIT code cache uses nxn_jit_create_near and sits ~28 MiB from the interpreter (inside AArch64 BL reach), replacing the previous 27,823 MiB placement.
   - Key-input remap: all 14 PS4 buttons can be assigned to any Switch button in Controls; the map is stored in inputmap.txt.
   - Public fread/fgets/fgetc are HLE-batched and PKG I/O uses an 8 MiB read-ahead with a 1 MiB write buffer; game file loading no longer takes one HLE call per byte.
   - Bundled samples now repair themselves after an update: 0-byte Cyber Prism 3D / Neon Pong 2D files are re-seeded from the package and open again (~30 FPS verified).

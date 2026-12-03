@@ -20,7 +20,7 @@
     "ko": "Switch용 Nexvyn OS 초기 베타 PlayStation 4 에뮬레이터(x86_64 Blink JIT + Orbis HLE + OpenGL 4.3). Port by sonerx7.",
     "zh": "适用于 Switch 上 Nexvyn OS 的早期测试版 PlayStation 4 模拟器（x86_64 Blink JIT + Orbis HLE + OpenGL 4.3）。Port by sonerx7."
   },
-  "version": "0.6.1",
+  "version": "0.7.0",
   "category": "games",
   "runtime": "native",
   "mode": "window",
