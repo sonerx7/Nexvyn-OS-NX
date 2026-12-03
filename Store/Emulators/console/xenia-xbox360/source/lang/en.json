@@ -79,7 +79,7 @@
   "opt.preset_1": "Balanced",
   "opt.preset_2": "Quality (Docked)",
   "opt.preset_3": "Custom",
-  "opt.scale_0": "50% (360p Fast)",
+  "opt.scale_0": "38% (270p Fast)",
   "opt.scale_1": "67% (480p)",
   "opt.scale_2": "100% (720p Native)",
   "opt.gpu_0": "Auto (Vulkan -> Null)",

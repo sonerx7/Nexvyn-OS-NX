@@ -20,7 +20,7 @@
     "ko": "Switch용 Nexvyn OS Xbox 360 에뮬레이터(A64 JIT + Vulkan). Port by sonerx7.",
     "zh": "适用于 Switch 上 Nexvyn OS 的 Xbox 360 模拟器（A64 JIT + Vulkan）。Port by sonerx7."
   },
-  "version": "0.5.0",
+  "version": "0.5.1",
   "category": "games",
   "runtime": "native",
   "mode": "window",
@@ -32,7 +32,10 @@
   "vulkan": true,
   "gamepad": true,
   "liveResize": true,
-  "grants": ["jit", "fault"],
+  "grants": [
+    "jit",
+    "fault"
+  ],
   "permissions": [],
   "memory": 1536,
   "mainStackKiB": 4096,

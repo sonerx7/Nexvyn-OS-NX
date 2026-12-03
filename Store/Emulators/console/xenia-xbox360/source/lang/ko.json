@@ -79,7 +79,7 @@
   "opt.preset_1": "균형",
   "opt.preset_2": "고품질 (독)",
   "opt.preset_3": "사용자 지정",
-  "opt.scale_0": "50% (360p 빠름)",
+  "opt.scale_0": "38% (270p 빠름)",
   "opt.scale_1": "67% (480p)",
   "opt.scale_2": "100% (720p 기본)",
   "opt.gpu_0": "자동 (Vulkan -> Null)",

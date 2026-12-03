@@ -79,7 +79,7 @@
   "opt.preset_1": "バランス",
   "opt.preset_2": "高品質 (ドック)",
   "opt.preset_3": "カスタム",
-  "opt.scale_0": "50% (360p 高速)",
+  "opt.scale_0": "38% (270p 高速)",
   "opt.scale_1": "67% (480p)",
   "opt.scale_2": "100% (720p ネイティブ)",
   "opt.gpu_0": "自動 (Vulkan -> Null)",
