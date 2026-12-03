@@ -9911,13 +9911,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。"
       },
-      "version": "0.5.3",
+      "version": "0.5.4",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 37977850,
-      "sha256": "97b53ef0364f0934b96b7ab96b43c18a7bdefa6287e5145cff1680ba6f2ce492",
+      "size": 37977315,
+      "sha256": "0348f88740d6d72427418eb63bc69a7ad21d02ab0993fc6fa80d68ab8d029688",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9941,14 +9941,14 @@
         "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.5.3: Fixed the launcher crash when starting a game or quitting (safe ImGui teardown), fixed built-in game seeding so Apotris and Phlipple are complete, reserved 24 MB of JIT code memory before core init for stable ARM64 JIT, restored normal power mode after loading for better FPS, added a full USB keyboard map (Z/X/A/S, Q/W, arrows, Space/Enter/Esc/Tab), and added an Interpreter (Compatibility) CPU mode.",
-        "tr": "0.5.3: Oyun başlatırken veya çıkarken oluşan çökme giderildi (güvenli ImGui kapatma), yerleşik oyunların (Apotris ve Phlipple) eksiksiz kopyalanması düzeltildi, çekirdek başlamadan 24 MB JIT kod belleği ayrılarak ARM64 JIT kararlı hale getirildi, yükleme sonrası normal güç moduna dönülerek FPS iyileştirildi, tam USB klavye haritası (Z/X/A/S, Q/W, yön tuşları, Space/Enter/Esc/Tab) ve Yorumlayıcı (Uyumluluk) CPU modu eklendi.",
-        "de": "0.5.3: Absturz beim Starten/Beenden behoben (sicheres ImGui-Aufräumen), Seed der mitgelieferten Spiele korrigiert, 24 MB JIT-Code vor der Kerninitialisierung reserviert, normaler Energiemodus nach dem Laden für bessere FPS, vollständige USB-Tastaturbelegung und Interpreter-Kompatibilitätsmodus.",
-        "es": "0.5.3: Corregido el cierre seguro de ImGui al iniciar o salir, el copiado completo de los juegos incluidos, 24 MB de memoria JIT reservados antes del núcleo para un ARM64 JIT estable, modo de energía normal tras cargar para mejorar los FPS, mapa completo de teclado USB y modo de intérprete compatible.",
-        "fr": "0.5.3 : Correctif du crash au lancement/à la fermeture (fermeture ImGui sûre), copie complète des jeux intégrés, 24 Mo de mémoire JIT réservés avant le cœur, mode d’alimentation normal après chargement pour de meilleurs FPS, mappage clavier USB complet et mode interpréteur compatible.",
-        "ja": "0.5.3: ゲーム起動時と終了時のクラッシュを修正（安全なImGui終了）、同梱ゲームの完全コピーを修正、コア初期化前に24MBのJITコードメモリを予約してARM64 JITを安定化、読み込み後の通常電力モードでFPSを改善、USBキーボードマップと互換インタープリターモードを追加。",
-        "ko": "0.5.3: 게임 실행/종료 시 크래시 수정(안전한 ImGui 종료), 내장 게임 복사 수정, 코어 초기화 전 24MB JIT 코드 메모리 예약으로 ARM64 JIT 안정화, 로딩 후 일반 전원 모드로 FPS 개선, USB 키보드 매핑과 호환 인터프리터 모드 추가.",
-        "zh": "0.5.3：修复启动游戏和退出时的崩溃（安全销毁 ImGui）、修复内置游戏复制不完整、核心初始化前预留 24 MB JIT 代码内存以稳定 ARM64 JIT、加载后恢复普通功耗模式提升 FPS、新增完整 USB 键盘映射与兼容解释器模式。"
+        "en": "0.5.4: Fixed garbled language names in Settings and the game-card metadata separator; final UI polish for the store release.",
+        "tr": "0.5.4: Ayarlar ekranındaki bozuk dil adları ve oyun kartı bilgi ayırıcısı düzeltildi; mağaza sürümü için son arayüz cilası.",
+        "de": "0.5.4: Verstümmelte Sprachnamen in den Einstellungen und den Metadaten-Trenner der Spielkarten korrigiert; letzter UI-Feinschliff für die Store-Version.",
+        "es": "0.5.4: Corregidos los nombres de idioma ilegibles en Ajustes y el separador de metadatos de las tarjetas; pulido final de la interfaz para la tienda.",
+        "fr": "0.5.4 : Correction des noms de langue illisibles dans les Réglages et du séparateur de métadonnées des cartes ; finition finale de l’interface pour le store.",
+        "ja": "0.5.4: 設定画面の文字化けした言語名とゲームカードの区切り記号を修正し、ストア版のUIを最終調整しました。",
+        "ko": "0.5.4: 설정 화면의 깨진 언어 이름과 게임 카드 구분 기호를 수정하고 스토어 버전 UI를 최종 다듬었습니다.",
+        "zh": "0.5.4：修复设置中乱码的语言名称和游戏卡片元数据分隔符；为商店版本完成最终界面打磨。"
       },
       "minOs": "1.4.4",
       "minNative": "1.4",
@@ -9963,8 +9963,12 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-04",
+      "updated": "2026-12-03",
       "history": [
+        {
+          "version": "0.5.4",
+          "date": "2026-12-03"
+        },
         {
           "version": "0.5.3",
           "date": "2026-12-04"
