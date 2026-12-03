@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.5.2` (Beta) |
+| **Version** | `0.6.0` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
@@ -34,8 +34,10 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.4.3+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.5.2 Beta):**
+- **Known limits (0.6.0 Beta):**
   - Experimental beta focused on PS4 homebrew testing; commercial PS4 games are not expected to boot or run.
+  - Key-input remap: all 14 PS4 buttons can be assigned to any Switch button in Controls; the map is stored in inputmap.txt.
+  - Public fread/fgets/fgetc are HLE-batched and PKG I/O uses an 8 MiB read-ahead with a 1 MiB write buffer; game file loading no longer takes one HLE call per byte.
   - Bundled samples now repair themselves after an update: 0-byte Cyber Prism 3D / Neon Pong 2D files are re-seeded from the package and open again (~30 FPS verified).
   - Full 3D map gameplay and audio/touchpad paths are still being validated and expanded.
   - PKG extraction is now up to 34x faster (2 MiB read-ahead; 15.2 MB/s measured instead of 0.45 MB/s).

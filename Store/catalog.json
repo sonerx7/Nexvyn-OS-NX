@@ -10555,13 +10555,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.5.2",
+      "version": "0.6.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 5110272,
-      "sha256": "db533b8b5a04e5f510b953b514df97a43f222919e3329d6a4304d531e7d2a67d",
+      "size": 5111868,
+      "sha256": "dc495fb7aabf1247304bc7cf2b29ec60ffd7bb90cb5997ccc18b2e2e312abb6f",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10587,8 +10587,8 @@
         "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.5.2 (Beta): Bundled samples now repair themselves after an update (0-byte files are re-seeded from the package), so Cyber Prism 3D and Neon Pong 2D open again. PKG read-ahead is now 8 MiB with a 1 MiB write buffer (extraction measured 15+ MB/s). Added PT_TLS relocation refresh and a libSceFios2 thread-owner workaround; HiQ Ace gets further but commercial IL2CPP titles are still not playable. Verified supported sample: Cyber Prism 3D at ~30 FPS.",
-        "tr": "0.5.2 (Beta): Gömülü örnek oyunlar güncellemeden sonra kendini onarıyor (0 baytlık dosyalar paketten yeniden kopyalanıyor); Cyber Prism 3D ve Neon Pong 2D yeniden açılıyor. PKG okuma ön belleği 8 MiB, yazma tamponu 1 MiB oldu (çıkarma 15+ MB/s ölçüldü). PT_TLS yeniden yerleşim tazelemesi ve libSceFios2 thread-owner çalışma çözümü eklendi; HiQ Ace daha ileri gidiyor ama ticari IL2CPP oyunları hâlâ oynanamıyor. Doğrulanan desteklenen örnek: Cyber Prism 3D ~30 FPS."
+        "en": "0.6.0 (Beta): I/O and controls update. Public fread/fgets/fgetc are now HLE-batched (one host read for size*nmemb instead of byte-at-a-time), with 8 MiB PKG read-ahead and a 1 MiB write buffer. Added a full key-input remap screen for all 14 PS4 buttons (saved to inputmap.txt). New installs and existing v5 settings migrate to Max FPS / 3x Turbo (50% scale, uncapped, vsync off); the 0.5.2 bundled-sample repair is retained. Still beta: not every PS4 title is compatible; HiQ Ace/IL2CPP and other commercial games can still stop. No universal 3x FPS guarantee.",
+        "tr": "0.6.0 (Beta): G/Ç ve kontroller güncellemesi. Public fread/fgets/fgetc artık HLE ile toplu okunuyor (bayt bayt yerine size*nmemb için tek okuma); PKG okuma ön belleği 8 MiB, yazma tamponu 1 MiB. 14 PS4 tuşunun tamamı için tuş atama ekranı eklendi (inputmap.txt). Yeni kurulumlar ve mevcut v5 ayarları Max FPS / 3x Turbo'ya geçer (50% ölçek, sınırsız FPS, vsync kapalı); 0.5.2 gömülü örnek onarımı korunuyor. Hâlâ beta: her PS4 oyunu uyumlu değil; HiQ Ace/IL2CPP ve diğer ticari oyunlar durabilir. Evrensel 3x FPS garantisi yok."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10603,6 +10603,10 @@
       "added": "2026-12-01",
       "updated": "2026-12-04",
       "history": [
+        {
+          "version": "0.6.0",
+          "date": "2026-12-04"
+        },
         {
           "version": "0.5.2",
           "date": "2026-12-04"
