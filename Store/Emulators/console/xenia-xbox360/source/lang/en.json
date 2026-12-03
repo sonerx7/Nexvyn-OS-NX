@@ -151,5 +151,8 @@
   "set.restore_demos": "Restore Demo Games",
   "set.demos_restored": "Built-in 3D & 2D games restored.",
   "sys.bios": "Xbox 360 BIOS / Flash",
-  "sys.bios_val": "Embedded HLE (xboxkrnl + xam.xex)"
+  "sys.bios_val": "Embedded HLE (xboxkrnl + xam.xex)",
+  "load.title": "Preparing Xbox 360 title...",
+  "load.detail": "Compiling A64 JIT and initializing Vulkan...",
+  "load.hint": "First launch can take a few seconds."
 }

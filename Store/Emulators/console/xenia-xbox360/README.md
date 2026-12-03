@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.xenia` |
-| **Version** | `0.5.1` |
+| **Version** | `0.5.2` |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: Xenia Canary) |
@@ -19,7 +19,14 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 - **Configurable Pipeline:** Performance presets, resolution scaling, GPU backend selection (`Auto`, `Vulkan`, `NullGPU`), FPS cap (`Uncapped`, `30`, `60`), VSync, async shaders, anisotropic filtering, and auto-fullscreen on launch.
 - **Native 1.5 Integration:** Uses `grants: ["jit", "fault"]`, `nxn_app_busy`, and `nxn_power_perf_hint` for shader compilation and loading boosts.
 
-## Performance notes (0.5.1)
+## Loading and compatibility (0.5.2)
+
+- **Visible loading screen:** launching a title now shows an animated progress bar with "Preparing Xbox 360 title..." and "Compiling A64 JIT and initializing Vulkan..." instead of a frozen launcher.
+- **STFS library:** extensionless XBLA/XBLIG packages are detected from their STFS header, with title and cover art read from the package. Yu-Gi-Oh! 5D's Decade Duels (XBLA) and Avatar Trivia Party (XBLIG) were verified to launch.
+- **Compatibility:** host-guest stack synchronization is enabled by default for titles that rely on longjmp/stack-heavy code (ioquake360 and similar).
+- **Compact-VM Vulkan:** the shared-memory buffer is sized to the mapped guest window and can use host-visible memory when the device-local heap is small, avoiding the black-screen out-of-memory path.
+
+## Performance notes (0.5.2)
 
 - **True -O3 core:** the emulator core is now compiled with `-O3 -mcpu=cortex-a57+crc+crypto` (a trailing `-O2` used to override it silently); frame pointers are omitted in the hot core and worker threads request `THROUGHPUT` scheduling.
 - **Max FPS preset:** 270p output, audio off, and a 96/192 MB texture cache for the highest possible frame rate. Balanced/Quality presets keep higher resolution and audio.
@@ -39,7 +46,7 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.4.4+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.5.1):** Retail Xbox 360 titles are demanding on Tegra X1; physical Switch profiling and direct Vulkan swapchain validation remain in progress. Under emulator environments without full physical-memory VM backend, large contiguous guest allocations may be capped.
+- **Known limits (0.5.2):** Retail Xbox 360 titles are demanding on Tegra X1; physical Switch profiling and direct Vulkan swapchain validation remain in progress. Under emulator environments without full physical-memory VM backend, large contiguous guest allocations may be capped.
 
 ## Licenses and credits
 

@@ -151,5 +151,8 @@
   "set.restore_demos": "기본 데모 게임 복원",
   "set.demos_restored": "기본 3D 및 2D 게임이 복원되었습니다.",
   "sys.bios": "Xbox 360 BIOS / Flash",
-  "sys.bios_val": "내장 HLE (xboxkrnl + xam.xex)"
+  "sys.bios_val": "내장 HLE (xboxkrnl + xam.xex)",
+  "load.title": "Xbox 360 타이틀 준비 중...",
+  "load.detail": "A64 JIT 컴파일 및 Vulkan 초기화 중...",
+  "load.hint": "첫 실행은 몇 초 걸릴 수 있습니다."
 }

@@ -151,5 +151,8 @@
   "set.restore_demos": "Dahili Oyunları Geri Yükle",
   "set.demos_restored": "Dahili 3D ve 2D oyunlar geri yüklendi.",
   "sys.bios": "Xbox 360 BIOS / Flash",
-  "sys.bios_val": "Gömülü HLE (xboxkrnl + xam.xex)"
+  "sys.bios_val": "Gömülü HLE (xboxkrnl + xam.xex)",
+  "load.title": "Xbox 360 oyunu hazırlanıyor...",
+  "load.detail": "A64 JIT derleniyor ve Vulkan başlatılıyor...",
+  "load.hint": "İlk açılış birkaç saniye sürebilir."
 }

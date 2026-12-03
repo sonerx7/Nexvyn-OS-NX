@@ -151,5 +151,8 @@
   "set.restore_demos": "Restaurar demos integrados",
   "set.demos_restored": "Juegos 3D y 2D integrados restaurados.",
   "sys.bios": "BIOS / Flash Xbox 360",
-  "sys.bios_val": "HLE Integrado (xboxkrnl + xam.xex)"
+  "sys.bios_val": "HLE Integrado (xboxkrnl + xam.xex)",
+  "load.title": "Preparando el título de Xbox 360...",
+  "load.detail": "Compilando A64 JIT e inicializando Vulkan...",
+  "load.hint": "El primer arranque puede tardar unos segundos."
 }

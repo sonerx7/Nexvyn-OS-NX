@@ -151,5 +151,8 @@
   "set.restore_demos": "恢复内置试玩游戏",
   "set.demos_restored": "已恢复内置 3D 与 2D 游戏。",
   "sys.bios": "Xbox 360 BIOS / Flash",
-  "sys.bios_val": "内置 HLE (xboxkrnl + xam.xex)"
+  "sys.bios_val": "内置 HLE (xboxkrnl + xam.xex)",
+  "load.title": "正在准备 Xbox 360 游戏...",
+  "load.detail": "正在编译 A64 JIT 并初始化 Vulkan...",
+  "load.hint": "首次启动可能需要几秒钟。"
 }

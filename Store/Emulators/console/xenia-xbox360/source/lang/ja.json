@@ -151,5 +151,8 @@
   "set.restore_demos": "内蔵デモゲームを復元",
   "set.demos_restored": "内蔵3D＆2Dゲームを復元しました。",
   "sys.bios": "Xbox 360 BIOS / Flash",
-  "sys.bios_val": "内蔵HLE (xboxkrnl + xam.xex)"
+  "sys.bios_val": "内蔵HLE (xboxkrnl + xam.xex)",
+  "load.title": "Xbox 360タイトルを準備中...",
+  "load.detail": "A64 JITをコンパイルし、Vulkanを初期化しています...",
+  "load.hint": "初回起動には数秒かかる場合があります。"
 }

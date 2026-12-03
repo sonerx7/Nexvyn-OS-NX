@@ -151,5 +151,8 @@
   "set.restore_demos": "Demo-Spiele wiederherstellen",
   "set.demos_restored": "Integrierte 3D- & 2D-Spiele wiederhergestellt.",
   "sys.bios": "Xbox 360 BIOS / Flash",
-  "sys.bios_val": "Integriertes HLE (xboxkrnl + xam.xex)"
+  "sys.bios_val": "Integriertes HLE (xboxkrnl + xam.xex)",
+  "load.title": "Xbox-360-Titel wird vorbereitet...",
+  "load.detail": "A64-JIT wird kompiliert und Vulkan initialisiert...",
+  "load.hint": "Der erste Start kann einige Sekunden dauern."
 }
