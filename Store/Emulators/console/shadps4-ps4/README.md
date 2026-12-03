@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.5.0` (Beta) |
+| **Version** | `0.5.1` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
@@ -34,9 +34,12 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.4.3+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.1.0 Beta):**
+- **Known limits (0.5.1 Beta):**
   - Experimental beta focused on PS4 homebrew testing; commercial PS4 games are not expected to boot or run.
   - Full 3D map gameplay and audio/touchpad paths are still being validated and expanded.
+  - PKG extraction is now up to 34x faster (2 MiB read-ahead; 15.2 MB/s measured instead of 0.45 MB/s).
+  - PRX module_start and runtime module loading fix the early std::bad_alloc. HiQ Ace (CUSA33199) now reaches Unity IL2CPP runtime init, but commercial titles still stop during IL2CPP/libSceFios2 initialization (guest threads and the 2 GiB IL2CPP heap are not complete).
+  - No 3x FPS claim yet: the ROM produces no frame, so FPS is still 0. The verified 34x win is package/file I/O.
 
 ## Licenses and credits
 
