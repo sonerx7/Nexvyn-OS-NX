@@ -1,0 +1,45 @@
+{
+  "kind": "emulator",
+  "emuCategory": "pc",
+  "license": "GPL-2.0-or-later",
+  "source": "https://github.com/qemu/qemu",
+  "author": "sonerx7",
+  "tech": "native",
+  "players": "1",
+  "features": [
+    "offline",
+    "controller",
+    "keyboard",
+    "touch"
+  ],
+  "tags": [
+    "qemu",
+    "pc",
+    "emulator",
+    "x86",
+    "x86_64",
+    "virtual machine",
+    "kolibrios"
+  ],
+  "age": "everyone",
+  "subtitle": {
+    "en": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "tr": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "de": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "es": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "fr": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "ja": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "ko": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+    "zh": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7"
+  },
+  "description": {
+    "en": "QEMU 11.1.4 brings PC system emulation to Nexvyn OS. This build uses the x86_64 softmmu target, SeaBIOS, the TCG interpreter and the SDL2 frontend through the Nexvyn SDL2 driver, so guest video, USB keyboard, mouse, touch and controller input work inside the app window.\n\n• QEMU 11.1.4 (latest stable) with the Nexvyn platform patches\n• Boots raw x86 disk images; floppy images (1.44 MB) are attached as a floppy\n• Includes a removeable KolibriOS 0.7.7 floppy demo so it works out of the box\n• No external BIOS files: SeaBIOS and the VGA option ROM are bundled\n• Put your own image at the app's data folder as disk.img; the bundled demo stays untouched\n\nThe TCG interpreter is used for maximum compatibility and does not need a JIT grant at runtime. Expect a PC-class guest to boot slower than on a desktop; a future release can use the Nexvyn A64 JIT. Networking and audio are disabled in this release.",
+    "tr": "QEMU 11.1.4, PC sistem emülasyonunu Nexvyn OS'a taşıyor. Bu yapı x86_64 softmmu hedefini, SeaBIOS'u, TCG yorumlayıcısını ve Nexvyn SDL2 sürücüsü üzerinden SDL2 ön yüzünü kullanır; böylece konuk görüntüsü, USB klavye, fare, dokunmatik ve kol inputu uygulama penceresinde çalışır.\n\n• Nexvyn platform yamalarıyla QEMU 11.1.4 (en güncel kararlı sürüm)\n• Ham x86 disk imajlarını başlatır; disket imajları (1.44 MB) disket olarak bağlanır\n• Kutudan çıktığı gibi çalışsın diye silinebilir KolibriOS 0.7.7 disket demosu içerir\n• Harici BIOS dosyası gerekmez: SeaBIOS ve VGA option ROM paket içindedir\n• Kendi imajınızı uygulamanın veri klasörüne disk.img olarak koyun; paket içindeki demo korunur\n\nMaksimum uyumluluk için TCG yorumlayıcısı kullanılır ve çalışma anında JIT izni gerektirmez. PC sınıfı bir konuk, masaüstüne göre daha yavaş açılır; gelecek sürümde Nexvyn A64 JIT kullanılabilir. Bu sürümde ağ ve ses kapalıdır.",
+    "de": "QEMU 11.1.4 bringt PC-Systememulation auf Nexvyn OS. Dieser Build nutzt das x86_64-softmmu-Ziel, SeaBIOS, den TCG-Interpreter und das SDL2-Frontend über den Nexvyn-SDL2-Treiber; Gastvideo, USB-Tastatur, Maus, Touch und Controller funktionieren im App-Fenster.\n\n• QEMU 11.1.4 (neueste stabile Version) mit den Nexvyn-Plattformpatches\n• Startet rohe x86-Disk-Images; Diskettenimages (1,44 MB) werden als Diskette eingebunden\n• Enthält eine löschbare KolibriOS-0.7.7-Diskettendemo für den Sofortstart\n• Keine externen BIOS-Dateien: SeaBIOS und VGA-Option-ROM sind enthalten\n• Eigenes Image als disk.img im Datenordner der App ablegen; die Demo bleibt erhalten\n\nDer TCG-Interpreter wird für maximale Kompatibilität verwendet und braucht zur Laufzeit keine JIT-Freigabe. Ein PC-Gast bootet langsamer als auf dem Desktop; eine spätere Version kann den Nexvyn-A64-JIT nutzen. Netzwerk und Audio sind in dieser Version deaktiviert.",
+    "es": "QEMU 11.1.4 lleva la emulación de sistemas PC a Nexvyn OS. Esta compilación usa el objetivo x86_64 softmmu, SeaBIOS, el intérprete TCG y el frontend SDL2 mediante el controlador SDL2 de Nexvyn, por lo que el vídeo del invitado, el teclado USB, el ratón, el táctil y el mando funcionan en la ventana de la app.\n\n• QEMU 11.1.4 (última versión estable) con los parches de plataforma Nexvyn\n• Arranca imágenes de disco x86 en bruto; las imágenes de disquete (1,44 MB) se montan como disquete\n• Incluye una demo de disquete KolibriOS 0.7.7 eliminable para que funcione desde el primer momento\n• Sin archivos BIOS externos: SeaBIOS y la option ROM VGA están incluidos\n• Coloca tu propia imagen como disk.img en la carpeta de datos de la app; la demo incluida se conserva\n\nSe usa el intérprete TCG por máxima compatibilidad y no necesita permiso JIT en tiempo de ejecución. Un invitado de clase PC arranca más lento que en escritorio; una versión futura podrá usar el JIT A64 de Nexvyn. La red y el audio están desactivados en esta versión.",
+    "fr": "QEMU 11.1.4 apporte l'émulation de systèmes PC à Nexvyn OS. Cette compilation utilise la cible x86_64 softmmu, SeaBIOS, l'interpréteur TCG et le frontend SDL2 via le pilote SDL2 Nexvyn : vidéo invitée, clavier USB, souris, tactile et manette fonctionnent dans la fenêtre de l'app.\n\n• QEMU 11.1.4 (dernière version stable) avec les patches de plateforme Nexvyn\n• Démarre des images disque x86 brutes ; les images disquette (1,44 Mo) sont montées en disquette\n• Inclut une démo disquette KolibriOS 0.7.7 supprimable pour fonctionner immédiatement\n• Aucun fichier BIOS externe : SeaBIOS et l'option ROM VGA sont inclus\n• Placez votre propre image en disk.img dans le dossier de données de l'app ; la démo incluse reste intacte\n\nL'interpréteur TCG est utilisé pour une compatibilité maximale et ne demande pas d'autorisation JIT à l'exécution. Un invité de classe PC démarre plus lentement que sur PC ; une future version pourra utiliser le JIT A64 de Nexvyn. Le réseau et l'audio sont désactivés dans cette version.",
+    "ja": "QEMU 11.1.4 が PC システムエミュレーションを Nexvyn OS に提供します。このビルドは x86_64 softmmu ターゲット、SeaBIOS、TCG インタープリター、Nexvyn SDL2 ドライバー経由の SDL2 フロントエンドを使用し、ゲスト映像、USB キーボード、マウス、タッチ、コントローラーがアプリウィンドウ内で動作します。\n\n• Nexvyn プラットフォームパッチ適用済みの QEMU 11.1.4（最新安定版）\n• RAW x86 ディスクイメージを起動。フロッピーイメージ（1.44 MB）はフロッピーとして接続\n• すぐに試せる削除可能な KolibriOS 0.7.7 フロッピーデモを同梱\n• 外部 BIOS 不要：SeaBIOS と VGA オプション ROM を同梱\n• 自分のイメージはアプリのデータフォルダに disk.img として配置。同梱デモはそのまま残ります\n\n最大の互換性のため TCG インタープリターを使用し、実行時に JIT 権限を必要としません。PC クラスのゲストはデスクトップより遅く起動します。将来のリリースで Nexvyn A64 JIT を利用できます。このリリースではネットワークと音声は無効です。",
+    "ko": "QEMU 11.1.4가 Nexvyn OS에 PC 시스템 에뮬레이션을 제공합니다. 이 빌드는 x86_64 softmmu 타깃, SeaBIOS, TCG 인터프리터, Nexvyn SDL2 드라이버를 통한 SDL2 프런트엔드를 사용하여 게스트 영상, USB 키보드, 마우스, 터치, 컨트롤러 입력이 앱 창에서 동작합니다.\n\n• Nexvyn 플랫폼 패치가 적용된 QEMU 11.1.4(최신 안정판)\n• RAW x86 디스크 이미지를 부팅하며 플로피 이미지(1.44MB)는 플로피로 연결\n• 바로 사용할 수 있는 삭제 가능한 KolibriOS 0.7.7 플로피 데모 포함\n• 외부 BIOS 파일 불필요: SeaBIOS와 VGA 옵션 ROM 포함\n• 사용자 이미지는 앱 데이터 폴더에 disk.img로 넣으세요. 포함된 데모는 그대로 유지됩니다\n\n최대 호환성을 위해 TCG 인터프리터를 사용하며 실행 시 JIT 권한이 필요하지 않습니다. PC급 게스트는 데스크톱보다 느리게 부팅됩니다. 향후 릴리스에서 Nexvyn A64 JIT를 사용할 수 있습니다. 이 릴리스에서는 네트워크와 오디오가 비활성화되어 있습니다.",
+    "zh": "QEMU 11.1.4 为 Nexvyn OS 带来 PC 系统模拟。此构建使用 x86_64 softmmu 目标、SeaBIOS、TCG 解释器，并通过 Nexvyn SDL2 驱动使用 SDL2 前端，因此来宾视频、USB 键盘、鼠标、触摸和手柄输入都能在应用窗口内工作。\n\n• 已应用 Nexvyn 平台补丁的 QEMU 11.1.4（最新稳定版）\n• 启动 RAW x86 磁盘镜像；软盘镜像（1.44 MB）作为软盘挂载\n• 内置可删除的 KolibriOS 0.7.7 软盘演示，开箱即用\n• 无需外部 BIOS：已内置 SeaBIOS 和 VGA 选项 ROM\n• 将自己的镜像作为 disk.img 放入应用数据文件夹；内置演示保持不变\n\n为获得最大兼容性使用 TCG 解释器，运行时不需要 JIT 权限。PC 级来宾启动会比桌面慢；未来版本可使用 Nexvyn A64 JIT。此版本禁用了网络和音频。"
+  }
+}
