@@ -1,0 +1,41 @@
+{
+  "id": "com.nexvyn.dosboxx",
+  "name": {
+    "en": "DOSBox-X",
+    "tr": "DOSBox-X",
+    "de": "DOSBox-X",
+    "es": "DOSBox-X",
+    "fr": "DOSBox-X",
+    "ja": "DOSBox-X",
+    "ko": "DOSBox-X",
+    "zh": "DOSBox-X"
+  },
+  "description": {
+    "en": "DOSBox-X MS-DOS emulator for Nexvyn OS.",
+    "tr": "Nexvyn OS iÃ§in DOSBox-X MS-DOS emÃ¼latÃ¶rÃ¼.",
+    "de": "DOSBox-X MS-DOS-Emulator fÃ¼r Nexvyn OS.",
+    "es": "Emulador MS-DOS DOSBox-X para Nexvyn OS.",
+    "fr": "Ã‰mulateur MS-DOS DOSBox-X pour Nexvyn OS.",
+    "ja": "Nexvyn OS å‘ã‘ DOSBox-X MS-DOS ã‚¨ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚¿ãƒ¼ã€‚",
+    "ko": "Nexvyn OSìš© DOSBox-X MS-DOS ì—ë®¬ë ˆì´í„°.",
+    "zh": "é€‚ç”¨äº Nexvyn OS çš„ DOSBox-X MS-DOS æ¨¡æ‹Ÿå™¨ã€‚"
+  },
+  "version": "1.0.0-beta.1",
+  "category": "games",
+  "runtime": "native",
+  "mode": "fullscreen",
+  "minSdk": "1.16",
+  "targetSdk": "1.16",
+  "minNative": "1.4.5",
+  "targetNative": "1.5",
+  "main": "dosbox-x.nxvmod",
+  "gamepad": true,
+  "liveResize": true,
+  "permissions": [
+    "files"
+  ],
+  "memory": 512,
+  "mainStackKiB": 2048,
+  "loadingHint": true,
+  "fullscreenPause": true
+}

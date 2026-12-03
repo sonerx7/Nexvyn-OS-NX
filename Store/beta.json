@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 5,
+  "count": 6,
   "apps": [
     {
       "id": "com.nexvyn.emu.bochs",
@@ -295,6 +295,71 @@
       "players": "1",
       "beta": true,
       "updated": "2026-12-03"
+    },
+    {
+      "id": "com.nexvyn.dosboxx",
+      "name": {
+        "en": "DOSBox-X",
+        "tr": "DOSBox-X",
+        "de": "DOSBox-X",
+        "es": "DOSBox-X",
+        "fr": "DOSBox-X",
+        "ja": "DOSBox-X",
+        "ko": "DOSBox-X",
+        "zh": "DOSBox-X"
+      },
+      "description": {
+        "en": "DOSBox-X 2026.12.01 for Nexvyn OS (beta). Includes an 8-language launcher with a game library, settings and help, plus the DOSBox-X core. Put DOS games in sdmc:/dosbox-x/games; folders, executables, disk images, ZIP/DOSZ and .conf files are supported. HELLO.BAT is included as a starter.\n\nKnown limitation: on Nexvyn OS 1.4.5 a DOS session stops in the OS module-thread runtime after COMMAND.COM initialization. The launcher works; the session needs Nexvyn OS 1.5 or a native video frontend. This beta is for testing and is not recommended for playing yet. No games, BIOS or proprietary files are included.",
+        "tr": "Nexvyn OS için DOSBox-X 2026.12.01 (beta). Oyun kitaplığı, ayarlar ve yardım içeren 8 dilli bir başlatıcı ile DOSBox-X çekirdeğini içerir. DOS oyunlarınızı sdmc:/dosbox-x/games klasörüne koyun; klasörler, çalıştırılabilir dosyalar, disk imajları, ZIP/DOSZ ve .conf dosyaları desteklenir. İlk deneme için HELLO.BAT dahildir.\n\nBilinen sınırlama: Nexvyn OS 1.4.5'te DOS oturumu COMMAND.COM başlatmasından sonra OS modül thread çalışma zamanında durur. Başlatıcı çalışır; oturum için Nexvyn OS 1.5 veya yerel video ön ucu gerekir. Bu beta test içindir ve henüz oyun oynamak için önerilmez. Oyun, BIOS veya telifli dosya içermez.",
+        "de": "DOSBox-X 2026.12.01 für Nexvyn OS (Beta). Enthält einen 8-sprachigen Launcher mit Spielebibliothek, Einstellungen und Hilfe sowie den DOSBox-X-Kern. DOS-Spiele nach sdmc:/dosbox-x/games kopieren; Ordner, ausführbare Dateien, Disk-Images, ZIP/DOSZ und .conf werden unterstützt. HELLO.BAT ist als Test enthalten.\n\nBekannte Einschränkung: Auf Nexvyn OS 1.4.5 stoppt eine DOS-Sitzung nach der COMMAND.COM-Initialisierung in der Modul-Thread-Laufzeit des OS. Der Launcher funktioniert; die Sitzung benötigt Nexvyn OS 1.5 oder ein natives Video-Frontend. Diese Beta ist zum Testen und noch nicht zum Spielen gedacht. Keine Spiele, BIOS- oder proprietären Dateien enthalten.",
+        "es": "DOSBox-X 2026.12.01 para Nexvyn OS (beta). Incluye un lanzador en 8 idiomas con biblioteca de juegos, ajustes y ayuda, además del núcleo DOSBox-X. Copia tus juegos de DOS en sdmc:/dosbox-x/games; se admiten carpetas, ejecutables, imágenes de disco, ZIP/DOSZ y .conf. HELLO.BAT se incluye como prueba.\n\nLimitación conocida: en Nexvyn OS 1.4.5 una sesión de DOS se detiene en el runtime de hilos del módulo del OS tras inicializar COMMAND.COM. El lanzador funciona; la sesión necesita Nexvyn OS 1.5 o un frontend de vídeo nativo. Esta beta es para pruebas y aún no se recomienda para jugar. No incluye juegos, BIOS ni archivos propietarios.",
+        "fr": "DOSBox-X 2026.12.01 pour Nexvyn OS (bêta). Comprend un lanceur en 8 langues avec bibliothèque de jeux, réglages et aide, ainsi que le cœur DOSBox-X. Placez vos jeux DOS dans sdmc:/dosbox-x/games ; dossiers, exécutables, images disque, ZIP/DOSZ et .conf sont pris en charge. HELLO.BAT est fourni comme test.\n\nLimite connue : sur Nexvyn OS 1.4.5, une session DOS s'arrête dans le runtime de threads du module de l'OS après l'initialisation de COMMAND.COM. Le lanceur fonctionne ; la session nécessite Nexvyn OS 1.5 ou un frontend vidéo natif. Cette bêta sert aux tests et n'est pas encore recommandée pour jouer. Aucun jeu, BIOS ou fichier propriétaire inclus.",
+        "ja": "Nexvyn OS 向け DOSBox-X 2026.12.01（ベータ）。ゲームライブラリ、設定、ヘルプを備えた 8 言語ランチャーと DOSBox-X コアを収録しています。DOS ゲームは sdmc:/dosbox-x/games に置いてください。フォルダー、実行ファイル、ディスクイメージ、ZIP/DOSZ、.conf に対応します。HELLO.BAT をテスト用に同梱しています。\n\n既知の制限：Nexvyn OS 1.4.5 では COMMAND.COM の初期化後、DOS セッションが OS のモジュールスレッドランタイムで停止します。ランチャーは動作しますが、セッションには Nexvyn OS 1.5 またはネイティブ映像フロントエンドが必要です。このベータはテスト用で、まだゲームプレイには推奨しません。ゲーム、BIOS、プロプライエタリなファイルは含みません。",
+        "ko": "Nexvyn OS용 DOSBox-X 2026.12.01(베타). 게임 라이브러리, 설정, 도움말이 있는 8개 언어 런처와 DOSBox-X 코어를 포함합니다. DOS 게임을 sdmc:/dosbox-x/games에 넣으세요. 폴더, 실행 파일, 디스크 이미지, ZIP/DOSZ, .conf를 지원합니다. 테스트용 HELLO.BAT이 포함되어 있습니다.\n\n알려진 제한: Nexvyn OS 1.4.5에서는 COMMAND.COM 초기화 후 DOS 세션이 OS 모듈 스레드 런타임에서 멈춥니다. 런처는 작동하지만 세션에는 Nexvyn OS 1.5 또는 네이티브 비디오 프런트엔드가 필요합니다. 이 베타는 테스트용이며 아직 게임 플레이에는 권장하지 않습니다. 게임, BIOS 또는 독점 파일은 포함되지 않습니다.",
+        "zh": "适用于 Nexvyn OS 的 DOSBox-X 2026.12.01（测试版）。包含带游戏库、设置和帮助的 8 语言启动器，以及 DOSBox-X 核心。将 DOS 游戏放入 sdmc:/dosbox-x/games；支持文件夹、可执行文件、磁盘映像、ZIP/DOSZ 和 .conf。附带 HELLO.BAT 供测试。\n\n已知限制：在 Nexvyn OS 1.4.5 上，DOS 会话在 COMMAND.COM 初始化后停止于 OS 模块线程运行时。启动器可用；会话需要 Nexvyn OS 1.5 或原生视频前端。此测试版仅供测试，暂不建议用于游戏。不包含游戏、BIOS 或专有文件。"
+      },
+      "version": "1.0.0-beta.1",
+      "author": "",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
+      "size": 10131256,
+      "sha256": "5717f8e9905d338847056c0394232e4847166b57c275dba599f10063fd10718b",
+      "minSdk": "1.16",
+      "permissions": [
+        "files"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Beta/Emulators/pc/dosbox-x",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "MS-DOS emulator (Beta)",
+        "tr": "MS-DOS emülatörü (Beta)",
+        "de": "MS-DOS-Emulator (Beta)",
+        "es": "Emulador MS-DOS (Beta)",
+        "fr": "Émulateur MS-DOS (bêta)",
+        "ja": "MS-DOS エミュレーター（ベータ）",
+        "ko": "MS-DOS 에뮬레이터(베타)",
+        "zh": "MS-DOS 模拟器（测试版）"
+      },
+      "minNative": "1.4.5",
+      "kind": "emulator",
+      "emuCategory": "pc",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller",
+        "keyboard"
+      ],
+      "players": "1",
+      "beta": true,
+      "updated": "2026-12-04"
     }
   ]
 }
