@@ -10561,13 +10561,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.6.0",
+      "version": "0.6.1",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 5111868,
-      "sha256": "dc495fb7aabf1247304bc7cf2b29ec60ffd7bb90cb5997ccc18b2e2e312abb6f",
+      "size": 5111871,
+      "sha256": "18e31e2f813c38ac40ed739139563b540497ec9c00d2db106204bf1c6aa46f37",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10593,8 +10593,8 @@
         "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.6.0 (Beta): I/O and controls update. Public fread/fgets/fgetc are now HLE-batched (one host read for size*nmemb instead of byte-at-a-time), with 8 MiB PKG read-ahead and a 1 MiB write buffer. Added a full key-input remap screen for all 14 PS4 buttons (saved to inputmap.txt). New installs and existing v5 settings migrate to Max FPS / 3x Turbo (50% scale, uncapped, vsync off); the 0.5.2 bundled-sample repair is retained. Still beta: not every PS4 title is compatible; HiQ Ace/IL2CPP and other commercial games can still stop. No universal 3x FPS guarantee.",
-        "tr": "0.6.0 (Beta): G/Ç ve kontroller güncellemesi. Public fread/fgets/fgetc artık HLE ile toplu okunuyor (bayt bayt yerine size*nmemb için tek okuma); PKG okuma ön belleği 8 MiB, yazma tamponu 1 MiB. 14 PS4 tuşunun tamamı için tuş atama ekranı eklendi (inputmap.txt). Yeni kurulumlar ve mevcut v5 ayarları Max FPS / 3x Turbo'ya geçer (50% ölçek, sınırsız FPS, vsync kapalı); 0.5.2 gömülü örnek onarımı korunuyor. Hâlâ beta: her PS4 oyunu uyumlu değil; HiQ Ace/IL2CPP ve diğer ticari oyunlar durabilir. Evrensel 3x FPS garantisi yok."
+        "en": "0.6.1 (Beta): The in-app version badge now reports 0.6.1, matching the store. Retains 0.6.0's batched fread/fgets/fgetc I/O, 8 MiB PKG read-ahead, 1 MiB write buffer, 14-button key remap, Max FPS / 3x Turbo migration and bundled-sample repair. Still beta: commercial IL2CPP titles such as HiQ Ace are not playable.",
+        "tr": "0.6.1 (Beta): Uygulama içi sürüm rozeti artık mağazayla aynı şekilde 0.6.1 gösteriyor. 0.6.0'ın toplu fread/fgets/fgetc G/Ç'si, 8 MiB PKG okuma ön belleği, 1 MiB yazma tamponu, 14 tuşluk atama, Max FPS / 3x Turbo geçişi ve gömülü örnek onarımı korunuyor. Hâlâ beta: HiQ Ace gibi ticari IL2CPP oyunları oynanamıyor."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10609,6 +10609,10 @@
       "added": "2026-12-01",
       "updated": "2026-12-03",
       "history": [
+        {
+          "version": "0.6.1",
+          "date": "2026-12-03"
+        },
         {
           "version": "0.6.0",
           "date": "2026-12-03"
