@@ -11496,13 +11496,13 @@
         "ko": "Xenia는 AArch64 JIT, 내장 HLE BIOS(xboxkrnl + xam.xex) 및 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• 내장 HLE Xbox 360 커널/플래시 BIOS — 외부 BIOS 불필요\n• 삭제 가능한 검증된 오픈소스 게임 2종(Anarch360 3D, Neon Break 2D) 포함 — 라이브러리에서 카드를 길게 눌러 삭제하거나 설정에서 복원 가능\n• -O3 + 빠른 FPCR A64 JIT, 성능 프리셋, FPS 제한, VSync, 자동 전체 화면 지원\n• 8개 언어 및 컨트롤러/터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀).",
         "zh": "Xenia 将基于 AArch64 JIT、内置 HLE BIOS（xboxkrnl + xam.xex）与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 内置 HLE Xbox 360 内核/闪存 BIOS — 无需外部 BIOS 文件\n• 预置 2 款已验证且可删除的开源游戏（Anarch360 3D 与 Neon Break 2D），在游戏库长按卡片即可从存储删除，也可在设置中一键恢复\n• -O3 + 快速 FPCR A64 JIT、性能预设、FPS 上限、垂直同步和自动全屏\n• 完整支持 8 种语言、手柄与触控操作（L + R + Minus 返回菜单）。"
       },
-      "version": "0.5.2",
+      "version": "0.5.3",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 12603056,
-      "sha256": "10dd799cf8468122369a94e270b56775c6408736f81419399f448d777ade1613",
+      "size": 12603857,
+      "sha256": "12393bc57681952cbabe3fa865f895ff1a225b2ebf8cb5b35b1759401d282a3e",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11527,14 +11527,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.5.2: Added a visible loading screen with an animated progress bar and status text while the A64 JIT and Vulkan are prepared. Host-guest stack synchronization is now enabled by default for better compatibility (ioquake360 and similar titles). The library detects extensionless STFS XBLA/XBLIG packages and shows their covers; Yu-Gi-Oh! 5D's Decade Duels and Avatar Trivia Party were verified to launch from the 2-title library. Vulkan shared memory is sized to the mapped guest window and can fall back to host-visible memory in compact-VM mode, avoiding the black-screen out-of-memory path. The Max FPS preset remains 270p with audio off.",
-        "tr": "0.5.2: A64 JIT ve Vulkan hazırlanırken animasyonlu ilerleme çubuğu ve durum metni gösteren görünür bir yükleme ekranı eklendi. Daha iyi uyumluluk için host-guest stack senkronizasyonu artık varsayılan olarak açık (ioquake360 ve benzeri oyunlar). Kütüphane uzantısız STFS XBLA/XBLIG paketlerini tanıyor ve kapaklarını gösteriyor; Yu-Gi-Oh! 5D's Decade Duels ve Avatar Trivia Party'nin 2 oyunluk kütüphaneden açıldığı doğrulandı. Vulkan paylaşımlı belleği eşlenen guest penceresine göre boyutlandırılıyor ve compact VM modunda host-visible belleğe düşebiliyor; böylece siyah ekran/bellek yetersizliği yolu engellendi. Max FPS profili 270p ve ses kapalı kalmaya devam ediyor.",
-        "de": "0.5.2: Sichtbarer Ladebildschirm mit animierter Fortschrittsleiste und Statustext, während A64-JIT und Vulkan vorbereitet werden. Host-Guest-Stack-Synchronisierung ist jetzt standardmäßig aktiviert (für ioquake360 und ähnliche Titel). Die Bibliothek erkennt erweiterungslose STFS-XBLA/XBLIG-Pakete und zeigt ihre Cover; Yu-Gi-Oh! 5D's Decade Duels und Avatar Trivia Party wurden aus der 2-Titel-Bibliothek gestartet. Der Vulkan-Shared-Memory-Puffer wird auf das gemappte Guest-Fenster dimensioniert und kann im Compact-VM-Modus auf host-sichtbaren Speicher ausweichen; das verhindert den Blackscreen/Out-of-Memory-Pfad. Das Max-FPS-Profil bleibt bei 270p ohne Audio.",
-        "es": "0.5.2: Pantalla de carga visible con barra de progreso animada y texto de estado mientras se preparan el JIT A64 y Vulkan. La sincronización de pila host-guest ahora está activada por defecto (ioquake360 y títulos similares). La biblioteca detecta paquetes STFS XBLA/XBLIG sin extensión y muestra sus carátulas; se verificó el arranque de Yu-Gi-Oh! 5D's Decade Duels y Avatar Trivia Party desde la biblioteca de 2 títulos. La memoria compartida de Vulkan se dimensiona al área asignada del guest y puede usar memoria host-visible en modo VM compacta, evitando la pantalla negra por falta de memoria. El perfil Max FPS sigue en 270p sin audio.",
-        "fr": "0.5.2 : Écran de chargement visible avec barre de progression animée et texte d'état pendant la préparation du JIT A64 et de Vulkan. La synchronisation de pile hôte-invité est désormais activée par défaut (ioquake360 et titres similaires). La bibliothèque détecte les paquets STFS XBLA/XBLIG sans extension et affiche leurs jaquettes ; Yu-Gi-Oh! 5D's Decade Duels et Avatar Trivia Party ont été lancés depuis la bibliothèque de 2 titres. La mémoire partagée Vulkan est dimensionnée sur la fenêtre invitée mappée et peut basculer vers une mémoire visible par l'hôte en VM compacte, évitant l'écran noir par manque de mémoire. Le profil Max FPS reste en 270p sans audio.",
-        "ja": "0.5.2: A64 JIT と Vulkan の準備中に、アニメーション付きプログレスバーと状態テキストを表示するロード画面を追加。host-guest スタック同期を既定で有効化し、ioquake360 などの互換性を改善。ライブラリは拡張子なしの STFS XBLA/XBLIG パッケージを検出してカバーを表示し、Yu-Gi-Oh! 5D's Decade Duels と Avatar Trivia Party の起動を確認。Vulkan 共有メモリはマップされた guest ウィンドウに合わせてサイズ設定され、compact VM モードでは host-visible メモリへフォールバックして黒画面/メモリ不足を回避します。Max FPS プロファイルは 270p・音声オフのままです。",
-        "ko": "0.5.2: A64 JIT와 Vulkan 준비 중 애니메이션 진행 표시줄과 상태 텍스트가 있는 로딩 화면을 추가했습니다. host-guest 스택 동기화가 기본으로 활성화되어 ioquake360 등 호환성이 개선됩니다. 라이브러리가 확장자 없는 STFS XBLA/XBLIG 패키지를 감지해 커버를 표시하며, Yu-Gi-Oh! 5D's Decade Duels와 Avatar Trivia Party의 실행을 확인했습니다. Vulkan 공유 메모리는 매핑된 guest 윈도에 맞게 크기가 조정되고 compact VM 모드에서 host-visible 메모리로 폴백해 검은 화면/메모리 부족을 방지합니다. Max FPS 프로필은 270p 및 오디오 꺼짐을 유지합니다.",
-        "zh": "0.5.2：在准备 A64 JIT 和 Vulkan 时新增带动态进度条和状态文字的可见加载界面。默认启用 host-guest 栈同步，改善 ioquake360 等游戏的兼容性。游戏库可识别无扩展名的 STFS XBLA/XBLIG 包并显示封面；已验证 Yu-Gi-Oh! 5D's Decade Duels 和 Avatar Trivia Party 可从 2 款游戏的库中启动。Vulkan 共享内存按映射的 guest 窗口调整大小，并在 compact VM 模式下回退到 host-visible 内存，避免黑屏/内存不足。Max FPS 配置仍为 270p、关闭音频。"
+        "en": "0.5.3: Added a keyboard input map, shown in Controls: WASD movement, Space/Backspace/J/K face buttons, Q/E shoulders, 1/2 triggers, arrow keys D-Pad, Enter/Esc Start/Back. The library now accepts .exe XEX files (ioquake360) in addition to .xex/.iso/.zar/.xcp and extensionless STFS packages. Includes the 0.5.2 loading screen, STFS cover/title detection, host-guest stack sync and compact-VM Vulkan shared-memory fix. Max FPS remains 270p with audio off.",
+        "tr": "0.5.3: Controls sekmesinde gosterilen klavye giris haritasi eklendi: WASD hareket, Space/Backspace/J/K yuz tuslari, Q/E omuzlar, 1/2 tetikler, ok tuslari D-Pad, Enter/Esc Start/Back. Kutuphane artik .xex/.iso/.zar/.xcp ve uzantisiz STFS paketlerine ek olarak .exe XEX dosyalarini (ioquake360) da kabul ediyor. 0.5.2 yukleme ekrani, STFS kapak/baslik algilama, host-guest stack senkronizasyonu ve compact-VM Vulkan paylasimli bellek duzeltmesi dahildir. Max FPS 270p ve ses kapali kalir.",
+        "de": "0.5.3: Tastatur-Eingabezuordnung im Controls-Tab: WASD-Bewegung, Space/Backspace/J/K als Gesichtstasten, Q/E Schultern, 1/2 Trigger, Pfeiltasten D-Pad, Enter/Esc Start/Back. Die Bibliothek akzeptiert jetzt auch .exe-XEX-Dateien (ioquake360) neben .xex/.iso/.zar/.xcp und erweiterungslosen STFS-Paketen. Enthält den Ladebildschirm, die STFS-Erkennung, Host-Guest-Stack-Synchronisierung und die Compact-VM-Vulkan-Speicherkorrektur aus 0.5.2.",
+        "es": "0.5.3: Mapa de teclado en Controls: movimiento WASD, botones Space/Backspace/J/K, hombros Q/E, gatillos 1/2, flechas para D-Pad, Enter/Esc Start/Back. La biblioteca acepta ahora archivos XEX .exe (ioquake360) además de .xex/.iso/.zar/.xcp y paquetes STFS sin extensión. Incluye la pantalla de carga, detección STFS, sincronización de pila host-guest y la corrección de memoria Vulkan compact-VM de 0.5.2.",
+        "fr": "0.5.3 : Mappage clavier dans Controls : déplacement WASD, boutons Space/Backspace/J/K, gâchettes Q/E, gâchettes 1/2, flèches pour le D-Pad, Enter/Esc Start/Back. La bibliothèque accepte désormais les fichiers XEX .exe (ioquake360) en plus des .xex/.iso/.zar/.xcp et des paquets STFS sans extension. Inclut l'écran de chargement, la détection STFS, la synchronisation de pile hôte-invité et le correctif mémoire Vulkan compact-VM de 0.5.2.",
+        "ja": "0.5.3: Controls タブにキーボード入力マップを追加。WASD 移動、Space/Backspace/J/K フェイスボタン、Q/E ショルダー、1/2 トリガー、矢印キー D-Pad、Enter/Esc Start/Back。ライブラリは .xex/.iso/.zar/.xcp と拡張子なし STFS に加えて .exe XEX（ioquake360）も受け付けます。0.5.2 のロード画面、STFS 検出、host-guest スタック同期、compact-VM Vulkan メモリ修正を含みます。",
+        "ko": "0.5.3: Controls 탭에 키보드 입력 맵을 추가했습니다. WASD 이동, Space/Backspace/J/K 페이스 버튼, Q/E 숄더, 1/2 트리거, 방향키 D-Pad, Enter/Esc Start/Back. 라이브러리가 .xex/.iso/.zar/.xcp 및 확장자 없는 STFS 패키지에 더해 .exe XEX(ioquake360)도 지원합니다. 0.5.2의 로딩 화면, STFS 감지, host-guest 스택 동기화, compact-VM Vulkan 메모리 수정이 포함됩니다.",
+        "zh": "0.5.3：在 Controls 标签加入键盘输入映射：WASD 移动、Space/Backspace/J/K 面键、Q/E 肩键、1/2 扳机、方向键 D-Pad、Enter/Esc Start/Back。游戏库现在除 .xex/.iso/.zar/.xcp 和无扩展名 STFS 包外，也接受 .exe XEX（ioquake360）。包含 0.5.2 的加载界面、STFS 检测、host-guest 栈同步和 compact-VM Vulkan 内存修复。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11549,6 +11549,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-04",
       "history": [
+        {
+          "version": "0.5.3",
+          "date": "2026-12-04"
+        },
         {
           "version": "0.5.2",
           "date": "2026-12-04"

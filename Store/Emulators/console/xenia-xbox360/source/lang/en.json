@@ -154,5 +154,7 @@
   "sys.bios_val": "Embedded HLE (xboxkrnl + xam.xex)",
   "load.title": "Preparing Xbox 360 title...",
   "load.detail": "Compiling A64 JIT and initializing Vulkan...",
-  "load.hint": "First launch can take a few seconds."
+  "load.hint": "First launch can take a few seconds.",
+  "ctrl.kb_title": "Keyboard map",
+  "ctrl.kb_body": "Keyboard is active alongside the controller.\nMove: W A S D\nA: Space   B: Backspace   X: J   Y: K\nLB: Q   RB: E   LT: 1   RT: 2\nD-Pad: Arrow keys   Start: Enter   Back: Esc"
 }

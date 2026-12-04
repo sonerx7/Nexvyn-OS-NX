@@ -420,7 +420,7 @@
   "com.nexvyn.xenia": {
     "added": "2026-12-02",
     "updated": "2026-12-04",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "history": [
       {
         "version": "0.1.0",
@@ -452,6 +452,10 @@
       },
       {
         "version": "0.5.2",
+        "date": "2026-12-04"
+      },
+      {
+        "version": "0.5.3",
         "date": "2026-12-04"
       }
     ]
