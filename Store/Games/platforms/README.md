@@ -2,5 +2,4 @@
 
 | | Item | Version | Description |
 |---|---|---|---|
-| <img src="pcgames/icon.png" width="32"> | [PC Games](pcgames/) · ships with Nexvyn OS | 1.0 | Your Steam and PC games, on the Switch |
-| <img src="retro/icon.png" width="32"> | [Retro](retro/) · ships with Nexvyn OS | 1.0 | NES to GBA classics, with save states |
+| <img src="tetro-knight/icon.png" width="32"> | [Tetro Knight](tetro-knight/) | 1.0.0 | Build a tower, climb it, escape the lava. |

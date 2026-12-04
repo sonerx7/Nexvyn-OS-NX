@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 197,
+  "count": 199,
   "apps": [
     {
       "id": "aichat",
@@ -3360,8 +3360,8 @@
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/blender-nx/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/blender-nx/blender-nx.nxvapp",
-      "size": 1029068,
-      "sha256": "7f887e0f95b5c97f1253d421fbcf9597b9cc5849b67834ce020a61bb13a82d50",
+      "size": 1029098,
+      "sha256": "e0e807a59864603b6bb40feacb47f40e375b60faa7f07de51ff3e26b44b5b665",
       "minSdk": "1.13",
       "permissions": [
         "files"
@@ -9810,53 +9810,56 @@
         "zh": "Play! PS2 (PS2 模拟器)"
       },
       "description": {
-        "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, and homebrew .elf files — no BIOS file required (HLE)\n• AArch64 JIT CPU recompiler with Optimize/Performance presets, resolution scaling, and live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and Handheld touch overlay support\n• Beta release — active development; no games or copyrighted files are included.",
-        "tr": "Play! PS2 (Beta), AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyiciyle Play! HLE çekirdeğini Switch üzerindeki Nexvyn OS'a getirir. sonerx7 tarafından port edilmiştir.\n\n• Kendi PS2 .iso, .cue/.bin, .chd, .cso ve homebrew .elf dosyalarınızı listeleyip başlatın — harici BIOS gerekmez (HLE)\n• Performans profilleri, çözünürlük ölçekleme ve canlı FPS/EE göstergesiyle AArch64 JIT\n• Tam Joy-Con, Pro Controller ve el modu dokunmatik tuş desteği\n• Beta sürümüdür — geliştirme süreci devam etmektedir; pakette oyun veya telifli dosya yoktur.",
-        "de": "Play! PS2 (Beta) bringt PlayStation-2-Emulation mit dem Play!-HLE-Kern, AArch64-JIT und OpenGL auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PS2-.iso-, .cue/.bin-, .chd-, .cso- und .elf-Dateien starten — kein BIOS erforderlich\n• AArch64-JIT mit Leistungsprofilen, Auflösungsskalierung und FPS-HUD\n• Volle Controller- und Touch-Unterstützung\n• Beta-Version — keine Spiele enthalten.",
-        "es": "Play! PS2 (Beta) lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con el núcleo Play! HLE, JIT AArch64 y OpenGL. Port por sonerx7.\n\n• Carga tus archivos PS2 .iso, .cue/.bin, .chd, .cso y .elf — sin BIOS externo\n• JIT AArch64 con perfiles de rendimiento, escalado de resolución y HUD de FPS\n• Soporte completo de mandos y controles táctiles\n• Versión Beta — no incluye juegos.",
-        "fr": "Play! PS2 (Beta) apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec le cœur Play! HLE, JIT AArch64 et OpenGL. Port par sonerx7.\n\n• Lancez vos fichiers PS2 .iso, .cue/.bin, .chd, .cso et .elf — aucun BIOS requis\n• JIT AArch64 avec profils de performance, mise à l'échelle et HUD FPS\n• Prise en charge complète des manettes et du tactile\n• Version Bêta — aucun jeu inclus.",
-        "ja": "Play! PS2 (Beta) は Play! HLE コア（AArch64 JIT + OpenGL）を Switch 上の Nexvyn OS に移植した PlayStation 2 エミュレータのベータ版です。Port by sonerx7。\n\n• PS2 の .iso / .cue / .chd / .cso / .elf に対応（HLEのためBIOS不要）\n• パフォーマンスプリセット、解像度スケーリング、FPS HUD を備えた AArch64 JIT\n• コントローラーおよびタッチオーバーレイ対応\n• ベータ版 — ゲームデータは含まれません。",
-        "ko": "Play! PS2 (Beta)는 AArch64 JIT와 OpenGL 기반의 Play! HLE 코어를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .elf 파일 실행(HLE, BIOS 불필요)\n• 성능 프리셋, 해상도 스케일링, FPS HUD를 지원하는 AArch64 JIT\n• 컨트롤러 및 터치 오버레이 완벽 지원\n• 베타 릴리스 — 게임은 포함되어 있지 않습니다.",
-        "zh": "Play! PS2 (Beta) 将基于 AArch64 JIT 与 OpenGL 的 Play! HLE 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持你自己的 PS2 .iso / .cue / .chd / .cso / .elf 文件，HLE 架构无需外部 BIOS\n• 支持性能预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持手柄与掌机触控覆盖层\n• Beta 测试版 — 不包含任何游戏。"
+        "en": "Play! PS2 (Beta) brings PlayStation 2 emulation to Nexvyn OS on Switch using the Play! HLE core with an AArch64 JIT recompiler and OpenGL GS renderer. Ported by sonerx7.\n\n• Browse and launch your own PS2 .iso, .cue/.bin, .chd, .cso, .isz, and homebrew .elf files\n• No Sony BIOS needed — an open-source OpenPS2BIOS rom0 image is bundled, and you can import your own 4 MB PS2 BIOS\n• AArch64 JIT CPU recompiler with Speed/Balanced/Quality presets, resolution scaling, and a live FPS/EE HUD\n• Full Joy-Con, Pro Controller, and handheld touch-overlay support, plus memory-card save backups\n• Includes two open-source homebrew demos (cubes and console); no commercial games are included\n• 0.2.3 fixes the startup crash and the crash when launching a game.",
+        "tr": "Play! PS2 (Beta), Play! HLE çekirdeği, AArch64 JIT yeniden derleyicisi ve OpenGL GS görüntüleyicisiyle PlayStation 2 emülasyonunu Switch üzerindeki Nexvyn OS'a getirir. Port: sonerx7.\n\n• Kendi PS2 .iso, .cue/.bin, .chd, .cso, .isz ve homebrew .elf dosyalarınızı listeleyip başlatın\n• Sony BIOS gerekmez — açık kaynaklı OpenPS2BIOS rom0 imajı paket içindedir; kendi 4 MB PS2 BIOS'unuzu da içe aktarabilirsiniz\n• Hız/Dengeli/Kalite profilleri, çözünürlük ölçekleme ve canlı FPS/EE göstergesiyle AArch64 JIT\n• Tam Joy-Con, Pro Controller ve el modu dokunmatik tuş desteği; memory card yedekleme\n• İki açık kaynak homebrew demo (cubes ve console) içerir; ticari oyun yoktur\n• 0.2.3 açılış çökmesini ve oyun başlatma çökmesini düzeltir.",
+        "de": "Play! PS2 (Beta) bringt PlayStation-2-Emulation mit dem Play!-HLE-Kern, AArch64-JIT und OpenGL GS auf Nexvyn OS für Switch. Port von sonerx7.\n\n• Eigene PS2-.iso-, .cue/.bin-, .chd-, .cso-, .isz- und Homebrew-.elf-Dateien starten\n• Kein Sony-BIOS nötig — ein Open-Source-OpenPS2BIOS-rom0-Image ist enthalten; eigenes 4-MB-BIOS kann importiert werden\n• AArch64-JIT mit Speed/Balanced/Quality-Profilen, Auflösungsskalierung und Live-FPS/EE-HUD\n• Volle Joy-Con-, Pro-Controller- und Touch-Unterstützung sowie Memory-Card-Backups\n• Enthält zwei Open-Source-Homebrew-Demos (Cubes und Console); keine kommerziellen Spiele\n• 0.2.3 behebt den Startabsturz und den Absturz beim Spielstart.",
+        "es": "Play! PS2 (Beta) lleva la emulación de PlayStation 2 a Nexvyn OS en Switch con el núcleo Play! HLE, JIT AArch64 y OpenGL GS. Port por sonerx7.\n\n• Carga tus archivos PS2 .iso, .cue/.bin, .chd, .cso, .isz y .elf de homebrew\n• No requiere BIOS de Sony: incluye una imagen rom0 OpenPS2BIOS de código abierto y permite importar tu propio BIOS de 4 MB\n• JIT AArch64 con perfiles Velocidad/Equilibrado/Calidad, escalado de resolución y HUD de FPS/EE en vivo\n• Compatibilidad total con Joy-Con, Pro Controller y superposición táctil; copias de seguridad de memory card\n• Incluye dos demos homebrew de código abierto (cubes y console); no incluye juegos comerciales\n• 0.2.3 corrige el cierre al arrancar y al iniciar un juego.",
+        "fr": "Play! PS2 (Beta) apporte l'émulation PlayStation 2 sur Nexvyn OS (Switch) avec le cœur Play! HLE, JIT AArch64 et OpenGL GS. Port par sonerx7.\n\n• Lancez vos fichiers PS2 .iso, .cue/.bin, .chd, .cso, .isz et .elf homebrew\n• Aucun BIOS Sony requis : une image rom0 OpenPS2BIOS open source est fournie et vous pouvez importer votre propre BIOS 4 Mo\n• JIT AArch64 avec profils Vitesse/Équilibré/Qualité, mise à l'échelle et HUD FPS/EE en direct\n• Prise en charge complète Joy-Con, Pro Controller et tactile, avec sauvegardes de memory card\n• Inclut deux démos homebrew open source (cubes et console) ; aucun jeu commercial\n• 0.2.3 corrige le crash au démarrage et au lancement d'un jeu.",
+        "ja": "Play! PS2 (Beta) は Play! HLE コア（AArch64 JIT + OpenGL GS）を Switch 上の Nexvyn OS に移植した PlayStation 2 エミュレータのベータ版です。Port by sonerx7。\n\n• PS2 の .iso / .cue / .chd / .cso / .isz / 自作 .elf に対応\n• Sony BIOS 不要 — オープンソースの OpenPS2BIOS rom0 イメージを同梱。4 MB の BIOS も読み込み可能\n• Speed/Balanced/Quality プリセット、解像度スケーリング、FPS/EE HUD を備えた AArch64 JIT\n• Joy-Con、Pro Controller、タッチオーバーレイ、メモリーカードバックアップ対応\n• オープンソースのホームブリューデモ2本（cubes / console）を収録。商用ゲームは含みません\n• 0.2.3 で起動時とゲーム開始時のクラッシュを修正。",
+        "ko": "Play! PS2 (Beta)는 Play! HLE 코어(AArch64 JIT + OpenGL GS)를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .isz 및 홈브루 .elf 파일 실행\n• Sony BIOS 불필요 — 오픈소스 OpenPS2BIOS rom0 이미지를 포함하며 4MB BIOS도 가져올 수 있습니다\n• Speed/Balanced/Quality 프리셋, 해상도 스케일링, 실시간 FPS/EE HUD를 지원하는 AArch64 JIT\n• Joy-Con, Pro Controller, 터치 오버레이 및 메모리 카드 백업 지원\n• 오픈소스 홈브루 데모 2종(cubes, console) 포함. 상용 게임은 포함되지 않습니다\n• 0.2.3에서 시작 및 게임 실행 시 크래시를 수정했습니다.",
+        "zh": "Play! PS2 (Beta) 将基于 Play! HLE 核心（AArch64 JIT + OpenGL GS）的 PlayStation 2 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持 PS2 .iso / .cue / .chd / .cso / .isz 及自制 .elf 文件\n• 无需 Sony BIOS — 内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 4MB BIOS\n• 支持 Speed/Balanced/Quality 预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持 Joy-Con、Pro Controller、触控覆盖层及记忆卡备份\n• 内含两个开源自制程序演示（cubes / console），不含商业游戏\n• 0.2.3 修复了启动时和开始游戏时的崩溃。"
       },
-      "version": "0.2.0",
-      "author": "",
+      "version": "0.2.3",
+      "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3060492,
-      "sha256": "9513652c11f7374f84639b2de7c888fda6310329b65be3220bc3a75132deafa9",
+      "size": 3672814,
+      "sha256": "8f06706c17045069b28ec25a4a22effcf58484aa65785df46405dfac059d3634",
       "minSdk": "1.16",
       "permissions": [
-        "files"
+        "files",
+        "notifications"
       ],
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/2.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/4.png"
       ],
       "featured": false,
       "license": "BSD-2-Clause",
       "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/console/play-ps2",
       "targetSdk": "1.16",
       "subtitle": {
-        "en": "PlayStation 2 Emulator (Beta) · Switch · sonerx7",
-        "tr": "PlayStation 2 Emülatörü (Beta) · Switch · sonerx7",
-        "de": "PlayStation 2-Emulator (Beta) · Switch · sonerx7",
-        "es": "Emulador PlayStation 2 (Beta) · Switch · sonerx7",
-        "fr": "Émulateur PlayStation 2 (Beta) · Switch · sonerx7",
-        "ja": "PlayStation 2 エミュレータ (Beta) · Switch · sonerx7",
-        "ko": "PlayStation 2 에뮬레이터 (Beta) · Switch · sonerx7",
-        "zh": "PlayStation 2 模拟器 (Beta) · Switch · sonerx7"
+        "en": "PlayStation 2 emulator · sonerx7",
+        "tr": "PlayStation 2 emülatörü · sonerx7",
+        "de": "PlayStation-2-Emulator · sonerx7",
+        "es": "Emulador de PlayStation 2 · sonerx7",
+        "fr": "Émulateur PlayStation 2 · sonerx7",
+        "ja": "PlayStation 2 エミュレータ · sonerx7",
+        "ko": "PlayStation 2 에뮬레이터 · sonerx7",
+        "zh": "PlayStation 2 模拟器 · sonerx7"
       },
       "changelog": {
-        "en": "0.1.0 (Beta): Initial Store release in Emulators (Console) with AArch64 JIT, OpenGL GS renderer, Handheld touch overlay, and Nexvyn OS launcher UI.",
-        "tr": "0.1.0 (Beta): AArch64 JIT, OpenGL GS görüntüleyici, el modu dokunmatik tuşlar ve Nexvyn OS başlatıcı arayüzü ile Emülatörler (Konsol) kategorisinde ilk Beta mağaza sürümü.",
-        "de": "0.1.0 (Beta): Erste Beta-Veröffentlichung im Store mit AArch64-JIT, OpenGL-GS-Renderer und Touch-Overlay.",
-        "es": "0.1.0 (Beta): Primer lanzamiento Beta en la tienda con JIT AArch64, renderizador OpenGL GS y controles táctiles.",
-        "fr": "0.1.0 (Beta) : Première version Bêta sur la boutique avec JIT AArch64, rendu OpenGL GS et commandes tactiles.",
-        "ja": "0.1.0 (Beta): AArch64 JIT・OpenGL GS・タッチオーバーレイ対応の初回ベータ版リリース。",
-        "ko": "0.1.0 (Beta): AArch64 JIT, OpenGL GS 렌더러 및 터치 오버레이를 포함한 첫 베타 스토어 릴리스.",
-        "zh": "0.1.0 (Beta): 首个商店 Beta 版本，支持 AArch64 JIT、OpenGL GS 渲染器与掌机触控覆盖层。"
+        "en": "0.2.3: Fixed the app closing as soon as it opened and the crash when launching a game. Added JIT cache invalidation for self-modifying code and packed ELFs, set a valid initial stack for ps2-packer titles, and hardened memory-card/path handling. Bundles the open-source OpenPS2BIOS rom0 image and two homebrew demos.",
+        "tr": "0.2.3: Uygulamanın açılır açılmaz kapanması ve oyun başlatırken oluşan çökme giderildi. Kendini değiştiren kod ve paketlenmiş ELF'ler için JIT önbelleği geçersiz kılma eklendi, ps2-packer başlıkları için geçerli başlangıç yığını ayarlandı ve hafıza kartı/yol işlemleri sağlamlaştırıldı. Açık kaynaklı OpenPS2BIOS rom0 imajı ve iki homebrew demo paket içindedir.",
+        "de": "0.2.3: Absturz beim Öffnen der App und beim Starten eines Spiels behoben. JIT-Cache-Invalidierung für selbstmodifizierenden Code und gepackte ELFs, gültiger Anfangs-Stack für ps2-packer-Titel und robustere Memory-Card-/Pfadbehandlung. Open-Source-OpenPS2BIOS-rom0-Image und zwei Homebrew-Demos enthalten.",
+        "es": "0.2.3: Corregido el cierre inmediato al abrir la app y el fallo al iniciar un juego. Invalidación de caché JIT para código automodificable y ELF empaquetados, pila inicial válida para títulos de ps2-packer y manejo más robusto de memory card/rutas. Incluye la imagen rom0 OpenPS2BIOS de código abierto y dos demos homebrew.",
+        "fr": "0.2.3 : Correction de la fermeture immédiate de l'app et du crash au lancement d'un jeu. Invalidation du cache JIT pour le code automodifié et les ELF empaquetés, pile initiale valide pour les titres ps2-packer et gestion renforcée des memory cards/chemins. Inclut l'image rom0 OpenPS2BIOS open source et deux démos homebrew.",
+        "ja": "0.2.3: アプリを開いた直後の終了とゲーム起動時のクラッシュを修正。自己書き換えコードとパック済み ELF の JIT キャッシュ無効化、ps2-packer タイトルの初期スタック設定、メモリーカード／パス処理の堅牢化。オープンソースの OpenPS2BIOS rom0 イメージとホームブリューデモ2本を同梱。",
+        "ko": "0.2.3: 앱 실행 직후 종료되는 문제와 게임 실행 시 크래시를 수정했습니다. 자기 수정 코드 및 패키징된 ELF용 JIT 캐시 무효화, ps2-packer 타이틀의 유효한 초기 스택 설정, 메모리 카드/경로 처리 강화. 오픈소스 OpenPS2BIOS rom0 이미지와 홈브루 데모 2종 포함.",
+        "zh": "0.2.3：修复打开应用后立即退出以及开始游戏时崩溃的问题。为自修改代码和打包 ELF 增加 JIT 缓存失效，为 ps2-packer 标题设置有效的初始栈，并强化记忆卡/路径处理。内置开源 OpenPS2BIOS rom0 镜像和两个自制程序演示。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -9869,8 +9872,12 @@
       ],
       "players": "1",
       "added": "2026-11-29",
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "history": [
+        {
+          "version": "0.2.3",
+          "date": "2026-12-04"
+        },
         {
           "version": "0.2.0",
           "date": "2026-12-03"
@@ -9963,11 +9970,11 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "history": [
         {
           "version": "0.5.4",
-          "date": "2026-12-03"
+          "date": "2026-12-04"
         },
         {
           "version": "0.5.3",
@@ -9992,6 +9999,139 @@
         {
           "version": "0.2.0",
           "date": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "com.sonerx7.prismbreak",
+      "name": {
+        "en": "Prismbreak",
+        "tr": "Prizma Akını",
+        "de": "Prismbreak",
+        "es": "Prismbreak",
+        "fr": "Prismbreak",
+        "ja": "プリズムブレイク",
+        "ko": "프리즘브레이크",
+        "zh": "棱镜突破"
+      },
+      "description": {
+        "en": "Prismbreak is an original neon 3D hover-runner built for Nexvyn OS. Pilot a wedge-shaped skiff down a five-lane crystal causeway while a prism storm breaks around you: steer through magenta spires and amber blocks, chain floating shards, bank boost energy and smash through the next barrier.\n\nRendered with the g3d PBR pipeline at a steady 60 FPS: directional sun, shadow maps, bloom, fog, emissive pylons, gate arches, a parallax starfield and a warm/cool complementary palette. The craft, track and every effect are assembled from runtime geometry and particles; the icon is drawn for this release.\n\nSpeed ramps with distance, boost is earned by collecting shards, shields absorb three impacts and the best score is saved. A glass arpeggio soundtrack, layered impact effects, rumble and screen-shake are separate settings. Eight languages are included. Controller, keyboard and touch are all supported.\n\nValidated in the test emulator with Nexvyn OS 1.4.4 at 55-60 FPS; real-hardware validation is still pending. No third-party art, audio or model assets are used.",
+        "tr": "Prismbreak, Nexvyn OS için sıfırdan yazılmış neon bir 3B hover-runner. Kama biçimli bir skiff ile beş şeritli kristal pistte ilerlerken çevrende bir prizma fırtınası kopar: macenta dikitlerden ve amber bloklardan kaç, yüzen parçaları zincirle, boost enerjisi biriktir ve sıradaki bariyeri parçala.\n\ng3d PBR hattıyla sabit 60 FPS'te çizilir: yönlü güneş, gölge haritaları, bloom, sis, parlayan direkler, kapı kemerleri, paralaks yıldız alanı ve sıcak/soğuk tamamlayıcı palet. Aracın, pistin ve tüm efektlerin tamamı çalışma anında geometri ve parçacıklardan kurulur; ikon bu sürüm için çizildi.\n\nHız mesafeyle artar, boost parça toplayarak kazanılır, kalkan üç darbeyi emer ve en iyi skor kaydedilir. Cam arpej müziği, katmanlı çarpma efektleri, titreşim ve ekran sarsıntısı ayrı ayarlardır. Sekiz dil bulunur. Kumanda, klavye ve dokunmatik desteklenir.\n\nEmülatörde Nexvyn OS 1.4.4 üzerinde 55-60 FPS ile doğrulandı; gerçek donanım doğrulaması henüz bekliyor. Üçüncü taraf görsel, ses veya model varlığı kullanılmadı."
+      },
+      "version": "1.0.0",
+      "author": "sonerx7",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/arcade/prismbreak/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/arcade/prismbreak/prismbreak.nxvapp",
+      "size": 56380,
+      "sha256": "d824ad46dd2353df6e8bd71d65e42abad00135691e5e106e9e5b37d1f2e659dd",
+      "minSdk": "1.9",
+      "permissions": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/arcade/prismbreak/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/arcade/prismbreak/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/arcade/prismbreak/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/arcade/prismbreak/screenshots/4.png"
+      ],
+      "featured": false,
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Games/arcade/prismbreak",
+      "runtime": "lua",
+      "targetSdk": "1.15",
+      "subtitle": {
+        "en": "Shatter the storm. Ride the light.",
+        "tr": "Fırtınayı kır. Işığa bin."
+      },
+      "changelog": {
+        "en": "First release. Requires Nexvyn OS 1.2.2 (SDK 1.9) or newer.",
+        "tr": "İlk sürüm. Nexvyn OS 1.2.2 (SDK 1.9) veya daha yenisi gerekir."
+      },
+      "kind": "game",
+      "genre": "arcade",
+      "tech": "lua",
+      "features": [
+        "3d",
+        "offline",
+        "touch",
+        "controller",
+        "keyboard"
+      ],
+      "players": "1",
+      "added": "2026-12-04",
+      "updated": "2026-12-04",
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "com.nexvyn.qemu",
+      "name": {
+        "en": "QEMU (PC Emulator)",
+        "tr": "QEMU (PC Emülatörü)",
+        "de": "QEMU (PC-Emulator)",
+        "es": "QEMU (Emulador de PC)",
+        "fr": "QEMU (Émulateur PC)",
+        "ja": "QEMU (PCエミュレーター)",
+        "ko": "QEMU (PC 에뮬레이터)",
+        "zh": "QEMU（PC 模拟器）"
+      },
+      "description": {
+        "en": "QEMU 11.1.4 brings PC system emulation to Nexvyn OS. This build uses the x86_64 softmmu target, SeaBIOS, the TCG interpreter and the SDL2 frontend through the Nexvyn SDL2 driver, so guest video, USB keyboard, mouse, touch and controller input work inside the app window.\n\n• QEMU 11.1.4 (latest stable) with the Nexvyn platform patches\n• Boots raw x86 disk images; floppy images (1.44 MB) are attached as a floppy\n• Includes a removeable KolibriOS 0.7.7 floppy demo so it works out of the box\n• No external BIOS files: SeaBIOS and the VGA option ROM are bundled\n• Put your own image at the app's data folder as disk.img; the bundled demo stays untouched\n\nThe TCG interpreter is used for maximum compatibility and does not need a JIT grant at runtime. Expect a PC-class guest to boot slower than on a desktop; a future release can use the Nexvyn A64 JIT. Networking and audio are disabled in this release.",
+        "tr": "QEMU 11.1.4, PC sistem emülasyonunu Nexvyn OS'a taşıyor. Bu yapı x86_64 softmmu hedefini, SeaBIOS'u, TCG yorumlayıcısını ve Nexvyn SDL2 sürücüsü üzerinden SDL2 ön yüzünü kullanır; böylece konuk görüntüsü, USB klavye, fare, dokunmatik ve kol inputu uygulama penceresinde çalışır.\n\n• Nexvyn platform yamalarıyla QEMU 11.1.4 (en güncel kararlı sürüm)\n• Ham x86 disk imajlarını başlatır; disket imajları (1.44 MB) disket olarak bağlanır\n• Kutudan çıktığı gibi çalışsın diye silinebilir KolibriOS 0.7.7 disket demosu içerir\n• Harici BIOS dosyası gerekmez: SeaBIOS ve VGA option ROM paket içindedir\n• Kendi imajınızı uygulamanın veri klasörüne disk.img olarak koyun; paket içindeki demo korunur\n\nMaksimum uyumluluk için TCG yorumlayıcısı kullanılır ve çalışma anında JIT izni gerektirmez. PC sınıfı bir konuk, masaüstüne göre daha yavaş açılır; gelecek sürümde Nexvyn A64 JIT kullanılabilir. Bu sürümde ağ ve ses kapalıdır.",
+        "de": "QEMU 11.1.4 bringt PC-Systememulation auf Nexvyn OS. Dieser Build nutzt das x86_64-softmmu-Ziel, SeaBIOS, den TCG-Interpreter und das SDL2-Frontend über den Nexvyn-SDL2-Treiber; Gastvideo, USB-Tastatur, Maus, Touch und Controller funktionieren im App-Fenster.\n\n• QEMU 11.1.4 (neueste stabile Version) mit den Nexvyn-Plattformpatches\n• Startet rohe x86-Disk-Images; Diskettenimages (1,44 MB) werden als Diskette eingebunden\n• Enthält eine löschbare KolibriOS-0.7.7-Diskettendemo für den Sofortstart\n• Keine externen BIOS-Dateien: SeaBIOS und VGA-Option-ROM sind enthalten\n• Eigenes Image als disk.img im Datenordner der App ablegen; die Demo bleibt erhalten\n\nDer TCG-Interpreter wird für maximale Kompatibilität verwendet und braucht zur Laufzeit keine JIT-Freigabe. Ein PC-Gast bootet langsamer als auf dem Desktop; eine spätere Version kann den Nexvyn-A64-JIT nutzen. Netzwerk und Audio sind in dieser Version deaktiviert.",
+        "es": "QEMU 11.1.4 lleva la emulación de sistemas PC a Nexvyn OS. Esta compilación usa el objetivo x86_64 softmmu, SeaBIOS, el intérprete TCG y el frontend SDL2 mediante el controlador SDL2 de Nexvyn, por lo que el vídeo del invitado, el teclado USB, el ratón, el táctil y el mando funcionan en la ventana de la app.\n\n• QEMU 11.1.4 (última versión estable) con los parches de plataforma Nexvyn\n• Arranca imágenes de disco x86 en bruto; las imágenes de disquete (1,44 MB) se montan como disquete\n• Incluye una demo de disquete KolibriOS 0.7.7 eliminable para que funcione desde el primer momento\n• Sin archivos BIOS externos: SeaBIOS y la option ROM VGA están incluidos\n• Coloca tu propia imagen como disk.img en la carpeta de datos de la app; la demo incluida se conserva\n\nSe usa el intérprete TCG por máxima compatibilidad y no necesita permiso JIT en tiempo de ejecución. Un invitado de clase PC arranca más lento que en escritorio; una versión futura podrá usar el JIT A64 de Nexvyn. La red y el audio están desactivados en esta versión.",
+        "fr": "QEMU 11.1.4 apporte l'émulation de systèmes PC à Nexvyn OS. Cette compilation utilise la cible x86_64 softmmu, SeaBIOS, l'interpréteur TCG et le frontend SDL2 via le pilote SDL2 Nexvyn : vidéo invitée, clavier USB, souris, tactile et manette fonctionnent dans la fenêtre de l'app.\n\n• QEMU 11.1.4 (dernière version stable) avec les patches de plateforme Nexvyn\n• Démarre des images disque x86 brutes ; les images disquette (1,44 Mo) sont montées en disquette\n• Inclut une démo disquette KolibriOS 0.7.7 supprimable pour fonctionner immédiatement\n• Aucun fichier BIOS externe : SeaBIOS et l'option ROM VGA sont inclus\n• Placez votre propre image en disk.img dans le dossier de données de l'app ; la démo incluse reste intacte\n\nL'interpréteur TCG est utilisé pour une compatibilité maximale et ne demande pas d'autorisation JIT à l'exécution. Un invité de classe PC démarre plus lentement que sur PC ; une future version pourra utiliser le JIT A64 de Nexvyn. Le réseau et l'audio sont désactivés dans cette version.",
+        "ja": "QEMU 11.1.4 が PC システムエミュレーションを Nexvyn OS に提供します。このビルドは x86_64 softmmu ターゲット、SeaBIOS、TCG インタープリター、Nexvyn SDL2 ドライバー経由の SDL2 フロントエンドを使用し、ゲスト映像、USB キーボード、マウス、タッチ、コントローラーがアプリウィンドウ内で動作します。\n\n• Nexvyn プラットフォームパッチ適用済みの QEMU 11.1.4（最新安定版）\n• RAW x86 ディスクイメージを起動。フロッピーイメージ（1.44 MB）はフロッピーとして接続\n• すぐに試せる削除可能な KolibriOS 0.7.7 フロッピーデモを同梱\n• 外部 BIOS 不要：SeaBIOS と VGA オプション ROM を同梱\n• 自分のイメージはアプリのデータフォルダに disk.img として配置。同梱デモはそのまま残ります\n\n最大の互換性のため TCG インタープリターを使用し、実行時に JIT 権限を必要としません。PC クラスのゲストはデスクトップより遅く起動します。将来のリリースで Nexvyn A64 JIT を利用できます。このリリースではネットワークと音声は無効です。",
+        "ko": "QEMU 11.1.4가 Nexvyn OS에 PC 시스템 에뮬레이션을 제공합니다. 이 빌드는 x86_64 softmmu 타깃, SeaBIOS, TCG 인터프리터, Nexvyn SDL2 드라이버를 통한 SDL2 프런트엔드를 사용하여 게스트 영상, USB 키보드, 마우스, 터치, 컨트롤러 입력이 앱 창에서 동작합니다.\n\n• Nexvyn 플랫폼 패치가 적용된 QEMU 11.1.4(최신 안정판)\n• RAW x86 디스크 이미지를 부팅하며 플로피 이미지(1.44MB)는 플로피로 연결\n• 바로 사용할 수 있는 삭제 가능한 KolibriOS 0.7.7 플로피 데모 포함\n• 외부 BIOS 파일 불필요: SeaBIOS와 VGA 옵션 ROM 포함\n• 사용자 이미지는 앱 데이터 폴더에 disk.img로 넣으세요. 포함된 데모는 그대로 유지됩니다\n\n최대 호환성을 위해 TCG 인터프리터를 사용하며 실행 시 JIT 권한이 필요하지 않습니다. PC급 게스트는 데스크톱보다 느리게 부팅됩니다. 향후 릴리스에서 Nexvyn A64 JIT를 사용할 수 있습니다. 이 릴리스에서는 네트워크와 오디오가 비활성화되어 있습니다.",
+        "zh": "QEMU 11.1.4 为 Nexvyn OS 带来 PC 系统模拟。此构建使用 x86_64 softmmu 目标、SeaBIOS、TCG 解释器，并通过 Nexvyn SDL2 驱动使用 SDL2 前端，因此来宾视频、USB 键盘、鼠标、触摸和手柄输入都能在应用窗口内工作。\n\n• 已应用 Nexvyn 平台补丁的 QEMU 11.1.4（最新稳定版）\n• 启动 RAW x86 磁盘镜像；软盘镜像（1.44 MB）作为软盘挂载\n• 内置可删除的 KolibriOS 0.7.7 软盘演示，开箱即用\n• 无需外部 BIOS：已内置 SeaBIOS 和 VGA 选项 ROM\n• 将自己的镜像作为 disk.img 放入应用数据文件夹；内置演示保持不变\n\n为获得最大兼容性使用 TCG 解释器，运行时不需要 JIT 权限。PC 级来宾启动会比桌面慢；未来版本可使用 Nexvyn A64 JIT。此版本禁用了网络和音频。"
+      },
+      "version": "11.1.4",
+      "author": "",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/qemu.nxvapp",
+      "size": 7675375,
+      "sha256": "92e9883a4959488050d4a1a606dc7e1b404aea9c7af99ba91b6f7cb9e3b34be0",
+      "minSdk": "1.16",
+      "permissions": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/pc/qemu",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "tr": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "de": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "es": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "fr": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "ja": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "ko": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
+        "zh": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7"
+      },
+      "minNative": "1.5",
+      "kind": "emulator",
+      "emuCategory": "pc",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller",
+        "keyboard"
+      ],
+      "players": "1",
+      "added": "2026-12-03",
+      "updated": "2026-12-03",
+      "history": [
+        {
+          "version": "11.1.4",
+          "date": "2026-12-03"
         }
       ]
     },
@@ -10481,14 +10621,14 @@
       "minSdk": "1.16",
       "targetSdk": "1.16",
       "subtitle": {
-        "en": "PlayStation 3 Emulator (Beta) · Switch · sonerx7",
-        "tr": "PlayStation 3 Emülatörü (Beta) · Switch · sonerx7",
-        "de": "PlayStation-3-Emulator (Beta) · Switch · sonerx7",
-        "es": "Emulador PlayStation 3 (Beta) · Switch · sonerx7",
-        "fr": "Émulateur PlayStation 3 (Beta) · Switch · sonerx7",
-        "ja": "PlayStation 3 エミュレータ（Beta）· Switch · sonerx7",
-        "ko": "PlayStation 3 에뮬레이터(Beta) · Switch · sonerx7",
-        "zh": "PlayStation 3 模拟器（Beta）· Switch · sonerx7"
+        "en": "PlayStation 3 Emulator (Beta) · Nintendo Switch · sonerx7",
+        "tr": "PlayStation 3 Emülatörü (Beta) · Nintendo Switch · sonerx7",
+        "de": "PlayStation-3-Emulator (Beta) · Nintendo Switch · sonerx7",
+        "es": "Emulador PlayStation 3 (Beta) · Nintendo Switch · sonerx7",
+        "fr": "Émulateur PlayStation 3 (Beta) · Nintendo Switch · sonerx7",
+        "ja": "PlayStation 3 エミュレータ（Beta）· Nintendo Switch · sonerx7",
+        "ko": "PlayStation 3 에뮬레이터(Beta) · Nintendo Switch · sonerx7",
+        "zh": "PlayStation 3 模拟器（Beta）· Nintendo Switch · sonerx7"
       },
       "changelog": {
         "en": "0.6.1 (Beta): Stability. Fixed the crash when a game starts (display-rate returned 0 before the config was ready), made PKG auto-start one-shot so a stopped game no longer reloads and aborts, forced on-demand PPU compilation on Switch to stay inside the 1.5 GB app budget, and added a firmware preflight for disc images (PS3UPDAT.PUP on SD is copied automatically) instead of aborting in the PPU module scan. The 0.6.0 3x FPS target and 3x Turbo profile are unchanged.",
@@ -10518,10 +10658,6 @@
           "date": "2026-12-03"
         },
         {
-          "version": "0.6.0",
-          "date": "2026-12-03"
-        },
-        {
           "version": "0.5.0",
           "date": "2026-12-03"
         },
@@ -10540,6 +10676,14 @@
         {
           "date": "2026-11-30",
           "version": "0.2.0"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-03"
+        },
+        {
+          "version": "0.6.1",
+          "date": "2026-12-03"
         }
       ]
     },
@@ -11110,6 +11254,75 @@
         {
           "version": "1.0",
           "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "com.sonerx7.tetroknight",
+      "name": {
+        "en": "Tetro Knight",
+        "tr": "Tetro Knight",
+        "de": "Tetro Knight",
+        "es": "Tetro Knight",
+        "fr": "Tetro Knight",
+        "ja": "Tetro Knight",
+        "ko": "Tetro Knight",
+        "zh": "Tetro Knight"
+      },
+      "description": {
+        "en": "Tetro Knight mixes a falling-block tower with a side-scrolling climb. Build a tower with seven tetrominoes, hold a piece, read the next five, then press Enter and climb the structure you made. Collect coins to open the golden door, stomp goombas and stay ahead of the rising lava. Clear floors to pick one of three upgrades and descend deeper.\n\n• Build phase with SRS rotation, hold, ghost and next queue\n• Platforming climb with coins, goombas, lava and a golden door\n• Roguelike floors and ten upgrades\n• Controller, keyboard, touch and mouse\n• Eight languages, fully offline",
+        "tr": "Tetro Knight, düşen blok kulesini yandan kaydırmalı bir tırmanışla birleştirir. Yedi tetrominodan kule kur, bir parçayı tut, sıradaki beşi gör; sonra Enter'a bas ve kurduğun yapıya tırman. Altın kapıyı açmak için para topla, goombaları ez ve yükselen lavın önünde kal. Katları bitir, üç yükseltmeden birini seç ve daha derine in.\n\n• SRS dönüşü, tutma, hayalet taş ve sıradaki beşli ile inşa\n• Para, goomba, lav ve altın kapıyla platform tırmanışı\n• Roguelike katlar ve on yükseltme\n• Kumanda, klavye, dokunmatik ve fare\n• Sekiz dil, tamamen çevrimdışı",
+        "de": "Tetro Knight verbindet einen Turm aus fallenden Blöcken mit einem Kletter-Abschnitt. Baue aus sieben Tetrominos einen Turm, halte einen Stein, sieh die nächsten fünf und drücke dann Enter, um dein Bauwerk zu besteigen. Sammle Münzen für die goldene Tür, tritt auf Goombas und bleib vor der steigenden Lava. Räume Etagen für eine von drei Verbesserungen und steig tiefer.\n\n• Baustufe mit SRS-Rotation, Halten, Geisterstein und Vorschau\n• Kletterpassage mit Münzen, Goombas, Lava und goldener Tür\n• Roguelike-Etagen und zehn Verbesserungen\n• Controller, Tastatur, Touch und Maus\n• Acht Sprachen, komplett offline",
+        "es": "Tetro Knight mezcla una torre de bloques que caen con una ascensión lateral. Construye una torre con siete tetrominós, guarda una pieza, mira las cinco siguientes y pulsa Enter para trepar por lo que has construido. Recoge monedas para abrir la puerta dorada, pisa goombas y no dejes que te alcance la lava. Supera pisos para elegir una de tres mejoras y baja más.\n\n• Fase de construcción con rotación SRS, reserva, fantasma y cola\n• Ascensión de plataformas con monedas, goombas, lava y puerta dorada\n• Pisos roguelike y diez mejoras\n• Mando, teclado, táctil y ratón\n• Ocho idiomas, totalmente sin conexión",
+        "fr": "Tetro Knight mêle une tour de blocs qui tombent à une ascension en plateforme. Bâtissez une tour avec sept tétriminos, gardez une pièce, lisez les cinq suivantes, puis appuyez sur Entrée pour grimper votre construction. Ramassez des pièces pour ouvrir la porte dorée, écrasez les goombas et gardez l'avance sur la lave. Terminez un étage pour choisir une des trois améliorations et descendre plus loin.\n\n• Phase de construction avec rotation SRS, réserve, fantôme et file\n• Ascension plateforme avec pièces, goombas, lave et porte dorée\n• Étages roguelike et dix améliorations\n• Manette, clavier, tactile et souris\n• Huit langues, entièrement hors ligne",
+        "ja": "Tetro Knight は落ちものの塔と横スクロールの登攀を組み合わせたゲームです。7種のテトリミノで塔を建て、1つをホールドし、次の5個を見て、Enterで自分の塔を登ります。コインを集めて金色の扉を開き、グンバを踏み、迫る溶岩から逃げましょう。フロアをクリアすると3つの強化から1つを選び、さらに深く進めます。\n\n• SRS回転、ホールド、ゴースト、ネクスト付きの建築\n• コイン、グンバ、溶岩、金色の扉のある平台アクション\n• ローグライクのフロアと10種の強化\n• コントローラー、キーボード、タッチ、マウス\n• 8言語対応、完全オフライン",
+        "ko": "Tetro Knight는 떨어지는 블록 탑과 횡스크롤 등반을 결합했습니다. 일곱 테트로미노로 탑을 쌓고, 하나를 보관하고, 다음 다섯 개를 본 뒤 Enter로 직접 만든 탑을 오르세요. 코인을 모아 황금 문을 열고, 굼바를 밟고, 다가오는 용암보다 앞서가세요. 층을 클리어하면 세 가지 강화 중 하나를 골라 더 깊이 내려갑니다.\n\n• SRS 회전, 보관, 고스트, 다음 큐가 있는 건설\n• 코인, 굼바, 용암, 황금 문이 있는 플랫폼 등반\n• 로그라이크 층과 10가지 강화\n• 컨트롤러, 키보드, 터치, 마우스\n• 8개 언어, 완전 오프라인",
+        "zh": "Tetro Knight 把落块高塔与横版攀爬结合在一起。用七种方块建起高塔，暂存一个方块，查看接下来的五个，然后按 Enter 攀爬你亲手搭出的结构。收集金币打开金色之门，踩扁蘑菇怪，赶在上涨的岩浆前行动。通关一层后从三项强化中选择一项，继续深入。\n\n• 带 SRS 旋转、暂存、幽灵与预览的建造阶段\n• 含金币、蘑菇怪、岩浆与金色之门的平台攀爬\n• Roguelike 楼层与十种强化\n• 手柄、键盘、触屏与鼠标\n• 八种语言，完全离线"
+      },
+      "version": "1.0.0",
+      "author": "Soner Çakır (sonerx7)",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/platforms/tetro-knight/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/platforms/tetro-knight/tetro-knight.nxvapp",
+      "size": 93267,
+      "sha256": "2c3bdf925507ac4dd810a3f8a5cefc4929edb012814ec8d2e8ffc5a3b447d5e8",
+      "minSdk": "1.13",
+      "permissions": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/platforms/tetro-knight/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/platforms/tetro-knight/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/platforms/tetro-knight/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Games/platforms/tetro-knight/screenshots/4.png"
+      ],
+      "featured": false,
+      "license": "MIT",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Games/platforms/tetro-knight",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "Build a tower, climb it, escape the lava.",
+        "tr": "Kule kur, tırman, lavdan kaç.",
+        "de": "Bau einen Turm, klettere, fliehe vor Lava.",
+        "es": "Construye, trepa y escapa de la lava.",
+        "fr": "Bâtis une tour, grimpe, fuis la lave.",
+        "ja": "塔を建て、登り、溶岩から逃げろ。",
+        "ko": "탑을 쌓고 오르고 용암을 탈출하세요.",
+        "zh": "建塔、攀爬、逃离岩浆。"
+      },
+      "kind": "game",
+      "genre": "platforms",
+      "tech": "lua",
+      "features": [
+        "offline",
+        "touch",
+        "controller",
+        "keyboard"
+      ],
+      "added": "2026-12-04",
+      "updated": "2026-12-04",
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-04"
         }
       ]
     },
@@ -13999,75 +14212,6 @@
         {
           "version": "4.004",
           "date": "2026-10-29"
-        }
-      ]
-    },
-    {
-      "id": "com.nexvyn.qemu",
-      "name": {
-        "en": "QEMU (PC Emulator)",
-        "tr": "QEMU (PC Emülatörü)",
-        "de": "QEMU (PC-Emulator)",
-        "es": "QEMU (Emulador de PC)",
-        "fr": "QEMU (Émulateur PC)",
-        "ja": "QEMU (PCエミュレーター)",
-        "ko": "QEMU (PC 에뮬레이터)",
-        "zh": "QEMU（PC 模拟器）"
-      },
-      "description": {
-        "en": "QEMU 11.1.4 brings PC system emulation to Nexvyn OS. This build uses the x86_64 softmmu target, SeaBIOS, the TCG interpreter and the SDL2 frontend through the Nexvyn SDL2 driver, so guest video, USB keyboard, mouse, touch and controller input work inside the app window.\n\n• QEMU 11.1.4 (latest stable) with the Nexvyn platform patches\n• Boots raw x86 disk images; floppy images (1.44 MB) are attached as a floppy\n• Includes a removeable KolibriOS 0.7.7 floppy demo so it works out of the box\n• No external BIOS files: SeaBIOS and the VGA option ROM are bundled\n• Put your own image at the app's data folder as disk.img; the bundled demo stays untouched\n\nThe TCG interpreter is used for maximum compatibility and does not need a JIT grant at runtime. Expect a PC-class guest to boot slower than on a desktop; a future release can use the Nexvyn A64 JIT. Networking and audio are disabled in this release.",
-        "tr": "QEMU 11.1.4, PC sistem emülasyonunu Nexvyn OS'a taşıyor. Bu yapı x86_64 softmmu hedefini, SeaBIOS'u, TCG yorumlayıcısını ve Nexvyn SDL2 sürücüsü üzerinden SDL2 ön yüzünü kullanır; böylece konuk görüntüsü, USB klavye, fare, dokunmatik ve kol inputu uygulama penceresinde çalışır.\n\n• Nexvyn platform yamalarıyla QEMU 11.1.4 (en güncel kararlı sürüm)\n• Ham x86 disk imajlarını başlatır; disket imajları (1.44 MB) disket olarak bağlanır\n• Kutudan çıktığı gibi çalışsın diye silinebilir KolibriOS 0.7.7 disket demosu içerir\n• Harici BIOS dosyası gerekmez: SeaBIOS ve VGA option ROM paket içindedir\n• Kendi imajınızı uygulamanın veri klasörüne disk.img olarak koyun; paket içindeki demo korunur\n\nMaksimum uyumluluk için TCG yorumlayıcısı kullanılır ve çalışma anında JIT izni gerektirmez. PC sınıfı bir konuk, masaüstüne göre daha yavaş açılır; gelecek sürümde Nexvyn A64 JIT kullanılabilir. Bu sürümde ağ ve ses kapalıdır.",
-        "de": "QEMU 11.1.4 bringt PC-Systememulation auf Nexvyn OS. Dieser Build nutzt das x86_64-softmmu-Ziel, SeaBIOS, den TCG-Interpreter und das SDL2-Frontend über den Nexvyn-SDL2-Treiber; Gastvideo, USB-Tastatur, Maus, Touch und Controller funktionieren im App-Fenster.\n\n• QEMU 11.1.4 (neueste stabile Version) mit den Nexvyn-Plattformpatches\n• Startet rohe x86-Disk-Images; Diskettenimages (1,44 MB) werden als Diskette eingebunden\n• Enthält eine löschbare KolibriOS-0.7.7-Diskettendemo für den Sofortstart\n• Keine externen BIOS-Dateien: SeaBIOS und VGA-Option-ROM sind enthalten\n• Eigenes Image als disk.img im Datenordner der App ablegen; die Demo bleibt erhalten\n\nDer TCG-Interpreter wird für maximale Kompatibilität verwendet und braucht zur Laufzeit keine JIT-Freigabe. Ein PC-Gast bootet langsamer als auf dem Desktop; eine spätere Version kann den Nexvyn-A64-JIT nutzen. Netzwerk und Audio sind in dieser Version deaktiviert.",
-        "es": "QEMU 11.1.4 lleva la emulación de sistemas PC a Nexvyn OS. Esta compilación usa el objetivo x86_64 softmmu, SeaBIOS, el intérprete TCG y el frontend SDL2 mediante el controlador SDL2 de Nexvyn, por lo que el vídeo del invitado, el teclado USB, el ratón, el táctil y el mando funcionan en la ventana de la app.\n\n• QEMU 11.1.4 (última versión estable) con los parches de plataforma Nexvyn\n• Arranca imágenes de disco x86 en bruto; las imágenes de disquete (1,44 MB) se montan como disquete\n• Incluye una demo de disquete KolibriOS 0.7.7 eliminable para que funcione desde el primer momento\n• Sin archivos BIOS externos: SeaBIOS y la option ROM VGA están incluidos\n• Coloca tu propia imagen como disk.img en la carpeta de datos de la app; la demo incluida se conserva\n\nSe usa el intérprete TCG por máxima compatibilidad y no necesita permiso JIT en tiempo de ejecución. Un invitado de clase PC arranca más lento que en escritorio; una versión futura podrá usar el JIT A64 de Nexvyn. La red y el audio están desactivados en esta versión.",
-        "fr": "QEMU 11.1.4 apporte l'émulation de systèmes PC à Nexvyn OS. Cette compilation utilise la cible x86_64 softmmu, SeaBIOS, l'interpréteur TCG et le frontend SDL2 via le pilote SDL2 Nexvyn : vidéo invitée, clavier USB, souris, tactile et manette fonctionnent dans la fenêtre de l'app.\n\n• QEMU 11.1.4 (dernière version stable) avec les patches de plateforme Nexvyn\n• Démarre des images disque x86 brutes ; les images disquette (1,44 Mo) sont montées en disquette\n• Inclut une démo disquette KolibriOS 0.7.7 supprimable pour fonctionner immédiatement\n• Aucun fichier BIOS externe : SeaBIOS et l'option ROM VGA sont inclus\n• Placez votre propre image en disk.img dans le dossier de données de l'app ; la démo incluse reste intacte\n\nL'interpréteur TCG est utilisé pour une compatibilité maximale et ne demande pas d'autorisation JIT à l'exécution. Un invité de classe PC démarre plus lentement que sur PC ; une future version pourra utiliser le JIT A64 de Nexvyn. Le réseau et l'audio sont désactivés dans cette version.",
-        "ja": "QEMU 11.1.4 が PC システムエミュレーションを Nexvyn OS に提供します。このビルドは x86_64 softmmu ターゲット、SeaBIOS、TCG インタープリター、Nexvyn SDL2 ドライバー経由の SDL2 フロントエンドを使用し、ゲスト映像、USB キーボード、マウス、タッチ、コントローラーがアプリウィンドウ内で動作します。\n\n• Nexvyn プラットフォームパッチ適用済みの QEMU 11.1.4（最新安定版）\n• RAW x86 ディスクイメージを起動。フロッピーイメージ（1.44 MB）はフロッピーとして接続\n• すぐに試せる削除可能な KolibriOS 0.7.7 フロッピーデモを同梱\n• 外部 BIOS 不要：SeaBIOS と VGA オプション ROM を同梱\n• 自分のイメージはアプリのデータフォルダに disk.img として配置。同梱デモはそのまま残ります\n\n最大の互換性のため TCG インタープリターを使用し、実行時に JIT 権限を必要としません。PC クラスのゲストはデスクトップより遅く起動します。将来のリリースで Nexvyn A64 JIT を利用できます。このリリースではネットワークと音声は無効です。",
-        "ko": "QEMU 11.1.4가 Nexvyn OS에 PC 시스템 에뮬레이션을 제공합니다. 이 빌드는 x86_64 softmmu 타깃, SeaBIOS, TCG 인터프리터, Nexvyn SDL2 드라이버를 통한 SDL2 프런트엔드를 사용하여 게스트 영상, USB 키보드, 마우스, 터치, 컨트롤러 입력이 앱 창에서 동작합니다.\n\n• Nexvyn 플랫폼 패치가 적용된 QEMU 11.1.4(최신 안정판)\n• RAW x86 디스크 이미지를 부팅하며 플로피 이미지(1.44MB)는 플로피로 연결\n• 바로 사용할 수 있는 삭제 가능한 KolibriOS 0.7.7 플로피 데모 포함\n• 외부 BIOS 파일 불필요: SeaBIOS와 VGA 옵션 ROM 포함\n• 사용자 이미지는 앱 데이터 폴더에 disk.img로 넣으세요. 포함된 데모는 그대로 유지됩니다\n\n최대 호환성을 위해 TCG 인터프리터를 사용하며 실행 시 JIT 권한이 필요하지 않습니다. PC급 게스트는 데스크톱보다 느리게 부팅됩니다. 향후 릴리스에서 Nexvyn A64 JIT를 사용할 수 있습니다. 이 릴리스에서는 네트워크와 오디오가 비활성화되어 있습니다.",
-        "zh": "QEMU 11.1.4 为 Nexvyn OS 带来 PC 系统模拟。此构建使用 x86_64 softmmu 目标、SeaBIOS、TCG 解释器，并通过 Nexvyn SDL2 驱动使用 SDL2 前端，因此来宾视频、USB 键盘、鼠标、触摸和手柄输入都能在应用窗口内工作。\n\n• 已应用 Nexvyn 平台补丁的 QEMU 11.1.4（最新稳定版）\n• 启动 RAW x86 磁盘镜像；软盘镜像（1.44 MB）作为软盘挂载\n• 内置可删除的 KolibriOS 0.7.7 软盘演示，开箱即用\n• 无需外部 BIOS：已内置 SeaBIOS 和 VGA 选项 ROM\n• 将自己的镜像作为 disk.img 放入应用数据文件夹；内置演示保持不变\n\n为获得最大兼容性使用 TCG 解释器，运行时不需要 JIT 权限。PC 级来宾启动会比桌面慢；未来版本可使用 Nexvyn A64 JIT。此版本禁用了网络和音频。"
-      },
-      "version": "11.1.4",
-      "author": "",
-      "category": "games",
-      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/icon.png",
-      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/qemu.nxvapp",
-      "size": 7675477,
-      "sha256": "efcd9e0ac354dd08e785236e2640353af54f5be5fc55911bee956fc6f182ebd1",
-      "minSdk": "1.16",
-      "permissions": [],
-      "screenshots": [
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/2.png"
-      ],
-      "featured": false,
-      "license": "GPL-2.0-or-later",
-      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/pc/qemu",
-      "targetSdk": "1.16",
-      "subtitle": {
-        "en": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "tr": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "de": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "es": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "fr": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "ja": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "ko": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
-        "zh": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7"
-      },
-      "minNative": "1.5",
-      "kind": "emulator",
-      "emuCategory": "pc",
-      "tech": "native",
-      "features": [
-        "offline",
-        "touch",
-        "controller",
-        "keyboard"
-      ],
-      "players": "1",
-      "added": "2026-12-03",
-      "updated": "2026-12-03",
-      "history": [
-        {
-          "version": "11.1.4",
-          "date": "2026-12-03"
         }
       ]
     }

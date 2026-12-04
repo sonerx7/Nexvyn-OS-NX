@@ -17,8 +17,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/bochs/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/bochs/bochs.nxvapp",
-      "size": 2398854,
-      "sha256": "4e145babffbb75d309e6ea6156c26875099b98be38f30f7045c7a0384c471da4",
+      "size": 2399212,
+      "sha256": "10b9d9e8fcac18ae92340c49dd9390d0177673c57c0f55568c5d5d908feea453",
       "minSdk": "1.10",
       "permissions": [
         "files",
@@ -55,7 +55,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     {
       "id": "com.nexvyn.emu.dosbox",
@@ -105,7 +105,73 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "com.nexvyn.dosboxx",
+      "name": {
+        "en": "DOSBox-X",
+        "tr": "DOSBox-X",
+        "de": "DOSBox-X",
+        "es": "DOSBox-X",
+        "fr": "DOSBox-X",
+        "ja": "DOSBox-X",
+        "ko": "DOSBox-X",
+        "zh": "DOSBox-X"
+      },
+      "description": {
+        "en": "DOSBox-X 2026.12.01 for Nexvyn OS (beta). Includes an 8-language launcher with a game library, settings and help, two free starter games (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) and the DOSBox-X core. Put your own DOS games in sdmc:/dosbox-x/games; folders, executables, disk images, ZIP/DOSZ and .conf files are supported. HELLO.BAT is also included.\n\nKnown limitation: on Nexvyn OS 1.4.5 a DOS session stops in the OS module-thread runtime after COMMAND.COM initialization. The launcher works; the session needs Nexvyn OS 1.5 or a native video frontend. Screenshot 1 is the on-device launcher; screenshots 2-3 are gameplay captured with DOSBox-X on desktop. This beta is for testing and is not recommended for playing yet. No commercial games, BIOS or proprietary files are included.",
+        "tr": "Nexvyn OS için DOSBox-X 2026.12.01 (beta). Oyun kitaplığı, ayarlar ve yardım içeren 8 dilli başlatıcı; iki ücretsiz başlangıç oyunu (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) ve DOSBox-X çekirdeği. Kendi DOS oyunlarınızı sdmc:/dosbox-x/games klasörüne koyun; klasörler, çalıştırılabilir dosyalar, disk imajları, ZIP/DOSZ ve .conf desteklenir. HELLO.BAT da dahildir.\n\nBilinen sınırlama: Nexvyn OS 1.4.5'te DOS oturumu COMMAND.COM başlatmasından sonra OS modül thread çalışma zamanında durur. Başlatıcı çalışır; oturum için Nexvyn OS 1.5 veya yerel video ön ucu gerekir. 1. ekran görüntüsü cihazdaki başlatıcı; 2-3. görüntüler masaüstü DOSBox-X ile alınan oyun içidir. Bu beta test içindir ve henüz oyun oynamak için önerilmez. Ticari oyun, BIOS veya telifli dosya içermez.",
+        "de": "DOSBox-X 2026.12.01 für Nexvyn OS (Beta). Enthält einen 8-sprachigen Launcher mit Spielebibliothek, Einstellungen und Hilfe, zwei kostenlose Startspiele (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) und den DOSBox-X-Kern. Eigene DOS-Spiele nach sdmc:/dosbox-x/games kopieren; Ordner, ausführbare Dateien, Disk-Images, ZIP/DOSZ und .conf werden unterstützt. HELLO.BAT ist ebenfalls enthalten.\n\nBekannte Einschränkung: Auf Nexvyn OS 1.4.5 stoppt eine DOS-Sitzung nach der COMMAND.COM-Initialisierung in der Modul-Thread-Laufzeit des OS. Der Launcher funktioniert; die Sitzung benötigt Nexvyn OS 1.5 oder ein natives Video-Frontend. Screenshot 1 ist der Launcher auf dem Gerät; Screenshots 2-3 sind Gameplay-Aufnahmen mit DOSBox-X auf dem Desktop. Diese Beta ist zum Testen und noch nicht zum Spielen gedacht. Keine kommerziellen Spiele, BIOS- oder proprietären Dateien enthalten.",
+        "es": "DOSBox-X 2026.12.01 para Nexvyn OS (beta). Incluye un lanzador en 8 idiomas con biblioteca de juegos, ajustes y ayuda, dos juegos iniciales gratuitos (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) y el núcleo DOSBox-X. Copia tus juegos de DOS en sdmc:/dosbox-x/games; se admiten carpetas, ejecutables, imágenes de disco, ZIP/DOSZ y .conf. HELLO.BAT también se incluye.\n\nLimitación conocida: en Nexvyn OS 1.4.5 una sesión de DOS se detiene en el runtime de hilos del módulo del OS tras inicializar COMMAND.COM. El lanzador funciona; la sesión necesita Nexvyn OS 1.5 o un frontend de vídeo nativo. La captura 1 es el lanzador en el dispositivo; las capturas 2-3 son gameplay con DOSBox-X en escritorio. Esta beta es para pruebas y aún no se recomienda para jugar. No incluye juegos comerciales, BIOS ni archivos propietarios.",
+        "fr": "DOSBox-X 2026.12.01 pour Nexvyn OS (bêta). Comprend un lanceur en 8 langues avec bibliothèque de jeux, réglages et aide, deux jeux de démarrage gratuits (Digger, 1983, Windmill Software ; SkyRoads, 1993, Bluemoon Interactive) et le cœur DOSBox-X. Placez vos jeux DOS dans sdmc:/dosbox-x/games ; dossiers, exécutables, images disque, ZIP/DOSZ et .conf sont pris en charge. HELLO.BAT est également fourni.\n\nLimite connue : sur Nexvyn OS 1.4.5, une session DOS s'arrête dans le runtime de threads du module de l'OS après l'initialisation de COMMAND.COM. Le lanceur fonctionne ; la session nécessite Nexvyn OS 1.5 ou un frontend vidéo natif. La capture 1 est le lanceur sur l'appareil ; les captures 2-3 sont du gameplay avec DOSBox-X sur ordinateur. Cette bêta sert aux tests et n'est pas encore recommandée pour jouer. Aucun jeu commercial, BIOS ou fichier propriétaire inclus.",
+        "ja": "Nexvyn OS 向け DOSBox-X 2026.12.01（ベータ）。ゲームライブラリ、設定、ヘルプを備えた 8 言語ランチャー、2 つの無料スターターゲーム（Digger, 1983, Windmill Software、SkyRoads, 1993, Bluemoon Interactive）、DOSBox-X コアを収録。DOS ゲームは sdmc:/dosbox-x/games に置いてください。フォルダー、実行ファイル、ディスクイメージ、ZIP/DOSZ、.conf に対応。HELLO.BAT も同梱。\n\n既知の制限：Nexvyn OS 1.4.5 では COMMAND.COM 初期化後、DOS セッションが OS のモジュールスレッドランタイムで停止します。ランチャーは動作しますが、セッションには Nexvyn OS 1.5 またはネイティブ映像フロントエンドが必要です。スクリーンショット 1 は実機のランチャー、2-3 はデスクトップ版 DOSBox-X のプレイ画面です。このベータはテスト用で、まだゲームプレイには推奨しません。商用ゲーム、BIOS、プロプライエタリなファイルは含みません。",
+        "ko": "Nexvyn OS용 DOSBox-X 2026.12.01(베타). 게임 라이브러리, 설정, 도움말이 있는 8개 언어 런처, 두 개의 무료 스타터 게임(Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive), DOSBox-X 코어를 포함합니다. DOS 게임을 sdmc:/dosbox-x/games에 넣으세요. 폴더, 실행 파일, 디스크 이미지, ZIP/DOSZ, .conf를 지원합니다. HELLO.BAT도 포함됩니다.\n\n알려진 제한: Nexvyn OS 1.4.5에서는 COMMAND.COM 초기화 후 DOS 세션이 OS 모듈 스레드 런타임에서 멈춥니다. 런처는 작동하지만 세션에는 Nexvyn OS 1.5 또는 네이티브 비디오 프런트엔드가 필요합니다. 스크린샷 1은 기기 런처, 2-3은 데스크톱 DOSBox-X 게임플레이입니다. 이 베타는 테스트용이며 아직 게임 플레이에는 권장하지 않습니다. 상용 게임, BIOS 또는 독점 파일은 포함되지 않습니다.",
+        "zh": "适用于 Nexvyn OS 的 DOSBox-X 2026.12.01（测试版）。包含带游戏库、设置和帮助的 8 语言启动器、两款免费入门游戏（Digger，1983，Windmill Software；SkyRoads，1993，Bluemoon Interactive）以及 DOSBox-X 核心。将 DOS 游戏放入 sdmc:/dosbox-x/games；支持文件夹、可执行文件、磁盘映像、ZIP/DOSZ 和 .conf。还包含 HELLO.BAT。\n\n已知限制：在 Nexvyn OS 1.4.5 上，DOS 会话在 COMMAND.COM 初始化后停止于 OS 模块线程运行时。启动器可用；会话需要 Nexvyn OS 1.5 或原生视频前端。截图 1 是设备上的启动器；截图 2-3 是桌面版 DOSBox-X 的游戏画面。此测试版仅供测试，暂不建议用于游戏。不包含商业游戏、BIOS 或专有文件。"
+      },
+      "version": "1.0.0-beta.2",
+      "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
+      "size": 10753491,
+      "sha256": "0311bbf69e1894f7d0a9fee85ad1cd4c727692938d8316580776b0b6562282e7",
+      "minSdk": "1.16",
+      "permissions": [
+        "files"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/3.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Beta/Emulators/pc/dosbox-x",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "MS-DOS emulator (Beta)",
+        "tr": "MS-DOS emülatörü (Beta)",
+        "de": "MS-DOS-Emulator (Beta)",
+        "es": "Emulador MS-DOS (Beta)",
+        "fr": "Émulateur MS-DOS (bêta)",
+        "ja": "MS-DOS エミュレーター（ベータ）",
+        "ko": "MS-DOS 에뮬레이터(베타)",
+        "zh": "MS-DOS 模拟器（测试版）"
+      },
+      "minNative": "1.4.5",
+      "kind": "emulator",
+      "emuCategory": "pc",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller",
+        "keyboard"
+      ],
+      "players": "1",
+      "beta": true,
+      "updated": "2026-12-04"
     },
     {
       "id": "com.sonerx7.portmarket",
@@ -165,7 +231,7 @@
         "keyboard"
       ],
       "beta": true,
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     {
       "id": "com.sonerx7.redalert2",
@@ -243,7 +309,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     {
       "id": "com.nexvyn.emu.tinyemu",
@@ -283,72 +349,6 @@
         "tr": "RISC-V 32/64/128 sistem ve Linux VM emülatörü"
       },
       "minNative": "1.2",
-      "kind": "emulator",
-      "emuCategory": "pc",
-      "tech": "native",
-      "features": [
-        "offline",
-        "touch",
-        "controller",
-        "keyboard"
-      ],
-      "players": "1",
-      "beta": true,
-      "updated": "2026-12-03"
-    },
-    {
-      "id": "com.nexvyn.dosboxx",
-      "name": {
-        "en": "DOSBox-X",
-        "tr": "DOSBox-X",
-        "de": "DOSBox-X",
-        "es": "DOSBox-X",
-        "fr": "DOSBox-X",
-        "ja": "DOSBox-X",
-        "ko": "DOSBox-X",
-        "zh": "DOSBox-X"
-      },
-      "description": {
-        "en": "DOSBox-X 2026.12.01 for Nexvyn OS (beta). Includes an 8-language launcher with a game library, settings and help, two free starter games (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) and the DOSBox-X core. Put your own DOS games in sdmc:/dosbox-x/games; folders, executables, disk images, ZIP/DOSZ and .conf files are supported. HELLO.BAT is also included.\n\nKnown limitation: on Nexvyn OS 1.4.5 a DOS session stops in the OS module-thread runtime after COMMAND.COM initialization. The launcher works; the session needs Nexvyn OS 1.5 or a native video frontend. Screenshot 1 is the on-device launcher; screenshots 2-3 are gameplay captured with DOSBox-X on desktop. This beta is for testing and is not recommended for playing yet. No commercial games, BIOS or proprietary files are included.",
-        "tr": "Nexvyn OS için DOSBox-X 2026.12.01 (beta). Oyun kitaplığı, ayarlar ve yardım içeren 8 dilli başlatıcı; iki ücretsiz başlangıç oyunu (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) ve DOSBox-X çekirdeği. Kendi DOS oyunlarınızı sdmc:/dosbox-x/games klasörüne koyun; klasörler, çalıştırılabilir dosyalar, disk imajları, ZIP/DOSZ ve .conf desteklenir. HELLO.BAT da dahildir.\n\nBilinen sınırlama: Nexvyn OS 1.4.5'te DOS oturumu COMMAND.COM başlatmasından sonra OS modül thread çalışma zamanında durur. Başlatıcı çalışır; oturum için Nexvyn OS 1.5 veya yerel video ön ucu gerekir. 1. ekran görüntüsü cihazdaki başlatıcı; 2-3. görüntüler masaüstü DOSBox-X ile alınan oyun içidir. Bu beta test içindir ve henüz oyun oynamak için önerilmez. Ticari oyun, BIOS veya telifli dosya içermez.",
-        "de": "DOSBox-X 2026.12.01 für Nexvyn OS (Beta). Enthält einen 8-sprachigen Launcher mit Spielebibliothek, Einstellungen und Hilfe, zwei kostenlose Startspiele (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) und den DOSBox-X-Kern. Eigene DOS-Spiele nach sdmc:/dosbox-x/games kopieren; Ordner, ausführbare Dateien, Disk-Images, ZIP/DOSZ und .conf werden unterstützt. HELLO.BAT ist ebenfalls enthalten.\n\nBekannte Einschränkung: Auf Nexvyn OS 1.4.5 stoppt eine DOS-Sitzung nach der COMMAND.COM-Initialisierung in der Modul-Thread-Laufzeit des OS. Der Launcher funktioniert; die Sitzung benötigt Nexvyn OS 1.5 oder ein natives Video-Frontend. Screenshot 1 ist der Launcher auf dem Gerät; Screenshots 2-3 sind Gameplay-Aufnahmen mit DOSBox-X auf dem Desktop. Diese Beta ist zum Testen und noch nicht zum Spielen gedacht. Keine kommerziellen Spiele, BIOS- oder proprietären Dateien enthalten.",
-        "es": "DOSBox-X 2026.12.01 para Nexvyn OS (beta). Incluye un lanzador en 8 idiomas con biblioteca de juegos, ajustes y ayuda, dos juegos iniciales gratuitos (Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive) y el núcleo DOSBox-X. Copia tus juegos de DOS en sdmc:/dosbox-x/games; se admiten carpetas, ejecutables, imágenes de disco, ZIP/DOSZ y .conf. HELLO.BAT también se incluye.\n\nLimitación conocida: en Nexvyn OS 1.4.5 una sesión de DOS se detiene en el runtime de hilos del módulo del OS tras inicializar COMMAND.COM. El lanzador funciona; la sesión necesita Nexvyn OS 1.5 o un frontend de vídeo nativo. La captura 1 es el lanzador en el dispositivo; las capturas 2-3 son gameplay con DOSBox-X en escritorio. Esta beta es para pruebas y aún no se recomienda para jugar. No incluye juegos comerciales, BIOS ni archivos propietarios.",
-        "fr": "DOSBox-X 2026.12.01 pour Nexvyn OS (bêta). Comprend un lanceur en 8 langues avec bibliothèque de jeux, réglages et aide, deux jeux de démarrage gratuits (Digger, 1983, Windmill Software ; SkyRoads, 1993, Bluemoon Interactive) et le cœur DOSBox-X. Placez vos jeux DOS dans sdmc:/dosbox-x/games ; dossiers, exécutables, images disque, ZIP/DOSZ et .conf sont pris en charge. HELLO.BAT est également fourni.\n\nLimite connue : sur Nexvyn OS 1.4.5, une session DOS s'arrête dans le runtime de threads du module de l'OS après l'initialisation de COMMAND.COM. Le lanceur fonctionne ; la session nécessite Nexvyn OS 1.5 ou un frontend vidéo natif. La capture 1 est le lanceur sur l'appareil ; les captures 2-3 sont du gameplay avec DOSBox-X sur ordinateur. Cette bêta sert aux tests et n'est pas encore recommandée pour jouer. Aucun jeu commercial, BIOS ou fichier propriétaire inclus.",
-        "ja": "Nexvyn OS 向け DOSBox-X 2026.12.01（ベータ）。ゲームライブラリ、設定、ヘルプを備えた 8 言語ランチャー、2 つの無料スターターゲーム（Digger, 1983, Windmill Software、SkyRoads, 1993, Bluemoon Interactive）、DOSBox-X コアを収録。DOS ゲームは sdmc:/dosbox-x/games に置いてください。フォルダー、実行ファイル、ディスクイメージ、ZIP/DOSZ、.conf に対応。HELLO.BAT も同梱。\n\n既知の制限：Nexvyn OS 1.4.5 では COMMAND.COM 初期化後、DOS セッションが OS のモジュールスレッドランタイムで停止します。ランチャーは動作しますが、セッションには Nexvyn OS 1.5 またはネイティブ映像フロントエンドが必要です。スクリーンショット 1 は実機のランチャー、2-3 はデスクトップ版 DOSBox-X のプレイ画面です。このベータはテスト用で、まだゲームプレイには推奨しません。商用ゲーム、BIOS、プロプライエタリなファイルは含みません。",
-        "ko": "Nexvyn OS용 DOSBox-X 2026.12.01(베타). 게임 라이브러리, 설정, 도움말이 있는 8개 언어 런처, 두 개의 무료 스타터 게임(Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive), DOSBox-X 코어를 포함합니다. DOS 게임을 sdmc:/dosbox-x/games에 넣으세요. 폴더, 실행 파일, 디스크 이미지, ZIP/DOSZ, .conf를 지원합니다. HELLO.BAT도 포함됩니다.\n\n알려진 제한: Nexvyn OS 1.4.5에서는 COMMAND.COM 초기화 후 DOS 세션이 OS 모듈 스레드 런타임에서 멈춥니다. 런처는 작동하지만 세션에는 Nexvyn OS 1.5 또는 네이티브 비디오 프런트엔드가 필요합니다. 스크린샷 1은 기기 런처, 2-3은 데스크톱 DOSBox-X 게임플레이입니다. 이 베타는 테스트용이며 아직 게임 플레이에는 권장하지 않습니다. 상용 게임, BIOS 또는 독점 파일은 포함되지 않습니다.",
-        "zh": "适用于 Nexvyn OS 的 DOSBox-X 2026.12.01（测试版）。包含带游戏库、设置和帮助的 8 语言启动器、两款免费入门游戏（Digger，1983，Windmill Software；SkyRoads，1993，Bluemoon Interactive）以及 DOSBox-X 核心。将 DOS 游戏放入 sdmc:/dosbox-x/games；支持文件夹、可执行文件、磁盘映像、ZIP/DOSZ 和 .conf。还包含 HELLO.BAT。\n\n已知限制：在 Nexvyn OS 1.4.5 上，DOS 会话在 COMMAND.COM 初始化后停止于 OS 模块线程运行时。启动器可用；会话需要 Nexvyn OS 1.5 或原生视频前端。截图 1 是设备上的启动器；截图 2-3 是桌面版 DOSBox-X 的游戏画面。此测试版仅供测试，暂不建议用于游戏。不包含商业游戏、BIOS 或专有文件。"
-      },
-      "version": "1.0.0-beta.2",
-      "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-      "category": "games",
-      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
-      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
-      "size": 10753491,
-      "sha256": "0311bbf69e1894f7d0a9fee85ad1cd4c727692938d8316580776b0b6562282e7",
-      "minSdk": "1.16",
-      "permissions": [
-        "files"
-      ],
-      "screenshots": [
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/2.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/3.png"
-      ],
-      "featured": false,
-      "license": "GPL-2.0-or-later",
-      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Beta/Emulators/pc/dosbox-x",
-      "targetSdk": "1.16",
-      "subtitle": {
-        "en": "MS-DOS emulator (Beta)",
-        "tr": "MS-DOS emülatörü (Beta)",
-        "de": "MS-DOS-Emulator (Beta)",
-        "es": "Emulador MS-DOS (Beta)",
-        "fr": "Émulateur MS-DOS (bêta)",
-        "ja": "MS-DOS エミュレーター（ベータ）",
-        "ko": "MS-DOS 에뮬레이터(베타)",
-        "zh": "MS-DOS 模拟器（测试版）"
-      },
-      "minNative": "1.4.5",
       "kind": "emulator",
       "emuCategory": "pc",
       "tech": "native",
