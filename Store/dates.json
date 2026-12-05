@@ -343,7 +343,7 @@
   "com.nexvyn.ppsspp": {
     "added": "2026-11-23",
     "updated": "2026-12-05",
-    "version": "0.5.5",
+    "version": "0.5.6",
     "history": [
       {
         "version": "0.2.0",
@@ -375,6 +375,10 @@
       },
       {
         "version": "0.5.5",
+        "date": "2026-12-05"
+      },
+      {
+        "version": "0.5.6",
         "date": "2026-12-05"
       }
     ]

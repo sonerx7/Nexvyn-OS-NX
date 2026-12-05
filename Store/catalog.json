@@ -9918,13 +9918,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.4.6+ 필요(1.4.7 권장).",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.4.6+（推荐 1.4.7）。"
       },
-      "version": "0.5.5",
+      "version": "0.5.6",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 37977159,
-      "sha256": "408c17628cb93c95cfa29ad51ca40a79afc5c2b2a11fc505653cc6e4474d9a4f",
+      "size": 37978942,
+      "sha256": "179cc617137c1b765e16f5899ef3d72f113ade3be487059ca8d3cea7a238985b",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9948,14 +9948,14 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.5.5: Built against the Nexvyn OS 1.4.6 native allocator and per-app settings; APOTRIS verified at 35 FPS (1280x586) on 1.4.6 with the 24 MB ARM64 JIT reservation. Keeps the 0.5.4 language-label and card-metadata fixes, full keyboard map, and Interpreter (Compatibility) mode. Requires Nexvyn OS 1.4.6+ (1.4.7 recommended).",
-        "tr": "0.5.5: Nexvyn OS 1.4.6 yerel ayırıcı ve uygulama bazlı ayarlarına göre derlendi; APOTRIS, 24 MB ARM64 JIT rezervasyonuyla 1.4.6 üzerinde 1280x586 çözünürlükte 35 FPS doğrulandı. 0.5.4 dil etiketi ve kart bilgisi düzeltmeleri, tam klavye haritası ve Yorumlayıcı (Uyumluluk) modu korunuyor. Nexvyn OS 1.4.6+ gerekir (1.4.7 önerilir).",
-        "de": "0.5.5: Gegen die nativen Allocator- und App-Einstellungen von Nexvyn OS 1.4.6 gebaut; APOTRIS mit 35 FPS (1280x586) auf 1.4.6 und 24 MB ARM64-JIT-Reservierung verifiziert. Behält die Sprach- und Kartenkorrekturen aus 0.5.4, die vollständige Tastaturbelegung und den Interpreter-Kompatibilitätsmodus. Erfordert Nexvyn OS 1.4.6+ (1.4.7 empfohlen).",
-        "es": "0.5.5: Compilado con el asignador nativo y los ajustes por aplicación de Nexvyn OS 1.4.6; APOTRIS verificado a 35 FPS (1280x586) en 1.4.6 con 24 MB de JIT ARM64 reservado. Mantiene las correcciones de idioma y metadatos de 0.5.4, el mapa de teclado completo y el modo Intérprete (Compatibilidad). Requiere Nexvyn OS 1.4.6+ (se recomienda 1.4.7).",
-        "fr": "0.5.5 : Compilé avec l’allocateur natif et les réglages par application de Nexvyn OS 1.4.6 ; APOTRIS vérifié à 35 FPS (1280x586) sous 1.4.6 avec 24 Mo de JIT ARM64 réservés. Conserve les corrections de langue et de métadonnées de 0.5.4, le mappage clavier complet et le mode Interpréteur (Compatibilité). Nécessite Nexvyn OS 1.4.6+ (1.4.7 recommandé).",
-        "ja": "0.5.5: Nexvyn OS 1.4.6 のネイティブアロケーターとアプリ別設定でビルド。24MB ARM64 JIT 予約により 1.4.6 で APOTRIS が 1280x586 / 35 FPS で動作確認済み。0.5.4 の言語名・カード情報修正、完全なキーボードマップ、互換インタープリターモードを維持。Nexvyn OS 1.4.6 以上が必要（1.4.7 推奨）。",
-        "ko": "0.5.5: Nexvyn OS 1.4.6 네이티브 할당자와 앱별 설정으로 빌드되었습니다. 24MB ARM64 JIT 예약으로 1.4.6에서 APOTRIS가 1280x586 / 35 FPS로 검증되었습니다. 0.5.4의 언어 이름·카드 정보 수정, 전체 키보드 매핑, 호환 인터프리터 모드를 유지합니다. Nexvyn OS 1.4.6+ 필요(1.4.7 권장).",
-        "zh": "0.5.5：基于 Nexvyn OS 1.4.6 原生分配器与应用级设置构建；在 1.4.6 上以 24 MB ARM64 JIT 预留验证 APOTRIS 达到 1280x586 / 35 FPS。保留 0.5.4 的语言名称与卡片信息修复、完整键盘映射和兼容解释器模式。需要 Nexvyn OS 1.4.6+（推荐 1.4.7）。"
+        "en": "0.5.6: Built on the Nexvyn OS 1.4.6 native allocator path and verified with APOTRIS at 35 FPS (1280x586) using the 24 MB ARM64 JIT reservation. Keeps the 0.5.4 language-label and card-metadata fixes, the full USB keyboard map, and Interpreter (Compatibility) mode. Requires Nexvyn OS 1.4.6+; 1.4.7 recommended.",
+        "tr": "0.5.6: Nexvyn OS 1.4.6 yerel ayırıcı yoluyla derlendi; APOTRIS, 24 MB ARM64 JIT rezervasyonuyla 1280x586 çözünürlükte 35 FPS doğrulandı. 0.5.4 dil etiketi ve kart bilgisi düzeltmeleri, tam USB klavye haritası ve Yorumlayıcı (Uyumluluk) modu korunuyor. Nexvyn OS 1.4.6+ gerekir; 1.4.7 önerilir.",
+        "de": "0.5.6: Auf dem nativen Allocator-Pfad von Nexvyn OS 1.4.6 gebaut; APOTRIS mit 24 MB ARM64-JIT-Reservierung bei 1280x586 / 35 FPS verifiziert. Behält die Sprach- und Kartenkorrekturen aus 0.5.4, die vollständige Tastaturbelegung und den Interpreter-Kompatibilitätsmodus. Erfordert Nexvyn OS 1.4.6+; 1.4.7 empfohlen.",
+        "es": "0.5.6: Compilado con la ruta de asignador nativo de Nexvyn OS 1.4.6; APOTRIS verificado a 1280x586 / 35 FPS con 24 MB de JIT ARM64 reservado. Mantiene las correcciones de idioma y metadatos de 0.5.4, el mapa de teclado completo y el modo Intérprete (Compatibilidad). Requiere Nexvyn OS 1.4.6+; se recomienda 1.4.7.",
+        "fr": "0.5.6 : Compilé avec le chemin d’allocateur natif de Nexvyn OS 1.4.6 ; APOTRIS vérifié à 1280x586 / 35 FPS avec 24 Mo de JIT ARM64 réservés. Conserve les corrections de langue et de métadonnées de 0.5.4, le mappage clavier complet et le mode Interpréteur (Compatibilité). Nécessite Nexvyn OS 1.4.6+ ; 1.4.7 recommandé.",
+        "ja": "0.5.6: Nexvyn OS 1.4.6 のネイティブアロケータ経路でビルド。24MB ARM64 JIT 予約により APOTRIS が 1280x586 / 35 FPS で動作確認済み。0.5.4 の言語名・カード情報修正、完全なキーボードマップ、互換インタープリターモードを維持。Nexvyn OS 1.4.6 以上が必要（1.4.7 推奨）。",
+        "ko": "0.5.6: Nexvyn OS 1.4.6 네이티브 할당자 경로로 빌드되었습니다. 24MB ARM64 JIT 예약으로 APOTRIS가 1280x586 / 35 FPS로 검증되었습니다. 0.5.4의 언어 이름·카드 정보 수정, 전체 키보드 매핑, 호환 인터프리터 모드를 유지합니다. Nexvyn OS 1.4.6+ 필요(1.4.7 권장).",
+        "zh": "0.5.6：基于 Nexvyn OS 1.4.6 原生分配器路径构建；以 24 MB ARM64 JIT 预留验证 APOTRIS 达到 1280x586 / 35 FPS。保留 0.5.4 的语言名称与卡片信息修复、完整键盘映射和兼容解释器模式。需要 Nexvyn OS 1.4.6+（推荐 1.4.7）。"
       },
       "minOs": "1.4.6",
       "minNative": "1.4",
@@ -9972,6 +9972,10 @@
       "added": "2026-11-23",
       "updated": "2026-12-05",
       "history": [
+        {
+          "version": "0.5.6",
+          "date": "2026-12-05"
+        },
         {
           "version": "0.5.5",
           "date": "2026-12-05"
