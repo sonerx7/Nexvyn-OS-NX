@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 199,
+  "count": 200,
   "apps": [
     {
       "id": "aichat",
@@ -379,13 +379,13 @@
         "zh": "Linkwise 是一个 Markdown 知识库。把标题放进双层方括号即可链接两条笔记；每条笔记都会列出反向链接，实时关系图展示你的想法如何相连。\n\n• 标题、列表、任务、引用、代码和标签边写边渲染\n• 每条笔记旁有反向链接、未链接的提及和大纲\n• 全部笔记或局部范围的力导向关系图\n• 全文搜索、标签筛选、置顶笔记和每日笔记\n• 撤销/重做、Markdown 导入导出、JSON 备份",
         "ko": "Linkwise는 Markdown 지식 베이스입니다. 제목을 이중 대괄호로 감싸면 두 노트가 연결되고, 각 노트에는 백링크가 표시되며 실시간 그래프가 생각의 연결을 보여 줍니다.\n\n• 제목, 목록, 할 일, 인용, 코드, 태그를 쓰는 동안 바로 표시\n• 노트마다 백링크, 링크되지 않은 언급, 개요\n• 전체 또는 주변 노트의 역학 그래프\n• 전체 텍스트 검색, 태그 필터, 고정 노트, 오늘의 노트\n• 실행 취소/다시 실행, Markdown 가져오기/내보내기, JSON 백업"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/linkwise/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/linkwise/linkwise.nxvapp",
-      "size": 91191,
-      "sha256": "40fc2fe7b716daf34b9c81eb5c32d8d8d46d97135604a72cb0b31d5072de0add",
+      "size": 91193,
+      "sha256": "a9c3710c1d4ed2a731f2ff9cda85ae50dd81597a9c399d9afebd16f6c0a10398",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -416,8 +416,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -674,13 +678,13 @@
         "zh": "菜谱盒帮你收藏菜谱，也在厨房里帮忙。改变份数，所有用量随之变化；在公制和美制单位间切换；用大字号、语音朗读的步骤和从步骤中识别出的计时器来做菜。\n\n• 食材按份数缩放，克、杯、勺等自动换算\n• 免手动烹饪模式：一次一步、朗读步骤、用方向键前进\n• 同时运行多个带提醒的计时器\n• 由菜谱生成的购物清单；标签、收藏和搜索\n• 导入导出文本或 Markdown 菜谱，备份全部；撤销/重做",
         "ko": "레시피 상자는 레시피를 보관하고 주방에서 도와줍니다. 인분을 바꾸면 모든 양이 따라 바뀌고, 미터법과 미국 단위를 오가며, 큰 글자와 소리 내어 읽는 단계, 단계 속 시간으로 만든 타이머로 요리하세요.\n\n• 인분에 맞춰 재료 계산, 그램·컵·스푼 등 단위 변환\n• 핸즈프리 요리 모드: 한 단계씩, 소리 내어 읽기, 방향 버튼으로 다음\n• 알람이 있는 여러 타이머 동시 사용\n• 레시피로 만드는 장보기 목록, 태그, 즐겨찾기, 검색\n• 텍스트나 Markdown 레시피 가져오기·내보내기, 백업, 실행 취소"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/recipebox/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/recipebox/recipebox.nxvapp",
-      "size": 62048,
-      "sha256": "86c1e0b6a378627f378aecf5957adba4fc6b1eac939d707a48be97b00b8449b1",
+      "size": 62050,
+      "sha256": "f366001e17c856101bf4ceaf68a50a85f7d0dd2f4a7b5932895ca75cb6bba7bb",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -710,8 +714,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -1148,13 +1156,13 @@
         "zh": "Flowmap 用来绘制流程图和思维导图。点按形状旁的 + 扩展图表，把 + 拖到另一个形状上即可连接；思维导图在你输入时自动排布。\n\n• 九种形状、带箭头的连接线、标签和折线走线\n• 颜色、文字大小、网格对齐、对齐与均匀分布\n• 思维导图：Tab 添加子主题，Enter 添加同级主题，分支可折叠\n• 双指缩放、撤销/重做、复制粘贴和文档库\n• 导出 SVG、复制为 Mermaid 文本、.flowmap 文件",
         "ko": "Flowmap은 순서도와 마인드맵을 그립니다. 도형 옆의 +를 탭해 차트를 넓히고, +를 다른 도형으로 끌면 연결됩니다. 마인드맵은 입력하는 대로 자동 배치됩니다.\n\n• 아홉 가지 도형, 화살표 연결선, 라벨, 꺾은선\n• 색상, 글자 크기, 격자 맞춤, 정렬과 고르게 배치\n• 마인드맵: Tab으로 하위 주제, Enter로 같은 수준 주제, 가지 접기\n• 핀치 확대, 실행 취소/다시 실행, 복사·붙여넣기, 문서 갤러리\n• SVG 내보내기, Mermaid 텍스트 복사, .flowmap 파일"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "office",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/office/flowmap/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/office/flowmap/flowmap.nxvapp",
-      "size": 72743,
-      "sha256": "f4376a83e78fc177d562e2a919783e2023ce683268a0384bdd943f38e1f9fbcd",
+      "size": 72742,
+      "sha256": "1fdbab4fa0dab82b6b3819fcc0457765c6134aa81b724861719a403fb845672f",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -1185,8 +1193,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -1799,13 +1811,13 @@
         "zh": "赛程表帮你为游戏之夜、俱乐部和班级组织比赛。添加选手、选择赛制、输入比分：对阵自动推进，积分榜随之更新，冠军也会得到庆祝。\n\n• 带种子和自动轮空的淘汰赛对阵\n• 自动排出完整赛程的循环赛，以及按积分配对的瑞士制\n• 积分榜含胜、平、负、净胜分和布赫霍尔茨分\n• 用触屏、手柄或键盘输入比分；撤销/重做\n• 粘贴名单、随机排序、复制或保存结果、备份全部",
         "ko": "대진표는 게임 모임, 동호회, 교실의 대회를 운영합니다. 선수를 추가하고 방식을 고른 뒤 점수를 입력하면 대진이 진행되고 순위표가 갱신되며 우승자를 축하합니다.\n\n• 시드와 자동 부전승이 있는 토너먼트\n• 전체 일정을 짜 주는 리그전과 점수로 짝짓는 스위스 방식\n• 승, 무, 패, 득실차, 부흐홀츠를 반영한 순위표\n• 터치, 컨트롤러, 키보드로 점수 입력, 실행 취소\n• 이름 목록 붙여넣기, 섞기, 결과 복사와 저장"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "utilities",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/bracket/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/bracket/bracket.nxvapp",
-      "size": 65774,
-      "sha256": "df49ada049551ffdc647ce591bc722b8088234de595027c5c780e538245184da",
+      "size": 65776,
+      "sha256": "bc1cf5df17f328d4f92dae39c00560e26ac66c789cee514a925f1510831babb5",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -1836,8 +1848,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -2633,13 +2649,13 @@
         "zh": "计算本是会自己算的记事本。写下“房租: 1200”“20% of 350”或“5 km in mi”这样的行，答案就出现在旁边；合计和变量让整页始终保持最新。\n\n• 变量、上方各行合计、百分比和上一个答案\n• 长度、质量、时间、数据、体积、速度、面积和温度单位\n• sqrt、round、min、max、avg 等函数\n• 多个页面、按语言显示数字格式、计算器键盘\n• 点按结果即可复制；撤销/重做、文本导入导出",
         "ko": "계산 노트는 계산을 해 주는 메모장입니다. “월세: 1200”, “20% of 350”, “5 km in mi” 같은 줄을 쓰면 줄마다 옆에 답이 나오고, 합계와 변수가 시트 전체를 최신으로 유지합니다.\n\n• 변수, 위 줄들의 합계, 백분율, 직전 답\n• 길이, 무게, 시간, 데이터, 부피, 속도, 넓이, 온도 단위\n• sqrt, round, min, max, avg 같은 함수\n• 여러 시트, 언어에 맞는 숫자 형식, 계산기 키패드\n• 결과를 탭해 복사, 실행 취소, 텍스트 가져오기와 내보내기"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "utilities",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/numbook/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/numbook/numbook.nxvapp",
-      "size": 46412,
-      "sha256": "dd00f0379c6a5d197c0f5ff13364767ea45356099783c9243853db90e5d8ff4f",
+      "size": 46414,
+      "sha256": "ed9986e7dd0efa4dd0b6afd6ae1ba010bc5948f0807334a9483d154b3961b86d",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -2670,8 +2686,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -3432,13 +3452,13 @@
         "zh": "Chiptrack 是一款用于复古游戏音乐的四声道 Tracker。用键盘、触屏钢琴或手柄在乐段中写音符，用波形和包络塑造音色，把乐段串成歌曲，并导出真正的 WAV 文件。\n\n• 方波、脉冲、三角波、锯齿波、正弦波和噪声，还有底鼓、军鼓和踩镲\n• 效果：琶音、滑音、颤音、切音和变速\n• 编辑时实时播放，并可生成精确混音试听\n• 歌曲顺序、块复制粘贴、移调、静音和独奏、撤销/重做\n• 附带示例歌曲；以 .chiptrack 文件保存",
         "ko": "Chiptrack은 레트로 게임 음악을 위한 4채널 트래커입니다. 키보드, 터치 피아노, 컨트롤러로 패턴에 음표를 쓰고, 파형과 엔벨로프로 악기를 만들고, 패턴을 이어 곡을 완성해 진짜 WAV 파일로 내보내세요.\n\n• 사각파, 펄스, 삼각파, 톱니파, 사인파, 노이즈와 킥, 스네어, 하이햇\n• 효과: 아르페지오, 슬라이드, 비브라토, 노트 끊기, 템포\n• 편집 중 실시간 재생과 감상용 정확한 믹스\n• 곡 순서, 블록 복사, 조옮김, 음소거/솔로, 실행 취소\n• 데모 곡 포함, .chiptrack 파일로 저장"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chiptrack/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chiptrack/chiptrack.nxvapp",
-      "size": 57528,
-      "sha256": "73db8a27ce0ed9666d17e3a93ac997968c37fd9561b9b3e78f222887ae7038eb",
+      "size": 57532,
+      "sha256": "fd1490835fda8a89576e8cf01bd64c5f11ccdd0323e5063d76d662f77b8666dd",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -3468,8 +3488,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -3498,13 +3522,13 @@
         "zh": "和弦手册是吉他、尤克里里、贝斯和钢琴的乐理助手。每个和弦指法都由程序计算，音阶画满整个指板，而且都能听到声音。\n\n• 12 个调中的 16 种和弦，每种都有多个可弹指法\n• 13 种音阶和调式，可在指板上显示音名或级数\n• 交互式五度圈，显示每个调的和弦\n• 带速度的和弦进行播放器，预设 I–V–vi–IV 和 12 小节布鲁斯等\n• C D E 或 Do Re Mi，升号或降号；撤销和文本导出",
         "ko": "코드북은 기타, 우쿨렐레, 베이스, 피아노를 위한 음악 이론 도우미입니다. 모든 코드 폼을 계산해 주고, 스케일을 지판 전체에 그려 주며, 무엇이든 소리로 들을 수 있습니다.\n\n• 12개 조 모두에서 16가지 코드, 코드마다 여러 폼\n• 13가지 스케일과 모드를 지판에 음이름이나 도수로 표시\n• 조마다 코드를 보여 주는 대화형 5도권\n• 템포가 있는 진행 플레이어와 I–V–vi–IV, 12마디 블루스 같은 프리셋\n• C D E 또는 도레미, 샵 또는 플랫; 실행 취소와 텍스트 내보내기"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chordbook/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chordbook/chordbook.nxvapp",
       "size": 54290,
-      "sha256": "c0d5eaffc1e91a87b9658611ae1579b4aa5872357314cde4b67c551148854046",
+      "sha256": "e266694b54f46d8c34642629a06ab1789d8d16261a586a708f7655a33a0b228f",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -3534,8 +3558,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -4954,13 +4982,13 @@
         "zh": "Hexpad 可以打开 SD 卡上的任何文件，并以十六进制和文本并排显示字节。原地编辑或插入，用通配符查找字节序列，并用数据检查器读取光标处的数值。\n\n• 覆盖和插入模式，无限撤销/重做\n• 十六进制 (DE AD ?? EF) 或文本查找、转到偏移、按文件保存书签\n• 可编辑的检查器：整数、浮点、Unix 时间和 UTF-8，小端或大端\n• 选择，复制为十六进制、文本或 C 数组，粘贴字节，填充\n• 适合触屏和手柄的十六进制键盘；最大 16 MB 的文件",
         "ko": "Hexpad는 SD 카드의 어떤 파일이든 열어 바이트를 16진수와 텍스트로 나란히 보여 줍니다. 그 자리에서 고치거나 삽입하고, 와일드카드로 바이트를 찾고, 데이터 검사기로 커서 위치의 값을 읽으세요.\n\n• 덮어쓰기와 삽입 모드, 무제한 실행 취소\n• 16진수(DE AD ?? EF)나 텍스트 찾기, 위치로 이동, 파일별 북마크\n• 정수, 부동소수점, Unix 시간, UTF-8 검사기(리틀/빅 엔디언, 편집 가능)\n• 선택, 16진수·텍스트·C 배열로 복사, 바이트 붙여넣기, 채우기\n• 터치와 컨트롤러용 16진수 키패드, 16MB까지의 파일"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "developer",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/hexpad/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/hexpad/hexpad.nxvapp",
-      "size": 56689,
-      "sha256": "a8a6514b5ba7529352fe2b86034519c173ee18b3c4990dfc240df03967db636d",
+      "size": 56693,
+      "sha256": "5e553b812baefb38515b957cda2949f8ed6743fd81d91d6afd5a2b9b8dece535",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -4991,8 +5019,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -5096,13 +5128,13 @@
         "zh": "Regex Lab 会在你输入时展示正则表达式的作用。匹配和捕获组在测试文本中高亮，每处匹配都列出位置和分组。\n\n• g、i、m、s、u、y 标志，命名分组和环视\n• 使用 $1 和 $<name> 的替换预览，以及拆分\n• 逐项用通俗语言解释模式\n• 可点按插入的速查表和十个现成模式，也能保存自己的模式\n• 复制为 JavaScript 或 Python，撤销/重做，打开文本文件",
         "ko": "Regex Lab은 정규 표현식이 무엇을 하는지 입력하는 동안 보여 줍니다. 일치 항목과 캡처 그룹이 테스트 텍스트에서 강조되고, 각 일치는 위치와 그룹과 함께 나열됩니다.\n\n• g, i, m, s, u, y 플래그, 이름 있는 그룹, 전후방 탐색\n• $1과 $<name>을 쓰는 바꾸기 미리 보기와 나누기\n• 패턴을 하나씩 쉬운 말로 설명\n• 탭해서 넣는 참고표와 준비된 패턴 10개, 내 패턴 저장\n• JavaScript나 Python으로 복사, 실행 취소, 텍스트 파일 열기"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "developer",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/regexlab/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/regexlab/regexlab.nxvapp",
-      "size": 61895,
-      "sha256": "cd046cd6e6695385ebc3a089d80a718e1c88d9f59b85a380f7f51dee964c2425",
+      "size": 61893,
+      "sha256": "c07565547a5d9ad1c28c69d761b787a8d399ddedc5e8182ea18a4c2ff1bde563",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -5134,8 +5166,12 @@
         "keyboard"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -6404,13 +6440,13 @@
         "zh": "逻辑实验室是用于学习和动手实践的数字电路仿真器。放置开关、逻辑门和触发器，从引脚拖出导线，电路运行时信号会亮起。\n\n• 与、或、非、与非、或非、异或、同或门，D 触发器\n• 开关、按钮、可调时钟、LED 和十六进制数码管\n• 为带开关和 LED 的电路自动生成真值表\n• 示例：半加器、全加器、SR 锁存器和 3 位计数器\n• 撤销/重做、标签、双指缩放、.logic 文件",
         "ko": "논리 실험실은 배우고 실험하기 위한 디지털 회로 시뮬레이터입니다. 스위치, 게이트, 플립플롭을 놓고 핀에서 핀으로 배선하면 회로가 동작하며 신호가 켜집니다.\n\n• AND, OR, NOT, NAND, NOR, XOR, XNOR 게이트와 D 플립플롭\n• 스위치, 푸시 버튼, 속도 조절 클록, LED, 16진수 표시기\n• 스위치와 LED가 있는 회로의 진리표 자동 생성\n• 예제: 반가산기, 전가산기, SR 래치, 3비트 카운터\n• 실행 취소/다시 실행, 라벨, 핀치 확대, .logic 파일"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "other",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/other/logiclab/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/other/logiclab/logiclab.nxvapp",
-      "size": 57824,
-      "sha256": "450e41e2356e2b5934b1035dbc4ab60e1ae52b9ed69c9839cd9bf58a83c731ab",
+      "size": 57826,
+      "sha256": "54f9bb6992c67c21d010f97dcb39d76004335c86f261850c302016669ede9880",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -6441,8 +6477,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -8831,6 +8871,86 @@
       ]
     },
     {
+      "id": "com.nexvyn.melonds",
+      "name": {
+        "en": "melonDS",
+        "tr": "melonDS",
+        "de": "melonDS",
+        "es": "melonDS",
+        "fr": "melonDS",
+        "ja": "melonDS",
+        "ko": "melonDS",
+        "zh": "melonDS"
+      },
+      "description": {
+        "en": "melonDS 1.1 native core with a launcher, gamepad navigation, audio and save states. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo). Use your own legally owned Nintendo DS ROMs for other games.",
+        "tr": "Launcher, gamepad navigasyonu, ses ve kayıt durumlarıyla yerel melonDS 1.1 çekirdeği. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo). Diğer oyunlar için yasal sahip olduğunuz Nintendo DS ROM'larını kullanın.",
+        "de": "Nativer melonDS-1.1-Kern mit Launcher, Gamepad-Navigation, Audio und Spielständen. Enthält zwei weiterverteilbare Homebrew-Titel: Powder (2D) und BoxTest (3D-Demo). Für weitere Spiele eigene, legal erworbene Nintendo-DS-ROMs verwenden.",
+        "es": "Núcleo nativo melonDS 1.1 con launcher, navegación por mando, audio y estados guardados. Incluye dos títulos homebrew redistribuibles: Powder (2D) y BoxTest (demo 3D). Para otros juegos, usa tus propias ROMs de Nintendo DS adquiridas legalmente.",
+        "fr": "Cœur natif melonDS 1.1 avec launcher, navigation manette, audio et sauvegardes d'état. Inclut deux titres homebrew redistribuables : Powder (2D) et BoxTest (démo 3D). Pour les autres jeux, utilisez vos propres ROMs Nintendo DS acquises légalement.",
+        "ja": "ランチャー、ゲームパッド操作、オーディオ、セーブステートを備えたネイティブ melonDS 1.1 コア。再配布可能なホームブリュー 2 本 (Powder 2D、BoxTest 3D デモ) を同梱。その他のゲームには、合法的に所有する Nintendo DS ROM を使用してください。",
+        "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 Nintendo DS ROM을 사용하세요.",
+        "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 Nintendo DS ROM。"
+      },
+      "version": "0.1.1",
+      "author": "sonerx7",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
+      "size": 2566759,
+      "sha256": "6791856479004502b252d81ba1cdf87b94d1245590cc30386a637039e0dc3378",
+      "minSdk": "1.16",
+      "permissions": [
+        "files"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/handheld/melonds",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "Nintendo DS emulator",
+        "tr": "Nintendo DS emülatörü",
+        "de": "Nintendo-DS-Emulator",
+        "es": "Emulador de Nintendo DS",
+        "fr": "Émulateur Nintendo DS",
+        "ja": "Nintendo DS エミュレーター",
+        "ko": "Nintendo DS 에뮬레이터",
+        "zh": "Nintendo DS 模拟器"
+      },
+      "changelog": {
+        "en": "First release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
+        "tr": "İlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
+        "de": "Erste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
+        "es": "Primera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
+        "fr": "Première version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
+        "ja": "初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
+        "ko": "첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
+        "zh": "首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
+      },
+      "minNative": "1.5",
+      "kind": "emulator",
+      "emuCategory": "handheld",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller"
+      ],
+      "players": "1",
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "history": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-06"
+        }
+      ]
+    },
+    {
       "id": "com.sonerx7.memory",
       "name": {
         "en": "Memory Cards",
@@ -9918,13 +10038,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.4.6+ 필요(1.4.7 권장).",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.4.6+（推荐 1.4.7）。"
       },
-      "version": "0.5.5",
+      "version": "0.5.6",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 37977159,
-      "sha256": "408c17628cb93c95cfa29ad51ca40a79afc5c2b2a11fc505653cc6e4474d9a4f",
+      "size": 37978942,
+      "sha256": "179cc617137c1b765e16f5899ef3d72f113ade3be487059ca8d3cea7a238985b",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -9948,14 +10068,14 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.5.5: Built against the Nexvyn OS 1.4.6 native allocator and per-app settings; APOTRIS verified at 35 FPS (1280x586) on 1.4.6 with the 24 MB ARM64 JIT reservation. Keeps the 0.5.4 language-label and card-metadata fixes, full keyboard map, and Interpreter (Compatibility) mode. Requires Nexvyn OS 1.4.6+ (1.4.7 recommended).",
-        "tr": "0.5.5: Nexvyn OS 1.4.6 yerel ayırıcı ve uygulama bazlı ayarlarına göre derlendi; APOTRIS, 24 MB ARM64 JIT rezervasyonuyla 1.4.6 üzerinde 1280x586 çözünürlükte 35 FPS doğrulandı. 0.5.4 dil etiketi ve kart bilgisi düzeltmeleri, tam klavye haritası ve Yorumlayıcı (Uyumluluk) modu korunuyor. Nexvyn OS 1.4.6+ gerekir (1.4.7 önerilir).",
-        "de": "0.5.5: Gegen die nativen Allocator- und App-Einstellungen von Nexvyn OS 1.4.6 gebaut; APOTRIS mit 35 FPS (1280x586) auf 1.4.6 und 24 MB ARM64-JIT-Reservierung verifiziert. Behält die Sprach- und Kartenkorrekturen aus 0.5.4, die vollständige Tastaturbelegung und den Interpreter-Kompatibilitätsmodus. Erfordert Nexvyn OS 1.4.6+ (1.4.7 empfohlen).",
-        "es": "0.5.5: Compilado con el asignador nativo y los ajustes por aplicación de Nexvyn OS 1.4.6; APOTRIS verificado a 35 FPS (1280x586) en 1.4.6 con 24 MB de JIT ARM64 reservado. Mantiene las correcciones de idioma y metadatos de 0.5.4, el mapa de teclado completo y el modo Intérprete (Compatibilidad). Requiere Nexvyn OS 1.4.6+ (se recomienda 1.4.7).",
-        "fr": "0.5.5 : Compilé avec l’allocateur natif et les réglages par application de Nexvyn OS 1.4.6 ; APOTRIS vérifié à 35 FPS (1280x586) sous 1.4.6 avec 24 Mo de JIT ARM64 réservés. Conserve les corrections de langue et de métadonnées de 0.5.4, le mappage clavier complet et le mode Interpréteur (Compatibilité). Nécessite Nexvyn OS 1.4.6+ (1.4.7 recommandé).",
-        "ja": "0.5.5: Nexvyn OS 1.4.6 のネイティブアロケーターとアプリ別設定でビルド。24MB ARM64 JIT 予約により 1.4.6 で APOTRIS が 1280x586 / 35 FPS で動作確認済み。0.5.4 の言語名・カード情報修正、完全なキーボードマップ、互換インタープリターモードを維持。Nexvyn OS 1.4.6 以上が必要（1.4.7 推奨）。",
-        "ko": "0.5.5: Nexvyn OS 1.4.6 네이티브 할당자와 앱별 설정으로 빌드되었습니다. 24MB ARM64 JIT 예약으로 1.4.6에서 APOTRIS가 1280x586 / 35 FPS로 검증되었습니다. 0.5.4의 언어 이름·카드 정보 수정, 전체 키보드 매핑, 호환 인터프리터 모드를 유지합니다. Nexvyn OS 1.4.6+ 필요(1.4.7 권장).",
-        "zh": "0.5.5：基于 Nexvyn OS 1.4.6 原生分配器与应用级设置构建；在 1.4.6 上以 24 MB ARM64 JIT 预留验证 APOTRIS 达到 1280x586 / 35 FPS。保留 0.5.4 的语言名称与卡片信息修复、完整键盘映射和兼容解释器模式。需要 Nexvyn OS 1.4.6+（推荐 1.4.7）。"
+        "en": "0.5.6: Built on the Nexvyn OS 1.4.6 native allocator path and verified with APOTRIS at 35 FPS (1280x586) using the 24 MB ARM64 JIT reservation. Keeps the 0.5.4 language-label and card-metadata fixes, the full USB keyboard map, and Interpreter (Compatibility) mode. Requires Nexvyn OS 1.4.6+; 1.4.7 recommended.",
+        "tr": "0.5.6: Nexvyn OS 1.4.6 yerel ayırıcı yoluyla derlendi; APOTRIS, 24 MB ARM64 JIT rezervasyonuyla 1280x586 çözünürlükte 35 FPS doğrulandı. 0.5.4 dil etiketi ve kart bilgisi düzeltmeleri, tam USB klavye haritası ve Yorumlayıcı (Uyumluluk) modu korunuyor. Nexvyn OS 1.4.6+ gerekir; 1.4.7 önerilir.",
+        "de": "0.5.6: Auf dem nativen Allocator-Pfad von Nexvyn OS 1.4.6 gebaut; APOTRIS mit 24 MB ARM64-JIT-Reservierung bei 1280x586 / 35 FPS verifiziert. Behält die Sprach- und Kartenkorrekturen aus 0.5.4, die vollständige Tastaturbelegung und den Interpreter-Kompatibilitätsmodus. Erfordert Nexvyn OS 1.4.6+; 1.4.7 empfohlen.",
+        "es": "0.5.6: Compilado con la ruta de asignador nativo de Nexvyn OS 1.4.6; APOTRIS verificado a 1280x586 / 35 FPS con 24 MB de JIT ARM64 reservado. Mantiene las correcciones de idioma y metadatos de 0.5.4, el mapa de teclado completo y el modo Intérprete (Compatibilidad). Requiere Nexvyn OS 1.4.6+; se recomienda 1.4.7.",
+        "fr": "0.5.6 : Compilé avec le chemin d’allocateur natif de Nexvyn OS 1.4.6 ; APOTRIS vérifié à 1280x586 / 35 FPS avec 24 Mo de JIT ARM64 réservés. Conserve les corrections de langue et de métadonnées de 0.5.4, le mappage clavier complet et le mode Interpréteur (Compatibilité). Nécessite Nexvyn OS 1.4.6+ ; 1.4.7 recommandé.",
+        "ja": "0.5.6: Nexvyn OS 1.4.6 のネイティブアロケータ経路でビルド。24MB ARM64 JIT 予約により APOTRIS が 1280x586 / 35 FPS で動作確認済み。0.5.4 の言語名・カード情報修正、完全なキーボードマップ、互換インタープリターモードを維持。Nexvyn OS 1.4.6 以上が必要（1.4.7 推奨）。",
+        "ko": "0.5.6: Nexvyn OS 1.4.6 네이티브 할당자 경로로 빌드되었습니다. 24MB ARM64 JIT 예약으로 APOTRIS가 1280x586 / 35 FPS로 검증되었습니다. 0.5.4의 언어 이름·카드 정보 수정, 전체 키보드 매핑, 호환 인터프리터 모드를 유지합니다. Nexvyn OS 1.4.6+ 필요(1.4.7 권장).",
+        "zh": "0.5.6：基于 Nexvyn OS 1.4.6 原生分配器路径构建；以 24 MB ARM64 JIT 预留验证 APOTRIS 达到 1280x586 / 35 FPS。保留 0.5.4 的语言名称与卡片信息修复、完整键盘映射和兼容解释器模式。需要 Nexvyn OS 1.4.6+（推荐 1.4.7）。"
       },
       "minOs": "1.4.6",
       "minNative": "1.4",
@@ -9970,8 +10090,12 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-05",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.5.6",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.5.5",
           "date": "2026-12-05"
@@ -10594,16 +10718,16 @@
         "zh": "rpcs3 (Playstation 3 Emulator)"
       },
       "description": {
-        "en": "rpcs3 (Playstation 3 Emulator · Beta) brings experimental PlayStation 3 emulation to Switch on Nexvyn OS using the RPCS3-Libretro core with dual-mapped OS JIT memory (`grants: [\"jit\", \"fault\"]`) and AArch64 LLVM recompilers for both Cell PPU and SPU. Ported for Switch by sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 stability: fixed the crash when a game starts (display-rate init), made PKG auto-start one-shot, forced on-demand PPU compilation on Switch, and added a clear firmware prompt instead of aborting disc images; PS3UPDAT.PUP on the SD card is copied automatically.\n• New `FPS Target (VBlank)` setting (60/120/180 Hz) and a `3x Turbo` profile: 180 Hz VBlank target, quarter-res RSX and uncapped frame limit for up to 3x the original frame rate; host pacing follows the target and the overlay shows live/target FPS.\n• PPU LLVM AArch64 + SPU LLVM AArch64 JITs are both active (with cached `.obj.gz` module precompilation on disk, plus an optional PPU Interpreter fallback in Settings)\n• Powered by Nexvyn OS 1.4.4+ hardware features: dual-mapped RW/RX JIT, `nxn_power_perf_hint` CPU boost during loads/JIT compile, unpaced GL swap (`NXN_DISPLAY_NO_VSYNC`), live CPU & battery telemetry (`nxn_cpu_info_get` / `nxn_power_get`), and maximized/fullscreen window transitions\n• Modern 5-tab launcher UI (`Library`, `Settings`, `Controls`, `System`, `Help`) with live 8-language support (`TR`, `EN`, `DE`, `ES`, `FR`, `JA`, `KO`, `ZH`), Joy-Con/Pro Controller & touch support\n• First game boot compiles PPU/SPU LLVM modules into the persistent cache before entering gameplay; three open-source PS3 homebrew demos (Hexahedron3D, SpinPong2D, BasicWater3D) are included and seeded on first launch; no commercial games, PS3 firmware (PUP), or copyrighted system files are included.",
-        "tr": "rpcs3 (Playstation 3 Emulator · Beta), çift eşlemeli OS JIT belleği (`grants: [\"jit\", \"fault\"]`) ve hem Cell PPU hem SPU için AArch64 LLVM yeniden derleyicileriyle RPCS3-Libretro çekirdeğini Switch üzerindeki Nexvyn OS'a getiren deneysel PlayStation 3 emülatörüdür. Switch için sonerx7 (https://github.com/sonerx7) tarafından port edilmiştir.\n\n• 0.6.1 kararlılık: oyun açılışındaki çökmeyi (display-rate başlatma) düzelttim, PKG otomatik başlatmayı tek seferlik yaptım, Switch'te PPU derlemesini isteğe bağlı hale getirdim ve disk imajlarını iptal etmek yerine net bir firmware uyarısı ekledim; SD karttaki PS3UPDAT.PUP otomatik kopyalanıyor.\n• Yeni `FPS Hedefi (VBlank)` ayarı (60/120/180 Hz) ve `3x Turbo` profili: 180 Hz VBlank hedefi, çeyrek çözünürlüklü RSX ve sınırsız kare limitiyle orijinalin 3 katına kadar kare hızı; ana bilgisayar tempo ayarı hedefi izler ve katman canlı/hedef FPS gösterir.\n• Hem PPU LLVM AArch64 hem SPU LLVM AArch64 JIT aktiftir (kalıcı `.obj.gz` önbellekleme + Ayarlar'da isteğe bağlı PPU Interpreter seçeneği)\n• Nexvyn OS 1.4.4+ donanım entegrasyonu: çift eşlemeli RW/RX JIT, açılış/derleme sırasında `nxn_power_perf_hint` CPU güç artışı, `NXN_DISPLAY_NO_VSYNC` bekletmesiz kare sunumu, canlı CPU ve pil/güç ölçümü (`nxn_cpu_info_get` / `nxn_power_get`) ve otomatik pencere başlığı\n• Canlı 8 dil destekli (`TR`, `EN`, `DE`, `ES`, `FR`, `JA`, `KO`, `ZH`), Joy-Con/Pro Controller ve dokunmatik destekli 5 sekmeli modern arayüz\n• İlk oyun açılışında PPU/SPU LLVM önbelleği diske derlenir; üç açık kaynak PS3 homebrew demosu (Hexahedron3D, SpinPong2D, BasicWater3D) pakete dahildir ve ilk açılışta yüklenir; ticari oyun, PS3 firmware (PUP) veya telifli sistem dosyası içermez.",
-        "de": "rpcs3 (Playstation 3 Emulator · Beta) bringt experimentelle PlayStation-3-Emulation mit RPCS3-Libretro, Dual-Mapped-JIT sowie AArch64-PPU+SPU-LLVM-Recompilern auf Switch (Nexvyn OS). Port für Switch von sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 Stabilität: Absturz beim Spielstart (Display-Rate-Init) behoben, PKG-Autostart einmalig gemacht, PPU-Kompilierung auf Switch auf Abruf erzwungen und eine klare Firmware-Meldung statt Abbruch bei Disc-Images hinzugefügt; PS3UPDAT.PUP auf der SD-Karte wird automatisch kopiert.\n• Neue Einstellung `FPS-Ziel (VBlank)` (60/120/180 Hz) und Profil `3x Turbo`: 180-Hz-VBlank, Viertelauflösung für RSX und unbegrenztes Frame-Limit für bis zu 3x der ursprünglichen Bildrate; Host-Pacing folgt dem Ziel, das Overlay zeigt Live-/Ziel-FPS.\n• PPU-LLVM- und SPU-LLVM-JIT aktiv (`.obj.gz`-Modulcache + Interpreter-Fallback)\n• Nexvyn OS 1.4.4+ Hardware-Features: RW/RX-JIT, `nxn_power_perf_hint` Boost, `NXN_DISPLAY_NO_VSYNC`, CPU-/Akku-Telemetrie\n• Drei Open-Source-PS3-Homebrew-Demos (Hexahedron3D, SpinPong2D, BasicWater3D) sind enthalten; keine kommerziellen Spiele, PS3-Firmware (PUP) oder urheberrechtlich geschützten Systemdateien.",
-        "es": "rpcs3 (Playstation 3 Emulator · Beta) lleva la emulación experimental de PlayStation 3 a Switch (Nexvyn OS) con RPCS3-Libretro, JIT de doble mapeo y recompiladores AArch64 LLVM para PPU y SPU. Port para Switch por sonerx7 (https://github.com/sonerx7).\n\n• Estabilidad 0.6.1: corregido el cuelgue al iniciar un juego (init del display-rate), autoarranque PKG de una sola vez, compilación PPU bajo demanda en Switch y aviso claro de firmware en lugar de abortar imágenes de disco; PS3UPDAT.PUP en la SD se copia automáticamente.\n• Nuevo ajuste `Objetivo FPS (VBlank)` (60/120/180 Hz) y perfil `3x Turbo`: VBlank a 180 Hz, RSX a un cuarto de resolución y límite de frames sin tope para hasta 3x la tasa original; el ritmo del host sigue el objetivo y el overlay muestra FPS real/objetivo.\n• PPU LLVM + SPU LLVM JIT activos con caché `.obj.gz` y opción de intérprete PPU\n• Integración total con Nexvyn OS 1.4.4+: JIT RW/RX, impulso `nxn_power_perf_hint`, `NXN_DISPLAY_NO_VSYNC` y telemetría CPU/batería\n• Incluye tres demos homebrew PS3 de código abierto (Hexahedron3D, SpinPong2D, BasicWater3D); no incluye juegos comerciales, firmware PS3 (PUP) ni archivos de sistema con copyright.",
-        "fr": "rpcs3 (Playstation 3 Emulator · Beta) apporte l'émulation expérimentale PlayStation 3 sur Switch (Nexvyn OS) avec RPCS3-Libretro, JIT double-mappé et recompilateurs AArch64 LLVM pour PPU et SPU. Port pour Switch par sonerx7 (https://github.com/sonerx7).\n\n• Stabilité 0.6.1 : correction du crash au lancement d'un jeu (init du display-rate), auto-démarrage PKG unique, compilation PPU à la demande sur Switch et message firmware clair au lieu d'un abandon des images disque ; PS3UPDAT.PUP sur la SD est copié automatiquement.\n• Nouveau réglage `Cible FPS (VBlank)` (60/120/180 Hz) et profil `Turbo 3x` : VBlank à 180 Hz, RSX en quart de résolution et limite de frames illimitée pour jusqu'à 3x la cadence d'origine ; le pacing de l'hôte suit la cible et l'overlay affiche les FPS réels/cible.\n• JIT PPU LLVM et SPU LLVM actifs avec cache `.obj.gz` et option interpréteur PPU\n• Exploitation matérielle Nexvyn OS 1.4.4+ : JIT RW/RX, boost `nxn_power_perf_hint`, `NXN_DISPLAY_NO_VSYNC`, télémétrie CPU/batterie\n• Trois démos homebrew PS3 open-source (Hexahedron3D, SpinPong2D, BasicWater3D) sont incluses ; aucun jeu commercial, firmware PS3 (PUP) ni fichier système sous copyright.",
-        "ja": "rpcs3 (Playstation 3 Emulator · Beta) は RPCS3-Libretro、デュアルマップ JIT、AArch64 PPU+SPU LLVM リコンパイラを採用した Switch（Nexvyn OS）向け実験的 PlayStation 3 エミュレータです。移植：sonerx7 (https://github.com/sonerx7)。\n\n• 0.6.1 安定性：ゲーム起動時のクラッシュ（display-rate初期化）を修正、PKG自動起動を1回限りに、SwitchではPPUコンパイルをオンデマンド化、ディスクイメージを中断せず明確なファームウェア案内を表示。SDカードのPS3UPDAT.PUPは自動コピーされます。\n• 新しい `FPSターゲット（VBlank）` 設定（60/120/180 Hz）と `3xターボ` プロファイル：180 Hz VBlank、RSXは1/4解像度、フレーム制限なしで最大3倍のフレームレート。ホストのペーシングとオーバーレイの実測/目標FPSも追従します。\n• PPU LLVM JIT と SPU LLVM JIT の両方が有効（`.obj.gz` キャッシュ対応・インタプリタ切替可）\n• Nexvyn OS 1.4.4+ フル活用：`nxn_power_perf_hint` 性能ブースト、`NXN_DISPLAY_NO_VSYNC`、CPU/バッテリー診断\n• オープンソースPS3自作デモ3本（Hexahedron3D、SpinPong2D、BasicWater3D）を同梱。商用ゲーム、PS3ファームウェア（PUP）、著作権のあるシステムファイルは含みません。",
-        "ko": "rpcs3 (Playstation 3 Emulator · Beta)는 RPCS3-Libretro, 듀얼 매핑 JIT 및 AArch64 PPU+SPU LLVM 리컴파일러를 탑재한 Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터입니다. 이식: sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 안정성: 게임 시작 시 충돌(display-rate 초기화) 수정, PKG 자동 시작 1회 제한, Switch에서 PPU 컴파일 온디맨드, 디스크 이미지 중단 대신 명확한 펌웨어 안내 추가; SD 카드의 PS3UPDAT.PUP 자동 복사.\n• 새로운 `FPS 목표(VBlank)` 설정(60/120/180 Hz)과 `3x 터보` 프로필: 180 Hz VBlank, RSX 1/4 해상도, 프레임 제한 해제로 최대 3배의 프레임률. 호스트 페이싱이 목표를 따르고 오버레이에 실측/목표 FPS를 표시합니다.\n• PPU LLVM + SPU LLVM JIT 동시 지원(`.obj.gz` 모듈 캐시 및 인터프리터 전환 포함)\n• Nexvyn OS 1.4.4+ 기능 통합: RW/RX JIT, `nxn_power_perf_hint` 부스트, `NXN_DISPLAY_NO_VSYNC`, CPU/배터리 진단\n• 오픈소스 PS3 홈브류 데모 3종(Hexahedron3D, SpinPong2D, BasicWater3D)이 포함되며, 상용 게임·PS3 펌웨어(PUP)·저작권 시스템 파일은 포함하지 않습니다.",
-        "zh": "rpcs3 (Playstation 3 Emulator · Beta) 将基于 RPCS3-Libretro、双映射 JIT 及 AArch64 PPU+SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Switch（Nexvyn OS）。移植作者：sonerx7 (https://github.com/sonerx7)。\n\n• 0.6.1 稳定性：修复游戏启动崩溃（display-rate 初始化）、PKG 自动启动仅一次、Switch 上按需编译 PPU，并以清晰的固件提示代替中断光盘镜像；SD 卡上的 PS3UPDAT.PUP 会自动复制。\n• 新增 `FPS 目标（VBlank）` 设置（60/120/180 Hz）与 `3x 加速` 配置：180 Hz VBlank、RSX 四分之一分辨率、无帧率上限，最高可达原始帧率的 3 倍；主机节奏跟随目标，叠加层显示实时/目标 FPS。\n• 同时启用 PPU LLVM JIT 与 SPU LLVM JIT（支持 `.obj.gz` 模块缓存与解释器回退）\n• 深度适配 Nexvyn OS 1.4.4+：RW/RX JIT、`nxn_power_perf_hint` 性能加速、`NXN_DISPLAY_NO_VSYNC`、CPU 与电池监控\n• 内置三款开源 PS3 自制演示（Hexahedron3D、SpinPong2D、BasicWater3D）；不包含商业游戏、PS3 固件（PUP）或受版权保护的系统文件。"
+        "en": "rpcs3 (Playstation 3 Emulator · Beta) brings experimental PlayStation 3 emulation to Switch on Nexvyn OS using the RPCS3-Libretro core with dual-mapped OS JIT memory (`grants: [\"jit\", \"fault\"]`) and AArch64 LLVM recompilers for both Cell PPU and SPU. Ported for Switch by sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 stability: fixed the crash when a game starts (display-rate init), made PKG auto-start one-shot, forced on-demand PPU compilation on Switch, and added a clear firmware prompt instead of aborting disc images; PS3UPDAT.PUP on the SD card is copied automatically.\n• New `FPS Target (VBlank)` setting (60/120/180 Hz) and a `3x Turbo` profile: 180 Hz VBlank target, quarter-res RSX and uncapped frame limit for up to 3x the original frame rate; host pacing follows the target and the overlay shows live/target FPS.\n• PPU LLVM AArch64 + SPU LLVM AArch64 JITs are both active (with cached `.obj.gz` module precompilation on disk, plus an optional PPU Interpreter fallback in Settings)\n• Powered by Nexvyn OS 1.4.4+ hardware features: dual-mapped RW/RX JIT, `nxn_power_perf_hint` CPU boost during loads/JIT compile, unpaced GL swap (`NXN_DISPLAY_NO_VSYNC`), live CPU & battery telemetry (`nxn_cpu_info_get` / `nxn_power_get`), and maximized/fullscreen window transitions\n• Modern 5-tab launcher UI (`Library`, `Settings`, `Controls`, `System`, `Help`) with live 8-language support (`TR`, `EN`, `DE`, `ES`, `FR`, `JA`, `KO`, `ZH`), Joy-Con/Pro Controller & touch support\n• First game boot compiles PPU/SPU LLVM modules into the persistent cache before entering gameplay; three open-source PS3 homebrew demos (Hexahedron3D, SpinPong2D, BasicWater3D) are included and seeded on first launch; no commercial games, PS3 firmware (PUP), or copyrighted system files are included.\n• 0.6.6 (OS 1.4.7): uses `nxn_app_busy` during firmware install/PPU compilation so the OS does not show the not-responding dialog; adds a VBlank list (120 Hz VBlank for listed 30 fps titles, 60 fps output), frontend frame-pacing option, progress overlay and RSX skip counters, plus a user-editable `vblank_unlock.txt`. The 3x FPS target is preserved.",
+        "tr": "rpcs3 (Playstation 3 Emulator · Beta), çift eşlemeli OS JIT belleği (`grants: [\"jit\", \"fault\"]`) ve hem Cell PPU hem SPU için AArch64 LLVM yeniden derleyicileriyle RPCS3-Libretro çekirdeğini Switch üzerindeki Nexvyn OS'a getiren deneysel PlayStation 3 emülatörüdür. Switch için sonerx7 (https://github.com/sonerx7) tarafından port edilmiştir.\n\n• 0.6.1 kararlılık: oyun açılışındaki çökmeyi (display-rate başlatma) düzelttim, PKG otomatik başlatmayı tek seferlik yaptım, Switch'te PPU derlemesini isteğe bağlı hale getirdim ve disk imajlarını iptal etmek yerine net bir firmware uyarısı ekledim; SD karttaki PS3UPDAT.PUP otomatik kopyalanıyor.\n• Yeni `FPS Hedefi (VBlank)` ayarı (60/120/180 Hz) ve `3x Turbo` profili: 180 Hz VBlank hedefi, çeyrek çözünürlüklü RSX ve sınırsız kare limitiyle orijinalin 3 katına kadar kare hızı; ana bilgisayar tempo ayarı hedefi izler ve katman canlı/hedef FPS gösterir.\n• Hem PPU LLVM AArch64 hem SPU LLVM AArch64 JIT aktiftir (kalıcı `.obj.gz` önbellekleme + Ayarlar'da isteğe bağlı PPU Interpreter seçeneği)\n• Nexvyn OS 1.4.4+ donanım entegrasyonu: çift eşlemeli RW/RX JIT, açılış/derleme sırasında `nxn_power_perf_hint` CPU güç artışı, `NXN_DISPLAY_NO_VSYNC` bekletmesiz kare sunumu, canlı CPU ve pil/güç ölçümü (`nxn_cpu_info_get` / `nxn_power_get`) ve otomatik pencere başlığı\n• Canlı 8 dil destekli (`TR`, `EN`, `DE`, `ES`, `FR`, `JA`, `KO`, `ZH`), Joy-Con/Pro Controller ve dokunmatik destekli 5 sekmeli modern arayüz\n• İlk oyun açılışında PPU/SPU LLVM önbelleği diske derlenir; üç açık kaynak PS3 homebrew demosu (Hexahedron3D, SpinPong2D, BasicWater3D) pakete dahildir ve ilk açılışta yüklenir; ticari oyun, PS3 firmware (PUP) veya telifli sistem dosyası içermez.\n• 0.6.6 (OS 1.4.7): firmware kurulumu/PPU derlemesi sırasında `nxn_app_busy` kullanıyor; OS yanıt vermiyor uyarısı göstermiyor. VBlank listesi (listelenen 30 fps oyunlarda 120 Hz VBlank, 60 fps çıktı), ön uç kare tempo seçeneği, ilerleme katmanı ve RSX atlama sayaçları ile düzenlenebilir `vblank_unlock.txt` eklendi. 3x FPS hedefi korunuyor.",
+        "de": "rpcs3 (Playstation 3 Emulator · Beta) bringt experimentelle PlayStation-3-Emulation mit RPCS3-Libretro, Dual-Mapped-JIT sowie AArch64-PPU+SPU-LLVM-Recompilern auf Switch (Nexvyn OS). Port für Switch von sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 Stabilität: Absturz beim Spielstart (Display-Rate-Init) behoben, PKG-Autostart einmalig gemacht, PPU-Kompilierung auf Switch auf Abruf erzwungen und eine klare Firmware-Meldung statt Abbruch bei Disc-Images hinzugefügt; PS3UPDAT.PUP auf der SD-Karte wird automatisch kopiert.\n• Neue Einstellung `FPS-Ziel (VBlank)` (60/120/180 Hz) und Profil `3x Turbo`: 180-Hz-VBlank, Viertelauflösung für RSX und unbegrenztes Frame-Limit für bis zu 3x der ursprünglichen Bildrate; Host-Pacing folgt dem Ziel, das Overlay zeigt Live-/Ziel-FPS.\n• PPU-LLVM- und SPU-LLVM-JIT aktiv (`.obj.gz`-Modulcache + Interpreter-Fallback)\n• Nexvyn OS 1.4.4+ Hardware-Features: RW/RX-JIT, `nxn_power_perf_hint` Boost, `NXN_DISPLAY_NO_VSYNC`, CPU-/Akku-Telemetrie\n• Drei Open-Source-PS3-Homebrew-Demos (Hexahedron3D, SpinPong2D, BasicWater3D) sind enthalten; keine kommerziellen Spiele, PS3-Firmware (PUP) oder urheberrechtlich geschützten Systemdateien.\n• 0.6.6 (OS 1.4.7): nutzt `nxn_app_busy` bei Firmware-Installation/PPU-Kompilierung, damit das OS keinen „reagiert nicht“-Dialog zeigt; neue VBlank-Liste (120 Hz für gelistete 30-fps-Titel, 60-fps-Ausgabe), Frontend-Frame-Pacing, Fortschritts-Overlay, RSX-Skip-Zähler und editierbare `vblank_unlock.txt`. Das 3x-FPS-Ziel bleibt.",
+        "es": "rpcs3 (Playstation 3 Emulator · Beta) lleva la emulación experimental de PlayStation 3 a Switch (Nexvyn OS) con RPCS3-Libretro, JIT de doble mapeo y recompiladores AArch64 LLVM para PPU y SPU. Port para Switch por sonerx7 (https://github.com/sonerx7).\n\n• Estabilidad 0.6.1: corregido el cuelgue al iniciar un juego (init del display-rate), autoarranque PKG de una sola vez, compilación PPU bajo demanda en Switch y aviso claro de firmware en lugar de abortar imágenes de disco; PS3UPDAT.PUP en la SD se copia automáticamente.\n• Nuevo ajuste `Objetivo FPS (VBlank)` (60/120/180 Hz) y perfil `3x Turbo`: VBlank a 180 Hz, RSX a un cuarto de resolución y límite de frames sin tope para hasta 3x la tasa original; el ritmo del host sigue el objetivo y el overlay muestra FPS real/objetivo.\n• PPU LLVM + SPU LLVM JIT activos con caché `.obj.gz` y opción de intérprete PPU\n• Integración total con Nexvyn OS 1.4.4+: JIT RW/RX, impulso `nxn_power_perf_hint`, `NXN_DISPLAY_NO_VSYNC` y telemetría CPU/batería\n• Incluye tres demos homebrew PS3 de código abierto (Hexahedron3D, SpinPong2D, BasicWater3D); no incluye juegos comerciales, firmware PS3 (PUP) ni archivos de sistema con copyright.\n• 0.6.6 (OS 1.4.7): usa `nxn_app_busy` durante la instalación de firmware/compilación PPU para que el OS no muestre el aviso de no responde; lista VBlank (120 Hz para títulos de 30 fps listados, salida 60 fps), ritmo de frames de frontend, overlay de progreso, contadores de saltos RSX y `vblank_unlock.txt` editable. Se mantiene el objetivo 3x.",
+        "fr": "rpcs3 (Playstation 3 Emulator · Beta) apporte l'émulation expérimentale PlayStation 3 sur Switch (Nexvyn OS) avec RPCS3-Libretro, JIT double-mappé et recompilateurs AArch64 LLVM pour PPU et SPU. Port pour Switch par sonerx7 (https://github.com/sonerx7).\n\n• Stabilité 0.6.1 : correction du crash au lancement d'un jeu (init du display-rate), auto-démarrage PKG unique, compilation PPU à la demande sur Switch et message firmware clair au lieu d'un abandon des images disque ; PS3UPDAT.PUP sur la SD est copié automatiquement.\n• Nouveau réglage `Cible FPS (VBlank)` (60/120/180 Hz) et profil `Turbo 3x` : VBlank à 180 Hz, RSX en quart de résolution et limite de frames illimitée pour jusqu'à 3x la cadence d'origine ; le pacing de l'hôte suit la cible et l'overlay affiche les FPS réels/cible.\n• JIT PPU LLVM et SPU LLVM actifs avec cache `.obj.gz` et option interpréteur PPU\n• Exploitation matérielle Nexvyn OS 1.4.4+ : JIT RW/RX, boost `nxn_power_perf_hint`, `NXN_DISPLAY_NO_VSYNC`, télémétrie CPU/batterie\n• Trois démos homebrew PS3 open-source (Hexahedron3D, SpinPong2D, BasicWater3D) sont incluses ; aucun jeu commercial, firmware PS3 (PUP) ni fichier système sous copyright.\n• 0.6.6 (OS 1.4.7) : utilise `nxn_app_busy` pendant l'installation du firmware/la compilation PPU pour éviter le dialogue « ne répond pas » ; liste VBlank (120 Hz pour les titres 30 fps listés, sortie 60 fps), pacing frontend, overlay de progression, compteurs de sauts RSX et `vblank_unlock.txt` éditable. La cible 3x est conservée.",
+        "ja": "rpcs3 (Playstation 3 Emulator · Beta) は RPCS3-Libretro、デュアルマップ JIT、AArch64 PPU+SPU LLVM リコンパイラを採用した Switch（Nexvyn OS）向け実験的 PlayStation 3 エミュレータです。移植：sonerx7 (https://github.com/sonerx7)。\n\n• 0.6.1 安定性：ゲーム起動時のクラッシュ（display-rate初期化）を修正、PKG自動起動を1回限りに、SwitchではPPUコンパイルをオンデマンド化、ディスクイメージを中断せず明確なファームウェア案内を表示。SDカードのPS3UPDAT.PUPは自動コピーされます。\n• 新しい `FPSターゲット（VBlank）` 設定（60/120/180 Hz）と `3xターボ` プロファイル：180 Hz VBlank、RSXは1/4解像度、フレーム制限なしで最大3倍のフレームレート。ホストのペーシングとオーバーレイの実測/目標FPSも追従します。\n• PPU LLVM JIT と SPU LLVM JIT の両方が有効（`.obj.gz` キャッシュ対応・インタプリタ切替可）\n• Nexvyn OS 1.4.4+ フル活用：`nxn_power_perf_hint` 性能ブースト、`NXN_DISPLAY_NO_VSYNC`、CPU/バッテリー診断\n• オープンソースPS3自作デモ3本（Hexahedron3D、SpinPong2D、BasicWater3D）を同梱。商用ゲーム、PS3ファームウェア（PUP）、著作権のあるシステムファイルは含みません。\n• 0.6.6（OS 1.4.7）：ファームウェア導入/PPUコンパイル中に `nxn_app_busy` を使用し、OSの「応答なし」表示を抑制。VBlankリスト（対象30 fpsタイトルは120 Hz VBlank・60 fps出力）、フロントエンドのフレームペーシング、進捗オーバーレイ、RSXスキップカウンター、編集可能な `vblank_unlock.txt` を追加。3x FPSターゲットは維持。",
+        "ko": "rpcs3 (Playstation 3 Emulator · Beta)는 RPCS3-Libretro, 듀얼 매핑 JIT 및 AArch64 PPU+SPU LLVM 리컴파일러를 탑재한 Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터입니다. 이식: sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 안정성: 게임 시작 시 충돌(display-rate 초기화) 수정, PKG 자동 시작 1회 제한, Switch에서 PPU 컴파일 온디맨드, 디스크 이미지 중단 대신 명확한 펌웨어 안내 추가; SD 카드의 PS3UPDAT.PUP 자동 복사.\n• 새로운 `FPS 목표(VBlank)` 설정(60/120/180 Hz)과 `3x 터보` 프로필: 180 Hz VBlank, RSX 1/4 해상도, 프레임 제한 해제로 최대 3배의 프레임률. 호스트 페이싱이 목표를 따르고 오버레이에 실측/목표 FPS를 표시합니다.\n• PPU LLVM + SPU LLVM JIT 동시 지원(`.obj.gz` 모듈 캐시 및 인터프리터 전환 포함)\n• Nexvyn OS 1.4.4+ 기능 통합: RW/RX JIT, `nxn_power_perf_hint` 부스트, `NXN_DISPLAY_NO_VSYNC`, CPU/배터리 진단\n• 오픈소스 PS3 홈브류 데모 3종(Hexahedron3D, SpinPong2D, BasicWater3D)이 포함되며, 상용 게임·PS3 펌웨어(PUP)·저작권 시스템 파일은 포함하지 않습니다.\n• 0.6.6 (OS 1.4.7): 펌웨어 설치/PPU 컴파일 중 `nxn_app_busy`를 사용해 OS의 응답 없음 대화상자를 억제합니다. VBlank 목록(목록의 30 fps 타이틀은 120 Hz VBlank, 60 fps 출력), 프론트엔드 프레임 페이싱, 진행 오버레이, RSX 스킵 카운터, 편집 가능한 `vblank_unlock.txt` 추가. 3x FPS 목표 유지.",
+        "zh": "rpcs3 (Playstation 3 Emulator · Beta) 将基于 RPCS3-Libretro、双映射 JIT 及 AArch64 PPU+SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Switch（Nexvyn OS）。移植作者：sonerx7 (https://github.com/sonerx7)。\n\n• 0.6.1 稳定性：修复游戏启动崩溃（display-rate 初始化）、PKG 自动启动仅一次、Switch 上按需编译 PPU，并以清晰的固件提示代替中断光盘镜像；SD 卡上的 PS3UPDAT.PUP 会自动复制。\n• 新增 `FPS 目标（VBlank）` 设置（60/120/180 Hz）与 `3x 加速` 配置：180 Hz VBlank、RSX 四分之一分辨率、无帧率上限，最高可达原始帧率的 3 倍；主机节奏跟随目标，叠加层显示实时/目标 FPS。\n• 同时启用 PPU LLVM JIT 与 SPU LLVM JIT（支持 `.obj.gz` 模块缓存与解释器回退）\n• 深度适配 Nexvyn OS 1.4.4+：RW/RX JIT、`nxn_power_perf_hint` 性能加速、`NXN_DISPLAY_NO_VSYNC`、CPU 与电池监控\n• 内置三款开源 PS3 自制演示（Hexahedron3D、SpinPong2D、BasicWater3D）；不包含商业游戏、PS3 固件（PUP）或受版权保护的系统文件。\n• 0.6.6（OS 1.4.7）：在固件安装/PPU 编译期间使用 `nxn_app_busy`，避免 OS 显示“无响应”对话框；新增 VBlank 列表（列表中 30 fps 作品使用 120 Hz VBlank、60 fps 输出）、前端帧节奏、进度叠加层、RSX 跳过计数及可编辑的 `vblank_unlock.txt`。保留 3x FPS 目标。"
       },
-      "version": "0.6.1",
+      "version": "0.6.6",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/icon.png",
@@ -10620,8 +10744,8 @@
       "featured": false,
       "license": "GPL-2.0-only",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/rpcs3-ps3.nxvapp",
-      "size": 57209591,
-      "sha256": "8ce6ec70106f8af8b4d2fd3d2a7a36f84cd14eb71e82410998f3a1aadefacce2",
+      "size": 57211728,
+      "sha256": "9585b7f75c4a8141146152199c7eea04075c9df696de8ac61635e543205835ca",
       "minSdk": "1.16",
       "targetSdk": "1.16",
       "subtitle": {
@@ -10635,14 +10759,14 @@
         "zh": "PS3 模拟器（Beta）"
       },
       "changelog": {
-        "en": "0.6.1 (Beta): Stability. Fixed the crash when a game starts (display-rate returned 0 before the config was ready), made PKG auto-start one-shot so a stopped game no longer reloads and aborts, forced on-demand PPU compilation on Switch to stay inside the 1.5 GB app budget, and added a firmware preflight for disc images (PS3UPDAT.PUP on SD is copied automatically) instead of aborting in the PPU module scan. The 0.6.0 3x FPS target and 3x Turbo profile are unchanged.",
-        "tr": "0.6.1 (Beta): Kararlılık. Oyun açılışındaki çökmeyi düzelttim (display-rate yapılandırma hazır değilken 0 dönüyordu), PKG otomatik başlatmayı tek seferlik yaptım (duran oyun artık yeniden yüklenip iptal etmiyor), Switch'te PPU derlemesini 1.5 GB uygulama bütçesine sığacak şekilde isteğe bağlı hale getirdim ve disk imajları için PPU modül taramasında iptal yerine firmware ön kontrolü ekledim (SD'deki PS3UPDAT.PUP otomatik kopyalanıyor). 0.6.0 3x FPS hedefi ve 3x Turbo profili değişmedi.",
-        "de": "0.6.1 (Beta): Stabilität. Absturz beim Spielstart behoben (Display-Rate lieferte 0 vor der Config), PKG-Autostart einmalig gemacht (gestopptes Spiel lädt nicht mehr neu und bricht ab), PPU-Kompilierung auf Switch auf Abruf erzwungen, um im 1,5-GB-Budget zu bleiben, und eine Firmware-Vorprüfung für Disc-Images statt Abbruch im PPU-Modulscan hinzugefügt (PS3UPDAT.PUP auf SD wird automatisch kopiert). 3x-FPS-Ziel und 3x-Turbo-Profil aus 0.6.0 bleiben unverändert.",
-        "es": "0.6.1 (Beta): Estabilidad. Corregido el cuelgue al iniciar un juego (display-rate devolvía 0 antes de la config), autoarranque PKG de una sola vez (un juego detenido ya no se recarga y aborta), compilación PPU bajo demanda en Switch para caber en 1,5 GB, y preflight de firmware para imágenes de disco en lugar de abortar en el escaneo de módulos PPU (PS3UPDAT.PUP en SD se copia automáticamente). El objetivo 3x y el perfil 3x Turbo de 0.6.0 no cambian.",
-        "fr": "0.6.1 (Beta) : Stabilité. Crash au lancement d'un jeu corrigé (display-rate renvoyait 0 avant la config), auto-démarrage PKG unique (un jeu arrêté ne se recharge plus et n'abandonne plus), compilation PPU à la demande sur Switch pour rester dans les 1,5 Go, et préflight firmware pour les images disque au lieu d'un abandon dans le scan des modules PPU (PS3UPDAT.PUP sur SD est copié automatiquement). La cible 3x et le profil Turbo 3x de 0.6.0 sont inchangés.",
-        "ja": "0.6.1 (Beta)：安定性。ゲーム起動時のクラッシュ（設定準備前にdisplay-rateが0を返す）を修正、PKG自動起動を1回限りにして停止したゲームの再読み込み/中断を防止、Switchでは1.5 GBのアプリ予算に収まるようPPUコンパイルをオンデマンド化、ディスクイメージはPPUモジュールスキャンで中断せずファームウェア事前チェックを実施（SDのPS3UPDAT.PUPは自動コピー）。0.6.0の3x FPSターゲットと3xターボプロファイルは変更ありません。",
-        "ko": "0.6.1 (Beta): 안정성. 게임 시작 시 충돌 수정(설정 준비 전 display-rate가 0 반환), PKG 자동 시작을 1회로 제한해 중지된 게임이 다시 로드/중단되지 않도록 함, Switch에서 1.5GB 앱 예산에 맞도록 PPU 컴파일 온디맨드, 디스크 이미지는 PPU 모듈 스캔에서 중단 대신 펌웨어 사전 검사(SD의 PS3UPDAT.PUP 자동 복사). 0.6.0의 3x FPS 목표와 3x 터보 프로필은 그대로입니다.",
-        "zh": "0.6.1（Beta）：稳定性。修复游戏启动崩溃（配置就绪前 display-rate 返回 0）、PKG 自动启动改为仅一次（停止的游戏不再重新加载并中断）、Switch 上改为按需编译 PPU 以符合 1.5 GB 应用预算、光盘镜像在 PPU 模块扫描前进行固件预检而不是中断（SD 卡上的 PS3UPDAT.PUP 会自动复制）。0.6.0 的 3x FPS 目标与 3x 加速配置保持不变。"
+        "en": "0.6.6 (Beta): OS 1.4.7 update. Uses `nxn_app_busy` during firmware installation and PPU compilation so the OS does not show the not-responding dialog during the long first boot. Adds the VBlank list / guest frame rate (a listed 30 fps title runs a 120 Hz VBlank and is shown at 60 fps), frontend frame pacing, progress overlay and RSX skip counters, plus a user-editable `vblank_unlock.txt`. The 0.6.0 3x FPS target and 3x Turbo profile are unchanged.",
+        "tr": "0.6.6 (Beta): OS 1.4.7 güncellemesi. Firmware kurulumu ve PPU derlemesi sırasında `nxn_app_busy` kullanarak uzun ilk açılışta OS'nin yanıt vermiyor uyarısı göstermesini engeller. VBlank listesi / konuk kare hızı (listelenen 30 fps oyun 120 Hz VBlank ve 60 fps gösterim), ön uç kare tempo, ilerleme katmanı, RSX atlama sayaçları ve düzenlenebilir `vblank_unlock.txt` ekler. 0.6.0 3x FPS hedefi ve 3x Turbo profili değişmedi.",
+        "de": "0.6.6 (Beta): OS-1.4.7-Update. Nutzt `nxn_app_busy` bei Firmware-Installation und PPU-Kompilierung, damit das OS beim langen ersten Start keinen „reagiert nicht“-Dialog zeigt. Ergänzt VBlank-Liste/Gast-Framerate (gelistete 30-fps-Titel mit 120 Hz VBlank, 60 fps Ausgabe), Frontend-Frame-Pacing, Fortschritts-Overlay, RSX-Skip-Zähler und eine editierbare `vblank_unlock.txt`. 3x-FPS-Ziel und 3x-Turbo-Profil aus 0.6.0 bleiben.",
+        "es": "0.6.6 (Beta): actualización para OS 1.4.7. Usa `nxn_app_busy` durante la instalación de firmware y compilación PPU para que el OS no muestre el aviso de no responde en el largo primer arranque. Añade lista VBlank/framerate invitado (títulos de 30 fps listados con VBlank 120 Hz y salida 60 fps), pacing frontend, overlay de progreso, contadores de saltos RSX y `vblank_unlock.txt` editable. El objetivo 3x y el perfil 3x Turbo de 0.6.0 no cambian.",
+        "fr": "0.6.6 (Beta) : mise à jour OS 1.4.7. Utilise `nxn_app_busy` pendant l'installation du firmware et la compilation PPU pour éviter le dialogue « ne répond pas » au long premier démarrage. Ajoute la liste VBlank/fréquence invitée (titres 30 fps listés avec VBlank 120 Hz et sortie 60 fps), le pacing frontend, l'overlay de progression, les compteurs de sauts RSX et un `vblank_unlock.txt` éditable. La cible 3x et le profil Turbo 3x de 0.6.0 restent.",
+        "ja": "0.6.6 (Beta)：OS 1.4.7 対応。ファームウェア導入とPPUコンパイル中に `nxn_app_busy` を使い、長い初回起動でもOSの「応答なし」表示を防ぎます。VBlankリスト/ゲストフレームレート（リストの30 fpsタイトルは120 Hz VBlank・60 fps表示）、フロントエンドのフレームペーシング、進捗オーバーレイ、RSXスキップカウンター、編集可能な `vblank_unlock.txt` を追加。0.6.0の3x FPSターゲットと3xターボプロファイルは変更なし。",
+        "ko": "0.6.6 (Beta): OS 1.4.7 업데이트. 펌웨어 설치와 PPU 컴파일 중 `nxn_app_busy`를 사용해 긴 첫 부팅에서 OS의 응답 없음 대화상자를 방지합니다. VBlank 목록/게스트 프레임레이트(목록의 30 fps 타이틀은 120 Hz VBlank, 60 fps 출력), 프론트엔드 프레임 페이싱, 진행 오버레이, RSX 스킵 카운터, 편집 가능한 `vblank_unlock.txt`를 추가. 0.6.0의 3x FPS 목표와 3x 터보 프로필은 그대로입니다.",
+        "zh": "0.6.6（Beta）：OS 1.4.7 更新。在固件安装和 PPU 编译期间使用 `nxn_app_busy`，避免长时间首次启动时 OS 显示“无响应”对话框。新增 VBlank 列表/来宾帧率（列表中 30 fps 作品使用 120 Hz VBlank、60 fps 输出）、前端帧节奏、进度叠加层、RSX 跳过计数及可编辑的 `vblank_unlock.txt`。0.6.0 的 3x FPS 目标与 3x 加速配置不变。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10655,8 +10779,12 @@
       ],
       "players": "1",
       "added": "2026-11-30",
-      "updated": "2026-12-03",
+      "updated": "2026-12-05",
       "history": [
+        {
+          "version": "0.6.6",
+          "date": "2026-12-05"
+        },
         {
           "version": "0.6.1",
           "date": "2026-12-03"
@@ -10688,6 +10816,10 @@
         {
           "version": "0.6.1",
           "date": "2026-12-03"
+        },
+        {
+          "version": "0.6.6",
+          "date": "2026-12-05"
         }
       ]
     },
@@ -11740,8 +11872,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 12604412,
-      "sha256": "fe31a5f0a4839aafed55a533fb207bdddf5165bc2f210793c1c7462a88b1176a",
+      "size": 12605311,
+      "sha256": "278972e5e764812c390d690977514bd15204bcd5da8b8da41368ee169a250298",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
