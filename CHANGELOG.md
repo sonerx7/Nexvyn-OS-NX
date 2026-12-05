@@ -1,5 +1,11 @@
 # Release notes / Changelog
 
+## [1.4.7]
+
+- Restores the native Vulkan runtime omitted from 1.4.6. It is built from the pinned Mesa driver revision used by the earlier Vulkan-enabled releases; no new ABI import is added and native apps keep their OpenGL fallback.
+- Fixes the App Market Home layout so Top Charts and the next shelf have separate space in wide windows.
+- Vulkan device rendering on this build still needs a physical console check.
+
 ## [1.4.6]
 
 - Adds startup profile selection for newly generated forwarders, per-app native allocator settings and private crash symbol archiving.
