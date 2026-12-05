@@ -31,6 +31,7 @@ store.json (all optional): {"featured": true, "subtitle": {lang: text}, "descrip
 Packages (.nxvapp, .nxvtheme, .nxvfont, sample .zip) are deterministic (fixed zip timestamps, manifest.sha256), so an
 unchanged item keeps its SHA-256. Store/dates.json keeps, per id, when it was first published ("added"), its last
 change ("updated") and every published version ("history"); they drive the store's New badges and version history.
+Beta version dates also use dates.json under "beta:<id>", so a stable release keeps its own history.
 
 Usage:
     python Tools/build_store.py                 build packages, catalogs and listings
@@ -71,6 +72,7 @@ EMU_CAT_ALIASES = {"handled": "handheld", "handhelds": "handheld", "consoles": "
 PERMISSIONS = {"network", "files", "launch", "notifications", "games"}
 RETIRED = {"clipboard"}  # no longer a permission (sys.clipboard always works); still accepted in old app.json files
 STORED = {".png", ".jpg", ".jpeg", ".ogg", ".mp3", ".zip", ".jar", ".ttf", ".otf", ".ttc", ".otc"}
+PACKAGE_TEXT_SUFFIXES = {".csh", ".fnt", ".fsh", ".html", ".ini", ".json", ".md", ".py", ".svg", ".txt", ".vsh"}
 LANGS = {"lua": "lua", "javascript": "javascript", "js": "javascript", "python": "python", "py": "python",
          "squirrel": "squirrel", "c": "c", "java": "java"}
 KINDS = {"app", "game", "demo", "template"}
@@ -319,6 +321,32 @@ def pack(src):
             files.append((os.path.relpath(full, src).replace(os.sep, "/"), full))
     return pack_files(files)
 
+def keep_catalog_package(pkg, rebuilt, expected_sha256):
+    """Keep the indexed bytes when a checkout only normalized package text line endings."""
+    if not expected_sha256 or not os.path.isfile(pkg):
+        return rebuilt
+    with open(pkg, "rb") as f:
+        existing = f.read()
+    if existing == rebuilt or hashlib.sha256(existing).hexdigest() != expected_sha256:
+        return rebuilt
+    try:
+        with zipfile.ZipFile(io.BytesIO(existing)) as old, zipfile.ZipFile(io.BytesIO(rebuilt)) as new:
+            names = sorted(new.namelist())
+            if sorted(old.namelist()) != names:
+                return rebuilt
+            for name in names:
+                if name == "manifest.sha256":
+                    continue
+                before, after = old.read(name), new.read(name)
+                if before == after:
+                    continue
+                if (os.path.basename(name) != "LICENSE" and os.path.splitext(name)[1].lower() not in PACKAGE_TEXT_SUFFIXES
+                        or before.replace(b"\r\n", b"\n") != after.replace(b"\r\n", b"\n")):
+                    return rebuilt
+    except (zipfile.BadZipFile, NotImplementedError, RuntimeError):
+        return rebuilt
+    return existing
+
 
 def listing(entry, extra):
     """store.json's localized subtitle, longer description, changelog and license win over app.json's."""
@@ -380,6 +408,18 @@ def build(check):
         put(path, (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
     dates = read_json(DATES, {}) or {}
+    previous_beta_entries = (read_json(BETA_CATALOG, {}) or {}).get("apps", [])
+    previous_stable_entries = (read_json(CATALOG, {}) or {}).get("apps", [])
+    previous_hashes = [
+        {(entry["id"], entry["version"]): entry["sha256"] for entry in entries
+         if entry.get("id") and entry.get("version") and entry.get("sha256")}
+        for entries in (previous_stable_entries, previous_beta_entries)
+    ]
+    previous_beta = {
+        (entry["id"], entry["version"]): entry["updated"]
+        for entry in previous_beta_entries
+        if entry.get("id") and entry.get("version") and entry.get("updated")
+    }
 
     def stamp(entry):
         d = dates.get(entry["id"])
@@ -392,6 +432,16 @@ def build(check):
             hist.append({"version": entry["version"], "date": d["updated"]})
         entry["added"], entry["updated"] = d["added"], d["updated"]
         entry["history"] = list(reversed(hist))[:20]  # newest first
+    def stamp_beta(entry):
+        app_id, version = entry["id"], entry["version"]
+        key = "beta:" + app_id
+        record = dates.get(key)
+        entry["beta"] = True
+        if record is not None and record.get("version") == version:
+            entry.setdefault("updated", record["updated"])
+        else:
+            entry.setdefault("updated", previous_beta.get((app_id, version), today))
+        dates[key] = {"updated": entry["updated"], "version": version}
 
     def shots_of(item):
         # .png, .jpg, .jpeg and .webp; ordered by the numeric prefix of the file name (0_cover < 1 < 2_start < 10);
@@ -422,8 +472,9 @@ def build(check):
         app = load_app(src)
         claim_fn(app["id"], item)
         slug = os.path.basename(item)
-        data = pack(src)
         pkg = os.path.join(item, slug + ".nxvapp")
+        expected = previous_hashes[is_beta].get((app["id"], str(app.get("version", "1.0"))))
+        data = keep_catalog_package(pkg, pack(src), expected)
         put(pkg, data)
         with open(os.path.join(src, app.get("icon", "icon.png")), "rb") as f:
             put(os.path.join(item, "icon.png"), f.read())
@@ -449,8 +500,7 @@ def build(check):
         if not is_beta:
             stamp(entry)
         else:
-            entry["beta"] = True
-            entry.setdefault("updated", today)
+            stamp_beta(entry)
         out_list.append((item, app, entry))
 
     def add_theme_item(item, claim_fn, out_list, is_beta=False):
@@ -482,8 +532,7 @@ def build(check):
         if not is_beta:
             stamp(entry)
         else:
-            entry["beta"] = True
-            entry.setdefault("updated", today)
+            stamp_beta(entry)
         out_list.append((item, th, entry))
 
     def add_font_item(item, claim_fn, out_list, is_beta=False):
@@ -514,8 +563,7 @@ def build(check):
         if not is_beta:
             stamp(entry)
         else:
-            entry["beta"] = True
-            entry.setdefault("updated", today)
+            stamp_beta(entry)
         out_list.append((item, fj, entry))
 
     def add_builtin_item(item, default_kind, default_emu_cat, claim_fn, out_list, is_beta=False):
@@ -555,8 +603,7 @@ def build(check):
         if not is_beta:
             stamp(entry)
         else:
-            entry["beta"] = True
-            entry.setdefault("updated", today)
+            stamp_beta(entry)
         out_list.append((item, app, entry))
 
     # ---- apps, games and emulators (.nxvapp packages)

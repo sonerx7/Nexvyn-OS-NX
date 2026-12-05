@@ -47,6 +47,10 @@ the per-language templates in `SDK/Languages/` (use `--store --kind game` for a 
 Native kit commands run from `SDK/Languages/c/native-kit` and need devkitA64 (devkitPro) and CMake. Run
 `python tools/nxv_native doctor` first.
 
+For emulator and other native engine ports, follow `SDK/Guides/PORTING_CHECKLIST.md`. Verify optional capabilities on the
+target build, preserve software fallbacks, and keep debug files keyed by build ID. Record package checks, guest execution
+and physical-device performance as separate evidence.
+
 ## 4. Hard rules
 
 - Use only APIs that exist in this SDK. No browser, Node.js, desktop GUI or POSIX-only APIs unless the native

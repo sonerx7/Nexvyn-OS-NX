@@ -155,7 +155,7 @@ What changes for the app:
 | Crashes | a fault in any thread of the app closes its window ("<app> stopped"), writes the crash line to its log and a report to `System/Logs/Crashes`; Nexvyn OS keeps running. The app still shares Nexvyn OS's process: a wild write can damage it, and there is no kernel memory isolation. |
 
 Settings `native.windowed` (default on) turns windowed native apps off; `native.enabled` turns both modes off;
-`native.windowedArena` (not set: an app whose `app.json` has `"minNative"` 1.1 or later gets its own heap, an older one (1.0) keeps Nexvyn OS's malloc as before; `true` / `false` holds for every app); `native.memoryReserveMB` (default 64) is
+`native.windowedArena` is the global override. When unset, `minNative` 1.1 or later gets an arena and older packages use the OS allocator. In OS 1.4.6, `native.windowedArenaByApp` is a settings object whose keys are exact app IDs and whose values are booleans. For example, `{"native":{"windowedArenaByApp":{"example.port":false}}}` disables the arena for that port on its next launch. Leave the port's `minNative` as declared to keep its existing TLS behavior. Allocations through the OS allocator must be freed by the port at close. `native.memoryReserveMB` (default 64) is
 the memory the apps' heaps leave free for Nexvyn OS.
 
 ## Examples
@@ -1067,6 +1067,9 @@ python tools/nxv_native symbolize <SD>/NexvynOS/System/Logs/Crashes/<report>-nat
 ```
 
 - Omitting `--elf` searches `build/` and `.` (in the current directory and the report's directory) for `.debug`, `.nxvmod`, `.nxvlib`, or `.elf` files whose `.note.gnu.build-id` matches `module <name>: ... build-id <id>`.
+- With a recorded build ID, the symbolizer requires a matching ELF even when `--elf` is specified. For legacy reports without an ID, a single explicit ELF can resolve the application frames.
+- Archive each release's debug file with `nxv-native archive-symbols build/<name>.nxvmod.debug --symbol-dir <private-root>`. Use a private filesystem with hard-link support. Repeating the command with the same file is safe. Conflicting contents for the same build ID are refused.
+- Use `nxv-native symbolize <report> --symbol-dir <private-root>` to resolve reports after a build directory has been removed. Matching archived debug files take precedence over stripped local modules.
 - Requires `aarch64-none-elf-addr2line` on `PATH` (or in `DEVKITPRO/devkitA64/bin`, default `C:/devkitPro/devkitA64/bin` on Windows).
 - Output format per unique `<name>+0x<offset>` before `--- last log lines ---`:
   `app+0x2fc  n6_crash_here at .../main.c:12`

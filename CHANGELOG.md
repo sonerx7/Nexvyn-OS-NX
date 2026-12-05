@@ -1,12 +1,18 @@
 # Release notes / Changelog
 
+## [1.4.6]
+
+- Adds startup profile selection for newly generated forwarders, per-app native allocator settings and private crash symbol archiving.
+- Adds measured native CPU usage to System Monitor and a separate opt-in for sharing minimal native crash reports.
+- Aligns window placement and resize geometry to screen pixels.
+
 ## [1.4.5]
 
 ### Telemetry and Store statistics restored
 
 - Uses a Switch-compatible HTTPS endpoint for anonymous usage reports and Store statistics. Existing telemetry preferences and custom endpoints are preserved.
 - Adds startup time, previous session outcome, recovery indicators and upload errors to existing telemetry reports. No crash logs or connection IP addresses are stored.
-- Clean installation and update from 1.4.4 passed in the emulator, with settings and example user files preserved. Live reporting was verified in the emulator.
+- Clean installation and update from 1.4.4 passed in the emulator, with settings and example user files preserved. The service accepted a sample report and the OS CA bundle validates the new HTTPS chain; live reporting from a console is not verified yet (the emulator's network stack cannot complete a TCP connect).
 - Native SDK 1.5, frozen ABI v1 and script SDK 1.16 remain compatible.
 ## [1.4.4] - 2026-12-02
 

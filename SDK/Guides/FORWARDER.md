@@ -85,7 +85,7 @@ No PC and no key file needed; sphaira derives the needed key from the console it
 3. Select Nexvyn OS in the homebrew list, open the options with **X** (Options) and choose **Install Forwarder**. If
    installing is turned off in the settings, sphaira asks you to turn it on first.
 4. In the form that opens, check the name (Nexvyn OS), the author and the icon. The icon is taken from the `.nro` file.
-   **Profile Selection** can stay off. Press **Create Forwarder**.
+   Turn on **Profile Selection** to show the user picker at launch. Press **Create Forwarder**.
 5. The Nexvyn OS icon appears on the HOME menu.
 
 Menu names may change between sphaira versions. These steps were written from the source code of sphaira 1.0.8; they
@@ -123,7 +123,8 @@ Result: `dist/forwarder/Nexvyn OS v<version> [054E5856594E0000].nsp`.
 | `--nro-path` | If the `.nro` is somewhere else, e.g. `sdmc:/switch/NexvynOS/NexvynOS.nro` |
 | `--stub` | The loader folder or address (with `main`, `main.npdm` inside) |
 | `--icon` | Another icon (256×256 JPEG; other formats too when Pillow is installed) |
-| `--profile-select` | Ask for a user at startup |
+| `--profile-select` | Ask for a user at startup (default) |
+| `--no-profile-select` | Launch without the startup user picker |
 | `--out` | Output folder (default `dist/forwarder`) |
 | `--dry-run` | Only prepares the files, does not run hacBrewPack, needs no keys |
 

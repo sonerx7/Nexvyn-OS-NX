@@ -25,14 +25,14 @@
   ],
   "age": "everyone",
   "subtitle": {
-    "en": "PSP Emulator (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "tr": "PSP Emülatörü (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "de": "PSP-Emulator (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "es": "Emulador PSP (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "fr": "Émulateur PSP (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "ja": "PSP エミュレータ (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "ko": "PSP 에뮬레이터 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7",
-    "zh": "PSP 模拟器 (OS 1.4.4 · Turbo FPS) · Switch · sonerx7"
+    "en": "PSP Emulator",
+    "tr": "PSP Emülatörü",
+    "de": "PSP-Emulator",
+    "es": "Emulador PSP",
+    "fr": "Émulateur PSP",
+    "ja": "PSP エミュレータ",
+    "ko": "PSP 에뮬레이터",
+    "zh": "PSP 模拟器"
   },
   "description": {
     "en": "PPSSPP brings PlayStation Portable emulation to Nexvyn OS 1.4.4 on Switch with ARM64 JIT + Vertex Decoder JIT, OpenGL/GLES3 multi-threaded rendering, GPU readback skipping, and FFmpeg media decoding. Ported by sonerx7.\n\n• Modern Xenia-style Game Library with automatic PSP ICON0/PIC1 cover art & PARAM.SFO Title ID extraction from ISO/PBP files (plus external .png covers)\n• Recursive folder scanner & auto-discovery for .iso, .cso, .chd, .pbp (EBOOT.PBP), .elf, and .prx files\n• Complete 8-language UI & in-app language switcher (Turkish, English, German, Spanish, French, Japanese, Korean, Chinese) synced with PPSSPP core\n• 28+ graphics, CPU, audio & OS 1.4.4 Turbo FPS settings: Skip GPU Readback, Multi-Threaded Render, Separate SAS Thread, Vertex JIT, xBRZ scaling, Bloom Hack, PSP CPU Clock, and RAM ISO caching\n• Full Joy-Con, Pro Controller, rumble, and multitouch support — no games or copyrighted files are included.\n• Crash-free launcher teardown, correct built-in game seeding, pre-reserved 24 MB ARM64 JIT, normal power mode after load, a complete USB keyboard map (Z/X/A/S, Q/W, arrows, Space/Enter/Esc/Tab) and an Interpreter (Compatibility) CPU mode.",

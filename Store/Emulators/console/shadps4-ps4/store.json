@@ -23,14 +23,14 @@
   ],
   "age": "everyone",
   "subtitle": {
-    "en": "PlayStation 4 Emulator (Beta) · Switch · sonerx7",
-    "tr": "PlayStation 4 Emülatörü (Beta) · Switch · sonerx7",
-    "de": "PlayStation-4-Emulator (Beta) · Switch · sonerx7",
-    "es": "Emulador PlayStation 4 (Beta) · Switch · sonerx7",
-    "fr": "Émulateur PlayStation 4 (Bêta) · Switch · sonerx7",
-    "ja": "PlayStation 4 エミュレータ (Beta) · Switch · sonerx7",
-    "ko": "PlayStation 4 에뮬레이터 (Beta) · Switch · sonerx7",
-    "zh": "PlayStation 4 模拟器 (Beta) · Switch · sonerx7"
+    "en": "PlayStation 4 Emulator (Beta)",
+    "tr": "PlayStation 4 Emülatörü (Beta)",
+    "de": "PlayStation-4-Emulator (Beta)",
+    "es": "Emulador PlayStation 4 (Beta)",
+    "fr": "Émulateur PlayStation 4 (Bêta)",
+    "ja": "PS4 エミュレータ (Beta)",
+    "ko": "PS4 에뮬레이터 (Beta)",
+    "zh": "PS4 模拟器 (Beta)"
   },
   "description": {
     "en": "Early Beta build of shadPS4-NX bringing experimental PlayStation 4 emulation to Nexvyn OS on Switch using an x86_64-to-ARM64 Blink JIT engine, Orbis HLE layer, and GLES-to-OpenGL 4.3 bridge. Ported by sonerx7.\n\n• BETA NOTICE: Actively in development — currently aimed at PS4 homebrew (.pkg / eboot.bin) and early testing; commercial retail PS4 games are not expected to be playable yet.\n• Browse and launch your own PS4 homebrew PKG / eboot.bin packages from SD card\n• Blink x86_64 JIT recompiler on ARM64 with Orbis HLE, GLES-to-OpenGL 4.3 rendering, and gamepad / touch UI support (return to menu: L + R + Minus)\n• No games, firmware, or copyrighted files are included — bring your own homebrew or legally dumped titles.",

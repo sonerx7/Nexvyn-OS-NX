@@ -36,7 +36,7 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 
 - **True -O3 core:** the emulator core is now compiled with `-O3 -mcpu=cortex-a57+crc+crypto` (a trailing `-O2` used to override it silently); frame pointers are omitted in the hot core and worker threads request `THROUGHPUT` scheduling.
 - **Max FPS preset:** 270p output, audio off, and a 96/192 MB texture cache for the highest possible frame rate. Balanced/Quality presets keep higher resolution and audio.
-- **Measured (Ryujinx Vulkan test):** Anarch360 cold start 77.4 s to 71.1 s (~8%), steady-state 27 to 28 FPS. Retail Xbox 360 titles remain CPU-bound on Tegra X1; the bundled 2D/3D demos run at ~27-34 FPS.
+- **Measured (Vulkan emulator test):** Anarch360 cold start 77.4 s to 71.1 s (~8%), steady-state 27 to 28 FPS. Retail Xbox 360 titles remain CPU-bound on Tegra X1; the bundled 2D/3D demos run at ~27-34 FPS.
 
 ## Setup and supported data
 

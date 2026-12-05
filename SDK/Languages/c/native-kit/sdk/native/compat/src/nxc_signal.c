@@ -286,7 +286,6 @@ int sigwait(const sigset_t* set, int* sig) {
 /* ---- timers ---- */
 
 static int g_timer_stop;
-static void* g_timer_tls;
 
 static void timer_main(void* unused) {
     mutexLock(&g_nxc_mu);
@@ -338,18 +337,8 @@ void nxc_shutdown(void) {
 static int timer_start_locked(void) {
     if (g_timer_started) return 0;
     mutexUnlock(&g_nxc_mu);
-#if defined(__SWITCH__)
-    /* The host thread entry cannot take a module TLS block on this OS release.
-     * POSIX interval timers are optional here; keep the deadline bookkeeping
-     * but do not start the helper thread. */
-    mutexLock(&g_nxc_mu);
-    g_timer_started = 1;
-    mutexUnlock(&g_nxc_mu);
-    return 0;
-#endif
     Thread* t = g_timer_thread ? g_timer_thread : (Thread*)calloc(1, sizeof *t);
-    if (!g_timer_tls) g_timer_tls = calloc(1, 0x1000);
-    Result rc = (t && g_timer_tls) ? threadCreate(t, timer_main, NULL, g_timer_tls, 0x4000, 0x2C, -2) : MAKERESULT(Module_Libnx, LibnxError_OutOfMemory);
+    Result rc = t ? threadCreate(t, timer_main, NULL, NULL, 0x4000, 0x2C, -2) : MAKERESULT(Module_Libnx, LibnxError_OutOfMemory);
     if (R_SUCCEEDED(rc)) rc = threadStart(t);
     mutexLock(&g_nxc_mu);
     if (t && !g_timer_thread) g_timer_thread = t;

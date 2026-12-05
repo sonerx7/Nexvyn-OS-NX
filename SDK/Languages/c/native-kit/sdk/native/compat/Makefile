@@ -42,7 +42,7 @@ $(BUILD)/%.o: $(HERE)src/%.S $(DEPS)
 	@mkdir -p $(BUILD)
 	$(CC) $(ASFLAGS) -c $< -o $@
 
-PIC_CFLAGS  := $(subst -fPIE,-fPIC,$(CFLAGS)) -DNXC_WINDOWED=1 -ftls-model=global-dynamic -mtls-dialect=trad -I$(HERE)src
+PIC_CFLAGS  := $(subst -fPIE,-fPIC,$(CFLAGS)) -DNXC_WINDOWED=1 -I$(HERE)src
 PIC_ASFLAGS := $(subst -fPIE,-fPIC,$(ASFLAGS)) -DNXC_WINDOWED=1
 
 $(PIC_BUILD)/%.o: $(HERE)src/%.c $(DEPS)

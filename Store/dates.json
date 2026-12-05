@@ -62,6 +62,30 @@
       }
     ]
   },
+  "beta:com.nexvyn.dosboxx": {
+    "updated": "2026-12-04",
+    "version": "1.0.0-beta.2"
+  },
+  "beta:com.nexvyn.emu.bochs": {
+    "updated": "2026-12-04",
+    "version": "3.3.0"
+  },
+  "beta:com.nexvyn.emu.dosbox": {
+    "updated": "2026-12-04",
+    "version": "1.0.1"
+  },
+  "beta:com.nexvyn.emu.tinyemu": {
+    "updated": "2026-12-04",
+    "version": "1.0.0"
+  },
+  "beta:com.sonerx7.portmarket": {
+    "updated": "2026-12-04",
+    "version": "0.3.1"
+  },
+  "beta:com.sonerx7.redalert2": {
+    "updated": "2026-12-04",
+    "version": "1.2.0"
+  },
   "breathe": {
     "added": "2026-10-29",
     "updated": "2026-11-01",

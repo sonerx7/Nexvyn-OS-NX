@@ -41,7 +41,7 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
   - Bundled samples now repair themselves after an update: 0-byte Cyber Prism 3D / Neon Pong 2D files are re-seeded from the package and open again (~30 FPS verified).
   - Full 3D map gameplay and audio/touchpad paths are still being validated and expanded.
   - PKG extraction is now up to 34x faster (2 MiB read-ahead; 15.2 MB/s measured instead of 0.45 MB/s).
-  - PRX module_start and runtime module loading fix the early std::bad_alloc. HiQ Ace (CUSA33199) now reaches Unity IL2CPP runtime init, but commercial titles still stop during IL2CPP/libSceFios2 initialization (guest threads and the 2 GiB IL2CPP heap are not complete).
+  - PRX module_start and runtime module loading fix the early std::bad_alloc. HiQ Ace (CUSA33199) now reaches IL2CPP runtime init, but commercial titles still stop during IL2CPP/libSceFios2 initialization (guest threads and the 2 GiB IL2CPP heap are not complete).
   - No 3x FPS claim yet: the ROM produces no frame, so FPS is still 0. The verified 34x win is package/file I/O.
 
 ## Licenses and credits

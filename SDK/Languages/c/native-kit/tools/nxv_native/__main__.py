@@ -22,6 +22,7 @@ No dependencies beyond Python 3 and devkitPro. Works from any shell: on Windows 
 msys2 shell (like build.sh), elsewhere it expects the devkitPro environment (DEVKITPRO) to be set.
 """
 import argparse
+import filecmp
 import json
 import os
 from pathlib import Path
@@ -455,13 +456,40 @@ def find_addr2line():
     die("aarch64-none-elf-addr2line not found (install devkitPro or put devkitA64/bin on PATH)")
 
 
+def archived_debug(root, build_id):
+    return Path(root) / ".build-id" / build_id[:2] / (build_id[2:] + ".debug")
+
+
+def cmd_archive_symbols(a):
+    source = Path(a.debug)
+    build_id = elf_build_id(source) if source.suffix == ".debug" else ""
+    if not re.fullmatch(r"[0-9a-f]{4,128}", build_id):
+        die("expected a .debug ELF with a GNU build ID")
+    dest = archived_debug(a.symbol_dir, build_id)
+    try:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent) as staging:
+            staged = Path(staging) / dest.name
+            shutil.copyfile(source, staged)
+            if elf_build_id(staged) != build_id:
+                die("debug ELF changed while archiving")
+            try:
+                os.link(staged, dest)
+            except FileExistsError:
+                if not filecmp.cmp(staged, dest, shallow=False):
+                    die("different debug file already archived for build ID " + build_id)
+    except OSError as err:
+        die("could not archive debug ELF: " + str(err))
+    print(dest)
+
+
 def cmd_symbolize(a):
     """Crash report -> function:line for every module-relative address (pc, lr, backtrace)."""
     with open(a.report, encoding="utf-8", errors="replace") as f:
         text = f.read().split("--- last log lines ---")[0]  # the log tail repeats the crash line, cut short
     ids = {}   # module name -> build-id the report names
     for m in re.finditer(r"^module (\S+): base \w+, size \w+, build-id (\w+)", text, re.M):
-        ids[m.group(1)] = "" if m.group(2) == "none" else m.group(2)
+        ids[m.group(1)] = "" if m.group(2) == "none" else m.group(2).lower()
     # the addresses, in the order the report shows them: "name+0x1234"
     seen, addrs = set(), []
     for m in re.finditer(r"\b([A-Za-z0-9_.\-]+)\+0x([0-9a-f]+)\b", text):
@@ -488,12 +516,14 @@ def cmd_symbolize(a):
     for name in sorted({n for n, _ in addrs}, key=lambda n: [x[0] for x in addrs].index(n)):
         bid = ids.get(name, "")
         elf = by_id.get(bid) if bid else None
-        if not elf and a.elf and len(a.elf) == 1 and name == "app":
+        if a.symbol_dir and (not elf or not elf.endswith(".debug")) and re.fullmatch(r"[0-9a-f]{4,128}", bid):
+            candidate = archived_debug(a.symbol_dir, bid)
+            if elf_build_id(candidate) == bid:
+                elf = candidate
+        if not elf and not bid and a.elf and len(a.elf) == 1 and name == "app":
             elf = a.elf[0]
-            if bid and elf_build_id(elf) != bid:
-                print("warning: %s has build-id %s, the report says %s: lines may be wrong" % (elf, elf_build_id(elf) or "none", bid))
         if not elf:
-            print("%s: no debug ELF with build-id %s found (pass --elf <file.nxvmod.debug>)" % (name, bid or "?"))
+            print("%s: no debug ELF with build-id %s found (pass --elf or --symbol-dir)" % (name, bid or "?"))
             continue
         offs = ["0x%x" % o for n, o in addrs if n == name]
         out = subprocess.run([tool, "-f", "-C", "-p", "-e", elf] + offs, capture_output=True, text=True)
@@ -801,7 +831,12 @@ def main():
     p = sub.add_parser("symbolize", help="crash report -> function:line (addr2line on the build's debug ELF)")
     p.add_argument("report", help="a System/Logs/Crashes/*-native.txt report")
     p.add_argument("--elf", action="append", help="debug ELF of a module (<name>.nxvmod.debug); default: the project's build folder")
+    p.add_argument("--symbol-dir", help="private archive root for GNU build-ID lookups")
     p.set_defaults(fn=cmd_symbolize)
+    p = sub.add_parser("archive-symbols", help="retain a split debug ELF in a private build-ID archive")
+    p.add_argument("debug", help="the module's split .debug ELF")
+    p.add_argument("--symbol-dir", required=True, help="private archive root")
+    p.set_defaults(fn=cmd_archive_symbols)
     p = sub.add_parser("doctor", help="check the toolchain")
     p.add_argument("--sysroot", help="sysroot to inspect for optional SDK headers")
     p.set_defaults(fn=cmd_doctor)
