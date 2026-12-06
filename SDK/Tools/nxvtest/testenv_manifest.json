@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "note": "Where `testenv.py setup` downloads the emulators from (sha256 checked). Keys and firmware are never part of a download: they come from an emulator data folder the user names.",
+  "note": "Where `testenv.py setup` downloads the emulators from (sha256 checked). Keys and firmware are never part of a download: they come from an emulator data folder the user names. The binaries are pinned portable builds; the tag names the release that last verified them, not the OS version they require.",
   "standard": {
-    "url": "https://github.com/sonerx7/Nexvyn-OS-NX/releases/download/v1.4.4/NexvynTestEnv-emulator.zip",
+    "url": "https://github.com/sonerx7/Nexvyn-OS-NX/releases/download/v1.4.7.1/NexvynTestEnv-emulator.zip",
     "sha256": "6dec11c9daad169572b5dcaebbee5c52a007316d644ca3bfaff7e2d1459eefe4",
     "bytes": 39708122,
     "build": "standard emulator build"
   },
   "vulkan": {
-    "url": "https://github.com/sonerx7/Nexvyn-OS-NX/releases/download/v1.4.4/NexvynTestEnv-emulator-vulkan.zip",
+    "url": "https://github.com/sonerx7/Nexvyn-OS-NX/releases/download/v1.4.7.1/NexvynTestEnv-emulator-vulkan.zip",
     "sha256": "9d7fab641b81b73a322877de05baac189715802a2b4fab61a3970b2fb2f63cb2",
     "bytes": 230899430,
     "build": "Vulkan-compatible emulator build"

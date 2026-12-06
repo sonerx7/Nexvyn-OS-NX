@@ -218,7 +218,10 @@ int nxn_run(int argc, char** argv, nxn_entry_fn entry, const nxn_init_params* pa
     mutexLock(&g_nxn.lock);
     if (strcmp(g_nxn.rec.reason, "normal") == 0 && !g_nxn.rec.code) g_nxn.rec.code = rc;
     mutexUnlock(&g_nxn.lock);
-    nxn_shutdown();
+    /* An app Nexvyn OS started (.nxvmod/.nxvlib in a windowed module) is owned by the loader: it called nxn_init
+     * before main and tears down the display, audio and log after main returns. Calling nxn_shutdown here would
+     * close those handles under the host and the app would end early. A stand-alone .nro owns its own teardown. */
+    if (!g_nxn.hosted) nxn_shutdown();
     return rc;
 }
 

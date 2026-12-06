@@ -37,10 +37,14 @@ NXN_API nxn_result nxn_init(const nxn_init_params* params);
  * (display, audio streams); pointers returned by nxn_info_string become invalid. */
 NXN_API void nxn_shutdown(void);
 
-/* Recommended entry: nxn_init, then entry(argc, argv) inside a crash guard, then nxn_shutdown.
+/* Recommended entry for a stand-alone .nro: nxn_init, then entry(argc, argv) inside a crash guard, then nxn_shutdown.
  * A CPU fault on the main thread inside entry is recorded and the app returns to Nexvyn OS with
  * NXN_EXIT_CRASHED instead of taking the console down.
  *     int main(int argc, char** argv) { return nxn_run(argc, argv, app_main, NULL); }
+ * In a module that Nexvyn OS itself started (`.nxvmod`/`.nxvlib` inside a windowed app) the OS loader already ran
+ * nxn_init and owns the crash guard and the teardown: call your own main from the module entry instead of wrapping it
+ * in nxn_run. nxn_run still runs the entry there, but it does not call nxn_shutdown (in 1.4.7 and earlier it did and
+ * the app closed early).
  * Thread: the main thread; `entry` runs on the calling thread. Memory: argv is owned by the caller. */
 typedef int (*nxn_entry_fn)(int argc, char** argv);
 NXN_API int nxn_run(int argc, char** argv, nxn_entry_fn entry, const nxn_init_params* params);
