@@ -10050,13 +10050,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.4.74 필요.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.4.74。"
       },
-      "version": "0.5.8",
+      "version": "0.5.9",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 37978958,
-      "sha256": "fb3aca420dedb04d64c27aad440f02b147bde7fddd5b2b0fccedd3890edafe95",
+      "size": 38001037,
+      "sha256": "744d592984ddec9c91118e1f6adf6d4a7afa5df2605e29c255ea4e2fa42c3ae7",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -10080,14 +10080,14 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.5.8: Uses the Nexvyn OS 1.4.74 shared JIT arena (24 MB from one code-memory object), the system allocator for the large UI atlas and fullscreenPause. APOTRIS measured 60.0 FPS at 1280x586 with 4.1 ms frame cost, zero-copy presentation and 7,260 GL calls/s. Requires Nexvyn OS 1.4.74.",
-        "tr": "0.5.8: Nexvyn OS 1.4.74 paylaşımlı JIT arenasını (tek kod belleği nesnesinden 24 MB), büyük UI atlası için sistem allocator’ını ve fullscreenPause’u kullanır. APOTRIS 1280x586 çözünürlükte 60.0 FPS, 4.1 ms kare maliyeti, zero-copy sunum ve 7.260 GL çağrısı/sn ile ölçüldü. Nexvyn OS 1.4.74 gerekir.",
-        "de": "0.5.8: Nutzt die gemeinsame JIT-Arena von Nexvyn OS 1.4.74 (24 MB aus einem Code-Memory-Objekt), den System-Allocator für den großen UI-Atlas und fullscreenPause. APOTRIS wurde mit 60,0 FPS bei 1280x586, 4,1 ms Frame-Kosten, Zero-Copy und 7.260 GL-Aufrufen/s gemessen. Erfordert Nexvyn OS 1.4.74.",
-        "es": "0.5.8: Usa la arena JIT compartida de Nexvyn OS 1.4.74 (24 MB de un objeto de memoria de código), el asignador del sistema para el atlas grande y fullscreenPause. APOTRIS midió 60,0 FPS a 1280x586 con 4,1 ms por fotograma, zero-copy y 7.260 llamadas GL/s. Requiere Nexvyn OS 1.4.74.",
-        "fr": "0.5.8 : Utilise l’arène JIT partagée de Nexvyn OS 1.4.74 (24 Mo depuis un objet de mémoire de code), l’allocateur système pour le grand atlas et fullscreenPause. APOTRIS a mesuré 60,0 FPS en 1280x586 avec 4,1 ms par image, zero-copy et 7 260 appels GL/s. Nécessite Nexvyn OS 1.4.74.",
-        "ja": "0.5.8: Nexvyn OS 1.4.74 の共有 JIT アリーナ（1 つのコードメモリオブジェクトから 24MB）、大型 UI アトラス用システムアロケーター、fullscreenPause を使用。APOTRIS は 1280x586 / 60.0 FPS、4.1 ms のフレームコスト、ゼロコピー、7,260 GL 呼び出し/秒で計測。Nexvyn OS 1.4.74 が必要。",
-        "ko": "0.5.8: Nexvyn OS 1.4.74 공유 JIT 아레나(코드 메모리 객체 하나에서 24MB), 큰 UI 아틀라스용 시스템 할당자, fullscreenPause를 사용합니다. APOTRIS는 1280x586 / 60.0 FPS, 4.1ms 프레임 비용, 제로 카피, 7,260 GL 호출/초로 측정되었습니다. Nexvyn OS 1.4.74 필요.",
-        "zh": "0.5.8：使用 Nexvyn OS 1.4.74 共享 JIT 竞技场（从单个代码内存对象分配 24 MB）、大型 UI 图集的系统分配器和 fullscreenPause。APOTRIS 实测 1280x586 / 60.0 FPS、4.1 ms 帧成本、零拷贝、7,260 次 GL 调用/秒。需要 Nexvyn OS 1.4.74。"
+        "en": "0.5.9: Restored the original PPSSPP app icon (four blue PlayStation face buttons). Engine unchanged; keeps the Nexvyn OS 1.4.74 shared JIT arena, system allocator and the verified 60 FPS build.",
+        "tr": "0.5.9: Orijinal PPSSPP uygulama ikonu (dört mavi PlayStation düğmesi) geri getirildi. Motor değişmedi; Nexvyn OS 1.4.74 paylaşımlı JIT arenası, sistem allocator’ı ve doğrulanmış 60 FPS derlemesi korunuyor.",
+        "de": "0.5.9: Das originale PPSSPP-App-Icon (vier blaue PlayStation-Tasten) wiederhergestellt. Engine unverändert; die gemeinsame JIT-Arena von Nexvyn OS 1.4.74, der System-Allocator und der verifizierte 60-FPS-Build bleiben erhalten.",
+        "es": "0.5.9: Restaurado el icono original de PPSSPP (cuatro botones azules de PlayStation). Motor sin cambios; se mantienen la arena JIT compartida de Nexvyn OS 1.4.74, el asignador del sistema y la compilación verificada a 60 FPS.",
+        "fr": "0.5.9 : Icône PPSSPP d’origine restaurée (quatre boutons PlayStation bleus). Moteur inchangé ; l’arène JIT partagée de Nexvyn OS 1.4.74, l’allocateur système et la build vérifiée à 60 FPS sont conservés.",
+        "ja": "0.5.9: PPSSPP のオリジナルアイコン（青い PlayStation ボタン 4 つ）に戻しました。エンジンは変更なし。Nexvyn OS 1.4.74 の共有 JIT アリーナ、システムアロケーター、検証済み 60 FPS ビルドを維持します。",
+        "ko": "0.5.9: PPSSPP 원본 아이콘(파란 PlayStation 버튼 4개)을 복원했습니다. 엔진은 변경되지 않았으며 Nexvyn OS 1.4.74 공유 JIT 아레나, 시스템 할당자, 검증된 60 FPS 빌드를 유지합니다.",
+        "zh": "0.5.9：恢复 PPSSPP 原始图标（四个蓝色 PlayStation 按钮）。引擎未变；保留 Nexvyn OS 1.4.74 共享 JIT 竞技场、系统分配器和已验证的 60 FPS 构建。"
       },
       "minOs": "1.4.74",
       "minNative": "1.4",
@@ -10104,6 +10104,10 @@
       "added": "2026-11-23",
       "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.5.9",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.5.8",
           "date": "2026-12-06"
