@@ -154,5 +154,7 @@
   "sys.bios_val": "HLE Integrado (xboxkrnl + xam.xex)",
   "load.title": "Preparando el título de Xbox 360...",
   "load.detail": "Compilando A64 JIT e inicializando Vulkan...",
-  "load.hint": "El primer arranque puede tardar unos segundos."
+  "load.hint": "El primer arranque puede tardar unos segundos.",
+  "ctrl.kb_title": "Mapa de teclado",
+  "ctrl.kb_body": "El teclado está activo junto al mando.\nMover: W A S D\nA: Espacio   B: Retroceso   X: J   Y: K\nLB: Q   RB: E   LT: 1   RT: 2\nD-Pad: Flechas   Start: Enter   Back: Esc"
 }

@@ -20,7 +20,7 @@
     "zh": "你的菜谱：份量缩放、单位换算、带计时器的免手动烹饪模式和购物清单。",
     "ko": "인분 조절, 단위 변환, 타이머가 있는 핸즈프리 요리 모드, 장보기 목록을 갖춘 레시피 모음."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "productivity",

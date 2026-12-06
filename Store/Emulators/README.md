@@ -1,6 +1,6 @@
 # Emulators
 
-- [Handheld](handheld/) (3)
+- [Handheld](handheld/) (4)
 - [Console](console/) (7)
 - [PC / Computer](pc/) (2)
 - [Arcade](arcade/) (0)

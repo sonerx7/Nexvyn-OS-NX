@@ -20,7 +20,7 @@
     "zh": "会计算的记事本：逐行计算合计、变量、百分比、单位和温度。",
     "ko": "계산하는 메모장: 합계, 변수, 백분율, 단위, 온도를 한 줄씩."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "utilities",

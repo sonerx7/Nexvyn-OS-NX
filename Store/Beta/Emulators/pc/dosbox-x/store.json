@@ -6,7 +6,7 @@
   "source": "https://github.com/joncampbell123/dosbox-x",
   "sourceUrl": "https://github.com/joncampbell123/dosbox-x",
   "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0",
   "players": "1",
   "age": "everyone",
   "minSdk": "1.16",

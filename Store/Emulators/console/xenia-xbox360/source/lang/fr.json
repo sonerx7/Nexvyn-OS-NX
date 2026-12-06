@@ -154,5 +154,7 @@
   "sys.bios_val": "HLE Intégré (xboxkrnl + xam.xex)",
   "load.title": "Préparation du titre Xbox 360...",
   "load.detail": "Compilation du JIT A64 et initialisation de Vulkan...",
-  "load.hint": "Le premier démarrage peut prendre quelques secondes."
+  "load.hint": "Le premier démarrage peut prendre quelques secondes.",
+  "ctrl.kb_title": "Mappage clavier",
+  "ctrl.kb_body": "Le clavier est actif en plus de la manette.\nDéplacer : W A S D\nA : Espace   B : Retour arrière   X : J   Y : K\nLB : Q   RB : E   LT : 1   RT : 2\nD-Pad : Flèches   Start : Entrée   Back : Échap"
 }

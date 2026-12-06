@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.xenia` |
-| **Version** | `0.5.4` |
+| **Version** | `0.5.5` |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: Xenia Canary) |
@@ -23,8 +23,10 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 
 - **SDK alignment:** the manifest targets SDK 1.16 / Native 1.5, matching Nexvyn OS 1.4.7.
 - **Best-effort boost:** while a title runs, the app calls `nxn_app_busy` and re-requests `NXN_PERF_LOADING` every 10 seconds. The OS remains authoritative (`perf.loadBoost` / `perf.official`); when it grants the boost, the CPU can stay above the idle clock.
-- **Polish:** the Xenia NX version label is v0.5.4, and the double-encoded launcher/store metadata in all eight languages is repaired.
+- **Polish:** the Xenia NX version label is v0.5.5, and the double-encoded launcher/store metadata in all eight languages is repaired.
 - **Test note:** the public test emulator is still v1.4.4; the 1.4.7 NRO needs the matching emulator build before the Vulkan path can be re-tested. Console validation is still required.
+
+**0.5.5 update:** adds the missing keyboard-map strings in all eight languages and syncs the Xenia NX version label.
 
 ## Keyboard and formats (0.5.4)
 
@@ -59,7 +61,7 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.4.4+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.5.4):** Retail Xbox 360 titles are demanding on Tegra X1; physical Switch profiling and direct Vulkan swapchain validation remain in progress. Under emulator environments without full physical-memory VM backend, large contiguous guest allocations may be capped.
+- **Known limits (0.5.5):** Retail Xbox 360 titles are demanding on Tegra X1; physical Switch profiling and direct Vulkan swapchain validation remain in progress. Under emulator environments without full physical-memory VM backend, large contiguous guest allocations may be capped.
 
 ## Licenses and credits
 

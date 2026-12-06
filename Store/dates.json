@@ -63,8 +63,8 @@
     ]
   },
   "beta:com.nexvyn.dosboxx": {
-    "updated": "2026-12-04",
-    "version": "1.0.0-beta.2"
+    "updated": "2026-12-06",
+    "version": "1.0.0"
   },
   "beta:com.nexvyn.emu.bochs": {
     "updated": "2026-12-04",
@@ -198,6 +198,17 @@
       {
         "version": "1.0.0",
         "date": "2026-11-09"
+      }
+    ]
+  },
+  "com.nexvyn.melonds": {
+    "added": "2026-12-06",
+    "updated": "2026-12-06",
+    "version": "0.1.1",
+    "history": [
+      {
+        "version": "0.1.1",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -499,7 +510,7 @@
   "com.nexvyn.xenia": {
     "added": "2026-12-02",
     "updated": "2026-12-06",
-    "version": "0.5.4",
+    "version": "0.5.5",
     "history": [
       {
         "version": "0.1.0",
@@ -539,6 +550,10 @@
       },
       {
         "version": "0.5.4",
+        "date": "2026-12-06"
+      },
+      {
+        "version": "0.5.5",
         "date": "2026-12-06"
       }
     ]
@@ -743,12 +758,16 @@
   },
   "com.sonerx7.bracket": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -811,23 +830,31 @@
   },
   "com.sonerx7.chiptrack": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
   "com.sonerx7.chordbook": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -984,12 +1011,16 @@
   },
   "com.sonerx7.flowmap": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -1101,12 +1132,16 @@
   },
   "com.sonerx7.hexpad": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -1274,12 +1309,16 @@
   },
   "com.sonerx7.linkwise": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -1300,12 +1339,16 @@
   },
   "com.sonerx7.logiclab": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -1625,12 +1668,16 @@
   },
   "com.sonerx7.numbook": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -1794,23 +1841,31 @@
   },
   "com.sonerx7.recipebox": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
   "com.sonerx7.regexlab": {
     "added": "2026-11-01",
-    "updated": "2026-11-01",
-    "version": "1.0",
+    "updated": "2026-12-06",
+    "version": "1.0.0",
     "history": [
       {
         "version": "1.0",
         "date": "2026-11-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06"
       }
     ]
   },
@@ -3811,17 +3866,6 @@
       {
         "version": "1.0",
         "date": "2026-10-29"
-      }
-    ]
-  },
-  "com.nexvyn.melonds": {
-    "added": "2026-12-06",
-    "updated": "2026-12-06",
-    "version": "0.1.1",
-    "history": [
-      {
-        "version": "0.1.1",
-        "date": "2026-12-06"
       }
     ]
   }

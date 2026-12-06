@@ -20,7 +20,7 @@
     "zh": "Markdown 知识库：互相链接的笔记、反向链接、全局关系图、标签和搜索。",
     "ko": "Markdown 지식 베이스: 연결된 노트, 백링크, 전체 그래프, 태그와 검색."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "productivity",

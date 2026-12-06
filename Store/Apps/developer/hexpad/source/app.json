@@ -20,7 +20,7 @@
     "zh": "适用于任何文件的十六进制编辑器：插入与覆盖、撤销、通配符查找、书签和数据检查器。",
     "ko": "모든 파일을 위한 16진수 편집기: 삽입과 덮어쓰기, 실행 취소, 와일드카드 찾기, 북마크, 데이터 검사기."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "developer",

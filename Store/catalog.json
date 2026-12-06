@@ -379,13 +379,13 @@
         "zh": "Linkwise 是一个 Markdown 知识库。把标题放进双层方括号即可链接两条笔记；每条笔记都会列出反向链接，实时关系图展示你的想法如何相连。\n\n• 标题、列表、任务、引用、代码和标签边写边渲染\n• 每条笔记旁有反向链接、未链接的提及和大纲\n• 全部笔记或局部范围的力导向关系图\n• 全文搜索、标签筛选、置顶笔记和每日笔记\n• 撤销/重做、Markdown 导入导出、JSON 备份",
         "ko": "Linkwise는 Markdown 지식 베이스입니다. 제목을 이중 대괄호로 감싸면 두 노트가 연결되고, 각 노트에는 백링크가 표시되며 실시간 그래프가 생각의 연결을 보여 줍니다.\n\n• 제목, 목록, 할 일, 인용, 코드, 태그를 쓰는 동안 바로 표시\n• 노트마다 백링크, 링크되지 않은 언급, 개요\n• 전체 또는 주변 노트의 역학 그래프\n• 전체 텍스트 검색, 태그 필터, 고정 노트, 오늘의 노트\n• 실행 취소/다시 실행, Markdown 가져오기/내보내기, JSON 백업"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/linkwise/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/linkwise/linkwise.nxvapp",
-      "size": 91191,
-      "sha256": "40fc2fe7b716daf34b9c81eb5c32d8d8d46d97135604a72cb0b31d5072de0add",
+      "size": 91193,
+      "sha256": "a9c3710c1d4ed2a731f2ff9cda85ae50dd81597a9c399d9afebd16f6c0a10398",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -416,8 +416,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -674,13 +678,13 @@
         "zh": "菜谱盒帮你收藏菜谱，也在厨房里帮忙。改变份数，所有用量随之变化；在公制和美制单位间切换；用大字号、语音朗读的步骤和从步骤中识别出的计时器来做菜。\n\n• 食材按份数缩放，克、杯、勺等自动换算\n• 免手动烹饪模式：一次一步、朗读步骤、用方向键前进\n• 同时运行多个带提醒的计时器\n• 由菜谱生成的购物清单；标签、收藏和搜索\n• 导入导出文本或 Markdown 菜谱，备份全部；撤销/重做",
         "ko": "레시피 상자는 레시피를 보관하고 주방에서 도와줍니다. 인분을 바꾸면 모든 양이 따라 바뀌고, 미터법과 미국 단위를 오가며, 큰 글자와 소리 내어 읽는 단계, 단계 속 시간으로 만든 타이머로 요리하세요.\n\n• 인분에 맞춰 재료 계산, 그램·컵·스푼 등 단위 변환\n• 핸즈프리 요리 모드: 한 단계씩, 소리 내어 읽기, 방향 버튼으로 다음\n• 알람이 있는 여러 타이머 동시 사용\n• 레시피로 만드는 장보기 목록, 태그, 즐겨찾기, 검색\n• 텍스트나 Markdown 레시피 가져오기·내보내기, 백업, 실행 취소"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/recipebox/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/productivity/recipebox/recipebox.nxvapp",
-      "size": 62048,
-      "sha256": "86c1e0b6a378627f378aecf5957adba4fc6b1eac939d707a48be97b00b8449b1",
+      "size": 62050,
+      "sha256": "f366001e17c856101bf4ceaf68a50a85f7d0dd2f4a7b5932895ca75cb6bba7bb",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -710,8 +714,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -1148,13 +1156,13 @@
         "zh": "Flowmap 用来绘制流程图和思维导图。点按形状旁的 + 扩展图表，把 + 拖到另一个形状上即可连接；思维导图在你输入时自动排布。\n\n• 九种形状、带箭头的连接线、标签和折线走线\n• 颜色、文字大小、网格对齐、对齐与均匀分布\n• 思维导图：Tab 添加子主题，Enter 添加同级主题，分支可折叠\n• 双指缩放、撤销/重做、复制粘贴和文档库\n• 导出 SVG、复制为 Mermaid 文本、.flowmap 文件",
         "ko": "Flowmap은 순서도와 마인드맵을 그립니다. 도형 옆의 +를 탭해 차트를 넓히고, +를 다른 도형으로 끌면 연결됩니다. 마인드맵은 입력하는 대로 자동 배치됩니다.\n\n• 아홉 가지 도형, 화살표 연결선, 라벨, 꺾은선\n• 색상, 글자 크기, 격자 맞춤, 정렬과 고르게 배치\n• 마인드맵: Tab으로 하위 주제, Enter로 같은 수준 주제, 가지 접기\n• 핀치 확대, 실행 취소/다시 실행, 복사·붙여넣기, 문서 갤러리\n• SVG 내보내기, Mermaid 텍스트 복사, .flowmap 파일"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "office",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/office/flowmap/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/office/flowmap/flowmap.nxvapp",
-      "size": 72743,
-      "sha256": "f4376a83e78fc177d562e2a919783e2023ce683268a0384bdd943f38e1f9fbcd",
+      "size": 72742,
+      "sha256": "1fdbab4fa0dab82b6b3819fcc0457765c6134aa81b724861719a403fb845672f",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -1185,8 +1193,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -1799,13 +1811,13 @@
         "zh": "赛程表帮你为游戏之夜、俱乐部和班级组织比赛。添加选手、选择赛制、输入比分：对阵自动推进，积分榜随之更新，冠军也会得到庆祝。\n\n• 带种子和自动轮空的淘汰赛对阵\n• 自动排出完整赛程的循环赛，以及按积分配对的瑞士制\n• 积分榜含胜、平、负、净胜分和布赫霍尔茨分\n• 用触屏、手柄或键盘输入比分；撤销/重做\n• 粘贴名单、随机排序、复制或保存结果、备份全部",
         "ko": "대진표는 게임 모임, 동호회, 교실의 대회를 운영합니다. 선수를 추가하고 방식을 고른 뒤 점수를 입력하면 대진이 진행되고 순위표가 갱신되며 우승자를 축하합니다.\n\n• 시드와 자동 부전승이 있는 토너먼트\n• 전체 일정을 짜 주는 리그전과 점수로 짝짓는 스위스 방식\n• 승, 무, 패, 득실차, 부흐홀츠를 반영한 순위표\n• 터치, 컨트롤러, 키보드로 점수 입력, 실행 취소\n• 이름 목록 붙여넣기, 섞기, 결과 복사와 저장"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "utilities",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/bracket/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/bracket/bracket.nxvapp",
-      "size": 65774,
-      "sha256": "df49ada049551ffdc647ce591bc722b8088234de595027c5c780e538245184da",
+      "size": 65776,
+      "sha256": "bc1cf5df17f328d4f92dae39c00560e26ac66c789cee514a925f1510831babb5",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -1836,8 +1848,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -2633,13 +2649,13 @@
         "zh": "计算本是会自己算的记事本。写下“房租: 1200”“20% of 350”或“5 km in mi”这样的行，答案就出现在旁边；合计和变量让整页始终保持最新。\n\n• 变量、上方各行合计、百分比和上一个答案\n• 长度、质量、时间、数据、体积、速度、面积和温度单位\n• sqrt、round、min、max、avg 等函数\n• 多个页面、按语言显示数字格式、计算器键盘\n• 点按结果即可复制；撤销/重做、文本导入导出",
         "ko": "계산 노트는 계산을 해 주는 메모장입니다. “월세: 1200”, “20% of 350”, “5 km in mi” 같은 줄을 쓰면 줄마다 옆에 답이 나오고, 합계와 변수가 시트 전체를 최신으로 유지합니다.\n\n• 변수, 위 줄들의 합계, 백분율, 직전 답\n• 길이, 무게, 시간, 데이터, 부피, 속도, 넓이, 온도 단위\n• sqrt, round, min, max, avg 같은 함수\n• 여러 시트, 언어에 맞는 숫자 형식, 계산기 키패드\n• 결과를 탭해 복사, 실행 취소, 텍스트 가져오기와 내보내기"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "utilities",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/numbook/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/utilities/numbook/numbook.nxvapp",
-      "size": 46412,
-      "sha256": "dd00f0379c6a5d197c0f5ff13364767ea45356099783c9243853db90e5d8ff4f",
+      "size": 46414,
+      "sha256": "ed9986e7dd0efa4dd0b6afd6ae1ba010bc5948f0807334a9483d154b3961b86d",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -2670,8 +2686,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -3432,13 +3452,13 @@
         "zh": "Chiptrack 是一款用于复古游戏音乐的四声道 Tracker。用键盘、触屏钢琴或手柄在乐段中写音符，用波形和包络塑造音色，把乐段串成歌曲，并导出真正的 WAV 文件。\n\n• 方波、脉冲、三角波、锯齿波、正弦波和噪声，还有底鼓、军鼓和踩镲\n• 效果：琶音、滑音、颤音、切音和变速\n• 编辑时实时播放，并可生成精确混音试听\n• 歌曲顺序、块复制粘贴、移调、静音和独奏、撤销/重做\n• 附带示例歌曲；以 .chiptrack 文件保存",
         "ko": "Chiptrack은 레트로 게임 음악을 위한 4채널 트래커입니다. 키보드, 터치 피아노, 컨트롤러로 패턴에 음표를 쓰고, 파형과 엔벨로프로 악기를 만들고, 패턴을 이어 곡을 완성해 진짜 WAV 파일로 내보내세요.\n\n• 사각파, 펄스, 삼각파, 톱니파, 사인파, 노이즈와 킥, 스네어, 하이햇\n• 효과: 아르페지오, 슬라이드, 비브라토, 노트 끊기, 템포\n• 편집 중 실시간 재생과 감상용 정확한 믹스\n• 곡 순서, 블록 복사, 조옮김, 음소거/솔로, 실행 취소\n• 데모 곡 포함, .chiptrack 파일로 저장"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chiptrack/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chiptrack/chiptrack.nxvapp",
-      "size": 57528,
-      "sha256": "73db8a27ce0ed9666d17e3a93ac997968c37fd9561b9b3e78f222887ae7038eb",
+      "size": 57532,
+      "sha256": "fd1490835fda8a89576e8cf01bd64c5f11ccdd0323e5063d76d662f77b8666dd",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -3468,8 +3488,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -3498,13 +3522,13 @@
         "zh": "和弦手册是吉他、尤克里里、贝斯和钢琴的乐理助手。每个和弦指法都由程序计算，音阶画满整个指板，而且都能听到声音。\n\n• 12 个调中的 16 种和弦，每种都有多个可弹指法\n• 13 种音阶和调式，可在指板上显示音名或级数\n• 交互式五度圈，显示每个调的和弦\n• 带速度的和弦进行播放器，预设 I–V–vi–IV 和 12 小节布鲁斯等\n• C D E 或 Do Re Mi，升号或降号；撤销和文本导出",
         "ko": "코드북은 기타, 우쿨렐레, 베이스, 피아노를 위한 음악 이론 도우미입니다. 모든 코드 폼을 계산해 주고, 스케일을 지판 전체에 그려 주며, 무엇이든 소리로 들을 수 있습니다.\n\n• 12개 조 모두에서 16가지 코드, 코드마다 여러 폼\n• 13가지 스케일과 모드를 지판에 음이름이나 도수로 표시\n• 조마다 코드를 보여 주는 대화형 5도권\n• 템포가 있는 진행 플레이어와 I–V–vi–IV, 12마디 블루스 같은 프리셋\n• C D E 또는 도레미, 샵 또는 플랫; 실행 취소와 텍스트 내보내기"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "media",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chordbook/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/media/chordbook/chordbook.nxvapp",
       "size": 54290,
-      "sha256": "c0d5eaffc1e91a87b9658611ae1579b4aa5872357314cde4b67c551148854046",
+      "sha256": "e266694b54f46d8c34642629a06ab1789d8d16261a586a708f7655a33a0b228f",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -3534,8 +3558,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -4954,13 +4982,13 @@
         "zh": "Hexpad 可以打开 SD 卡上的任何文件，并以十六进制和文本并排显示字节。原地编辑或插入，用通配符查找字节序列，并用数据检查器读取光标处的数值。\n\n• 覆盖和插入模式，无限撤销/重做\n• 十六进制 (DE AD ?? EF) 或文本查找、转到偏移、按文件保存书签\n• 可编辑的检查器：整数、浮点、Unix 时间和 UTF-8，小端或大端\n• 选择，复制为十六进制、文本或 C 数组，粘贴字节，填充\n• 适合触屏和手柄的十六进制键盘；最大 16 MB 的文件",
         "ko": "Hexpad는 SD 카드의 어떤 파일이든 열어 바이트를 16진수와 텍스트로 나란히 보여 줍니다. 그 자리에서 고치거나 삽입하고, 와일드카드로 바이트를 찾고, 데이터 검사기로 커서 위치의 값을 읽으세요.\n\n• 덮어쓰기와 삽입 모드, 무제한 실행 취소\n• 16진수(DE AD ?? EF)나 텍스트 찾기, 위치로 이동, 파일별 북마크\n• 정수, 부동소수점, Unix 시간, UTF-8 검사기(리틀/빅 엔디언, 편집 가능)\n• 선택, 16진수·텍스트·C 배열로 복사, 바이트 붙여넣기, 채우기\n• 터치와 컨트롤러용 16진수 키패드, 16MB까지의 파일"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "developer",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/hexpad/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/hexpad/hexpad.nxvapp",
-      "size": 56689,
-      "sha256": "a8a6514b5ba7529352fe2b86034519c173ee18b3c4990dfc240df03967db636d",
+      "size": 56693,
+      "sha256": "5e553b812baefb38515b957cda2949f8ed6743fd81d91d6afd5a2b9b8dece535",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -4991,8 +5019,12 @@
         "touch"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -5096,13 +5128,13 @@
         "zh": "Regex Lab 会在你输入时展示正则表达式的作用。匹配和捕获组在测试文本中高亮，每处匹配都列出位置和分组。\n\n• g、i、m、s、u、y 标志，命名分组和环视\n• 使用 $1 和 $<name> 的替换预览，以及拆分\n• 逐项用通俗语言解释模式\n• 可点按插入的速查表和十个现成模式，也能保存自己的模式\n• 复制为 JavaScript 或 Python，撤销/重做，打开文本文件",
         "ko": "Regex Lab은 정규 표현식이 무엇을 하는지 입력하는 동안 보여 줍니다. 일치 항목과 캡처 그룹이 테스트 텍스트에서 강조되고, 각 일치는 위치와 그룹과 함께 나열됩니다.\n\n• g, i, m, s, u, y 플래그, 이름 있는 그룹, 전후방 탐색\n• $1과 $<name>을 쓰는 바꾸기 미리 보기와 나누기\n• 패턴을 하나씩 쉬운 말로 설명\n• 탭해서 넣는 참고표와 준비된 패턴 10개, 내 패턴 저장\n• JavaScript나 Python으로 복사, 실행 취소, 텍스트 파일 열기"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "developer",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/regexlab/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/developer/regexlab/regexlab.nxvapp",
-      "size": 61895,
-      "sha256": "cd046cd6e6695385ebc3a089d80a718e1c88d9f59b85a380f7f51dee964c2425",
+      "size": 61893,
+      "sha256": "c07565547a5d9ad1c28c69d761b787a8d399ddedc5e8182ea18a4c2ff1bde563",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -5134,8 +5166,12 @@
         "keyboard"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -6404,13 +6440,13 @@
         "zh": "逻辑实验室是用于学习和动手实践的数字电路仿真器。放置开关、逻辑门和触发器，从引脚拖出导线，电路运行时信号会亮起。\n\n• 与、或、非、与非、或非、异或、同或门，D 触发器\n• 开关、按钮、可调时钟、LED 和十六进制数码管\n• 为带开关和 LED 的电路自动生成真值表\n• 示例：半加器、全加器、SR 锁存器和 3 位计数器\n• 撤销/重做、标签、双指缩放、.logic 文件",
         "ko": "논리 실험실은 배우고 실험하기 위한 디지털 회로 시뮬레이터입니다. 스위치, 게이트, 플립플롭을 놓고 핀에서 핀으로 배선하면 회로가 동작하며 신호가 켜집니다.\n\n• AND, OR, NOT, NAND, NOR, XOR, XNOR 게이트와 D 플립플롭\n• 스위치, 푸시 버튼, 속도 조절 클록, LED, 16진수 표시기\n• 스위치와 LED가 있는 회로의 진리표 자동 생성\n• 예제: 반가산기, 전가산기, SR 래치, 3비트 카운터\n• 실행 취소/다시 실행, 라벨, 핀치 확대, .logic 파일"
       },
-      "version": "1.0",
+      "version": "1.0.0",
       "author": "Soner Çakır (sonerx7)",
       "category": "other",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/other/logiclab/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Apps/other/logiclab/logiclab.nxvapp",
-      "size": 57824,
-      "sha256": "450e41e2356e2b5934b1035dbc4ab60e1ae52b9ed69c9839cd9bf58a83c731ab",
+      "size": 57826,
+      "sha256": "54f9bb6992c67c21d010f97dcb39d76004335c86f261850c302016669ede9880",
       "minSdk": "1.6",
       "permissions": [],
       "screenshots": [
@@ -6441,8 +6477,12 @@
         "controller"
       ],
       "added": "2026-11-01",
-      "updated": "2026-11-01",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "1.0",
           "date": "2026-11-01"
@@ -8827,6 +8867,86 @@
         {
           "version": "1.0.0",
           "date": "2026-11-10"
+        }
+      ]
+    },
+    {
+      "id": "com.nexvyn.melonds",
+      "name": {
+        "en": "melonDS",
+        "tr": "melonDS",
+        "de": "melonDS",
+        "es": "melonDS",
+        "fr": "melonDS",
+        "ja": "melonDS",
+        "ko": "melonDS",
+        "zh": "melonDS"
+      },
+      "description": {
+        "en": "melonDS 1.1 native core with a launcher, gamepad navigation, audio and save states. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo). Use your own legally owned Nintendo DS ROMs for other games.",
+        "tr": "Launcher, gamepad navigasyonu, ses ve kayıt durumlarıyla yerel melonDS 1.1 çekirdeği. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo). Diğer oyunlar için yasal sahip olduğunuz Nintendo DS ROM'larını kullanın.",
+        "de": "Nativer melonDS-1.1-Kern mit Launcher, Gamepad-Navigation, Audio und Spielständen. Enthält zwei weiterverteilbare Homebrew-Titel: Powder (2D) und BoxTest (3D-Demo). Für weitere Spiele eigene, legal erworbene Nintendo-DS-ROMs verwenden.",
+        "es": "Núcleo nativo melonDS 1.1 con launcher, navegación por mando, audio y estados guardados. Incluye dos títulos homebrew redistribuibles: Powder (2D) y BoxTest (demo 3D). Para otros juegos, usa tus propias ROMs de Nintendo DS adquiridas legalmente.",
+        "fr": "Cœur natif melonDS 1.1 avec launcher, navigation manette, audio et sauvegardes d'état. Inclut deux titres homebrew redistribuables : Powder (2D) et BoxTest (démo 3D). Pour les autres jeux, utilisez vos propres ROMs Nintendo DS acquises légalement.",
+        "ja": "ランチャー、ゲームパッド操作、オーディオ、セーブステートを備えたネイティブ melonDS 1.1 コア。再配布可能なホームブリュー 2 本 (Powder 2D、BoxTest 3D デモ) を同梱。その他のゲームには、合法的に所有する Nintendo DS ROM を使用してください。",
+        "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 Nintendo DS ROM을 사용하세요.",
+        "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 Nintendo DS ROM。"
+      },
+      "version": "0.1.1",
+      "author": "sonerx7",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
+      "size": 2566759,
+      "sha256": "6791856479004502b252d81ba1cdf87b94d1245590cc30386a637039e0dc3378",
+      "minSdk": "1.16",
+      "permissions": [
+        "files"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/2.png"
+      ],
+      "featured": false,
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/handheld/melonds",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "Nintendo DS emulator",
+        "tr": "Nintendo DS emülatörü",
+        "de": "Nintendo-DS-Emulator",
+        "es": "Emulador de Nintendo DS",
+        "fr": "Émulateur Nintendo DS",
+        "ja": "Nintendo DS エミュレーター",
+        "ko": "Nintendo DS 에뮬레이터",
+        "zh": "Nintendo DS 模拟器"
+      },
+      "changelog": {
+        "en": "First release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
+        "tr": "İlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
+        "de": "Erste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
+        "es": "Primera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
+        "fr": "Première version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
+        "ja": "初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
+        "ko": "첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
+        "zh": "首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
+      },
+      "minNative": "1.5",
+      "kind": "emulator",
+      "emuCategory": "handheld",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller"
+      ],
+      "players": "1",
+      "added": "2026-12-06",
+      "updated": "2026-12-06",
+      "history": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-06"
         }
       ]
     },
@@ -11747,13 +11867,13 @@
         "ko": "Xenia는 AArch64 JIT, 내장 HLE BIOS(xboxkrnl + xam.xex) 및 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• 내장 HLE Xbox 360 커널/플래시 BIOS — 외부 BIOS 불필요\n• 삭제 가능한 검증된 오픈소스 게임 2종(Anarch360 3D, Neon Break 2D) 포함 — 라이브러리에서 카드를 길게 눌러 삭제하거나 설정에서 복원 가능\n• -O3 + 빠른 FPCR A64 JIT, 성능 프리셋, FPS 제한, VSync, 자동 전체 화면 지원\n• 8개 언어 및 컨트롤러/터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀).",
         "zh": "Xenia 将基于 AArch64 JIT、内置 HLE BIOS（xboxkrnl + xam.xex）与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 内置 HLE Xbox 360 内核/闪存 BIOS — 无需外部 BIOS 文件\n• 预置 2 款已验证且可删除的开源游戏（Anarch360 3D 与 Neon Break 2D），在游戏库长按卡片即可从存储删除，也可在设置中一键恢复\n• -O3 + 快速 FPCR A64 JIT、性能预设、FPS 上限、垂直同步和自动全屏\n• 完整支持 8 种语言、手柄与触控操作（L + R + Minus 返回菜单）。"
       },
-      "version": "0.5.4",
+      "version": "0.5.5",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 12604412,
-      "sha256": "fe31a5f0a4839aafed55a533fb207bdddf5165bc2f210793c1c7462a88b1176a",
+      "size": 12605296,
+      "sha256": "7435cb7fc962727ff6a37aa574a8e903fa8cbac8f3268fbe05a06a35c013c8e1",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11778,14 +11898,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.5.4: Nexvyn OS 1.4.7 SDK alignment. While a title is running, the app keeps the system busy and re-requests the official loading performance hint every 10 seconds so the CPU boost can stay active when the OS grants it. Fixed the Xenia NX version label (v0.5.4) and repaired the double-encoded launcher/store metadata in all languages. The library, loading screen, STFS covers, keyboard map and compact-VM Vulkan memory fixes carry over. Note: the public test emulator is still v1.4.4; the 1.4.7 NRO needs the matching emulator build before Vulkan can be re-tested.",
-        "tr": "0.5.4: Nexvyn OS 1.4.7 SDK uyumu. Bir oyun calisirken uygulama sistemi mesgul tutuyor ve resmi yukleme performans ipucunu her 10 saniyede yeniden istiyor; boylece OS izin verdiginde CPU boost acik kalabiliyor. Xenia NX surum etiketi (v0.5.4) duzeltildi ve cift kodlanmis baslatici/magaza metinleri sekiz dilde onarildi. Kutuphane, yukleme ekrani, STFS kapaklari, klavye haritasi ve compact-VM Vulkan bellek duzeltmeleri korunuyor. Not: herkese acik test emulatoru hala v1.4.4; 1.4.7 NRO'nun Vulkan testi icin eslesen emulator derlemesi gerekiyor.",
-        "de": "0.5.4: Nexvyn OS 1.4.7 SDK-Ausrichtung. Während ein Titel läuft, hält die App das System beschäftigt und fordert alle 10 Sekunden den offiziellen Lade-Performance-Hinweis erneut an, damit der CPU-Boost aktiv bleibt, wenn das OS ihn gewährt. Die Versionsanzeige (v0.5.4) und die doppelt kodierten Launcher-/Store-Texte in allen Sprachen wurden korrigiert. Bibliothek, Ladebildschirm, STFS-Cover, Tastaturzuordnung und Compact-VM-Vulkan-Speicherkorrekturen bleiben enthalten. Hinweis: Der öffentliche Testemulator ist weiterhin v1.4.4; für den Vulkan-Test der 1.4.7-NRO ist der passende Emulator-Build nötig.",
-        "es": "0.5.4: Alineación con el SDK de Nexvyn OS 1.4.7. Mientras se ejecuta un título, la app mantiene el sistema ocupado y vuelve a pedir la sugerencia oficial de rendimiento de carga cada 10 segundos para que el boost de CPU siga activo cuando el OS lo conceda. Se corrigió la etiqueta de versión (v0.5.4) y los metadatos duplicados del launcher/store en todos los idiomas. Se mantienen la biblioteca, la pantalla de carga, las carátulas STFS, el mapa de teclado y las correcciones de memoria Vulkan compact-VM. Nota: el emulador de prueba público sigue siendo v1.4.4; la NRO 1.4.7 necesita el build de emulador correspondiente para volver a probar Vulkan.",
-        "fr": "0.5.4 : Alignement sur le SDK Nexvyn OS 1.4.7. Pendant l'exécution d'un titre, l'app maintient le système occupé et redemande l'indice de performance de chargement toutes les 10 secondes afin que le boost CPU reste actif lorsque l'OS l'accorde. L'étiquette de version (v0.5.4) et les métadonnées doublement encodées du launcher/store ont été corrigées dans toutes les langues. La bibliothèque, l'écran de chargement, les jaquettes STFS, le mappage clavier et les correctifs mémoire Vulkan compact-VM sont conservés. Note : l'émulateur de test public reste en v1.4.4 ; la NRO 1.4.7 nécessite le build d'émulateur correspondant pour retester Vulkan.",
-        "ja": "0.5.4: Nexvyn OS 1.4.7 SDK に整合。タイトル実行中は 10 秒ごとに公式のロード性能ヒントを再要求し、OS が許可した場合に CPU ブーストを維持できるようにしました。バージョン表記（v0.5.4）と二重エンコードされたランチャー/ストアのメタデータを全言語で修正しました。ライブラリ、ロード画面、STFS カバー、キーボードマップ、compact-VM Vulkan メモリ修正は継続します。注: 公開テストエミュレーターは v1.4.4 のままです。1.4.7 NRO の Vulkan 再テストには対応するエミュレータビルドが必要です。",
-        "ko": "0.5.4: Nexvyn OS 1.4.7 SDK 정합. 타이틀 실행 중 10초마다 공식 로딩 성능 힌트를 다시 요청해 OS가 허용할 때 CPU 부스트를 유지하도록 했습니다. 버전 표기(v0.5.4)와 이중 인코딩된 런처/스토어 메타데이터를 모든 언어에서 수정했습니다. 라이브러리, 로딩 화면, STFS 커버, 키보드 맵, compact-VM Vulkan 메모리 수정은 유지됩니다. 참고: 공개 테스트 에뮬레이터는 여전히 v1.4.4이며, 1.4.7 NRO의 Vulkan 재테스트에는 대응하는 에뮬레이터 빌드가 필요합니다.",
-        "zh": "0.5.4：对齐 Nexvyn OS 1.4.7 SDK。运行游戏时每 10 秒重新申请官方加载性能提示，使 OS 允许时 CPU 加速得以保持。修复了版本标识（v0.5.4）以及所有语言中重复编码的启动器/商店元数据。保留游戏库、加载界面、STFS 封面、键盘映射和 compact-VM Vulkan 内存修复。注意：公开测试模拟器仍为 v1.4.4；1.4.7 NRO 的 Vulkan 复测需要匹配的模拟器构建。"
+        "en": "0.5.5: Added the missing keyboard-map strings in all 8 languages and synced the Xenia NX version label. Inherits the 0.5.4 Nexvyn OS 1.4.7 SDK alignment and performance-hint changes.\n\n0.5.4: Nexvyn OS 1.4.7 SDK alignment. While a title is running, the app keeps the system busy and re-requests the official loading performance hint every 10 seconds so the CPU boost can stay active when the OS grants it. Fixed the Xenia NX version label (v0.5.4) and repaired the double-encoded launcher/store metadata in all languages. The library, loading screen, STFS covers, keyboard map and compact-VM Vulkan memory fixes carry over. Note: the public test emulator is still v1.4.4; the 1.4.7 NRO needs the matching emulator build before Vulkan can be re-tested.",
+        "tr": "0.5.5: Eksik klavye haritası metinleri 8 dilde eklendi ve Xenia NX sürüm etiketi eşitlendi. 0.5.4 Nexvyn OS 1.4.7 SDK uyumu ve performans ipucu değişikliklerini içerir.\n\n0.5.4: Nexvyn OS 1.4.7 SDK uyumu. Bir oyun calisirken uygulama sistemi mesgul tutuyor ve resmi yukleme performans ipucunu her 10 saniyede yeniden istiyor; boylece OS izin verdiginde CPU boost acik kalabiliyor. Xenia NX surum etiketi (v0.5.4) duzeltildi ve cift kodlanmis baslatici/magaza metinleri sekiz dilde onarildi. Kutuphane, yukleme ekrani, STFS kapaklari, klavye haritasi ve compact-VM Vulkan bellek duzeltmeleri korunuyor. Not: herkese acik test emulatoru hala v1.4.4; 1.4.7 NRO'nun Vulkan testi icin eslesen emulator derlemesi gerekiyor.",
+        "de": "0.5.5: Fehlende Tastaturbelegungs-Texte in allen 8 Sprachen ergänzt und die Xenia-NX-Versionsanzeige angeglichen. Enthält die 0.5.4-Nexvyn-OS-1.4.7-SDK-Ausrichtung und Performance-Hinweise.\n\n0.5.4: Nexvyn OS 1.4.7 SDK-Ausrichtung. Während ein Titel läuft, hält die App das System beschäftigt und fordert alle 10 Sekunden den offiziellen Lade-Performance-Hinweis erneut an, damit der CPU-Boost aktiv bleibt, wenn das OS ihn gewährt. Die Versionsanzeige (v0.5.4) und die doppelt kodierten Launcher-/Store-Texte in allen Sprachen wurden korrigiert. Bibliothek, Ladebildschirm, STFS-Cover, Tastaturzuordnung und Compact-VM-Vulkan-Speicherkorrekturen bleiben enthalten. Hinweis: Der öffentliche Testemulator ist weiterhin v1.4.4; für den Vulkan-Test der 1.4.7-NRO ist der passende Emulator-Build nötig.",
+        "es": "0.5.5: Añadidos los textos del mapa de teclado en los 8 idiomas y sincronizada la etiqueta de versión de Xenia NX. Incluye la alineación con el SDK de Nexvyn OS 1.4.7 y las mejoras de rendimiento de 0.5.4.\n\n0.5.4: Alineación con el SDK de Nexvyn OS 1.4.7. Mientras se ejecuta un título, la app mantiene el sistema ocupado y vuelve a pedir la sugerencia oficial de rendimiento de carga cada 10 segundos para que el boost de CPU siga activo cuando el OS lo conceda. Se corrigió la etiqueta de versión (v0.5.4) y los metadatos duplicados del launcher/store en todos los idiomas. Se mantienen la biblioteca, la pantalla de carga, las carátulas STFS, el mapa de teclado y las correcciones de memoria Vulkan compact-VM. Nota: el emulador de prueba público sigue siendo v1.4.4; la NRO 1.4.7 necesita el build de emulador correspondiente para volver a probar Vulkan.",
+        "fr": "0.5.5 : Ajout des textes du mappage clavier dans les 8 langues et synchronisation de l'étiquette de version Xenia NX. Inclut l'alignement SDK Nexvyn OS 1.4.7 et les améliorations de performance de 0.5.4.\n\n0.5.4 : Alignement sur le SDK Nexvyn OS 1.4.7. Pendant l'exécution d'un titre, l'app maintient le système occupé et redemande l'indice de performance de chargement toutes les 10 secondes afin que le boost CPU reste actif lorsque l'OS l'accorde. L'étiquette de version (v0.5.4) et les métadonnées doublement encodées du launcher/store ont été corrigées dans toutes les langues. La bibliothèque, l'écran de chargement, les jaquettes STFS, le mappage clavier et les correctifs mémoire Vulkan compact-VM sont conservés. Note : l'émulateur de test public reste en v1.4.4 ; la NRO 1.4.7 nécessite le build d'émulateur correspondant pour retester Vulkan.",
+        "ja": "0.5.5: 8言語すべてにキーボードマップの文言を追加し、Xenia NX のバージョン表記を同期。0.5.4 の Nexvyn OS 1.4.7 SDK 対応とパフォーマンスヒントを含みます。\n\n0.5.4: Nexvyn OS 1.4.7 SDK に整合。タイトル実行中は 10 秒ごとに公式のロード性能ヒントを再要求し、OS が許可した場合に CPU ブーストを維持できるようにしました。バージョン表記（v0.5.4）と二重エンコードされたランチャー/ストアのメタデータを全言語で修正しました。ライブラリ、ロード画面、STFS カバー、キーボードマップ、compact-VM Vulkan メモリ修正は継続します。注: 公開テストエミュレーターは v1.4.4 のままです。1.4.7 NRO の Vulkan 再テストには対応するエミュレータビルドが必要です。",
+        "ko": "0.5.5: 8개 언어 모두에 키보드 맵 문구를 추가하고 Xenia NX 버전 표기를 동기화했습니다. 0.5.4의 Nexvyn OS 1.4.7 SDK 정렬 및 성능 힌트를 포함합니다.\n\n0.5.4: Nexvyn OS 1.4.7 SDK 정합. 타이틀 실행 중 10초마다 공식 로딩 성능 힌트를 다시 요청해 OS가 허용할 때 CPU 부스트를 유지하도록 했습니다. 버전 표기(v0.5.4)와 이중 인코딩된 런처/스토어 메타데이터를 모든 언어에서 수정했습니다. 라이브러리, 로딩 화면, STFS 커버, 키보드 맵, compact-VM Vulkan 메모리 수정은 유지됩니다. 참고: 공개 테스트 에뮬레이터는 여전히 v1.4.4이며, 1.4.7 NRO의 Vulkan 재테스트에는 대응하는 에뮬레이터 빌드가 필요합니다.",
+        "zh": "0.5.5：为全部 8 种语言补充键盘映射文本，并同步 Xenia NX 版本标识。包含 0.5.4 的 Nexvyn OS 1.4.7 SDK 对齐与性能提示。\n\n0.5.4：对齐 Nexvyn OS 1.4.7 SDK。运行游戏时每 10 秒重新申请官方加载性能提示，使 OS 允许时 CPU 加速得以保持。修复了版本标识（v0.5.4）以及所有语言中重复编码的启动器/商店元数据。保留游戏库、加载界面、STFS 封面、键盘映射和 compact-VM Vulkan 内存修复。注意：公开测试模拟器仍为 v1.4.4；1.4.7 NRO 的 Vulkan 复测需要匹配的模拟器构建。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11800,6 +11920,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.5.5",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.5.4",
           "date": "2026-12-06"
@@ -14236,81 +14360,6 @@
         {
           "version": "4.004",
           "date": "2026-10-29"
-        }
-      ]
-    },
-    {
-      "id": "com.nexvyn.melonds",
-      "name": "melonDS",
-      "description": {
-        "en": "melonDS 1.1 native core with a launcher, gamepad navigation, audio and save states. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo). Use your own legally owned Nintendo DS ROMs for other games.",
-        "tr": "Launcher, gamepad navigasyonu, ses ve kayıt durumlarıyla yerel melonDS 1.1 çekirdeği. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo). Diğer oyunlar için yasal sahip olduğunuz Nintendo DS ROM'larını kullanın.",
-        "de": "Nativer melonDS-1.1-Kern mit Launcher, Gamepad-Navigation, Audio und Spielständen. Enthält zwei weiterverteilbare Homebrew-Titel: Powder (2D) und BoxTest (3D-Demo). Für weitere Spiele eigene, legal erworbene Nintendo-DS-ROMs verwenden.",
-        "es": "Núcleo nativo melonDS 1.1 con launcher, navegación por mando, audio y estados guardados. Incluye dos títulos homebrew redistribuibles: Powder (2D) y BoxTest (demo 3D). Para otros juegos, usa tus propias ROMs de Nintendo DS adquiridas legalmente.",
-        "fr": "Cœur natif melonDS 1.1 avec launcher, navigation manette, audio et sauvegardes d'état. Inclut deux titres homebrew redistribuables : Powder (2D) et BoxTest (démo 3D). Pour les autres jeux, utilisez vos propres ROMs Nintendo DS acquises légalement.",
-        "ja": "ランチャー、ゲームパッド操作、オーディオ、セーブステートを備えたネイティブ melonDS 1.1 コア。再配布可能なホームブリュー 2 本 (Powder 2D、BoxTest 3D デモ) を同梱。その他のゲームには、合法的に所有する Nintendo DS ROM を使用してください。",
-        "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 Nintendo DS ROM을 사용하세요.",
-        "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 Nintendo DS ROM。"
-      },
-      "version": "0.1.1",
-      "author": "sonerx7",
-      "category": "games",
-      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
-      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2561551,
-      "sha256": "5a7b4929d3e8c8b6eb5181d86f71eff25c6302c437354612d6e31206f683f3ed",
-      "minSdk": "1.16",
-      "permissions": [
-        "files"
-      ],
-      "screenshots": [
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/2.png"
-      ],
-      "featured": false,
-      "license": "GPL-3.0-or-later",
-      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/handheld/melonds",
-      "targetSdk": "1.16",
-      "subtitle": {
-        "en": "Nintendo DS emulator",
-        "tr": "Nintendo DS emülatörü",
-        "de": "Nintendo-DS-Emulator",
-        "es": "Emulador de Nintendo DS",
-        "fr": "Émulateur Nintendo DS",
-        "ja": "Nintendo DS エミュレーター",
-        "ko": "Nintendo DS 에뮬레이터",
-        "zh": "Nintendo DS 模拟器"
-      },
-      "changelog": {
-        "en": "First release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
-        "tr": "İlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
-        "de": "Erste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
-        "es": "Primera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
-        "fr": "Première version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
-        "ja": "初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
-        "ko": "첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
-        "zh": "首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
-      },
-      "minNative": "1.5",
-      "kind": "emulator",
-      "emuCategory": "handheld",
-      "tech": "native",
-      "features": [
-        "offline",
-        "controller",
-        "touch"
-      ],
-      "players": "1",
-      "added": "2026-12-06",
-      "updated": "2026-12-06",
-      "history": [
-        {
-          "version": "0.1.0",
-          "date": "2026-12-06"
-        },
-        {
-          "version": "0.1.1",
-          "date": "2026-12-06"
         }
       ]
     }

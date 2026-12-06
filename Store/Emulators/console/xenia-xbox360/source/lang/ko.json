@@ -154,5 +154,7 @@
   "sys.bios_val": "내장 HLE (xboxkrnl + xam.xex)",
   "load.title": "Xbox 360 타이틀 준비 중...",
   "load.detail": "A64 JIT 컴파일 및 Vulkan 초기화 중...",
-  "load.hint": "첫 실행은 몇 초 걸릴 수 있습니다."
+  "load.hint": "첫 실행은 몇 초 걸릴 수 있습니다.",
+  "ctrl.kb_title": "키보드 맵",
+  "ctrl.kb_body": "키보드는 컨트롤러와 함께 활성화됩니다.\n이동: W A S D\nA: Space   B: Backspace   X: J   Y: K\nLB: Q   RB: E   LT: 1   RT: 2\n십자 키: 방향키   Start: Enter   Back: Esc"
 }

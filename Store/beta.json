@@ -129,13 +129,13 @@
         "ko": "Nexvyn OS용 DOSBox-X 2026.12.01(베타). 게임 라이브러리, 설정, 도움말이 있는 8개 언어 런처, 두 개의 무료 스타터 게임(Digger, 1983, Windmill Software; SkyRoads, 1993, Bluemoon Interactive), DOSBox-X 코어를 포함합니다. DOS 게임을 sdmc:/dosbox-x/games에 넣으세요. 폴더, 실행 파일, 디스크 이미지, ZIP/DOSZ, .conf를 지원합니다. HELLO.BAT도 포함됩니다.\n\n알려진 제한: Nexvyn OS 1.4.5에서는 COMMAND.COM 초기화 후 DOS 세션이 OS 모듈 스레드 런타임에서 멈춥니다. 런처는 작동하지만 세션에는 Nexvyn OS 1.5 또는 네이티브 비디오 프런트엔드가 필요합니다. 스크린샷 1은 기기 런처, 2-3은 데스크톱 DOSBox-X 게임플레이입니다. 이 베타는 테스트용이며 아직 게임 플레이에는 권장하지 않습니다. 상용 게임, BIOS 또는 독점 파일은 포함되지 않습니다.",
         "zh": "适用于 Nexvyn OS 的 DOSBox-X 2026.12.01（测试版）。包含带游戏库、设置和帮助的 8 语言启动器、两款免费入门游戏（Digger，1983，Windmill Software；SkyRoads，1993，Bluemoon Interactive）以及 DOSBox-X 核心。将 DOS 游戏放入 sdmc:/dosbox-x/games；支持文件夹、可执行文件、磁盘映像、ZIP/DOSZ 和 .conf。还包含 HELLO.BAT。\n\n已知限制：在 Nexvyn OS 1.4.5 上，DOS 会话在 COMMAND.COM 初始化后停止于 OS 模块线程运行时。启动器可用；会话需要 Nexvyn OS 1.5 或原生视频前端。截图 1 是设备上的启动器；截图 2-3 是桌面版 DOSBox-X 的游戏画面。此测试版仅供测试，暂不建议用于游戏。不包含商业游戏、BIOS 或专有文件。"
       },
-      "version": "1.0.0-beta.2",
+      "version": "1.0.0",
       "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
-      "size": 10753491,
-      "sha256": "0311bbf69e1894f7d0a9fee85ad1cd4c727692938d8316580776b0b6562282e7",
+      "size": 10753487,
+      "sha256": "b2978d1db8465b5ae7727e6296b7848592075a60a5ec13d322adf0d5d39f39d8",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -171,7 +171,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     {
       "id": "com.sonerx7.portmarket",

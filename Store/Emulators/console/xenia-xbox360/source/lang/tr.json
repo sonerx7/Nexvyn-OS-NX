@@ -154,5 +154,7 @@
   "sys.bios_val": "Gömülü HLE (xboxkrnl + xam.xex)",
   "load.title": "Xbox 360 oyunu hazırlanıyor...",
   "load.detail": "A64 JIT derleniyor ve Vulkan başlatılıyor...",
-  "load.hint": "İlk açılış birkaç saniye sürebilir."
+  "load.hint": "İlk açılış birkaç saniye sürebilir.",
+  "ctrl.kb_title": "Klavye haritası",
+  "ctrl.kb_body": "Klavye, kontrolcüyle birlikte etkindir.\nHareket: W A S D\nA: Space   B: Backspace   X: J   Y: K\nLB: Q   RB: E   LT: 1   RT: 2\nYön tuşları: Ok tuşları   Start: Enter   Back: Esc"
 }

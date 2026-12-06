@@ -154,5 +154,7 @@
   "sys.bios_val": "内蔵HLE (xboxkrnl + xam.xex)",
   "load.title": "Xbox 360タイトルを準備中...",
   "load.detail": "A64 JITをコンパイルし、Vulkanを初期化しています...",
-  "load.hint": "初回起動には数秒かかる場合があります。"
+  "load.hint": "初回起動には数秒かかる場合があります。",
+  "ctrl.kb_title": "キーボードマップ",
+  "ctrl.kb_body": "キーボードはコントローラーと同時に有効です。\n移動: W A S D\nA: Space   B: Backspace   X: J   Y: K\nLB: Q   RB: E   LT: 1   RT: 2\n十字キー: 矢印キー   Start: Enter   Back: Esc"
 }

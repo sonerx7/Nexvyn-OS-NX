@@ -20,7 +20,7 @@
     "zh": "四声道芯片音乐 Tracker：乐段、音色、效果、实时播放和 WAV 导出。",
     "ko": "4채널 칩튠 트래커: 패턴, 악기, 효과, 실시간 재생과 WAV 내보내기."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "media",

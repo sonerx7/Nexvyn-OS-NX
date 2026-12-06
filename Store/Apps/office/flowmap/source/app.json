@@ -20,7 +20,7 @@
     "zh": "流程图和思维导图：形状、连接线、自动排布的导图、撤销，以及 SVG 和 Mermaid 导出。",
     "ko": "순서도와 마인드맵: 도형, 연결선, 자동 배치 마인드맵, 실행 취소, SVG와 Mermaid 내보내기."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "office",

@@ -154,5 +154,7 @@
   "sys.bios_val": "内置 HLE (xboxkrnl + xam.xex)",
   "load.title": "正在准备 Xbox 360 游戏...",
   "load.detail": "正在编译 A64 JIT 并初始化 Vulkan...",
-  "load.hint": "首次启动可能需要几秒钟。"
+  "load.hint": "首次启动可能需要几秒钟。",
+  "ctrl.kb_title": "键盘映射",
+  "ctrl.kb_body": "键盘与控制器同时生效。\n移动: W A S D\nA: Space   B: Backspace   X: J   Y: K\nLB: Q   RB: E   LT: 1   RT: 2\n十字键: 方向键   Start: Enter   Back: Esc"
 }

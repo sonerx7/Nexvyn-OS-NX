@@ -20,7 +20,7 @@
     "zh": "用逻辑门、触发器、开关、时钟、LED 和显示器搭建数字电路，并查看真值表。",
     "ko": "게이트, 플립플롭, 스위치, 클록, LED, 표시기로 디지털 회로를 만들고 진리표를 확인하세요."
   },
-  "version": "1.0",
+  "version": "1.0.0",
   "author": "Soner Çakır (sonerx7)",
   "homepage": "https://github.com/sonerx7",
   "category": "other",
