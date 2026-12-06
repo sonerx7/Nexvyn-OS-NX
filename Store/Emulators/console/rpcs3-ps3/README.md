@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.rpcs3` |
-| **Version** | `0.6.6` (Beta) |
+| **Version** | `0.6.7` (Beta) |
 | **Platform** | Switch (Nexvyn OS 1.4.4+) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
@@ -20,6 +20,7 @@ RPCS3 (Beta) runs the RPCS3-Libretro core inside Nexvyn OS on Switch using dual-
 - **Native 1.5 Integration:** Built for Nexvyn OS 1.4.4+ with `grants: ["jit", "fault"]`, `mainStackKiB: 4096`, `nxn_power_perf_hint` CPU boost during loads/compilation, `NXN_DISPLAY_NO_VSYNC` unpaced RSX swap, `nxn_cpu_info_get` & `nxn_power_get` diagnostics, and `nxn_app_busy` heartbeat support.
 - **PPU + SPU LLVM Active:** AArch64 LLVM is statically linked for both PPU and SPU code generation (with persistent `.obj.gz` module caching, 48 KB / 384-function module chunking and an optional PPU Interpreter toggle in Settings).
 - **Stability (0.6.1):** Fixed the game-start crash (display-rate init), made PKG auto-start one-shot, forced on-demand PPU compilation on Switch, and added a clear firmware preflight instead of aborting disc images; `PS3UPDAT.PUP` on the SD card is copied automatically.
+- **0.6.7 / OS 1.4.73:** uses `allocator: system` for the 1.5 GB RPCS3 heap; `native.jitArena` (opt-in in Nexvyn OS 1.4.72+ settings) shares the JIT code arena and 1.4.73 fixes its carved-buffer views; the fixed 1.4.73 test environment boots without the earlier missing-font crash.
 - **OS 1.4.7 / Busy API (0.6.6):** `nxn_app_busy` keeps the OS from showing the not-responding dialog during firmware installation and PPU compilation; the VBlank list/guest frame rate (120 Hz VBlank for listed 30 fps games, 60 fps output), frontend frame pacing, progress overlay, RSX skip counters and an editable `vblank_unlock.txt` are included.
 - **3x FPS Target:** A new **FPS Target (VBlank)** setting selects 60/120/180 Hz, and the **3x Turbo (180 FPS target)** profile combines a 180 Hz VBlank with quarter-resolution RSX, an uncapped frame limit, relaxed ZCULL and inaccurate SPU XFloat. The host paces RSX flips at the selected target and the FPS overlay shows live/target FPS.
 - **Sparse VM:** The 484 MiB guest address space is reserved in windows through `nxn_vm_reserve` (6 active windows), cutting VM RAM from 484 MB to about 1 MB.
