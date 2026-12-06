@@ -8892,13 +8892,13 @@
         "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 DS ROM을 사용하세요.",
         "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
       },
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2564537,
-      "sha256": "0cfff29fbbbfdd015b1d15b4f491cec2d18a6e56e3fa724d5061a56a45424222",
+      "size": 2561553,
+      "sha256": "31beb55cbe9f6ce5587e322a578d747fcf1c514d1658dac6355a8fbc9e90ade7",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -10755,7 +10755,8 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/2.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/3.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/4.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/5.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/5.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/6.png"
       ],
       "featured": false,
       "license": "GPL-2.0-only",
