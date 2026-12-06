@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "PC emülatörü: DOS, Linux ve diğer x86 sistemlerini disk ve CD imajlarından çalıştırın",
+  "common": {
+    "back": "Geri",
+    "cancel": "İptal",
+    "on": "Açık",
+    "off": "Kapalı"
+  },
+  "status": {
+    "ready": "Hazır",
+    "needs_attention": "İlgi gerekiyor",
+    "favorite": "Favori",
+    "error": "Hata"
+  },
+  "action": {
+    "start": "Başlat",
+    "edit": "Düzenle",
+    "favorite": "Favorilere ekle",
+    "unfavorite": "Favoriden çıkar",
+    "new_vm": "Yeni makine",
+    "settings": "Ayarlar",
+    "help": "Yardım",
+    "fullscreen": "Tam ekran",
+    "window": "Pencere",
+    "fullscreen_short": "Tam",
+    "browse": "Gözat...",
+    "remove": "Kaldır",
+    "save": "Kaydet",
+    "delete": "Sil"
+  },
+  "library": {
+    "title": "Sanal makineler",
+    "search": "Makine ara",
+    "grid": "Izgara",
+    "list": "Liste",
+    "favorites_only": "Favoriler",
+    "favorite_mark": "Favori",
+    "no_match": "Aramaya veya filtreye uyan makine yok.",
+    "hint": "Bir makine seçin, çalıştırmak için yeniden seçin veya Başlat'a basın.",
+    "choose_image": "Disk veya CD imajı seçin"
+  },
+  "details": {
+    "summary": "{0}, {1} MB bellek, {2} işlemci ({3})",
+    "disk": "Sabit disk",
+    "cdrom": "CD-ROM",
+    "path": "Disk yolu",
+    "boot": "Önyükleme",
+    "last_played": "Son başlatma",
+    "playtime": "Kullanım süresi",
+    "playtime_value": "{0} sa {1} dk",
+    "snapshots": "Anlık görüntüler",
+    "snapshots_yes": "Kullanılabilir (qcow2 disk)",
+    "snapshots_no": "Anlık görüntü için qcow2 sabit disk imajı gerekir",
+    "never": "Hiç",
+    "none": "Yok"
+  },
+  "welcome": {
+    "title": "QEMU'ya hoş geldiniz",
+    "body": "QEMU eksiksiz bir PC çalıştırır: yazılım (firmware), disk, CD-ROM, klavye ve fare. İlk makinenizi oluşturmak için bir disk veya CD imajı seçin.",
+    "choose_image": "Disk veya CD imajı seç...",
+    "create": "Boş bir makine oluştur",
+    "add_demo": "KolibriOS demosunu ekle",
+    "where_title": "İmajlar nereye konur",
+    "where_body": "Disk imajlarını (.img, .raw, .qcow2) ve CD imajlarını (.iso) SD kartın herhangi bir yerine, örneğin VMs adlı bir klasöre kopyalayın, sonra Gözat ile seçin. QEMU seçtiğiniz dosyaları, makinenin yazdığı disk imajı dışında değiştirmez.",
+    "bios": "PC yazılımı (SeaBIOS) pakete dahildir. BIOS dosyası gerekmez."
+  },
+  "edit": {
+    "title": "Makineyi düzenle",
+    "title_new": "Yeni makine",
+    "default_name": "Bilgisayarım",
+    "general": "Genel",
+    "name": "Ad",
+    "os": "Sistem türü",
+    "hardware": "Donanım",
+    "machine": "Yonga seti",
+    "cpu": "İşlemci",
+    "cpus": "İşlemci sayısı: {0}",
+    "cpus_hint": "Ek sanal işlemciler konsolun aynı çekirdeğini paylaşır: genellikle bir tanesi en hızlısıdır.",
+    "ram": "Bellek: {0} MB",
+    "vga": "Ekran kartı",
+    "media": "Sürücüler",
+    "disk": "Sabit disk imajı",
+    "cdrom": "CD-ROM imajı",
+    "choose_disk": "Sabit disk imajı seçin",
+    "choose_cdrom": "CD imajı seçin",
+    "file_found": "Bulundu, {0}",
+    "file_missing": "Eksik: dosya taşınmış veya silinmiş",
+    "boot": "Önyükleme",
+    "pointer": "İşaretçi aygıtı",
+    "pointer_hint": "Tablet parmağınızı tam olarak izler ama konuk sistemde USB desteği ister. PS/2 fare DOS dahil her yerde çalışır.",
+    "delete_hint": "Silmek makineyi listeden kaldırır. İmaj dosyaları SD kartta kalır."
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "Diğer"
+  },
+  "machine": {
+    "pc": "i440FX (PC, eski sistemler için en iyisi)",
+    "q35": "Q35 (daha yeni PC)"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64 bit (varsayılan)",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "Tüm özellikler"
+  },
+  "vga": {
+    "std": "Standart VGA",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "Sabit disk",
+    "cd": "CD-ROM",
+    "cd_disk": "Önce CD-ROM, sonra sabit disk"
+  },
+  "pointer": {
+    "tablet": "USB tablet (mutlak)",
+    "ps2": "PS/2 fare (göreli)"
+  },
+  "scale": {
+    "fit": "Sığdır, oranı koru",
+    "stretch": "Pencereye uzat",
+    "integer": "Tam sayı ölçekleme"
+  },
+  "sort": {
+    "recent": "Son kullanılan",
+    "name": "Ad",
+    "playtime": "En çok kullanılan"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "video": "Görüntü",
+    "audio": "Ses",
+    "controls": "Kontroller",
+    "system": "Sistem",
+    "paths": "Konumlar",
+    "about": "Hakkında",
+    "start_fullscreen": "Makineleri tam ekran başlat",
+    "scale": "Görüntü boyutu",
+    "smooth": "Yumuşak görüntü",
+    "show_fps": "Saniyedeki ekran güncellemelerini göster",
+    "show_fps_hint": "Konuk görüntüsünün ne sıklıkla değiştiğini sayar. Uygulamanın kare hızını sistem performans paneli gösterir.",
+    "reset_video": "Görüntü ayarlarını sıfırla",
+    "sound": "Ses",
+    "audio_unavailable": "Bu sürümde ses yok: konuk sistem ses kartı çıkışı olmadan çalışır.",
+    "pointer": "İşaretçi",
+    "pointer_speed": "Çubuk işaretçi hızı: {0}",
+    "mapping": "Kumanda düğmeleri",
+    "press_button": "Bir düğmeye basın...",
+    "conflict": "Bu düğme iki kez kullanılıyor",
+    "mapping_fixed": "Yön tuşları: ok tuşları. Sol çubuk: işaretçi. Sağ çubuk: kaydırma tekerleği. + menüyü açar. Bunlar sabittir.",
+    "reset_mapping": "Düğmeleri sıfırla",
+    "code_cache": "Kod önbelleği",
+    "code_cache_hint": "Çevrilmiş konuk kodu için bellek. Büyük önbellek büyük sistemlere yardımcı olur. Bir sonraki başlattığınız makinede geçerli olur.",
+    "accel": "İşlemci emülasyonu",
+    "accel_value": "Nexvyn JIT ile TCG",
+    "path_vms": "Makine ayarları ve resimleri",
+    "path_bios": "Yazılım (pakete dahil)"
+  },
+  "about": {
+    "version": "Sürüm",
+    "emulator": "Emülatör",
+    "firmware": "Yazılım",
+    "license": "Lisans",
+    "body": "QEMU, QEMU projesinin GNU GPL sürüm 2 ile lisanslanan özgür yazılımıdır. Kaynak kodu ve Nexvyn OS yamaları paket notlarındadır."
+  },
+  "act": {
+    "enter": "Enter",
+    "escape": "Escape",
+    "space": "Boşluk",
+    "backspace": "Geri silme",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "left_click": "Sol tık",
+    "right_click": "Sağ tık",
+    "middle_click": "Orta tık"
+  },
+  "help": {
+    "title": "Yardım",
+    "pad": "Kumanda",
+    "touch": "Dokunmatik ekran",
+    "kbm": "Klavye ve fare",
+    "dpad": "Yön tuşları",
+    "arrows": "Ok tuşları",
+    "lstick": "Sol çubuk",
+    "pointer": "İşaretçiyi hareket ettir",
+    "rstick": "Sağ çubuk",
+    "wheel": "Kaydırma tekerleği",
+    "menu": "Menüyü aç (makineyi duraklatır)",
+    "fullscreen": "Tam ekranı aç veya kapat",
+    "tap": "Dokunma",
+    "tap_action": "Tıklama (tablet: parmağın olduğu yerde)",
+    "drag": "Sürükleme",
+    "drag_action": "Tablet: düğme basılıyken sürükle. PS/2 fare: işaretçiyi dokunmatik yüzey gibi hareket ettir",
+    "two_finger": "İki parmakla dokunma",
+    "right_click": "Sağ tık",
+    "toolbar": "Sağ alttaki düğmeler",
+    "toolbar_action": "Menü, tam ekran, ekran klavyesi",
+    "keys": "Tuşlar",
+    "keys_action": "Makineye gider",
+    "mouse": "Fare",
+    "mouse_action": "Makinede hareket eder ve tıklar",
+    "tips": "İpuçları",
+    "tips_body": "QEMU oturum başına bir makine çalıştırır: makineyi durdurmak QEMU'yu kapatır. Konuk sistemin düzgün kapanması için menüdeki Kapat'ı kullanın. İşlemci emüle edildiğinden modern masaüstü sistemler yavaş çalışır; DOS, KolibriOS, FreeDOS ve küçük Linux sistemleri en iyi sonucu verir."
+  },
+  "loading": {
+    "title": "{0} başlatılıyor",
+    "machine": "Makine hazırlanıyor...",
+    "firmware": "Yazılım başlatılıyor...",
+    "hint": "Yazılım ilk görüntüsünü çizer çizmez makinenin ekranı görünür.",
+    "slow": "Bu her zamankinden uzun sürüyor. Büyük CD imajları ve büyük bellek boyutları daha yavaş başlar.",
+    "cancel": "Durdur ve kapat"
+  },
+  "menu": {
+    "paused": "Duraklatıldı",
+    "resume": "Devam et",
+    "keyboard": "Ekran klavyesi",
+    "cad": "Ctrl+Alt+Del gönder",
+    "save_snapshot": "Anlık görüntü kaydet",
+    "load_snapshot": "Anlık görüntü yükle",
+    "reset": "Makineyi yeniden başlat",
+    "powerdown": "Kapat (konuk sisteme sor)",
+    "stop": "Makineyi durdur ve kapat",
+    "hint": "+ veya F12 bu menüyü açar, B kapatır.",
+    "short": "Menü",
+    "keyboard_short": "Tuşlar",
+    "snapshot_saved": "Anlık görüntü kaydedildi",
+    "snapshot_loaded": "Anlık görüntü yüklendi",
+    "snapshot_failed": "Anlık görüntü başarısız: {0}"
+  },
+  "confirm": {
+    "delete_title": "Makineyi sil",
+    "delete_body": "\"{0}\" listeden silinsin mi? İmaj dosyaları SD kartta kalır.",
+    "reset_body": "Makine şimdi yeniden başlatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur.",
+    "stop_body": "Makine durdurulup QEMU kapatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur."
+  },
+  "game": {
+    "updates": "{0} ekran güncellemesi/sn"
+  },
+  "error": {
+    "title": "Makine başlatılamıyor",
+    "no_media": "Makinede disk ve CD imajı yok. Düzenleyip bir imaj seçin.",
+    "disk_missing": "Sabit disk imajı eksik. Taşınmış veya silinmiş: makineyi düzenleyip yeniden seçin.",
+    "cdrom_missing": "CD imajı eksik. Taşınmış veya silinmiş: makineyi düzenleyip yeniden seçin.",
+    "boot_cd_none": "Makine CD-ROM'dan açılıyor ama CD imajı yok. Bir imaj seçin veya sabit diskten açın.",
+    "boot_disk_none": "Makine sabit diskten açılıyor ama disk imajı yok. Bir imaj seçin veya CD-ROM'dan açın.",
+    "bios_missing": "PC yazılımı pakette yok. QEMU'yu Mağaza'dan yeniden yükleyin.",
+    "thread": "QEMU çalışma iş parçacığını başlatamadı. Diğer uygulamaları kapatıp yeniden deneyin.",
+    "opengl": "OpenGL kullanılamıyor",
+    "no_picker": "Dosya seçici Nexvyn OS'un bu sürümünde yok.",
+    "pick_failed": "Dosya seçilemedi. Yeniden deneyin."
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "Emulador de PC: ejecuta DOS, Linux y otros sistemas x86 desde imágenes de disco y CD",
+  "common": {
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "on": "Sí",
+    "off": "No"
+  },
+  "status": {
+    "ready": "Lista",
+    "needs_attention": "Requiere atención",
+    "favorite": "Favorita",
+    "error": "Error"
+  },
+  "action": {
+    "start": "Iniciar",
+    "edit": "Editar",
+    "favorite": "Añadir a favoritas",
+    "unfavorite": "Quitar de favoritas",
+    "new_vm": "Nueva máquina",
+    "settings": "Ajustes",
+    "help": "Ayuda",
+    "fullscreen": "Pantalla completa",
+    "window": "Ventana",
+    "fullscreen_short": "Completa",
+    "browse": "Examinar...",
+    "remove": "Quitar",
+    "save": "Guardar",
+    "delete": "Eliminar"
+  },
+  "library": {
+    "title": "Máquinas virtuales",
+    "search": "Buscar máquinas",
+    "grid": "Cuadrícula",
+    "list": "Lista",
+    "favorites_only": "Favoritas",
+    "favorite_mark": "Favorita",
+    "no_match": "Ninguna máquina coincide con la búsqueda o el filtro.",
+    "hint": "Elige una máquina y vuelve a elegirla o pulsa Iniciar para ejecutarla.",
+    "choose_image": "Elige una imagen de disco o CD"
+  },
+  "details": {
+    "summary": "{0}, {1} MB de memoria, {2} CPU ({3})",
+    "disk": "Disco duro",
+    "cdrom": "CD-ROM",
+    "path": "Ruta del disco",
+    "boot": "Arrancar desde",
+    "last_played": "Último inicio",
+    "playtime": "Tiempo de uso",
+    "playtime_value": "{0} h {1} min",
+    "snapshots": "Instantáneas",
+    "snapshots_yes": "Disponibles (disco qcow2)",
+    "snapshots_no": "Las instantáneas requieren una imagen de disco qcow2",
+    "never": "Nunca",
+    "none": "Ninguna"
+  },
+  "welcome": {
+    "title": "Te damos la bienvenida a QEMU",
+    "body": "QEMU ejecuta un PC completo: firmware, disco, CD-ROM, teclado y ratón. Elige una imagen de disco o CD para crear tu primera máquina.",
+    "choose_image": "Elegir imagen de disco o CD...",
+    "create": "Crear una máquina vacía",
+    "add_demo": "Añadir la demo de KolibriOS",
+    "where_title": "Dónde poner las imágenes",
+    "where_body": "Copia las imágenes de disco (.img, .raw, .qcow2) y de CD (.iso) en cualquier lugar de la tarjeta SD, por ejemplo en una carpeta llamada VMs, y elígelas con Examinar. QEMU nunca cambia los archivos que eliges, salvo la imagen de disco en la que escribe la máquina.",
+    "bios": "El firmware de PC (SeaBIOS) está incluido. No necesitas ningún archivo BIOS."
+  },
+  "edit": {
+    "title": "Editar máquina",
+    "title_new": "Nueva máquina",
+    "default_name": "Mi PC",
+    "general": "General",
+    "name": "Nombre",
+    "os": "Tipo de sistema",
+    "hardware": "Hardware",
+    "machine": "Chipset",
+    "cpu": "Procesador",
+    "cpus": "Procesadores: {0}",
+    "cpus_hint": "Los procesadores virtuales extra comparten el mismo núcleo de la consola: uno suele ser lo más rápido.",
+    "ram": "Memoria: {0} MB",
+    "vga": "Tarjeta gráfica",
+    "media": "Unidades",
+    "disk": "Imagen de disco duro",
+    "cdrom": "Imagen de CD-ROM",
+    "choose_disk": "Elige una imagen de disco duro",
+    "choose_cdrom": "Elige una imagen de CD",
+    "file_found": "Encontrada, {0}",
+    "file_missing": "Falta: el archivo se movió o se eliminó",
+    "boot": "Arrancar desde",
+    "pointer": "Dispositivo apuntador",
+    "pointer_hint": "La tableta sigue tu dedo con exactitud, pero necesita soporte USB en el sistema invitado. El ratón PS/2 funciona en todas partes, también en DOS.",
+    "delete_hint": "Eliminar quita la máquina de la lista. Los archivos de imagen se quedan en la tarjeta SD."
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "Otro"
+  },
+  "machine": {
+    "pc": "i440FX (PC, ideal para sistemas antiguos)",
+    "q35": "Q35 (PC más moderno)"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64 bits (predeterminado)",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "Todas las funciones"
+  },
+  "vga": {
+    "std": "VGA estándar",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "Disco duro",
+    "cd": "CD-ROM",
+    "cd_disk": "CD-ROM y luego disco duro"
+  },
+  "pointer": {
+    "tablet": "Tableta USB (absoluta)",
+    "ps2": "Ratón PS/2 (relativo)"
+  },
+  "scale": {
+    "fit": "Ajustar, conservar la forma",
+    "stretch": "Estirar a la ventana",
+    "integer": "Escala por números enteros"
+  },
+  "sort": {
+    "recent": "Usadas recientemente",
+    "name": "Nombre",
+    "playtime": "Más usadas"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "video": "Vídeo",
+    "audio": "Audio",
+    "controls": "Controles",
+    "system": "Sistema",
+    "paths": "Rutas",
+    "about": "Acerca de",
+    "start_fullscreen": "Iniciar máquinas en pantalla completa",
+    "scale": "Tamaño de imagen",
+    "smooth": "Imagen suavizada",
+    "show_fps": "Mostrar actualizaciones de pantalla por segundo",
+    "show_fps_hint": "Cuenta cuántas veces cambió la imagen del invitado. El panel de rendimiento del sistema muestra la velocidad de fotogramas de la app.",
+    "reset_video": "Restablecer ajustes de vídeo",
+    "sound": "Sonido",
+    "audio_unavailable": "El sonido no está disponible en esta versión: el invitado funciona sin salida de tarjeta de sonido.",
+    "pointer": "Puntero",
+    "pointer_speed": "Velocidad del puntero con stick: {0}",
+    "mapping": "Botones del mando",
+    "press_button": "Pulsa un botón...",
+    "conflict": "Este botón se usa dos veces",
+    "mapping_fixed": "Cruceta: teclas de flecha. Stick izquierdo: puntero. Stick derecho: rueda. + abre el menú. Son fijos.",
+    "reset_mapping": "Restablecer botones",
+    "code_cache": "Caché de código",
+    "code_cache_hint": "Memoria para el código traducido del invitado. Una caché mayor ayuda a sistemas grandes. Se aplica a la próxima máquina que inicies.",
+    "accel": "Emulación del procesador",
+    "accel_value": "TCG con el JIT de Nexvyn",
+    "path_vms": "Ajustes e imágenes de las máquinas",
+    "path_bios": "Firmware (incluido)"
+  },
+  "about": {
+    "version": "Versión",
+    "emulator": "Emulador",
+    "firmware": "Firmware",
+    "license": "Licencia",
+    "body": "QEMU es software libre del proyecto QEMU con licencia GNU GPL versión 2. El código fuente y los parches de Nexvyn OS acompañan a las notas del paquete."
+  },
+  "act": {
+    "enter": "Intro",
+    "escape": "Escape",
+    "space": "Espacio",
+    "backspace": "Retroceso",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "shift": "Mayús",
+    "left_click": "Clic izquierdo",
+    "right_click": "Clic derecho",
+    "middle_click": "Clic central"
+  },
+  "help": {
+    "title": "Ayuda",
+    "pad": "Mando",
+    "touch": "Pantalla táctil",
+    "kbm": "Teclado y ratón",
+    "dpad": "Cruceta",
+    "arrows": "Teclas de flecha",
+    "lstick": "Stick izquierdo",
+    "pointer": "Mover el puntero",
+    "rstick": "Stick derecho",
+    "wheel": "Rueda del ratón",
+    "menu": "Abrir el menú (pausa la máquina)",
+    "fullscreen": "Activar o desactivar pantalla completa",
+    "tap": "Tocar",
+    "tap_action": "Clic (tableta: en el dedo)",
+    "drag": "Arrastrar",
+    "drag_action": "Tableta: arrastra con el botón pulsado. Ratón PS/2: mueve el puntero como un panel táctil",
+    "two_finger": "Toque con dos dedos",
+    "right_click": "Clic derecho",
+    "toolbar": "Botones abajo a la derecha",
+    "toolbar_action": "Menú, pantalla completa, teclado en pantalla",
+    "keys": "Teclas",
+    "keys_action": "Van a la máquina",
+    "mouse": "Ratón",
+    "mouse_action": "Mueve y hace clic en la máquina",
+    "tips": "Consejos",
+    "tips_body": "QEMU ejecuta una máquina por sesión: detener la máquina cierra QEMU. Usa Apagar en el menú para que el invitado se cierre bien. El procesador se emula, así que los sistemas de escritorio modernos van lentos; DOS, KolibriOS, FreeDOS y los Linux pequeños funcionan mejor."
+  },
+  "loading": {
+    "title": "Iniciando {0}",
+    "machine": "Preparando la máquina...",
+    "firmware": "Iniciando el firmware...",
+    "hint": "La pantalla de la máquina aparece en cuanto el firmware dibuja su primera imagen.",
+    "slow": "Esto tarda más de lo normal. Las imágenes de CD grandes y mucha memoria arrancan más despacio.",
+    "cancel": "Detener y cerrar"
+  },
+  "menu": {
+    "paused": "En pausa",
+    "resume": "Continuar",
+    "keyboard": "Teclado en pantalla",
+    "cad": "Enviar Ctrl+Alt+Supr",
+    "save_snapshot": "Guardar instantánea",
+    "load_snapshot": "Cargar instantánea",
+    "reset": "Reiniciar la máquina",
+    "powerdown": "Apagar (pedir al invitado)",
+    "stop": "Detener la máquina y cerrar",
+    "hint": "+ o F12 abre este menú, B lo cierra.",
+    "short": "Menú",
+    "keyboard_short": "Teclas",
+    "snapshot_saved": "Instantánea guardada",
+    "snapshot_loaded": "Instantánea cargada",
+    "snapshot_failed": "Error en la instantánea: {0}"
+  },
+  "confirm": {
+    "delete_title": "Eliminar máquina",
+    "delete_body": "¿Eliminar \"{0}\" de la lista? Los archivos de imagen se quedan en la tarjeta SD.",
+    "reset_body": "¿Reiniciar la máquina ahora? Se pierde el trabajo no guardado del invitado.",
+    "stop_body": "¿Detener la máquina y cerrar QEMU? Se pierde el trabajo no guardado del invitado."
+  },
+  "game": {
+    "updates": "{0} actualizaciones de pantalla/s"
+  },
+  "error": {
+    "title": "La máquina no puede iniciarse",
+    "no_media": "La máquina no tiene disco ni imagen de CD. Edítala y elige una imagen.",
+    "disk_missing": "Falta la imagen de disco duro. Se movió o se eliminó: edita la máquina y vuelve a elegirla.",
+    "cdrom_missing": "Falta la imagen de CD. Se movió o se eliminó: edita la máquina y vuelve a elegirla.",
+    "boot_cd_none": "La máquina arranca desde CD-ROM pero no tiene imagen de CD. Elige una o arranca desde el disco duro.",
+    "boot_disk_none": "La máquina arranca desde el disco duro pero no tiene imagen de disco. Elige una o arranca desde CD-ROM.",
+    "bios_missing": "Falta el firmware de PC en el paquete. Vuelve a instalar QEMU desde la Tienda.",
+    "thread": "QEMU no pudo iniciar su hilo de trabajo. Cierra otras apps e inténtalo de nuevo.",
+    "opengl": "OpenGL no está disponible",
+    "no_picker": "El selector de archivos no está disponible en esta versión de Nexvyn OS.",
+    "pick_failed": "No se pudo elegir el archivo. Inténtalo de nuevo."
+  }
+}

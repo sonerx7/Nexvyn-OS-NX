@@ -11,16 +11,16 @@
     "zh": "melonDS"
   },
   "description": {
-    "en": "DS emulator for Nexvyn OS with a native melonDS 1.1 core, launcher, audio and save states. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo).",
-    "tr": "Nexvyn OS için yerel melonDS 1.1 çekirdeği, launcher, ses ve kayıt durumları içeren DS emülatörü. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo).",
-    "de": "DS-Emulator für Nexvyn OS mit nativem melonDS-1.1-Kern, Launcher, Audio und Spielständen. Enthält zwei weiterverteilbare Homebrew-Titel: Powder (2D) und BoxTest (3D-Demo).",
-    "es": "Emulador de DS para Nexvyn OS con núcleo nativo melonDS 1.1, launcher, audio y estados guardados. Incluye dos títulos homebrew redistribuibles: Powder (2D) y BoxTest (demo 3D).",
-    "fr": "Émulateur DS pour Nexvyn OS avec cœur natif melonDS 1.1, launcher, audio et sauvegardes d'état. Inclut deux titres homebrew redistribuables : Powder (2D) et BoxTest (démo 3D).",
-    "ja": "ネイティブ melonDS 1.1 コア、ランチャー、オーディオ、セーブステートを備えた Nexvyn OS 用 DS エミュレーター。再配布可能な 2 つのホームブリュー (Powder 2D、BoxTest 3D デモ) を同梱。",
-    "ko": "네이티브 melonDS 1.1 코어, 런처, 오디오, 세이브 스테이트를 갖춘 Nexvyn OS용 DS 에뮬레이터. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함.",
-    "zh": "适用于 Nexvyn OS 的 DS 模拟器，采用原生 melonDS 1.1 核心、启动器、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。"
+    "en": "Nintendo DS emulator for Nexvyn OS with a native melonDS 1.1 core, game library, per-game settings, save states with thumbnails, cheats and a full in-game menu. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo).",
+    "tr": "Nexvyn OS için yerel melonDS 1.1 çekirdeği, oyun kütüphanesi, oyun başına ayarlar, küçük resimli kayıt durumları, hileler ve oyun içi menü içeren Nintendo DS emülatörü. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo).",
+    "de": "Nintendo-DS-Emulator für Nexvyn OS mit nativem melonDS-1.1-Kern, Launcher, Audio und Spielständen. Enthält zwei weiterverteilbare Homebrew-Titel: Powder (2D) und BoxTest (3D-Demo).",
+    "es": "Emulador de Nintendo DS para Nexvyn OS con núcleo nativo melonDS 1.1, launcher, audio y estados guardados. Incluye dos títulos homebrew redistribuibles: Powder (2D) y BoxTest (demo 3D).",
+    "fr": "Émulateur Nintendo DS pour Nexvyn OS avec cœur natif melonDS 1.1, launcher, audio et sauvegardes d'état. Inclut deux titres homebrew redistribuables : Powder (2D) et BoxTest (démo 3D).",
+    "ja": "ネイティブ melonDS 1.1 コア、ランチャー、オーディオ、セーブステートを備えた Nexvyn OS 用 Nintendo DS エミュレーター。再配布可能な 2 つのホームブリュー (Powder 2D、BoxTest 3D デモ) を同梱。",
+    "ko": "네이티브 melonDS 1.1 코어, 런처, 오디오, 세이브 스테이트를 갖춘 Nexvyn OS용 Nintendo DS 에뮬레이터. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함.",
+    "zh": "适用于 Nexvyn OS 的 Nintendo DS 模拟器，采用原生 melonDS 1.1 核心、启动器、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。"
   },
-  "version": "0.1.5",
+  "version": "0.2.1",
   "author": "sonerx7",
   "category": "games",
   "icon": "icon.png",
@@ -35,6 +35,7 @@
     "files"
   ],
   "gamepad": true,
+  "window": { "width": 1080, "height": 680, "minWidth": 640, "minHeight": 420, "resizable": true },
   "liveResize": true,
   "grants": [
     "jit",

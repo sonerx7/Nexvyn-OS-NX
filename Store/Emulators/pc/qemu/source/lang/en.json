@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "PC emulator: run DOS, Linux and other x86 systems from disk and CD images",
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "on": "On",
+    "off": "Off"
+  },
+  "status": {
+    "ready": "Ready",
+    "needs_attention": "Needs attention",
+    "favorite": "Favorite",
+    "error": "Error"
+  },
+  "action": {
+    "start": "Start",
+    "edit": "Edit",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove favorite",
+    "new_vm": "New machine",
+    "settings": "Settings",
+    "help": "Help",
+    "fullscreen": "Full screen",
+    "window": "Window",
+    "fullscreen_short": "Full",
+    "browse": "Browse...",
+    "remove": "Remove",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "library": {
+    "title": "Virtual machines",
+    "search": "Search machines",
+    "grid": "Grid",
+    "list": "List",
+    "favorites_only": "Favorites",
+    "favorite_mark": "Favorite",
+    "no_match": "No machine matches the search or the filter.",
+    "hint": "Select a machine, then select it again or press Start to run it.",
+    "choose_image": "Choose a disk or CD image"
+  },
+  "details": {
+    "summary": "{0}, {1} MB memory, {2} CPU ({3})",
+    "disk": "Hard disk",
+    "cdrom": "CD-ROM",
+    "path": "Disk path",
+    "boot": "Boot from",
+    "last_played": "Last started",
+    "playtime": "Time used",
+    "playtime_value": "{0} h {1} min",
+    "snapshots": "Snapshots",
+    "snapshots_yes": "Available (qcow2 disk)",
+    "snapshots_no": "Snapshots need a qcow2 hard disk image",
+    "never": "Never",
+    "none": "None"
+  },
+  "welcome": {
+    "title": "Welcome to QEMU",
+    "body": "QEMU runs a complete PC: firmware, disk, CD-ROM, keyboard and mouse. Choose a disk or CD image to create your first machine.",
+    "choose_image": "Choose a disk or CD image...",
+    "create": "Create an empty machine",
+    "add_demo": "Add the KolibriOS demo",
+    "where_title": "Where to put images",
+    "where_body": "Copy disk images (.img, .raw, .qcow2) and CD images (.iso) anywhere on the SD card, for example into a folder named VMs, then choose them with Browse. QEMU never changes the files you choose except the disk image the machine writes to.",
+    "bios": "The PC firmware (SeaBIOS) is included. You do not need a BIOS file."
+  },
+  "edit": {
+    "title": "Edit machine",
+    "title_new": "New machine",
+    "default_name": "My PC",
+    "general": "General",
+    "name": "Name",
+    "os": "System type",
+    "hardware": "Hardware",
+    "machine": "Chipset",
+    "cpu": "Processor",
+    "cpus": "Processors: {0}",
+    "cpus_hint": "Extra virtual processors share the same console core: one is usually fastest.",
+    "ram": "Memory: {0} MB",
+    "vga": "Graphics card",
+    "media": "Drives",
+    "disk": "Hard disk image",
+    "cdrom": "CD-ROM image",
+    "choose_disk": "Choose a hard disk image",
+    "choose_cdrom": "Choose a CD image",
+    "file_found": "Found, {0}",
+    "file_missing": "Missing: the file was moved or deleted",
+    "boot": "Boot from",
+    "pointer": "Pointer device",
+    "pointer_hint": "Tablet follows your finger exactly but needs USB support in the guest. PS/2 mouse works everywhere, including DOS.",
+    "delete_hint": "Deleting removes the machine from the list. The image files stay on the SD card."
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "Other"
+  },
+  "machine": {
+    "pc": "i440FX (PC, best for older systems)",
+    "q35": "Q35 (newer PC)"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64-bit (default)",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "All features"
+  },
+  "vga": {
+    "std": "Standard VGA",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "Hard disk",
+    "cd": "CD-ROM",
+    "cd_disk": "CD-ROM, then hard disk"
+  },
+  "pointer": {
+    "tablet": "USB tablet (absolute)",
+    "ps2": "PS/2 mouse (relative)"
+  },
+  "scale": {
+    "fit": "Fit, keep the shape",
+    "stretch": "Stretch to the window",
+    "integer": "Whole-number scaling"
+  },
+  "sort": {
+    "recent": "Recently used",
+    "name": "Name",
+    "playtime": "Most used"
+  },
+  "settings": {
+    "title": "Settings",
+    "video": "Video",
+    "audio": "Audio",
+    "controls": "Controls",
+    "system": "System",
+    "paths": "Paths",
+    "about": "About",
+    "start_fullscreen": "Start machines in full screen",
+    "scale": "Picture size",
+    "smooth": "Smooth picture",
+    "show_fps": "Show screen updates per second",
+    "show_fps_hint": "Counts how often the guest picture changed. The system performance panel shows the app's frame rate.",
+    "reset_video": "Reset video settings",
+    "sound": "Sound",
+    "audio_unavailable": "Sound is not available in this version: the guest runs without a sound card output.",
+    "pointer": "Pointer",
+    "pointer_speed": "Stick pointer speed: {0}",
+    "mapping": "Controller buttons",
+    "press_button": "Press a button...",
+    "conflict": "This button is used twice",
+    "mapping_fixed": "D-pad: arrow keys. Left stick: pointer. Right stick: scroll wheel. + opens the menu. These are fixed.",
+    "reset_mapping": "Reset buttons",
+    "code_cache": "Code cache",
+    "code_cache_hint": "Memory for translated guest code. A bigger cache helps large systems. Applies to the next machine you start.",
+    "accel": "Processor emulation",
+    "accel_value": "TCG with the Nexvyn JIT",
+    "path_vms": "Machine settings and pictures",
+    "path_bios": "Firmware (included)"
+  },
+  "about": {
+    "version": "Version",
+    "emulator": "Emulator",
+    "firmware": "Firmware",
+    "license": "License",
+    "body": "QEMU is free software by the QEMU project, licensed under the GNU GPL version 2. The source code and the Nexvyn OS patches ship with the package notes."
+  },
+  "act": {
+    "enter": "Enter",
+    "escape": "Escape",
+    "space": "Space",
+    "backspace": "Backspace",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "left_click": "Left click",
+    "right_click": "Right click",
+    "middle_click": "Middle click"
+  },
+  "help": {
+    "title": "Help",
+    "pad": "Controller",
+    "touch": "Touch screen",
+    "kbm": "Keyboard and mouse",
+    "dpad": "D-pad",
+    "arrows": "Arrow keys",
+    "lstick": "Left stick",
+    "pointer": "Move the pointer",
+    "rstick": "Right stick",
+    "wheel": "Scroll wheel",
+    "menu": "Open the menu (pauses the machine)",
+    "fullscreen": "Full screen on or off",
+    "tap": "Tap",
+    "tap_action": "Click (tablet: at the finger)",
+    "drag": "Drag",
+    "drag_action": "Tablet: drag with the button held. PS/2 mouse: move the pointer like a touchpad",
+    "two_finger": "Two-finger tap",
+    "right_click": "Right click",
+    "toolbar": "Buttons at the bottom right",
+    "toolbar_action": "Menu, full screen, on-screen keyboard",
+    "keys": "Keys",
+    "keys_action": "Go to the machine",
+    "mouse": "Mouse",
+    "mouse_action": "Moves and clicks in the machine",
+    "tips": "Tips",
+    "tips_body": "QEMU runs one machine per session: stopping the machine closes QEMU. Use Power off in the menu so the guest can shut down cleanly. The processor is emulated, so modern desktop systems run slowly; DOS, KolibriOS, FreeDOS and small Linux systems work best."
+  },
+  "loading": {
+    "title": "Starting {0}",
+    "machine": "Preparing the machine...",
+    "firmware": "Starting the firmware...",
+    "hint": "The machine shows its screen as soon as the firmware draws its first picture.",
+    "slow": "This takes longer than usual. Large CD images and big memory sizes start slower.",
+    "cancel": "Stop and close"
+  },
+  "menu": {
+    "paused": "Paused",
+    "resume": "Resume",
+    "keyboard": "On-screen keyboard",
+    "cad": "Send Ctrl+Alt+Del",
+    "save_snapshot": "Save snapshot",
+    "load_snapshot": "Load snapshot",
+    "reset": "Restart the machine",
+    "powerdown": "Power off (ask the guest)",
+    "stop": "Stop the machine and close",
+    "hint": "+ or F12 opens this menu, B closes it.",
+    "short": "Menu",
+    "keyboard_short": "Keys",
+    "snapshot_saved": "Snapshot saved",
+    "snapshot_loaded": "Snapshot loaded",
+    "snapshot_failed": "Snapshot failed: {0}"
+  },
+  "confirm": {
+    "delete_title": "Delete machine",
+    "delete_body": "Delete \"{0}\" from the list? The image files stay on the SD card.",
+    "reset_body": "Restart the machine now? Unsaved work in the guest is lost.",
+    "stop_body": "Stop the machine and close QEMU? Unsaved work in the guest is lost."
+  },
+  "game": {
+    "updates": "{0} screen updates/s"
+  },
+  "error": {
+    "title": "The machine cannot start",
+    "no_media": "The machine has no disk and no CD image. Edit it and choose an image.",
+    "disk_missing": "The hard disk image is missing. It was moved or deleted: edit the machine and choose it again.",
+    "cdrom_missing": "The CD image is missing. It was moved or deleted: edit the machine and choose it again.",
+    "boot_cd_none": "The machine boots from CD-ROM but has no CD image. Choose one or boot from the hard disk.",
+    "boot_disk_none": "The machine boots from the hard disk but has no disk image. Choose one or boot from the CD-ROM.",
+    "bios_missing": "The PC firmware is missing from the package. Reinstall QEMU from the Store.",
+    "thread": "QEMU could not start its worker thread. Close other apps and try again.",
+    "opengl": "OpenGL is not available",
+    "no_picker": "The file picker is not available in this version of Nexvyn OS.",
+    "pick_failed": "The file could not be chosen. Try again."
+  }
+}

@@ -6,7 +6,7 @@
   "source": "https://github.com/joncampbell123/dosbox-x",
   "sourceUrl": "https://github.com/joncampbell123/dosbox-x",
   "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-  "version": "1.0.0-beta.4",
+  "version": "1.1.0",
   "players": "1",
   "age": "everyone",
   "minSdk": "1.16",
@@ -54,5 +54,9 @@
       "wait 3"
     ]
   ],
-  "minOs": "1.4.74"
+  "minOs": "1.4.74",
+  "changelog": {
+    "en": "1.1.0: Fixes the crash when starting a game (sdmc: paths were taken for archives), the crash when closing the window, and the dynamic core running without executable memory. Opens in a window with a full-screen button, Alt+Enter or L+R+Minus. New launcher: game library in grid and list views with search, sort, favorites, recent games and play time, details panel with per-game settings and save states with thumbnails, tabbed settings (video, audio, controls, system, paths), controls remapping, help and a first-run screen. Pad shortcuts: L+R+Plus menu, L+R+ZL save state, L+R+ZR load state.",
+    "tr": "1.1.0: Oyun başlatırken oluşan çökme (sdmc: yolları arşiv sanılıyordu), pencere kapatılırken oluşan çökme ve dinamik çekirdeğin çalıştırılabilir bellek olmadan çalışması giderildi. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya L+R+Eksi. Yeni launcher: arama, sıralama, favoriler, son oyunlar ve oynama süreli ızgara/liste kütüphane, oyuna özel ayarlar ve küçük resimli kayıt durumları içeren ayrıntı paneli, sekmeli ayarlar (görüntü, ses, kontroller, sistem, klasörler), tuş ataması, yardım ve ilk açılış ekranı. Kol kısayolları: L+R+Artı menü, L+R+ZL kaydet, L+R+ZR yükle."
+  }
 }

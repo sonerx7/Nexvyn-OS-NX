@@ -11,19 +11,19 @@
     "zh": "DOSBox-X"
   },
   "description": {
-    "en": "DOSBox-X 2026.12.01 for Nexvyn OS 1.4.74 (beta). Signed 1.4.74 build with the launcher, Digger (1983) and SkyRoads (1993), SDL2 audio and Switch controller. The launcher and the DOSBox-X frontend start; the DOS session still stops after COMMAND.COM with an access violation/emulator exit. Beta only; no commercial games or BIOS.",
-    "tr": "Nexvyn OS 1.4.74 için DOSBox-X 2026.12.01 (beta). 1.4.74 imzalı derleme; launcher, Digger (1983), SkyRoads (1993), SDL2 ses ve Switch controller. Launcher ve DOSBox-X önyüzü açılıyor; DOS oturumu COMMAND.COM sonrası erişim ihlali/emülatör çıkışıyla duruyor. Yalnız beta; ticari oyun/BIOS yok.",
-    "de": "DOSBox-X 2026.12.01 für Nexvyn OS 1.4.74 (Beta). Signierter 1.4.74-Build mit Launcher, Digger (1983), SkyRoads (1993), SDL2-Audio und Switch-Controller. Launcher und DOSBox-X-Frontend starten; die DOS-Sitzung stoppt weiterhin nach COMMAND.COM mit Zugriffsfehler/Emulator-Abbruch. Nur Beta; keine kommerziellen Spiele/BIOS.",
-    "es": "DOSBox-X 2026.12.01 para Nexvyn OS 1.4.74 (beta). Compilación 1.4.74 firmada con lanzador, Digger (1983), SkyRoads (1993), audio SDL2 y mando Switch. El lanzador y el frontend DOSBox-X arrancan; la sesión DOS sigue parando tras COMMAND.COM con violación de acceso/salida del emulador. Solo beta; sin juegos comerciales/BIOS.",
-    "fr": "DOSBox-X 2026.12.01 pour Nexvyn OS 1.4.74 (bêta). Build 1.4.74 signé avec lanceur, Digger (1983), SkyRoads (1993), audio SDL2 et manette Switch. Le lanceur et le frontend DOSBox-X démarrent ; la session DOS s'arrête encore après COMMAND.COM avec violation d'accès/sortie de l'émulateur. Bêta uniquement ; aucun jeu commercial/BIOS.",
-    "ja": "Nexvyn OS 1.4.74 向け DOSBox-X 2026.12.01（ベータ）。署名済み 1.4.74 ビルド。ランチャー、Digger (1983)、SkyRoads (1993)、SDL2 オーディオ、Switch コントローラー。ランチャーと DOSBox-X フロントエンドは起動しますが、DOS セッションは COMMAND.COM 後にアクセス違反/エミュレーター終了で停止します。ベータのみ。商用ゲーム/BIOS なし。",
-    "ko": "Nexvyn OS 1.4.74용 DOSBox-X 2026.12.01(베타). 서명된 1.4.74 빌드로 런처, Digger(1983), SkyRoads(1993), SDL2 오디오, Switch 컨트롤러를 포함합니다. 런처와 DOSBox-X 프런트엔드는 시작되지만 DOS 세션은 COMMAND.COM 이후 액세스 위반/에뮬레이터 종료로 멈춥니다. 베타 전용. 상용 게임/BIOS 없음.",
-    "zh": "适用于 Nexvyn OS 1.4.74 的 DOSBox-X 2026.12.01（测试版）。已签名 1.4.74 构建，含启动器、Digger (1983)、SkyRoads (1993)、SDL2 音频和 Switch 手柄。启动器与 DOSBox-X 前端可启动，但 DOS 会话在 COMMAND.COM 后仍因访问冲突/模拟器退出而停止。仅测试版；不含商业游戏/BIOS。"
+    "en": "DOSBox-X MS-DOS emulator for Nexvyn OS.",
+    "tr": "Nexvyn OS için DOSBox-X MS-DOS emülatörü.",
+    "de": "DOSBox-X MS-DOS-Emulator für Nexvyn OS.",
+    "es": "Emulador MS-DOS DOSBox-X para Nexvyn OS.",
+    "fr": "Émulateur MS-DOS DOSBox-X pour Nexvyn OS.",
+    "ja": "Nexvyn OS 向け DOSBox-X MS-DOS エミュレーター。",
+    "ko": "Nexvyn OS용 DOSBox-X MS-DOS 에뮬레이터.",
+    "zh": "适用于 Nexvyn OS 的 DOSBox-X MS-DOS 模拟器。"
   },
-  "version": "1.0.0-beta.4",
+  "version": "1.1.0",
   "category": "games",
   "runtime": "native",
-  "mode": "fullscreen",
+  "mode": "window",
   "minSdk": "1.16",
   "targetSdk": "1.16",
   "minNative": "1.5",
@@ -38,11 +38,10 @@
   "mainStackKiB": 2048,
   "loadingHint": true,
   "fullscreenPause": true,
-  "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-  "minOs": "1.4.74",
   "grants": [
     "jit",
     "fault"
   ],
-  "allocator": "system"
+  "allocator": "system",
+  "minOs": "1.4.74"
 }

@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "PC 模拟器：用磁盘和光盘镜像运行 DOS、Linux 等 x86 系统",
+  "common": {
+    "back": "返回",
+    "cancel": "取消",
+    "on": "开",
+    "off": "关"
+  },
+  "status": {
+    "ready": "就绪",
+    "needs_attention": "需要检查",
+    "favorite": "收藏",
+    "error": "错误"
+  },
+  "action": {
+    "start": "启动",
+    "edit": "编辑",
+    "favorite": "加入收藏",
+    "unfavorite": "取消收藏",
+    "new_vm": "新建虚拟机",
+    "settings": "设置",
+    "help": "帮助",
+    "fullscreen": "全屏",
+    "window": "窗口",
+    "fullscreen_short": "全屏",
+    "browse": "浏览...",
+    "remove": "移除",
+    "save": "保存",
+    "delete": "删除"
+  },
+  "library": {
+    "title": "虚拟机",
+    "search": "搜索虚拟机",
+    "grid": "网格",
+    "list": "列表",
+    "favorites_only": "收藏",
+    "favorite_mark": "收藏",
+    "no_match": "没有符合搜索或筛选条件的虚拟机。",
+    "hint": "选择一台虚拟机，再选一次或按“启动”即可运行。",
+    "choose_image": "选择磁盘或光盘镜像"
+  },
+  "details": {
+    "summary": "{0}，内存 {1} MB，{2} 个 CPU（{3}）",
+    "disk": "硬盘",
+    "cdrom": "光驱",
+    "path": "磁盘路径",
+    "boot": "启动设备",
+    "last_played": "上次启动",
+    "playtime": "使用时间",
+    "playtime_value": "{0} 小时 {1} 分钟",
+    "snapshots": "快照",
+    "snapshots_yes": "可用（qcow2 磁盘）",
+    "snapshots_no": "快照需要 qcow2 磁盘镜像",
+    "never": "从未",
+    "none": "无"
+  },
+  "welcome": {
+    "title": "欢迎使用 QEMU",
+    "body": "QEMU 运行一台完整的 PC：固件、磁盘、光驱、键盘和鼠标。选择一个磁盘或光盘镜像来创建你的第一台虚拟机。",
+    "choose_image": "选择磁盘或光盘镜像...",
+    "create": "创建空虚拟机",
+    "add_demo": "添加 KolibriOS 演示",
+    "where_title": "镜像放在哪里",
+    "where_body": "把磁盘镜像（.img、.raw、.qcow2）和光盘镜像（.iso）复制到 SD 卡任意位置，例如名为 VMs 的文件夹，然后用“浏览”选择。QEMU 不会改动你选择的文件，虚拟机写入的磁盘镜像除外。",
+    "bios": "已内置 PC 固件（SeaBIOS），无需任何 BIOS 文件。"
+  },
+  "edit": {
+    "title": "编辑虚拟机",
+    "title_new": "新建虚拟机",
+    "default_name": "我的电脑",
+    "general": "常规",
+    "name": "名称",
+    "os": "系统类型",
+    "hardware": "硬件",
+    "machine": "芯片组",
+    "cpu": "处理器",
+    "cpus": "处理器数量：{0}",
+    "cpus_hint": "额外的虚拟处理器共用主机的同一个核心，通常 1 个最快。",
+    "ram": "内存：{0} MB",
+    "vga": "显卡",
+    "media": "驱动器",
+    "disk": "硬盘镜像",
+    "cdrom": "光盘镜像",
+    "choose_disk": "选择硬盘镜像",
+    "choose_cdrom": "选择光盘镜像",
+    "file_found": "已找到，{0}",
+    "file_missing": "缺失：文件已被移动或删除",
+    "boot": "启动设备",
+    "pointer": "指针设备",
+    "pointer_hint": "数位板能精确跟随手指，但客户系统需要支持 USB。PS/2 鼠标在任何系统中都能用，包括 DOS。",
+    "delete_hint": "删除只会把虚拟机从列表中移除，镜像文件仍保留在 SD 卡上。"
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "其他"
+  },
+  "machine": {
+    "pc": "i440FX（PC，适合旧系统）",
+    "q35": "Q35（较新的 PC）"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64 位（默认）",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "全部功能"
+  },
+  "vga": {
+    "std": "标准 VGA",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "硬盘",
+    "cd": "光驱",
+    "cd_disk": "先光驱，再硬盘"
+  },
+  "pointer": {
+    "tablet": "USB 数位板（绝对坐标）",
+    "ps2": "PS/2 鼠标（相对移动）"
+  },
+  "scale": {
+    "fit": "适应窗口，保持比例",
+    "stretch": "拉伸到窗口",
+    "integer": "整数倍缩放"
+  },
+  "sort": {
+    "recent": "最近使用",
+    "name": "名称",
+    "playtime": "使用最多"
+  },
+  "settings": {
+    "title": "设置",
+    "video": "视频",
+    "audio": "音频",
+    "controls": "操作",
+    "system": "系统",
+    "paths": "路径",
+    "about": "关于",
+    "start_fullscreen": "以全屏启动虚拟机",
+    "scale": "画面大小",
+    "smooth": "平滑画面",
+    "show_fps": "显示每秒画面更新次数",
+    "show_fps_hint": "统计客户系统画面变化的次数。应用的帧率显示在系统性能面板中。",
+    "reset_video": "重置视频设置",
+    "sound": "声音",
+    "audio_unavailable": "此版本不支持声音：客户系统在没有声卡输出的情况下运行。",
+    "pointer": "指针",
+    "pointer_speed": "摇杆指针速度：{0}",
+    "mapping": "手柄按键",
+    "press_button": "请按一个键...",
+    "conflict": "此按键被使用了两次",
+    "mapping_fixed": "十字键：方向键。左摇杆：指针。右摇杆：滚轮。+：菜单。这些是固定的。",
+    "reset_mapping": "重置按键",
+    "code_cache": "代码缓存",
+    "code_cache_hint": "用于存放翻译后客户代码的内存。缓存越大，大型系统越流畅。对下次启动的虚拟机生效。",
+    "accel": "处理器模拟",
+    "accel_value": "TCG + Nexvyn JIT",
+    "path_vms": "虚拟机设置和镜像",
+    "path_bios": "固件（内置）"
+  },
+  "about": {
+    "version": "版本",
+    "emulator": "模拟器",
+    "firmware": "固件",
+    "license": "许可证",
+    "body": "QEMU 是 QEMU 项目的自由软件，采用 GNU GPL 第 2 版许可。源代码和 Nexvyn OS 补丁见软件包说明。"
+  },
+  "act": {
+    "enter": "回车",
+    "escape": "Esc",
+    "space": "空格",
+    "backspace": "退格",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "left_click": "左键单击",
+    "right_click": "右键单击",
+    "middle_click": "中键单击"
+  },
+  "help": {
+    "title": "帮助",
+    "pad": "手柄",
+    "touch": "触摸屏",
+    "kbm": "键盘和鼠标",
+    "dpad": "十字键",
+    "arrows": "方向键",
+    "lstick": "左摇杆",
+    "pointer": "移动指针",
+    "rstick": "右摇杆",
+    "wheel": "鼠标滚轮",
+    "menu": "打开菜单（暂停虚拟机）",
+    "fullscreen": "切换全屏",
+    "tap": "轻点",
+    "tap_action": "单击（数位板：在手指处）",
+    "drag": "拖动",
+    "drag_action": "数位板：按住按键拖动。PS/2 鼠标：像触控板一样移动指针",
+    "two_finger": "双指轻点",
+    "right_click": "右键单击",
+    "toolbar": "右下角按钮",
+    "toolbar_action": "菜单、全屏、屏幕键盘",
+    "keys": "按键",
+    "keys_action": "发送到虚拟机",
+    "mouse": "鼠标",
+    "mouse_action": "在虚拟机中移动和单击",
+    "tips": "提示",
+    "tips_body": "QEMU 每次运行一台虚拟机：停止虚拟机会关闭 QEMU。请使用菜单中的“关机”让客户系统正常关闭。处理器是模拟的，所以现代桌面系统会很慢；DOS、KolibriOS、FreeDOS 和小型 Linux 效果最好。"
+  },
+  "loading": {
+    "title": "正在启动 {0}",
+    "machine": "正在准备虚拟机...",
+    "firmware": "正在启动固件...",
+    "hint": "固件绘制出第一帧画面后，虚拟机屏幕就会出现。",
+    "slow": "比平时更久。较大的光盘镜像和较多内存会让启动变慢。",
+    "cancel": "停止并关闭"
+  },
+  "menu": {
+    "paused": "已暂停",
+    "resume": "继续",
+    "keyboard": "屏幕键盘",
+    "cad": "发送 Ctrl+Alt+Del",
+    "save_snapshot": "保存快照",
+    "load_snapshot": "载入快照",
+    "reset": "重置虚拟机",
+    "powerdown": "关机（请求客户系统）",
+    "stop": "停止虚拟机并关闭",
+    "hint": "按 + 或 F12 打开此菜单，按 B 关闭。",
+    "short": "菜单",
+    "keyboard_short": "按键",
+    "snapshot_saved": "快照已保存",
+    "snapshot_loaded": "快照已载入",
+    "snapshot_failed": "快照失败：{0}"
+  },
+  "confirm": {
+    "delete_title": "删除虚拟机",
+    "delete_body": "要从列表中移除“{0}”吗？镜像文件仍保留在 SD 卡上。",
+    "reset_body": "现在重置虚拟机吗？客户系统中未保存的工作将丢失。",
+    "stop_body": "停止虚拟机并关闭 QEMU 吗？客户系统中未保存的工作将丢失。"
+  },
+  "game": {
+    "updates": "每秒画面更新 {0} 次"
+  },
+  "error": {
+    "title": "虚拟机无法启动",
+    "no_media": "此虚拟机没有磁盘或光盘镜像。请编辑并选择一个镜像。",
+    "disk_missing": "找不到硬盘镜像。它已被移动或删除：请编辑虚拟机并重新选择。",
+    "cdrom_missing": "找不到光盘镜像。它已被移动或删除：请编辑虚拟机并重新选择。",
+    "boot_cd_none": "虚拟机从光驱启动，但没有光盘镜像。请选择一个，或改为从硬盘启动。",
+    "boot_disk_none": "虚拟机从硬盘启动，但没有磁盘镜像。请选择一个，或改为从光驱启动。",
+    "bios_missing": "软件包中缺少 PC 固件。请从商店重新安装 QEMU。",
+    "thread": "QEMU 无法启动工作线程。请关闭其他应用后重试。",
+    "opengl": "OpenGL 不可用",
+    "no_picker": "此版本的 Nexvyn OS 不提供文件选择器。",
+    "pick_failed": "无法选择文件，请重试。"
+  }
+}

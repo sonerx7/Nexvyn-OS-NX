@@ -1,42 +1,50 @@
 {
-  "id": "com.nexvyn.qemu",
-  "name": {
-    "en": "QEMU (PC Emulator)",
-    "tr": "QEMU (PC Emülatörü)",
-    "de": "QEMU (PC-Emulator)",
-    "es": "QEMU (Emulador de PC)",
-    "fr": "QEMU (Émulateur PC)",
-    "ja": "QEMU (PCエミュレーター)",
-    "ko": "QEMU (PC 에뮬레이터)",
-    "zh": "QEMU（PC 模拟器）"
-  },
-  "description": {
-    "en": "QEMU 11.1.4 x86_64 system emulator for Nexvyn OS. Boots a raw disk image or the included KolibriOS demo.",
-    "tr": "Nexvyn OS için QEMU 11.1.4 x86_64 sistem emülatörü. Ham disk imajını veya paket içindeki KolibriOS demosunu başlatır.",
-    "de": "QEMU 11.1.4 x86_64 Systememulator für Nexvyn OS. Startet ein Raw-Disk-Image oder die enthaltene KolibriOS-Demo.",
-    "es": "Emulador de sistema QEMU 11.1.4 x86_64 para Nexvyn OS. Arranca una imagen de disco raw o la demo KolibriOS incluida.",
-    "fr": "Émulateur système QEMU 11.1.4 x86_64 pour Nexvyn OS. Démarre une image disque brute ou la démo KolibriOS incluse.",
-    "ja": "Nexvyn OS 向け QEMU 11.1.4 x86_64 システムエミュレーター。RAW ディスクイメージまたは同梱の KolibriOS デモを起動します。",
-    "ko": "Nexvyn OS용 QEMU 11.1.4 x86_64 시스템 에뮬레이터. RAW 디스크 이미지 또는 포함된 KolibriOS 데모를 부팅합니다.",
-    "zh": "适用于 Nexvyn OS 的 QEMU 11.1.4 x86_64 系统模拟器。可启动 RAW 磁盘镜像或内置的 KolibriOS 演示。"
-  },
-  "version": "11.1.4",
-  "category": "games",
-  "runtime": "native",
-  "mode": "window",
-  "minSdk": "1.16",
-  "targetSdk": "1.16",
-  "minNative": "1.5",
-  "targetNative": "1.5",
-  "main": "qemu.nxvmod",
-  "gamepad": true,
-  "liveResize": true,
-  "grants": [
-    "jit"
-  ],
-  "permissions": [],
-  "memory": 1536,
-  "mainStackKiB": 4096,
-  "loadingHint": true,
-  "fullscreenPause": true
+    "id": "com.nexvyn.qemu",
+    "name": {
+        "en": "QEMU (PC Emulator)",
+        "tr": "QEMU (PC Emülatörü)",
+        "de": "QEMU (PC-Emulator)",
+        "es": "QEMU (Emulador de PC)",
+        "fr": "QEMU (Émulateur PC)",
+        "ja": "QEMU (PC エミュレーター)",
+        "ko": "QEMU (PC 에뮬레이터)",
+        "zh": "QEMU（PC 模拟器）"
+    },
+    "description": {
+        "en": "QEMU 11.1.4 x86_64 PC emulator. Create virtual machines from disk and CD images, with a VM library, snapshots for qcow2 disks and the included KolibriOS demo.",
+        "tr": "QEMU 11.1.4 x86_64 PC emülatörü. Disk ve CD imajlarından sanal makine oluşturun; makine kitaplığı, qcow2 disklerde anlık görüntü ve paketteki KolibriOS demosu.",
+        "de": "QEMU 11.1.4 x86_64 PC-Emulator. Erstellt virtuelle Maschinen aus Disk- und CD-Images, mit Maschinenbibliothek, Snapshots für qcow2-Disks und der enthaltenen KolibriOS-Demo.",
+        "es": "Emulador de PC QEMU 11.1.4 x86_64. Crea máquinas virtuales desde imágenes de disco y CD, con biblioteca de máquinas, instantáneas en discos qcow2 y la demo KolibriOS incluida.",
+        "fr": "Émulateur PC QEMU 11.1.4 x86_64. Crée des machines virtuelles à partir d'images de disque et de CD, avec bibliothèque de machines, instantanés pour disques qcow2 et la démo KolibriOS incluse.",
+        "ja": "QEMU 11.1.4 x86_64 PC エミュレーター。ディスクや CD のイメージから仮想マシンを作成できます。マシン一覧、qcow2 ディスクのスナップショット、同梱の KolibriOS デモ付き。",
+        "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 디스크와 CD 이미지로 가상 머신을 만듭니다. 머신 목록, qcow2 디스크 스냅숏, 포함된 KolibriOS 데모를 제공합니다.",
+        "zh": "QEMU 11.1.4 x86_64 PC 模拟器。用磁盘和光盘镜像创建虚拟机，提供虚拟机库、qcow2 磁盘快照和内置的 KolibriOS 演示。"
+    },
+    "version": "11.1.5",
+    "category": "games",
+    "runtime": "native",
+    "mode": "window",
+    "window": {
+        "width": 1080,
+        "height": 680,
+        "minWidth": 640,
+        "minHeight": 420,
+        "resizable": true
+    },
+    "minSdk": "1.16",
+    "targetSdk": "1.16",
+    "minNative": "1.5",
+    "targetNative": "1.5",
+    "main": "qemu.nxvmod",
+    "gamepad": true,
+    "liveResize": true,
+    "grants": [
+        "jit"
+    ],
+    "permissions": [],
+    "memory": 1536,
+    "mainStackKiB": 4096,
+    "loadingHint": true,
+    "fullscreenPause": true,
+    "allocator": "system"
 }

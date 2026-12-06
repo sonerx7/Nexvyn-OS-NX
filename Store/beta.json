@@ -129,13 +129,13 @@
         "ko": "Nexvyn OS 1.4.74용 DOSBox-X 2026.12.01(베타). 서명된 1.4.74 빌드로 런처, Digger(1983), SkyRoads(1993), SDL2 오디오, Switch 컨트롤러를 포함합니다. 런처와 DOSBox-X 프런트엔드는 시작되지만 DOS 세션은 COMMAND.COM 이후 액세스 위반/에뮬레이터 종료로 멈춥니다. 베타 전용. 상용 게임/BIOS 없음.",
         "zh": "适用于 Nexvyn OS 1.4.74 的 DOSBox-X 2026.12.01（测试版）。已签名 1.4.74 构建，含启动器、Digger (1983)、SkyRoads (1993)、SDL2 音频和 Switch 手柄。启动器与 DOSBox-X 前端可启动，但 DOS 会话在 COMMAND.COM 后仍因访问冲突/模拟器退出而停止。仅测试版；不含商业游戏/BIOS。"
       },
-      "version": "1.0.0-beta.4",
-      "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
+      "version": "1.1.0",
+      "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
-      "size": 10751522,
-      "sha256": "5cb713f4f227406a72444344fdf15a9b0e9138aa0fe86fef504bd496bf5e0e2a",
+      "size": 10866636,
+      "sha256": "6afc7ad889a2591764832eb2f97465c85e1679844b12f03c4c7cd1384798728a",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -143,7 +143,9 @@
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/1.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/2.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/3.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/5.png"
       ],
       "featured": false,
       "license": "GPL-2.0-or-later",
@@ -159,6 +161,10 @@
         "ko": "MS-DOS 에뮬레이터(베타)",
         "zh": "MS-DOS 模拟器（测试版）"
       },
+      "changelog": {
+        "en": "1.1.0: Fixes the crash when starting a game (sdmc: paths were taken for archives), the crash when closing the window, and the dynamic core running without executable memory. Opens in a window with a full-screen button, Alt+Enter or L+R+Minus. New launcher: game library in grid and list views with search, sort, favorites, recent games and play time, details panel with per-game settings and save states with thumbnails, tabbed settings (video, audio, controls, system, paths), controls remapping, help and a first-run screen. Pad shortcuts: L+R+Plus menu, L+R+ZL save state, L+R+ZR load state.",
+        "tr": "1.1.0: Oyun başlatırken oluşan çökme (sdmc: yolları arşiv sanılıyordu), pencere kapatılırken oluşan çökme ve dinamik çekirdeğin çalıştırılabilir bellek olmadan çalışması giderildi. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya L+R+Eksi. Yeni launcher: arama, sıralama, favoriler, son oyunlar ve oynama süreli ızgara/liste kütüphane, oyuna özel ayarlar ve küçük resimli kayıt durumları içeren ayrıntı paneli, sekmeli ayarlar (görüntü, ses, kontroller, sistem, klasörler), tuş ataması, yardım ve ilk açılış ekranı. Kol kısayolları: L+R+Artı menü, L+R+ZL kaydet, L+R+ZR yükle."
+      },
       "minOs": "1.4.74",
       "minNative": "1.5",
       "kind": "emulator",
@@ -172,7 +178,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "com.sonerx7.portmarket",

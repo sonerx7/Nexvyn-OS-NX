@@ -8892,20 +8892,25 @@
         "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 DS ROM을 사용하세요.",
         "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
       },
-      "version": "0.1.5",
+      "version": "0.2.1",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2566708,
-      "sha256": "fbaeda8caee52e7a160edf366bdb13141d44672cda91425748a2cdc0f7a18e74",
+      "size": 2985390,
+      "sha256": "ba0f900fd1c054045fb0839b7ff297e5af4bdafb99141f0ff849f4729c085ee9",
       "minSdk": "1.16",
       "permissions": [
         "files"
       ],
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/2.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/5.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/6.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/7.png"
       ],
       "featured": false,
       "license": "GPL-3.0-or-later",
@@ -8922,14 +8927,8 @@
         "zh": "DS 模拟器"
       },
       "changelog": {
-        "en": "0.1.5: Repacks the 1.4.74-rebuilt module and launcher locales into a consistent Store package. The hosted nxn_run teardown fix is included, so the module no longer closes early; the 0.1.4 launcher localization fixes and the emulator core are unchanged.\n\n0.1.4: rebuilt for Nexvyn OS 1.4.74; fixed launcher localization keys and the Open ROM label; package metadata aligned. Powder 2D, BoxTest 3D, audio and save states included.",
-        "tr": "0.1.5: 1.4.74 ile yeniden derlenen modülü ve launcher çevirilerini tutarlı bir Store paketinde toplar. Hosted nxn_run kapanış düzeltmesi dahildir; modül erken kapanmaz; 0.1.4 launcher çeviri düzeltmeleri ve emülatör çekirdeği değişmedi.\n\n0.1.4: Nexvyn OS 1.4.74 için yeniden derlendi; launcher çeviri anahtarları ve Open ROM etiketi düzeltildi; paket metadatası hizalandı. Powder 2D, BoxTest 3D, ses ve kayıt durumları dahil.",
-        "de": "0.1.5: Packt das mit 1.4.74 neu gebaute Modul und die Launcher-Übersetzungen in ein konsistentes Store-Paket. Die Hosted-nxn_run-Teardown-Korrektur ist enthalten, das Modul beendet sich nicht mehr früh; 0.1.4-Launcher-Lokalisierung und Emulator-Kern bleiben unverändert.\n\n0.1.4: für Nexvyn OS 1.4.74 neu gebaut; Launcher-Übersetzungsschlüssel und Open-ROM-Beschriftung korrigiert; Paketmetadaten abgeglichen. Powder 2D, BoxTest 3D, Audio und Spielstände enthalten.",
-        "es": "0.1.5: Empaqueta de forma consistente el módulo recompilado para 1.4.74 y las traducciones del launcher. Incluye la corrección de cierre nxn_run alojado, por lo que el módulo ya no se cierra antes de tiempo; la localización del launcher 0.1.4 y el núcleo no cambian.\n\n0.1.4: recompilado para Nexvyn OS 1.4.74; corregidas las claves de traducción del launcher y la etiqueta Open ROM; metadatos del paquete alineados. Incluye Powder 2D, BoxTest 3D, audio y estados guardados.",
-        "fr": "0.1.5 : Regroupe le module recompilé pour 1.4.74 et les traductions du launcher dans un paquet Store cohérent. La correction de fermeture nxn_run hébergé est incluse, le module ne se ferme plus trop tôt ; la localisation du launcher 0.1.4 et le cœur restent inchangés.\n\n0.1.4 : recompilé pour Nexvyn OS 1.4.74 ; clés de traduction du launcher et libellé Open ROM corrigés ; métadonnées du paquet alignées. Powder 2D, BoxTest 3D, audio et sauvegardes inclus.",
-        "ja": "0.1.5: 1.4.74 で再ビルドしたモジュールとランチャー翻訳を一貫した Store パッケージにまとめます。ホスト型 nxn_run 終了修正を含み、モジュールが早期終了しません。0.1.4 のランチャー翻訳とエミュレータコアは変更ありません。\n\n0.1.4: Nexvyn OS 1.4.74 向けに再ビルド。ランチャーの翻訳キーと Open ROM 表示を修正し、パッケージメタデータを整合。Powder 2D、BoxTest 3D、オーディオ、セーブステートを同梱。",
-        "ko": "0.1.5: 1.4.74로 재빌드한 모듈과 런처 번역을 일관된 Store 패키지로 묶습니다. 호스팅 nxn_run 종료 수정이 포함되어 모듈이 조기 종료되지 않으며, 0.1.4 런처 번역과 에뮬레이터 코어는 변경되지 않습니다.\n\n0.1.4: Nexvyn OS 1.4.74용으로 재빌드. 런처 번역 키와 Open ROM 라벨을 수정하고 패키지 메타데이터를 정렬. Powder 2D, BoxTest 3D, 오디오, 세이브 스테이트 포함.",
-        "zh": "0.1.5：将 1.4.74 重新构建的模块和启动器翻译打包为一致的 Store 包。包含托管 nxn_run 退出修复，模块不再提前关闭；0.1.4 启动器本地化和模拟器核心保持不变。\n\n0.1.4：为 Nexvyn OS 1.4.74 重新构建；修复启动器翻译键和 Open ROM 标签；对齐包元数据。包含 Powder 2D、BoxTest 3D、音频和存档状态。"
+        "en": "0.2.1: All-new melonDS for Nexvyn OS. Opens in a window with a full-screen button, Alt+Enter or ZR+Plus. New launcher with a game library (grid and list, banner icons, search, sort, favorites, details panel), save states with thumbnails, global and per-game settings (video, audio, emulation, firmware, folders), DS button remapping, system and help pages. In-game menu with save/load state, settings and full screen. Homebrew games that need an SD card now boot (a virtual SD card is created per game). The interpreter is the default for accuracy; JIT is an experimental option. Stick-as-stylus option, all 8 languages.",
+        "tr": "0.2.1: Nexvyn OS için baştan yenilenen melonDS. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZR+Artı. Yeni launcher: oyun kütüphanesi (ızgara ve liste, banner simgeleri, arama, sıralama, favoriler, ayrıntı paneli), küçük resimli kayıt durumları, genel ve oyuna özel ayarlar (görüntü, ses, emülasyon, firmware, klasörler), DS tuş ataması, sistem ve yardım sayfaları. Oyun içi menüde kayıt/yükleme, ayarlar ve tam ekran. SD kart isteyen homebrew oyunlar artık açılıyor (her oyun için sanal SD kart oluşturulur). Doğruluk için varsayılan yorumlayıcı; JIT deneysel seçenek. Analog çubukla kalem seçeneği, 8 dilin tamamı."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -8942,8 +8941,12 @@
       ],
       "players": "1",
       "added": "2026-12-06",
-      "updated": "2026-12-06",
+      "updated": "2026-12-07",
       "history": [
+        {
+          "version": "0.2.1",
+          "date": "2026-12-07"
+        },
         {
           "version": "0.1.5",
           "date": "2026-12-06"
@@ -9951,13 +9954,13 @@
         "ko": "Play! PS2 (Beta)는 Play! HLE 코어(AArch64 JIT + OpenGL GS)를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .isz 및 홈브루 .elf 파일 실행\n• Sony BIOS 불필요 — 오픈소스 OpenPS2BIOS rom0 이미지를 포함하며 4MB BIOS도 가져올 수 있습니다\n• Speed/Balanced/Quality 프리셋, 해상도 스케일링, 실시간 FPS/EE HUD를 지원하는 AArch64 JIT\n• Joy-Con, Pro Controller, 터치 오버레이 및 메모리 카드 백업 지원\n• 오픈소스 홈브루 데모 2종(cubes, console) 포함. 상용 게임은 포함되지 않습니다\n• 0.2.3에서 시작 및 게임 실행 시 크래시를 수정했습니다.",
         "zh": "Play! PS2 (Beta) 将基于 Play! HLE 核心（AArch64 JIT + OpenGL GS）的 PlayStation 2 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持 PS2 .iso / .cue / .chd / .cso / .isz 及自制 .elf 文件\n• 无需 Sony BIOS — 内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 4MB BIOS\n• 支持 Speed/Balanced/Quality 预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持 Joy-Con、Pro Controller、触控覆盖层及记忆卡备份\n• 内含两个开源自制程序演示（cubes / console），不含商业游戏\n• 0.2.3 修复了启动时和开始游戏时的崩溃。"
       },
-      "version": "0.2.3",
+      "version": "0.3.0",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3672814,
-      "sha256": "8f06706c17045069b28ec25a4a22effcf58484aa65785df46405dfac059d3634",
+      "size": 3442943,
+      "sha256": "a7cb8ca767abce0ce6fceadc536a33f594cb5e5d8784fb3160f657d6b37da5b8",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -9967,7 +9970,8 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/1.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/2.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/3.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/4.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/5.png"
       ],
       "featured": false,
       "license": "BSD-2-Clause",
@@ -9984,14 +9988,8 @@
         "zh": "PlayStation 2 模拟器 · sonerx7"
       },
       "changelog": {
-        "en": "0.2.3: Fixed the app closing as soon as it opened and the crash when launching a game. Added JIT cache invalidation for self-modifying code and packed ELFs, set a valid initial stack for ps2-packer titles, and hardened memory-card/path handling. Bundles the open-source OpenPS2BIOS rom0 image and two homebrew demos.",
-        "tr": "0.2.3: Uygulamanın açılır açılmaz kapanması ve oyun başlatırken oluşan çökme giderildi. Kendini değiştiren kod ve paketlenmiş ELF'ler için JIT önbelleği geçersiz kılma eklendi, ps2-packer başlıkları için geçerli başlangıç yığını ayarlandı ve hafıza kartı/yol işlemleri sağlamlaştırıldı. Açık kaynaklı OpenPS2BIOS rom0 imajı ve iki homebrew demo paket içindedir.",
-        "de": "0.2.3: Absturz beim Öffnen der App und beim Starten eines Spiels behoben. JIT-Cache-Invalidierung für selbstmodifizierenden Code und gepackte ELFs, gültiger Anfangs-Stack für ps2-packer-Titel und robustere Memory-Card-/Pfadbehandlung. Open-Source-OpenPS2BIOS-rom0-Image und zwei Homebrew-Demos enthalten.",
-        "es": "0.2.3: Corregido el cierre inmediato al abrir la app y el fallo al iniciar un juego. Invalidación de caché JIT para código automodificable y ELF empaquetados, pila inicial válida para títulos de ps2-packer y manejo más robusto de memory card/rutas. Incluye la imagen rom0 OpenPS2BIOS de código abierto y dos demos homebrew.",
-        "fr": "0.2.3 : Correction de la fermeture immédiate de l'app et du crash au lancement d'un jeu. Invalidation du cache JIT pour le code automodifié et les ELF empaquetés, pile initiale valide pour les titres ps2-packer et gestion renforcée des memory cards/chemins. Inclut l'image rom0 OpenPS2BIOS open source et deux démos homebrew.",
-        "ja": "0.2.3: アプリを開いた直後の終了とゲーム起動時のクラッシュを修正。自己書き換えコードとパック済み ELF の JIT キャッシュ無効化、ps2-packer タイトルの初期スタック設定、メモリーカード／パス処理の堅牢化。オープンソースの OpenPS2BIOS rom0 イメージとホームブリューデモ2本を同梱。",
-        "ko": "0.2.3: 앱 실행 직후 종료되는 문제와 게임 실행 시 크래시를 수정했습니다. 자기 수정 코드 및 패키징된 ELF용 JIT 캐시 무효화, ps2-packer 타이틀의 유효한 초기 스택 설정, 메모리 카드/경로 처리 강화. 오픈소스 OpenPS2BIOS rom0 이미지와 홈브루 데모 2종 포함.",
-        "zh": "0.2.3：修复打开应用后立即退出以及开始游戏时崩溃的问题。为自修改代码和打包 ELF 增加 JIT 缓存失效，为 ps2-packer 标题设置有效的初始栈，并强化记忆卡/路径处理。内置开源 OpenPS2BIOS rom0 镜像和两个自制程序演示。"
+        "en": "0.3.0: Fixes app crashes while opening games: errors during disc loading now stop the game with a readable message instead of closing the app, JIT code memory grows in chunks instead of jumping to address 0 when full, and graphics errors are caught. Opens in a window with a full-screen button, Alt+Enter or ZL+ZR+R3; quick menu on ZL+ZR+L3. Library with search, sort, favorites, last played and play time; details show serial and region from SYSTEM.CNF. Built against Nexvyn OS 1.5.0.",
+        "tr": "0.3.0: Oyun açarken uygulamanın çökmesi giderildi: disk okuma hataları artık uygulamayı kapatmak yerine oyunu okunur bir mesajla durduruyor, JIT kod belleği dolunca 0 adresine atlamak yerine parça parça büyüyor ve grafik hataları yakalanıyor. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZL+ZR+R3; hızlı menü ZL+ZR+L3. Arama, sıralama, favoriler, son oynama ve oynama süreli kütüphane; ayrıntılarda SYSTEM.CNF'den seri no ve bölge. Nexvyn OS 1.5.0 ile derlendi."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10004,8 +10002,12 @@
       ],
       "players": "1",
       "added": "2026-11-29",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "history": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-07"
+        },
         {
           "version": "0.2.3",
           "date": "2026-12-04"
@@ -10050,20 +10052,24 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.4.74 필요.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.4.74。"
       },
-      "version": "0.5.9",
+      "version": "0.6.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 38001037,
-      "sha256": "744d592984ddec9c91118e1f6adf6d4a7afa5df2605e29c255ea4e2fa42c3ae7",
+      "size": 38070821,
+      "sha256": "d60396f31517c8ee5e444c610a29db1085d45ad7bcaeb93307a6827e29a2c447",
       "minSdk": "1.16",
       "permissions": [
         "network"
       ],
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/2.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/5.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/6.png"
       ],
       "featured": false,
       "license": "GPL-2.0-or-later",
@@ -10080,14 +10086,8 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.5.9: Restored the original PPSSPP app icon (four blue PlayStation face buttons). Engine unchanged; keeps the Nexvyn OS 1.4.74 shared JIT arena, system allocator and the verified 60 FPS build.",
-        "tr": "0.5.9: Orijinal PPSSPP uygulama ikonu (dört mavi PlayStation düğmesi) geri getirildi. Motor değişmedi; Nexvyn OS 1.4.74 paylaşımlı JIT arenası, sistem allocator’ı ve doğrulanmış 60 FPS derlemesi korunuyor.",
-        "de": "0.5.9: Das originale PPSSPP-App-Icon (vier blaue PlayStation-Tasten) wiederhergestellt. Engine unverändert; die gemeinsame JIT-Arena von Nexvyn OS 1.4.74, der System-Allocator und der verifizierte 60-FPS-Build bleiben erhalten.",
-        "es": "0.5.9: Restaurado el icono original de PPSSPP (cuatro botones azules de PlayStation). Motor sin cambios; se mantienen la arena JIT compartida de Nexvyn OS 1.4.74, el asignador del sistema y la compilación verificada a 60 FPS.",
-        "fr": "0.5.9 : Icône PPSSPP d’origine restaurée (quatre boutons PlayStation bleus). Moteur inchangé ; l’arène JIT partagée de Nexvyn OS 1.4.74, l’allocateur système et la build vérifiée à 60 FPS sont conservés.",
-        "ja": "0.5.9: PPSSPP のオリジナルアイコン（青い PlayStation ボタン 4 つ）に戻しました。エンジンは変更なし。Nexvyn OS 1.4.74 の共有 JIT アリーナ、システムアロケーター、検証済み 60 FPS ビルドを維持します。",
-        "ko": "0.5.9: PPSSPP 원본 아이콘(파란 PlayStation 버튼 4개)을 복원했습니다. 엔진은 변경되지 않았으며 Nexvyn OS 1.4.74 공유 JIT 아레나, 시스템 할당자, 검증된 60 FPS 빌드를 유지합니다.",
-        "zh": "0.5.9：恢复 PPSSPP 原始图标（四个蓝色 PlayStation 按钮）。引擎未变；保留 Nexvyn OS 1.4.74 共享 JIT 竞技场、系统分配器和已验证的 60 FPS 构建。"
+        "en": "0.6.0: Fixes the crash when starting homebrew games (a memory view was placed outside its block and corrupted the heap) and the 'executable not found' error for games in PSP/GAME. The default Turbo profile no longer skips every second frame, which halved the frame rate you saw. JIT code memory is reserved before boot; a fallback to the interpreter is logged and shown. The shader cache is kept between runs and the loading boost lasts until the game is up. Opens in a window with a full-screen button, Alt+Enter or L3+R3. New launcher: grid and list views, search, sort, filters, favorites, last played and play time, per-game settings, save-state manager. Optional performance HUD (FPS, speed, CPU and GPU mode, timings).",
+        "tr": "0.6.0: Homebrew oyunları başlatırken oluşan çökme (bir bellek görünümü bloğunun dışına konup heap'i bozuyordu) ve PSP/GAME içindeki oyunlardaki 'executable bulunamadı' hatası giderildi. Varsayılan Turbo profili artık her ikinci kareyi atlamıyor; bu, görülen kare hızını yarıya indiriyordu. JIT kod belleği açılıştan önce ayrılıyor; yorumlayıcıya düşüş loglanıyor ve gösteriliyor. Shader önbelleği korunuyor, yükleme hızlandırması oyun açılana kadar sürüyor. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya L3+R3. Yeni launcher: ızgara ve liste, arama, sıralama, filtreler, favoriler, son oynama ve oynama süresi, oyuna özel ayarlar, kayıt durumu yöneticisi. İsteğe bağlı performans göstergesi (FPS, hız, CPU ve GPU modu, süreler)."
       },
       "minOs": "1.4.74",
       "minNative": "1.4",
@@ -10102,8 +10102,12 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-06",
+      "updated": "2026-12-07",
       "history": [
+        {
+          "version": "0.6.0",
+          "date": "2026-12-07"
+        },
         {
           "version": "0.5.9",
           "date": "2026-12-06"
@@ -10226,7 +10230,7 @@
         "de": "QEMU (PC-Emulator)",
         "es": "QEMU (Emulador de PC)",
         "fr": "QEMU (Émulateur PC)",
-        "ja": "QEMU (PCエミュレーター)",
+        "ja": "QEMU (PC エミュレーター)",
         "ko": "QEMU (PC 에뮬레이터)",
         "zh": "QEMU（PC 模拟器）"
       },
@@ -10240,18 +10244,21 @@
         "ko": "QEMU 11.1.4가 Nexvyn OS에 PC 시스템 에뮬레이션을 제공합니다. 이 빌드는 x86_64 softmmu 타깃, SeaBIOS, TCG 인터프리터, Nexvyn SDL2 드라이버를 통한 SDL2 프런트엔드를 사용하여 게스트 영상, USB 키보드, 마우스, 터치, 컨트롤러 입력이 앱 창에서 동작합니다.\n\n• Nexvyn 플랫폼 패치가 적용된 QEMU 11.1.4(최신 안정판)\n• RAW x86 디스크 이미지를 부팅하며 플로피 이미지(1.44MB)는 플로피로 연결\n• 바로 사용할 수 있는 삭제 가능한 KolibriOS 0.7.7 플로피 데모 포함\n• 외부 BIOS 파일 불필요: SeaBIOS와 VGA 옵션 ROM 포함\n• 사용자 이미지는 앱 데이터 폴더에 disk.img로 넣으세요. 포함된 데모는 그대로 유지됩니다\n\n최대 호환성을 위해 TCG 인터프리터를 사용하며 실행 시 JIT 권한이 필요하지 않습니다. PC급 게스트는 데스크톱보다 느리게 부팅됩니다. 향후 릴리스에서 Nexvyn A64 JIT를 사용할 수 있습니다. 이 릴리스에서는 네트워크와 오디오가 비활성화되어 있습니다.",
         "zh": "QEMU 11.1.4 为 Nexvyn OS 带来 PC 系统模拟。此构建使用 x86_64 softmmu 目标、SeaBIOS、TCG 解释器，并通过 Nexvyn SDL2 驱动使用 SDL2 前端，因此来宾视频、USB 键盘、鼠标、触摸和手柄输入都能在应用窗口内工作。\n\n• 已应用 Nexvyn 平台补丁的 QEMU 11.1.4（最新稳定版）\n• 启动 RAW x86 磁盘镜像；软盘镜像（1.44 MB）作为软盘挂载\n• 内置可删除的 KolibriOS 0.7.7 软盘演示，开箱即用\n• 无需外部 BIOS：已内置 SeaBIOS 和 VGA 选项 ROM\n• 将自己的镜像作为 disk.img 放入应用数据文件夹；内置演示保持不变\n\n为获得最大兼容性使用 TCG 解释器，运行时不需要 JIT 权限。PC 级来宾启动会比桌面慢；未来版本可使用 Nexvyn A64 JIT。此版本禁用了网络和音频。"
       },
-      "version": "11.1.4",
+      "version": "11.1.5",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/qemu.nxvapp",
-      "size": 7675375,
-      "sha256": "92e9883a4959488050d4a1a606dc7e1b404aea9c7af99ba91b6f7cb9e3b34be0",
+      "size": 10094216,
+      "sha256": "d421349efeb070d11b4a1c2a6010c31acc7e3b9dc89f2a02fd84c828684a896e",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/2.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/5.png"
       ],
       "featured": false,
       "license": "GPL-2.0-or-later",
@@ -10267,6 +10274,10 @@
         "ko": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7",
         "zh": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7"
       },
+      "changelog": {
+        "en": "11.1.5: Fixes the start-up crash on Nexvyn OS 1.5.0 (coroutines now start on their own stack). Opens in a window with a full-screen button, Alt+Enter or ZL+Plus. New launcher: VM library in grid and list views with favorites, details panel, VM editor (machine, CPU, RAM, VGA, disk, CD-ROM, boot order), tabbed settings and a first-run screen. Floppy images boot from the floppy drive, and the guest PS/2 keyboard and mouse controller is back. Closing a running VM no longer stops the system. All 8 languages.",
+        "tr": "11.1.5: Nexvyn OS 1.5.0'daki açılış çökmesi giderildi (coroutine'ler artık kendi yığınlarında başlıyor). Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZL+Artı. Yeni launcher: ızgara ve liste görünümlü VM kütüphanesi, favoriler, ayrıntı paneli, VM düzenleyici (makine, CPU, RAM, VGA, disk, CD-ROM, açılış sırası), sekmeli ayarlar ve ilk açılış ekranı. Disket kalıpları disket sürücüsünden açılır, misafir PS/2 klavye ve fare denetleyicisi geri geldi. Çalışan VM'i kapatmak artık sistemi durdurmuyor. 8 dilin tamamı."
+      },
       "minNative": "1.5",
       "kind": "emulator",
       "emuCategory": "pc",
@@ -10279,8 +10290,12 @@
       ],
       "players": "1",
       "added": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-07",
       "history": [
+        {
+          "version": "11.1.5",
+          "date": "2026-12-07"
+        },
         {
           "version": "11.1.4",
           "date": "2026-12-03"
@@ -10863,14 +10878,14 @@
     {
       "id": "com.nexvyn.shadps4",
       "name": {
-        "en": "shadPS4 (Playstation 4 Emulator)",
-        "tr": "shadPS4 (Playstation 4 Emulator)",
-        "de": "shadPS4 (Playstation 4 Emulator)",
-        "es": "shadPS4 (Playstation 4 Emulator)",
-        "fr": "shadPS4 (Playstation 4 Emulator)",
-        "ja": "shadPS4 (Playstation 4 Emulator)",
-        "ko": "shadPS4 (Playstation 4 Emulator)",
-        "zh": "shadPS4 (Playstation 4 Emulator)"
+        "en": "shadPS4-NX",
+        "tr": "shadPS4-NX",
+        "de": "shadPS4-NX",
+        "es": "shadPS4-NX",
+        "fr": "shadPS4-NX",
+        "ja": "shadPS4-NX",
+        "ko": "shadPS4-NX",
+        "zh": "shadPS4-NX"
       },
       "description": {
         "en": "Early Beta build of shadPS4-NX bringing experimental PlayStation 4 emulation to Nexvyn OS on Switch using an x86_64-to-ARM64 Blink JIT engine, Orbis HLE layer, and GLES-to-OpenGL 4.3 bridge. Ported by sonerx7.\n\n• BETA NOTICE: Actively in development — currently aimed at PS4 homebrew (.pkg / eboot.bin) and early testing; commercial retail PS4 games are not expected to be playable yet.\n• Browse and launch your own PS4 homebrew PKG / eboot.bin packages from SD card\n• Blink x86_64 JIT recompiler on ARM64 with Orbis HLE, GLES-to-OpenGL 4.3 rendering, and gamepad / touch UI support (return to menu: L + R + Minus)\n• No games, firmware, or copyrighted files are included — bring your own homebrew or legally dumped titles.",
@@ -10882,13 +10897,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.8.1",
+      "version": "0.8.2",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 5111666,
-      "sha256": "9306ee6128e57121ac571a31010885b6230327fcc323ba5b6868641d17771cdc",
+      "size": 5135073,
+      "sha256": "dbbdf89c07d663fdd14c3b7fd6a25fec4bce11fcf0025867271dd07f480883e9",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10897,7 +10912,9 @@
       "screenshots": [
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/1.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/2.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/3.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/screenshots/5.png"
       ],
       "featured": true,
       "license": "GPL-2.0-only",
@@ -10914,8 +10931,8 @@
         "zh": "PS4 模拟器 (Beta)"
       },
       "changelog": {
-        "en": "0.8.1 (Beta): Nexvyn OS 1.4.74 compatibility release. The OS-side 1.4.74 JIT arena fixes and independent guard-page mappings apply automatically; this port uses one 32 MiB near Blink JIT buffer, so no arena carving is needed. Retains the 1.4.73 system allocator, batched fread/fgets/fgetc, 8 MiB PKG read-ahead, 14-button key remap, Max FPS / 3x Turbo and bundled-sample repair. Local Cyber Prism 3D / Neon Pong 2D guest image and clean close were verified. Still beta: commercial IL2CPP titles such as HiQ Ace still stop in libSceFios2; no universal 3x FPS guarantee.",
-        "tr": "0.8.1 (Beta): Nexvyn OS 1.4.74 uyumluluk sürümü. OS tarafındaki 1.4.74 JIT arena düzeltmeleri ve bağımsız koruma sayfalı eşlemeler otomatik uygulanır; bu port tek 32 MiB yakın Blink JIT tamponu kullandığı için arena carving gerekmez. 1.4.73 sistem allocator'ı, toplu fread/fgets/fgetc, 8 MiB PKG okuma ön belleği, 14 tuş ataması, Max FPS / 3x Turbo ve gömülü örnek onarımı korunuyor. Yerel Cyber Prism 3D / Neon Pong 2D guest görüntüsü ve temiz kapanış doğrulandı. Hâlâ beta: HiQ Ace gibi ticari IL2CPP oyunları libSceFios2 içinde duruyor; evrensel 3x FPS garantisi yok."
+        "en": "0.8.2 (Beta): Fixes the freeze while loading user game folders. Reads larger than 64 MiB no longer fail (a 475 MiB test game loads without a not-responding dialog), pread keeps the file position, file-backed mmap / sceKernelMmap now copy the file, and eboot.bin is loaded on a worker thread with progress. Opens in a window with a full-screen button, Alt+Enter or ZL+ZR+Plus. New library: grid and list views, sort, filter, favorites, play time, cover art from icon0.png and title / serial / region from param.sfo, details panel with per-game settings, and readable error dialogs. Still beta: commercial PS4 games are not expected to run.",
+        "tr": "0.8.2 (Beta): Kullanıcı oyun klasörlerini yüklerken oluşan donma giderildi. 64 MiB'tan büyük okumalar artık başarısız olmuyor (475 MiB'lık test oyunu yanıt vermiyor uyarısı olmadan yükleniyor), pread dosya konumunu koruyor, dosya tabanlı mmap / sceKernelMmap artık dosyayı kopyalıyor ve eboot.bin ilerleme göstergesiyle arka planda yükleniyor. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZL+ZR+Artı. Yeni kütüphane: ızgara ve liste görünümü, sıralama, filtre, favoriler, oynama süresi, icon0.png kapakları ve param.sfo'dan başlık / seri no / bölge, oyuna özel ayarlı ayrıntı paneli ve okunur hata pencereleri. Hâlâ beta: ticari PS4 oyunlarının çalışması beklenmez."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10928,8 +10945,12 @@
       ],
       "players": "1",
       "added": "2026-12-01",
-      "updated": "2026-12-06",
+      "updated": "2026-12-07",
       "history": [
+        {
+          "version": "0.8.2",
+          "date": "2026-12-07"
+        },
         {
           "version": "0.8.1",
           "date": "2026-12-06"

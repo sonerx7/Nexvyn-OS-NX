@@ -1,29 +1,36 @@
 {
   "id": "com.nexvyn.shadps4",
   "name": {
-    "en": "shadPS4 (Playstation 4 Emulator)",
-    "tr": "shadPS4 (Playstation 4 Emulator)",
-    "de": "shadPS4 (Playstation 4 Emulator)",
-    "es": "shadPS4 (Playstation 4 Emulator)",
-    "fr": "shadPS4 (Playstation 4 Emulator)",
-    "ja": "shadPS4 (Playstation 4 Emulator)",
-    "ko": "shadPS4 (Playstation 4 Emulator)",
-    "zh": "shadPS4 (Playstation 4 Emulator)"
+    "en": "shadPS4-NX",
+    "tr": "shadPS4-NX",
+    "de": "shadPS4-NX",
+    "es": "shadPS4-NX",
+    "fr": "shadPS4-NX",
+    "ja": "shadPS4-NX",
+    "ko": "shadPS4-NX",
+    "zh": "shadPS4-NX"
   },
   "description": {
-    "en": "Early beta PlayStation 4 emulator (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) for Nexvyn OS on Switch. Port by sonerx7.",
-    "tr": "Switch üzerindeki Nexvyn OS için erken beta PlayStation 4 emülatörü (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3). Port: sonerx7.",
-    "de": "Frühe Beta eines PlayStation-4-Emulators (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) für Nexvyn OS auf Switch. Port von sonerx7.",
-    "es": "Beta temprana del emulador de PlayStation 4 (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) para Nexvyn OS en Switch. Port por sonerx7.",
-    "fr": "Bêta précoce d'émulateur PlayStation 4 (x86_64 Blink JIT + Orbis HLE + OpenGL 4.3) pour Nexvyn OS sur Switch. Port par sonerx7.",
-    "ja": "Switch上のNexvyn OS向け早期ベータ PlayStation 4エミュレータ（x86_64 Blink JIT + Orbis HLE + OpenGL 4.3）。Port by sonerx7.",
-    "ko": "Switch용 Nexvyn OS 초기 베타 PlayStation 4 에뮬레이터(x86_64 Blink JIT + Orbis HLE + OpenGL 4.3). Port by sonerx7.",
-    "zh": "适用于 Switch 上 Nexvyn OS 的早期测试版 PlayStation 4 模拟器（x86_64 Blink JIT + Orbis HLE + OpenGL 4.3）。Port by sonerx7."
+    "en": "PlayStation 4 emulator prototype (x86_64 CPU interpreter + Orbis HLE + OpenGL 4.3)",
+    "tr": "PlayStation 4 emülatör prototipi (x86_64 CPU yorumlayıcı + Orbis HLE + OpenGL 4.3)",
+    "de": "PlayStation 4-Emulator-Prototyp (x86_64-CPU-Interpreter + Orbis-HLE + OpenGL 4.3)",
+    "es": "Prototipo de emulador de PlayStation 4 (intérprete CPU x86_64 + Orbis HLE + OpenGL 4.3)",
+    "fr": "Prototype d'émulateur PlayStation 4 (interpréteur CPU x86_64 + Orbis HLE + OpenGL 4.3)",
+    "ja": "PlayStation 4 エミュレータ プロトタイプ (x86_64 CPU インタプリタ + Orbis HLE + OpenGL 4.3)",
+    "ko": "PlayStation 4 에뮬레이터 프로토타입 (x86_64 CPU 인터프리터 + Orbis HLE + OpenGL 4.3)",
+    "zh": "PlayStation 4 模拟器原型 (x86_64 CPU 解释器 + Orbis HLE + OpenGL 4.3)"
   },
-  "version": "0.8.1",
+  "version": "0.8.2",
   "category": "games",
   "runtime": "native",
   "mode": "window",
+  "window": {
+    "width": 1200,
+    "height": 720,
+    "minWidth": 720,
+    "minHeight": 480,
+    "resizable": true
+  },
   "minSdk": "1.16",
   "targetSdk": "1.16",
   "minNative": "1.5",

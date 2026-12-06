@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "PC-Emulator: DOS, Linux und andere x86-Systeme aus Disk- und CD-Images starten",
+  "common": {
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "on": "An",
+    "off": "Aus"
+  },
+  "status": {
+    "ready": "Bereit",
+    "needs_attention": "Prüfen",
+    "favorite": "Favorit",
+    "error": "Fehler"
+  },
+  "action": {
+    "start": "Starten",
+    "edit": "Bearbeiten",
+    "favorite": "Zu Favoriten",
+    "unfavorite": "Kein Favorit",
+    "new_vm": "Neue Maschine",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "fullscreen": "Vollbild",
+    "window": "Fenster",
+    "fullscreen_short": "Voll",
+    "browse": "Wählen...",
+    "remove": "Entfernen",
+    "save": "Speichern",
+    "delete": "Löschen"
+  },
+  "library": {
+    "title": "Virtuelle Maschinen",
+    "search": "Maschinen suchen",
+    "grid": "Raster",
+    "list": "Liste",
+    "favorites_only": "Favoriten",
+    "favorite_mark": "Favorit",
+    "no_match": "Keine Maschine passt zur Suche oder zum Filter.",
+    "hint": "Wähle eine Maschine, dann wähle sie erneut oder drücke Starten.",
+    "choose_image": "Disk- oder CD-Image wählen"
+  },
+  "details": {
+    "summary": "{0}, {1} MB Speicher, {2} CPU ({3})",
+    "disk": "Festplatte",
+    "cdrom": "CD-ROM",
+    "path": "Image-Pfad",
+    "boot": "Starten von",
+    "last_played": "Zuletzt gestartet",
+    "playtime": "Nutzungszeit",
+    "playtime_value": "{0} Std. {1} Min.",
+    "snapshots": "Snapshots",
+    "snapshots_yes": "Verfügbar (qcow2-Festplatte)",
+    "snapshots_no": "Snapshots brauchen ein qcow2-Festplatten-Image",
+    "never": "Nie",
+    "none": "Keins"
+  },
+  "welcome": {
+    "title": "Willkommen bei QEMU",
+    "body": "QEMU startet einen kompletten PC: Firmware, Festplatte, CD-ROM, Tastatur und Maus. Wähle ein Disk- oder CD-Image für deine erste Maschine.",
+    "choose_image": "Disk- oder CD-Image wählen...",
+    "create": "Leere Maschine anlegen",
+    "add_demo": "KolibriOS-Demo hinzufügen",
+    "where_title": "Wohin mit den Images",
+    "where_body": "Kopiere Disk-Images (.img, .raw, .qcow2) und CD-Images (.iso) an einen beliebigen Ort auf der SD-Karte, z. B. in einen Ordner VMs, und wähle sie dann mit Wählen. QEMU ändert gewählte Dateien nie, außer dem Disk-Image, auf das die Maschine schreibt.",
+    "bios": "Die PC-Firmware (SeaBIOS) ist enthalten. Du brauchst keine BIOS-Datei."
+  },
+  "edit": {
+    "title": "Maschine bearbeiten",
+    "title_new": "Neue Maschine",
+    "default_name": "Mein PC",
+    "general": "Allgemein",
+    "name": "Name",
+    "os": "Systemtyp",
+    "hardware": "Hardware",
+    "machine": "Chipsatz",
+    "cpu": "Prozessor",
+    "cpus": "Prozessoren: {0}",
+    "cpus_hint": "Weitere virtuelle Prozessoren teilen sich denselben Konsolenkern: einer ist meist am schnellsten.",
+    "ram": "Speicher: {0} MB",
+    "vga": "Grafikkarte",
+    "media": "Laufwerke",
+    "disk": "Festplatten-Image",
+    "cdrom": "CD-ROM-Image",
+    "choose_disk": "Festplatten-Image wählen",
+    "choose_cdrom": "CD-Image wählen",
+    "file_found": "Gefunden, {0}",
+    "file_missing": "Fehlt: die Datei wurde verschoben oder gelöscht",
+    "boot": "Starten von",
+    "pointer": "Zeigegerät",
+    "pointer_hint": "Das Tablet folgt dem Finger genau, braucht aber USB-Unterstützung im Gastsystem. Die PS/2-Maus funktioniert überall, auch unter DOS.",
+    "delete_hint": "Löschen entfernt die Maschine aus der Liste. Die Image-Dateien bleiben auf der SD-Karte."
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "Andere"
+  },
+  "machine": {
+    "pc": "i440FX (PC, ideal für ältere Systeme)",
+    "q35": "Q35 (neuerer PC)"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64-Bit (Standard)",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "Alle Funktionen"
+  },
+  "vga": {
+    "std": "Standard-VGA",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "Festplatte",
+    "cd": "CD-ROM",
+    "cd_disk": "CD-ROM, dann Festplatte"
+  },
+  "pointer": {
+    "tablet": "USB-Tablet (absolut)",
+    "ps2": "PS/2-Maus (relativ)"
+  },
+  "scale": {
+    "fit": "Einpassen, Form behalten",
+    "stretch": "Auf Fenster strecken",
+    "integer": "Ganzzahlig skalieren"
+  },
+  "sort": {
+    "recent": "Zuletzt genutzt",
+    "name": "Name",
+    "playtime": "Meistgenutzt"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "video": "Bild",
+    "audio": "Ton",
+    "controls": "Steuerung",
+    "system": "System",
+    "paths": "Pfade",
+    "about": "Info",
+    "start_fullscreen": "Maschinen im Vollbild starten",
+    "scale": "Bildgröße",
+    "smooth": "Weiches Bild",
+    "show_fps": "Bildschirm-Updates pro Sekunde zeigen",
+    "show_fps_hint": "Zählt, wie oft sich das Bild des Gastes geändert hat. Die Bildrate der App zeigt das Leistungsfenster des Systems.",
+    "reset_video": "Bildeinstellungen zurücksetzen",
+    "sound": "Ton",
+    "audio_unavailable": "Ton ist in dieser Version nicht verfügbar: der Gast läuft ohne Soundausgabe.",
+    "pointer": "Zeiger",
+    "pointer_speed": "Stick-Zeigertempo: {0}",
+    "mapping": "Controller-Tasten",
+    "press_button": "Taste drücken...",
+    "conflict": "Diese Taste ist doppelt belegt",
+    "mapping_fixed": "Steuerkreuz: Pfeiltasten. Linker Stick: Zeiger. Rechter Stick: Mausrad. + öffnet das Menü. Diese sind fest.",
+    "reset_mapping": "Tasten zurücksetzen",
+    "code_cache": "Code-Cache",
+    "code_cache_hint": "Speicher für übersetzten Gastcode. Ein größerer Cache hilft großen Systemen. Gilt für die nächste gestartete Maschine.",
+    "accel": "Prozessor-Emulation",
+    "accel_value": "TCG mit dem Nexvyn-JIT",
+    "path_vms": "Maschinen-Einstellungen und Bilder",
+    "path_bios": "Firmware (enthalten)"
+  },
+  "about": {
+    "version": "Version",
+    "emulator": "Emulator",
+    "firmware": "Firmware",
+    "license": "Lizenz",
+    "body": "QEMU ist freie Software des QEMU-Projekts unter der GNU GPL Version 2. Quellcode und Nexvyn OS-Patches liegen den Paketnotizen bei."
+  },
+  "act": {
+    "enter": "Enter",
+    "escape": "Escape",
+    "space": "Leertaste",
+    "backspace": "Rücktaste",
+    "tab": "Tab",
+    "ctrl": "Strg",
+    "shift": "Umschalt",
+    "left_click": "Linksklick",
+    "right_click": "Rechtsklick",
+    "middle_click": "Mittelklick"
+  },
+  "help": {
+    "title": "Hilfe",
+    "pad": "Controller",
+    "touch": "Touchscreen",
+    "kbm": "Tastatur und Maus",
+    "dpad": "Steuerkreuz",
+    "arrows": "Pfeiltasten",
+    "lstick": "Linker Stick",
+    "pointer": "Zeiger bewegen",
+    "rstick": "Rechter Stick",
+    "wheel": "Mausrad",
+    "menu": "Menü öffnen (pausiert die Maschine)",
+    "fullscreen": "Vollbild an oder aus",
+    "tap": "Tippen",
+    "tap_action": "Klick (Tablet: am Finger)",
+    "drag": "Ziehen",
+    "drag_action": "Tablet: mit gedrückter Taste ziehen. PS/2-Maus: Zeiger wie ein Touchpad bewegen",
+    "two_finger": "Mit zwei Fingern tippen",
+    "right_click": "Rechtsklick",
+    "toolbar": "Tasten unten rechts",
+    "toolbar_action": "Menü, Vollbild, Bildschirmtastatur",
+    "keys": "Tasten",
+    "keys_action": "Gehen an die Maschine",
+    "mouse": "Maus",
+    "mouse_action": "Bewegt und klickt in der Maschine",
+    "tips": "Tipps",
+    "tips_body": "QEMU startet eine Maschine pro Sitzung: Stoppen der Maschine schließt QEMU. Nutze Ausschalten im Menü, damit der Gast sauber herunterfährt. Der Prozessor wird emuliert, daher laufen moderne Desktop-Systeme langsam; DOS, KolibriOS, FreeDOS und kleine Linux-Systeme eignen sich am besten."
+  },
+  "loading": {
+    "title": "{0} wird gestartet",
+    "machine": "Maschine wird vorbereitet...",
+    "firmware": "Firmware startet...",
+    "hint": "Das Bild der Maschine erscheint, sobald die Firmware ihr erstes Bild zeichnet.",
+    "slow": "Das dauert länger als üblich. Große CD-Images und viel Speicher starten langsamer.",
+    "cancel": "Stoppen und schließen"
+  },
+  "menu": {
+    "paused": "Pausiert",
+    "resume": "Fortsetzen",
+    "keyboard": "Bildschirmtastatur",
+    "cad": "Strg+Alt+Entf senden",
+    "save_snapshot": "Snapshot speichern",
+    "load_snapshot": "Snapshot laden",
+    "reset": "Maschine neu starten",
+    "powerdown": "Ausschalten (Gast fragen)",
+    "stop": "Maschine stoppen und schließen",
+    "hint": "+ oder F12 öffnet dieses Menü, B schließt es.",
+    "short": "Menü",
+    "keyboard_short": "Tasten",
+    "snapshot_saved": "Snapshot gespeichert",
+    "snapshot_loaded": "Snapshot geladen",
+    "snapshot_failed": "Snapshot fehlgeschlagen: {0}"
+  },
+  "confirm": {
+    "delete_title": "Maschine löschen",
+    "delete_body": "\"{0}\" aus der Liste löschen? Die Image-Dateien bleiben auf der SD-Karte.",
+    "reset_body": "Maschine jetzt neu starten? Ungespeicherte Arbeit im Gast geht verloren.",
+    "stop_body": "Maschine stoppen und QEMU schließen? Ungespeicherte Arbeit im Gast geht verloren."
+  },
+  "game": {
+    "updates": "{0} Bild-Updates/s"
+  },
+  "error": {
+    "title": "Die Maschine kann nicht starten",
+    "no_media": "Die Maschine hat weder Festplatte noch CD-Image. Bearbeite sie und wähle ein Image.",
+    "disk_missing": "Das Festplatten-Image fehlt. Es wurde verschoben oder gelöscht: bearbeite die Maschine und wähle es neu.",
+    "cdrom_missing": "Das CD-Image fehlt. Es wurde verschoben oder gelöscht: bearbeite die Maschine und wähle es neu.",
+    "boot_cd_none": "Die Maschine startet von CD-ROM, hat aber kein CD-Image. Wähle eines oder starte von der Festplatte.",
+    "boot_disk_none": "Die Maschine startet von der Festplatte, hat aber kein Image. Wähle eines oder starte von CD-ROM.",
+    "bios_missing": "Die PC-Firmware fehlt im Paket. Installiere QEMU erneut aus dem Store.",
+    "thread": "QEMU konnte seinen Arbeits-Thread nicht starten. Schließe andere Apps und versuche es erneut.",
+    "opengl": "OpenGL ist nicht verfügbar",
+    "no_picker": "Die Dateiauswahl gibt es in dieser Version von Nexvyn OS nicht.",
+    "pick_failed": "Die Datei konnte nicht gewählt werden. Versuche es erneut."
+  }
+}

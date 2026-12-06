@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "PC 에뮬레이터: 디스크와 CD 이미지로 DOS, Linux 등 x86 시스템을 실행합니다",
+  "common": {
+    "back": "뒤로",
+    "cancel": "취소",
+    "on": "켬",
+    "off": "끔"
+  },
+  "status": {
+    "ready": "준비됨",
+    "needs_attention": "확인 필요",
+    "favorite": "즐겨찾기",
+    "error": "오류"
+  },
+  "action": {
+    "start": "시작",
+    "edit": "편집",
+    "favorite": "즐겨찾기에 추가",
+    "unfavorite": "즐겨찾기에서 제거",
+    "new_vm": "새 머신",
+    "settings": "설정",
+    "help": "도움말",
+    "fullscreen": "전체 화면",
+    "window": "창",
+    "fullscreen_short": "전체 화면",
+    "browse": "찾아보기...",
+    "remove": "제거",
+    "save": "저장",
+    "delete": "삭제"
+  },
+  "library": {
+    "title": "가상 머신",
+    "search": "머신 검색",
+    "grid": "격자",
+    "list": "목록",
+    "favorites_only": "즐겨찾기",
+    "favorite_mark": "즐겨찾기",
+    "no_match": "검색어나 필터와 일치하는 머신이 없습니다.",
+    "hint": "머신을 고른 다음 다시 고르거나 시작을 누르면 실행됩니다.",
+    "choose_image": "디스크 또는 CD 이미지를 고르세요"
+  },
+  "details": {
+    "summary": "{0}, 메모리 {1} MB, CPU {2}개 ({3})",
+    "disk": "하드 디스크",
+    "cdrom": "CD-ROM",
+    "path": "디스크 경로",
+    "boot": "부팅 장치",
+    "last_played": "마지막 실행",
+    "playtime": "사용 시간",
+    "playtime_value": "{0}시간 {1}분",
+    "snapshots": "스냅숏",
+    "snapshots_yes": "사용 가능 (qcow2 디스크)",
+    "snapshots_no": "스냅숏에는 qcow2 디스크 이미지가 필요합니다",
+    "never": "없음",
+    "none": "없음"
+  },
+  "welcome": {
+    "title": "QEMU에 오신 것을 환영합니다",
+    "body": "QEMU는 펌웨어, 디스크, CD-ROM, 키보드, 마우스를 갖춘 PC 전체를 실행합니다. 디스크 또는 CD 이미지를 골라 첫 머신을 만드세요.",
+    "choose_image": "디스크 또는 CD 이미지 고르기...",
+    "create": "빈 머신 만들기",
+    "add_demo": "KolibriOS 데모 추가",
+    "where_title": "이미지를 둘 곳",
+    "where_body": "디스크 이미지(.img, .raw, .qcow2)와 CD 이미지(.iso)를 SD 카드의 아무 곳(예: VMs 폴더)에 복사한 뒤 찾아보기로 고르세요. QEMU는 고른 파일을 바꾸지 않습니다. 단, 머신이 쓰는 디스크 이미지는 예외입니다.",
+    "bios": "PC 펌웨어(SeaBIOS)가 포함되어 있습니다. BIOS 파일은 필요 없습니다."
+  },
+  "edit": {
+    "title": "머신 편집",
+    "title_new": "새 머신",
+    "default_name": "내 PC",
+    "general": "일반",
+    "name": "이름",
+    "os": "시스템 종류",
+    "hardware": "하드웨어",
+    "machine": "칩셋",
+    "cpu": "프로세서",
+    "cpus": "프로세서 수: {0}",
+    "cpus_hint": "추가 가상 프로세서는 본체의 같은 코어를 나눠 씁니다. 대개 1개가 가장 빠릅니다.",
+    "ram": "메모리: {0} MB",
+    "vga": "그래픽 카드",
+    "media": "드라이브",
+    "disk": "하드 디스크 이미지",
+    "cdrom": "CD-ROM 이미지",
+    "choose_disk": "하드 디스크 이미지를 고르세요",
+    "choose_cdrom": "CD 이미지를 고르세요",
+    "file_found": "찾음, {0}",
+    "file_missing": "없음: 파일이 이동되었거나 삭제되었습니다",
+    "boot": "부팅 장치",
+    "pointer": "포인팅 장치",
+    "pointer_hint": "태블릿은 손가락 위치를 정확히 따라가지만 게스트에서 USB를 지원해야 합니다. PS/2 마우스는 DOS를 포함해 어디서나 작동합니다.",
+    "delete_hint": "삭제하면 머신이 목록에서 사라집니다. 이미지 파일은 SD 카드에 남습니다."
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "기타"
+  },
+  "machine": {
+    "pc": "i440FX (PC, 오래된 시스템에 적합)",
+    "q35": "Q35 (더 최신 PC)"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64비트 (기본값)",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "모든 기능"
+  },
+  "vga": {
+    "std": "표준 VGA",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "하드 디스크",
+    "cd": "CD-ROM",
+    "cd_disk": "CD-ROM 다음 하드 디스크"
+  },
+  "pointer": {
+    "tablet": "USB 태블릿 (절대 좌표)",
+    "ps2": "PS/2 마우스 (상대 이동)"
+  },
+  "scale": {
+    "fit": "비율 유지하며 맞추기",
+    "stretch": "창에 맞게 늘이기",
+    "integer": "정수 배율"
+  },
+  "sort": {
+    "recent": "최근 사용",
+    "name": "이름",
+    "playtime": "많이 사용한 순"
+  },
+  "settings": {
+    "title": "설정",
+    "video": "비디오",
+    "audio": "오디오",
+    "controls": "조작",
+    "system": "시스템",
+    "paths": "경로",
+    "about": "정보",
+    "start_fullscreen": "머신을 전체 화면으로 시작",
+    "scale": "화면 크기",
+    "smooth": "부드러운 화면",
+    "show_fps": "초당 화면 갱신 횟수 표시",
+    "show_fps_hint": "게스트 화면이 바뀐 횟수를 셉니다. 앱의 프레임 속도는 시스템 성능 패널에 나옵니다.",
+    "reset_video": "비디오 설정 초기화",
+    "sound": "소리",
+    "audio_unavailable": "이 버전에서는 소리를 쓸 수 없습니다. 게스트는 사운드 카드 출력 없이 실행됩니다.",
+    "pointer": "포인터",
+    "pointer_speed": "스틱 포인터 속도: {0}",
+    "mapping": "컨트롤러 버튼",
+    "press_button": "버튼을 누르세요...",
+    "conflict": "이 버튼이 두 번 쓰였습니다",
+    "mapping_fixed": "방향 버튼: 화살표 키. 왼쪽 스틱: 포인터. 오른쪽 스틱: 휠. +: 메뉴. 이 설정은 고정입니다.",
+    "reset_mapping": "버튼 초기화",
+    "code_cache": "코드 캐시",
+    "code_cache_hint": "변환된 게스트 코드용 메모리입니다. 캐시가 크면 큰 시스템에 도움이 됩니다. 다음에 시작하는 머신부터 적용됩니다.",
+    "accel": "프로세서 에뮬레이션",
+    "accel_value": "TCG + Nexvyn JIT",
+    "path_vms": "머신 설정과 이미지",
+    "path_bios": "펌웨어 (포함됨)"
+  },
+  "about": {
+    "version": "버전",
+    "emulator": "에뮬레이터",
+    "firmware": "펌웨어",
+    "license": "라이선스",
+    "body": "QEMU는 QEMU 프로젝트의 자유 소프트웨어이며 GNU GPL 버전 2로 배포됩니다. 소스 코드와 Nexvyn OS 패치는 패키지 노트에 안내되어 있습니다."
+  },
+  "act": {
+    "enter": "Enter",
+    "escape": "Esc",
+    "space": "스페이스",
+    "backspace": "백스페이스",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "left_click": "왼쪽 클릭",
+    "right_click": "오른쪽 클릭",
+    "middle_click": "가운데 클릭"
+  },
+  "help": {
+    "title": "도움말",
+    "pad": "컨트롤러",
+    "touch": "터치스크린",
+    "kbm": "키보드와 마우스",
+    "dpad": "방향 버튼",
+    "arrows": "화살표 키",
+    "lstick": "왼쪽 스틱",
+    "pointer": "포인터 이동",
+    "rstick": "오른쪽 스틱",
+    "wheel": "마우스 휠",
+    "menu": "메뉴 열기 (머신 일시 정지)",
+    "fullscreen": "전체 화면 전환",
+    "tap": "탭",
+    "tap_action": "클릭 (태블릿: 손가락 위치)",
+    "drag": "드래그",
+    "drag_action": "태블릿: 버튼을 누른 채 드래그. PS/2 마우스: 터치패드처럼 포인터 이동",
+    "two_finger": "두 손가락 탭",
+    "right_click": "오른쪽 클릭",
+    "toolbar": "오른쪽 아래 버튼",
+    "toolbar_action": "메뉴, 전체 화면, 화면 키보드",
+    "keys": "키",
+    "keys_action": "머신으로 전달",
+    "mouse": "마우스",
+    "mouse_action": "머신 안에서 이동과 클릭",
+    "tips": "팁",
+    "tips_body": "QEMU는 세션마다 머신 하나를 실행합니다. 머신을 멈추면 QEMU도 닫힙니다. 게스트를 깔끔하게 끄려면 메뉴의 전원 끄기를 쓰세요. 프로세서를 에뮬레이션하므로 최신 데스크톱 시스템은 느립니다. DOS, KolibriOS, FreeDOS, 작은 Linux가 가장 잘 돌아갑니다."
+  },
+  "loading": {
+    "title": "{0} 시작 중",
+    "machine": "머신 준비 중...",
+    "firmware": "펌웨어 시작 중...",
+    "hint": "펌웨어가 첫 화면을 그리면 머신 화면이 나타납니다.",
+    "slow": "평소보다 오래 걸립니다. 큰 CD 이미지나 많은 메모리는 시작이 느립니다.",
+    "cancel": "멈추고 닫기"
+  },
+  "menu": {
+    "paused": "일시 정지됨",
+    "resume": "계속",
+    "keyboard": "화면 키보드",
+    "cad": "Ctrl+Alt+Del 보내기",
+    "save_snapshot": "스냅숏 저장",
+    "load_snapshot": "스냅숏 불러오기",
+    "reset": "머신 재설정",
+    "powerdown": "전원 끄기 (게스트에 요청)",
+    "stop": "머신을 멈추고 닫기",
+    "hint": "+ 또는 F12로 이 메뉴를 열고 B로 닫습니다.",
+    "short": "메뉴",
+    "keyboard_short": "키",
+    "snapshot_saved": "스냅숏을 저장했습니다",
+    "snapshot_loaded": "스냅숏을 불러왔습니다",
+    "snapshot_failed": "스냅숏 실패: {0}"
+  },
+  "confirm": {
+    "delete_title": "머신 삭제",
+    "delete_body": "\"{0}\"을(를) 목록에서 지울까요? 이미지 파일은 SD 카드에 남습니다.",
+    "reset_body": "지금 머신을 재설정할까요? 게스트에서 저장하지 않은 작업은 사라집니다.",
+    "stop_body": "머신을 멈추고 QEMU를 닫을까요? 게스트에서 저장하지 않은 작업은 사라집니다."
+  },
+  "game": {
+    "updates": "화면 갱신 {0}회/초"
+  },
+  "error": {
+    "title": "머신을 시작할 수 없습니다",
+    "no_media": "이 머신에는 디스크도 CD 이미지도 없습니다. 편집해서 이미지를 고르세요.",
+    "disk_missing": "하드 디스크 이미지가 없습니다. 이동되었거나 삭제되었습니다. 머신을 편집해서 다시 고르세요.",
+    "cdrom_missing": "CD 이미지가 없습니다. 이동되었거나 삭제되었습니다. 머신을 편집해서 다시 고르세요.",
+    "boot_cd_none": "CD-ROM으로 부팅하지만 CD 이미지가 없습니다. 이미지를 고르거나 하드 디스크로 부팅하세요.",
+    "boot_disk_none": "하드 디스크로 부팅하지만 디스크 이미지가 없습니다. 이미지를 고르거나 CD-ROM으로 부팅하세요.",
+    "bios_missing": "패키지에 PC 펌웨어가 없습니다. 스토어에서 QEMU를 다시 설치하세요.",
+    "thread": "QEMU 작업 스레드를 시작하지 못했습니다. 다른 앱을 닫고 다시 시도하세요.",
+    "opengl": "OpenGL을 사용할 수 없습니다",
+    "no_picker": "이 Nexvyn OS 버전에서는 파일 선택기를 쓸 수 없습니다.",
+    "pick_failed": "파일을 고르지 못했습니다. 다시 시도하세요."
+  }
+}

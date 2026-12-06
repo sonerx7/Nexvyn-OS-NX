@@ -1,0 +1,260 @@
+{
+  "title": "QEMU",
+  "subtitle": "PC エミュレーター: ディスクや CD のイメージから DOS、Linux などの x86 システムを動かします",
+  "common": {
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "on": "オン",
+    "off": "オフ"
+  },
+  "status": {
+    "ready": "準備完了",
+    "needs_attention": "要確認",
+    "favorite": "お気に入り",
+    "error": "エラー"
+  },
+  "action": {
+    "start": "起動",
+    "edit": "編集",
+    "favorite": "お気に入りに追加",
+    "unfavorite": "お気に入りから外す",
+    "new_vm": "新しいマシン",
+    "settings": "設定",
+    "help": "ヘルプ",
+    "fullscreen": "全画面",
+    "window": "ウィンドウ",
+    "fullscreen_short": "全画面",
+    "browse": "参照...",
+    "remove": "外す",
+    "save": "保存",
+    "delete": "削除"
+  },
+  "library": {
+    "title": "仮想マシン",
+    "search": "マシンを検索",
+    "grid": "グリッド",
+    "list": "リスト",
+    "favorites_only": "お気に入り",
+    "favorite_mark": "お気に入り",
+    "no_match": "検索またはフィルターに合うマシンはありません。",
+    "hint": "マシンを選び、もう一度選ぶか「起動」を押すと実行します。",
+    "choose_image": "ディスクまたは CD のイメージを選んでください"
+  },
+  "details": {
+    "summary": "{0}、メモリ {1} MB、CPU {2} 個 ({3})",
+    "disk": "ハードディスク",
+    "cdrom": "CD-ROM",
+    "path": "ディスクのパス",
+    "boot": "起動デバイス",
+    "last_played": "最終起動",
+    "playtime": "使用時間",
+    "playtime_value": "{0} 時間 {1} 分",
+    "snapshots": "スナップショット",
+    "snapshots_yes": "使用可能 (qcow2 ディスク)",
+    "snapshots_no": "スナップショットには qcow2 ディスクイメージが必要です",
+    "never": "なし",
+    "none": "なし"
+  },
+  "welcome": {
+    "title": "QEMU へようこそ",
+    "body": "QEMU はファームウェア、ディスク、CD-ROM、キーボード、マウスを備えた PC 全体を動かします。ディスクまたは CD のイメージを選んで、最初のマシンを作りましょう。",
+    "choose_image": "ディスクまたは CD のイメージを選ぶ...",
+    "create": "空のマシンを作る",
+    "add_demo": "KolibriOS デモを追加",
+    "where_title": "イメージの置き場所",
+    "where_body": "ディスクイメージ (.img、.raw、.qcow2) と CD イメージ (.iso) を SD カードの好きな場所 (例: VMs フォルダー) にコピーし、「参照」で選びます。QEMU は選んだファイルを変更しません。ただし、マシンが書き込むディスクイメージは除きます。",
+    "bios": "PC ファームウェア (SeaBIOS) は同梱されています。BIOS ファイルは不要です。"
+  },
+  "edit": {
+    "title": "マシンを編集",
+    "title_new": "新しいマシン",
+    "default_name": "マイ PC",
+    "general": "一般",
+    "name": "名前",
+    "os": "システムの種類",
+    "hardware": "ハードウェア",
+    "machine": "チップセット",
+    "cpu": "プロセッサー",
+    "cpus": "プロセッサー数: {0}",
+    "cpus_hint": "追加の仮想プロセッサーは本体の同じコアを共有します。多くの場合 1 個が最も速くなります。",
+    "ram": "メモリ: {0} MB",
+    "vga": "グラフィックカード",
+    "media": "ドライブ",
+    "disk": "ハードディスクイメージ",
+    "cdrom": "CD-ROM イメージ",
+    "choose_disk": "ハードディスクイメージを選んでください",
+    "choose_cdrom": "CD イメージを選んでください",
+    "file_found": "見つかりました、{0}",
+    "file_missing": "見つかりません: ファイルが移動または削除されました",
+    "boot": "起動デバイス",
+    "pointer": "ポインティングデバイス",
+    "pointer_hint": "タブレットは指の位置に正確に追従しますが、ゲスト側で USB 対応が必要です。PS/2 マウスは DOS を含めどこでも動きます。",
+    "delete_hint": "削除するとマシンが一覧から消えます。イメージファイルは SD カードに残ります。"
+  },
+  "os": {
+    "generic": "PC",
+    "dos": "DOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "other": "その他"
+  },
+  "machine": {
+    "pc": "i440FX (PC、古いシステム向け)",
+    "q35": "Q35 (新しめの PC)"
+  },
+  "cpu": {
+    "qemu64": "QEMU 64 ビット (標準)",
+    "pentium3": "Pentium III",
+    "pentium": "Pentium",
+    "486": "486",
+    "max": "全機能"
+  },
+  "vga": {
+    "std": "標準 VGA",
+    "cirrus": "Cirrus Logic",
+    "vmware": "VMware SVGA"
+  },
+  "boot": {
+    "disk": "ハードディスク",
+    "cd": "CD-ROM",
+    "cd_disk": "CD-ROM、次にハードディスク"
+  },
+  "pointer": {
+    "tablet": "USB タブレット (絶対座標)",
+    "ps2": "PS/2 マウス (相対移動)"
+  },
+  "scale": {
+    "fit": "縦横比を保って合わせる",
+    "stretch": "ウィンドウに引き伸ばす",
+    "integer": "整数倍で拡大"
+  },
+  "sort": {
+    "recent": "最近使った順",
+    "name": "名前",
+    "playtime": "使用時間順"
+  },
+  "settings": {
+    "title": "設定",
+    "video": "映像",
+    "audio": "音声",
+    "controls": "操作",
+    "system": "システム",
+    "paths": "パス",
+    "about": "情報",
+    "start_fullscreen": "マシンを全画面で起動",
+    "scale": "画面サイズ",
+    "smooth": "画面を滑らかにする",
+    "show_fps": "毎秒の画面更新回数を表示",
+    "show_fps_hint": "ゲストの画面が変わった回数を数えます。アプリのフレームレートはシステムのパフォーマンスパネルに表示されます。",
+    "reset_video": "映像設定をリセット",
+    "sound": "サウンド",
+    "audio_unavailable": "このバージョンでは音声を使えません。ゲストはサウンドカード出力なしで動きます。",
+    "pointer": "ポインター",
+    "pointer_speed": "スティックでのポインター速度: {0}",
+    "mapping": "コントローラーのボタン",
+    "press_button": "ボタンを押してください...",
+    "conflict": "このボタンは 2 回使われています",
+    "mapping_fixed": "十字ボタン: 矢印キー。左スティック: ポインター。右スティック: ホイール。+: メニュー。これらは固定です。",
+    "reset_mapping": "ボタンをリセット",
+    "code_cache": "コードキャッシュ",
+    "code_cache_hint": "変換したゲストコード用のメモリです。大きくすると大きなシステムが速くなります。次に起動するマシンから有効です。",
+    "accel": "プロセッサーのエミュレーション",
+    "accel_value": "TCG + Nexvyn JIT",
+    "path_vms": "マシンの設定とイメージ",
+    "path_bios": "ファームウェア (同梱)"
+  },
+  "about": {
+    "version": "バージョン",
+    "emulator": "エミュレーター",
+    "firmware": "ファームウェア",
+    "license": "ライセンス",
+    "body": "QEMU は QEMU プロジェクトのフリーソフトウェアで、GNU GPL バージョン 2 でライセンスされています。ソースコードと Nexvyn OS 向けパッチはパッケージのノートに記載されています。"
+  },
+  "act": {
+    "enter": "Enter",
+    "escape": "Esc",
+    "space": "スペース",
+    "backspace": "Backspace",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "left_click": "左クリック",
+    "right_click": "右クリック",
+    "middle_click": "中クリック"
+  },
+  "help": {
+    "title": "ヘルプ",
+    "pad": "コントローラー",
+    "touch": "タッチ画面",
+    "kbm": "キーボードとマウス",
+    "dpad": "十字ボタン",
+    "arrows": "矢印キー",
+    "lstick": "左スティック",
+    "pointer": "ポインターを動かす",
+    "rstick": "右スティック",
+    "wheel": "マウスホイール",
+    "menu": "メニューを開く (マシンは一時停止)",
+    "fullscreen": "全画面の切り替え",
+    "tap": "タップ",
+    "tap_action": "クリック (タブレット: 指の位置)",
+    "drag": "ドラッグ",
+    "drag_action": "タブレット: ボタンを押したままドラッグ。PS/2 マウス: タッチパッドのようにポインターを動かす",
+    "two_finger": "2 本指でタップ",
+    "right_click": "右クリック",
+    "toolbar": "右下のボタン",
+    "toolbar_action": "メニュー、全画面、画面キーボード",
+    "keys": "キー",
+    "keys_action": "マシンに送られます",
+    "mouse": "マウス",
+    "mouse_action": "マシン内で移動とクリック",
+    "tips": "ヒント",
+    "tips_body": "QEMU は 1 セッションで 1 台のマシンを動かします。マシンを止めると QEMU も閉じます。ゲストを正しく終了するにはメニューの「電源オフ」を使ってください。プロセッサーはエミュレートされるため、最新のデスクトップ OS は遅くなります。DOS、KolibriOS、FreeDOS、小さな Linux が最適です。"
+  },
+  "loading": {
+    "title": "{0} を起動中",
+    "machine": "マシンを準備中...",
+    "firmware": "ファームウェアを起動中...",
+    "hint": "ファームウェアが最初の画像を描くと、マシンの画面が表示されます。",
+    "slow": "いつもより時間がかかっています。大きな CD イメージや多くのメモリは起動が遅くなります。",
+    "cancel": "停止して閉じる"
+  },
+  "menu": {
+    "paused": "一時停止中",
+    "resume": "再開",
+    "keyboard": "画面キーボード",
+    "cad": "Ctrl+Alt+Del を送る",
+    "save_snapshot": "スナップショットを保存",
+    "load_snapshot": "スナップショットを読み込む",
+    "reset": "マシンをリセット",
+    "powerdown": "電源オフ (ゲストに要求)",
+    "stop": "マシンを止めて閉じる",
+    "hint": "+ または F12 でこのメニューを開き、B で閉じます。",
+    "short": "メニュー",
+    "keyboard_short": "キー",
+    "snapshot_saved": "スナップショットを保存しました",
+    "snapshot_loaded": "スナップショットを読み込みました",
+    "snapshot_failed": "スナップショットに失敗しました: {0}"
+  },
+  "confirm": {
+    "delete_title": "マシンを削除",
+    "delete_body": "「{0}」を一覧から削除しますか? イメージファイルは SD カードに残ります。",
+    "reset_body": "今すぐマシンをリセットしますか? ゲスト内の保存していない作業は失われます。",
+    "stop_body": "マシンを止めて QEMU を閉じますか? ゲスト内の保存していない作業は失われます。"
+  },
+  "game": {
+    "updates": "画面更新 {0} 回/秒"
+  },
+  "error": {
+    "title": "マシンを起動できません",
+    "no_media": "このマシンにはディスクも CD イメージもありません。編集してイメージを選んでください。",
+    "disk_missing": "ハードディスクイメージが見つかりません。移動または削除されています。マシンを編集してもう一度選んでください。",
+    "cdrom_missing": "CD イメージが見つかりません。移動または削除されています。マシンを編集してもう一度選んでください。",
+    "boot_cd_none": "CD-ROM から起動する設定ですが、CD イメージがありません。イメージを選ぶか、ハードディスクから起動してください。",
+    "boot_disk_none": "ハードディスクから起動する設定ですが、ディスクイメージがありません。イメージを選ぶか、CD-ROM から起動してください。",
+    "bios_missing": "パッケージに PC ファームウェアがありません。ストアから QEMU を再インストールしてください。",
+    "thread": "QEMU の作業スレッドを開始できませんでした。ほかのアプリを閉じてもう一度試してください。",
+    "opengl": "OpenGL を使用できません",
+    "no_picker": "この Nexvyn OS のバージョンではファイル選択を使えません。",
+    "pick_failed": "ファイルを選べませんでした。もう一度試してください。"
+  }
+}
