@@ -20,7 +20,7 @@
     "ko": "PPU+SPU LLVM JIT (-O2), 3x FPS 목표(180 Hz VBlank), 스파스 VM, 기본 시스템 파일(PUP 제외) 및 2D/3D 홈브류 데모가 포함된 Nintendo Switch(Nexvyn OS)용 PS3 에뮬레이터(Beta). Port by sonerx7.",
     "zh": "支持 PPU+SPU LLVM JIT (-O2)、3x FPS 目标（180 Hz VBlank）、稀疏虚拟内存、内置系统文件（不含 PUP）与 2D/3D 自制示例的 Nintendo Switch（Nexvyn OS）PS3 模拟器（Beta）。Port by sonerx7."
   },
-  "version": "0.7.0",
+  "version": "0.7.1",
   "author": "sonerx7",
   "category": "games",
   "runtime": "native",
