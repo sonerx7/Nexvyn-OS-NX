@@ -50,5 +50,5 @@
     "ko": "0.5.7: Nexvyn OS 1.4.74 정합. 1.4.74 표준 테스트 에뮬레이터에서 확인: Nexvyn OS 1.4.74 부팅, Yu-Gi-Oh! 5D's 실행. 시스템 할당자와 1.4.74 공유 JIT 아레나 폴백을 사용하며 새 nxn_jit_end_write offset/len 의미를 따릅니다. 실제 Vulkan 표시는 물리 Switch 검증 대기이며, 1.4.74 Vulkan 테스트 에뮬레이터는 호스트 버퍼 관리자에서 중단됩니다.",
     "zh": "0.5.7：对齐 Nexvyn OS 1.4.74。已在 1.4.74 标准测试模拟器验证：Nexvyn OS 1.4.74 启动，Yu-Gi-Oh! 5D's 运行。使用系统分配器和 1.4.74 共享 JIT arena 回退，并遵循新的 nxn_jit_end_write offset/len 语义。真实 Vulkan 显示仍需物理 Switch 验证；1.4.74 Vulkan 测试模拟器仍在宿主缓冲区管理器中中止。"
   },
-  "version": "0.5.6"
+  "version": "0.5.7"
 }
