@@ -1,0 +1,12 @@
+{
+  "title": "melonDS",
+  "launcher.title": "melonDS",
+  "launcher.subtitle": "Nexvyn OS용 Nintendo DS 에뮬레이터",
+  "launcher.powder_name": "Powder (2D 홈브루)",
+  "launcher.powder_desc": "번들 Powder ROM으로 실행되는 정식 2D 로그라이크.",
+  "launcher.box3d_name": "BoxTest (3D 데모)",
+  "launcher.box3d_desc": "회전하는 큐브와 컬링 테스트가 있는 작은 3D 데모.",
+  "launcher.play": "플레이",
+  "launcher.exit": "종료",
+  "launcher.no_rom": "ROM을 찾을 수 없음"
+}

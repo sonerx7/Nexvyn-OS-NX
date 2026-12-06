@@ -1,0 +1,12 @@
+{
+  "title": "melonDS",
+  "launcher.title": "melonDS",
+  "launcher.subtitle": "适用于 Nexvyn OS 的 Nintendo DS 模拟器",
+  "launcher.powder_name": "Powder (2D 自制游戏)",
+  "launcher.powder_desc": "使用内置 Powder ROM 运行的完整 2D roguelike。",
+  "launcher.box3d_name": "BoxTest (3D 演示)",
+  "launcher.box3d_desc": "包含旋转立方体和剔除测试的小型 3D 演示。",
+  "launcher.play": "开始",
+  "launcher.exit": "退出",
+  "launcher.no_rom": "未找到 ROM"
+}

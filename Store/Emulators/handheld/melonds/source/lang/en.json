@@ -1,0 +1,12 @@
+{
+  "title": "melonDS",
+  "launcher.title": "melonDS",
+  "launcher.subtitle": "Nintendo DS emulator for Nexvyn OS",
+  "launcher.powder_name": "Powder (2D homebrew)",
+  "launcher.powder_desc": "A full 2D roguelike, running from the bundled Powder ROM.",
+  "launcher.box3d_name": "BoxTest (3D demo)",
+  "launcher.box3d_desc": "A small 3D homebrew demo with a rotating cube and culling test.",
+  "launcher.play": "Play",
+  "launcher.exit": "Exit",
+  "launcher.no_rom": "ROM not found"
+}

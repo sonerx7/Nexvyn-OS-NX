@@ -1,0 +1,72 @@
+{
+  "kind": "emulator",
+  "emuCategory": "handheld",
+  "license": "GPL-3.0-or-later",
+  "sourceUrl": "https://github.com/melonDS-emu/melonDS",
+  "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/handheld/melonds",
+  "author": "sonerx7",
+  "tech": "native",
+  "features": [
+    "offline",
+    "controller",
+    "touch"
+  ],
+  "players": "1",
+  "version": "0.1.1",
+  "minSdk": "1.16",
+  "targetSdk": "1.16",
+  "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
+  "size": 2561551,
+  "sha256": "5a7b4929d3e8c8b6eb5181d86f71eff25c6302c437354612d6e31206f683f3ed",
+  "screenshots": [
+    "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/1.png",
+    "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/2.png"
+  ],
+  "featured": false,
+  "builtin": false,
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-06"
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-12-06"
+    }
+  ],
+  "subtitle": {
+    "en": "Nintendo DS emulator",
+    "tr": "Nintendo DS emülatörü",
+    "de": "Nintendo-DS-Emulator",
+    "es": "Emulador de Nintendo DS",
+    "fr": "Émulateur Nintendo DS",
+    "ja": "Nintendo DS エミュレーター",
+    "ko": "Nintendo DS 에뮬레이터",
+    "zh": "Nintendo DS 模拟器"
+  },
+  "description": {
+    "en": "melonDS 1.1 native core with a launcher, gamepad navigation, audio and save states. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo). Use your own legally owned Nintendo DS ROMs for other games.",
+    "tr": "Launcher, gamepad navigasyonu, ses ve kayıt durumlarıyla yerel melonDS 1.1 çekirdeği. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo). Diğer oyunlar için yasal sahip olduğunuz Nintendo DS ROM'larını kullanın.",
+    "de": "Nativer melonDS-1.1-Kern mit Launcher, Gamepad-Navigation, Audio und Spielständen. Enthält zwei weiterverteilbare Homebrew-Titel: Powder (2D) und BoxTest (3D-Demo). Für weitere Spiele eigene, legal erworbene Nintendo-DS-ROMs verwenden.",
+    "es": "Núcleo nativo melonDS 1.1 con launcher, navegación por mando, audio y estados guardados. Incluye dos títulos homebrew redistribuibles: Powder (2D) y BoxTest (demo 3D). Para otros juegos, usa tus propias ROMs de Nintendo DS adquiridas legalmente.",
+    "fr": "Cœur natif melonDS 1.1 avec launcher, navigation manette, audio et sauvegardes d'état. Inclut deux titres homebrew redistribuables : Powder (2D) et BoxTest (démo 3D). Pour les autres jeux, utilisez vos propres ROMs Nintendo DS acquises légalement.",
+    "ja": "ランチャー、ゲームパッド操作、オーディオ、セーブステートを備えたネイティブ melonDS 1.1 コア。再配布可能なホームブリュー 2 本 (Powder 2D、BoxTest 3D デモ) を同梱。その他のゲームには、合法的に所有する Nintendo DS ROM を使用してください。",
+    "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 Nintendo DS ROM을 사용하세요.",
+    "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 Nintendo DS ROM。"
+  },
+  "changelog": {
+    "en": "First release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
+    "tr": "İlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
+    "de": "Erste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
+    "es": "Primera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
+    "fr": "Première version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
+    "ja": "初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
+    "ko": "첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
+    "zh": "首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
+  },
+  "permissions": [
+    "files"
+  ]
+}
