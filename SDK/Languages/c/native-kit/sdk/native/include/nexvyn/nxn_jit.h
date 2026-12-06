@@ -20,11 +20,14 @@
  *  - The memory has two views at different addresses: rw (write, never execute) and rx (execute, never write). Code
  *    that uses pc-relative data must be written for the rx address.
  *  - nxn_jit_end_write cleans the data cache of [offset, offset + len) in rw and invalidates the instruction cache of
- *    the same range in rx (len 0: the whole buffer). Run code only after it.
+ *    the same range in rx (len 0: from offset to the end). Run code only after it.
  *  - Host metadata/cache operations serialize with destroy. The app must still
  *    coordinate all raw rw writes and rx execution before rewriting or destroying
  *    a buffer; begin_write is not an execution lease or a cross-thread code lock.
- *  - Up to 256 MB per app in total, up to 64 buffers. Everything is given back when the app ends or crashes.
+ *  - The default path allows up to 64 buffers and 256 MiB per app, subject to available system resources.
+ *    The opt-in shared arena can back multiple ordinary buffers with one object. Near buffers use independent
+ *    mappings so their RX guard pages are preserved. Clean teardown returns the mappings. An unsafe stop may retain
+ *    resources until the host establishes that they are no longer in use.
  *
  * Fault handler (NXN_CAP_FAULT_HANDLER), for fastmem:
  *  - A data abort (bad or guarded address) in app code calls the handler on the faulting thread, on that thread's own
@@ -84,7 +87,7 @@ NXN_API nxn_result nxn_jit_get(nxn_jit* j, nxn_jit_info* out);
 /* Before writing code (cheap; keeps the contract when a later system needs a permission change).
  * Thread: the thread that writes the code. Memory: none. */
 NXN_API nxn_result nxn_jit_begin_write(nxn_jit* j);
-/* After writing code, before running it: cache maintenance of [offset, offset + len) (len 0: everything).
+/* After writing code, before running it: cache maintenance of [offset, offset + len) (len 0: from offset to the end).
  * Thread: the thread that wrote the code. Memory: none. */
 NXN_API nxn_result nxn_jit_end_write(nxn_jit* j, uint64_t offset, uint64_t len);
 /* Gives the buffer back. No thread may run code in it any more. NULL is ignored.

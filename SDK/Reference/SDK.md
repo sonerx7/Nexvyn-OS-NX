@@ -198,6 +198,10 @@ Native SDK 1.4 (Nexvyn OS 1.4.2) adds VM and fault-path support for JIT emulator
 
 With `NEXVYN_VM_MMAP=1` the POSIX layer routes anonymous private `MAP_NORESERVE` mappings through auto-commit on
 backend A (protection is advisory there). Register `x17` is kept intact across VM faults, including write-watch faults.
+The OS can share code-memory objects across existing `nxn_jit_*` buffers with the experimental
+`native.jitArena` setting. See the native kit guide for the supported OS revision, limits, near placement,
+cache ranges and the interpreter fallback.
+
 Status: host tests passed; only near JIT buffers and `nxn_vm_query` ran on an emulator; the fault-dependent features are
 not yet tested on a console. See the SDK guide `APP_QUALITY_STANDARD.md` (App quality standard) for the rules an app meets before it ships.
 

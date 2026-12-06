@@ -22,7 +22,7 @@ Documents native system services (`nxn_sys.h`), power/battery state (`nxn_power.
 - Join all `nxn_thread_start` threads with `nxn_thread_join` before returning from entry; core 3 belongs to the system.
 - N4 capability scope (host+emulator proven; device not yet measured):
   - **Threads** (start/stop/join, TLS, mutex/cond): SUPPORTED.
-  - **JIT (`nxn_jit_*`)**: LIMITED (`1..64` buffers, `<= 256 MiB` total, heap-admitted, `native.windowedJit` on by default since OS 1.4.4). Cross-thread execution of published JIT code is LIMITED (workers must be joined before a rewrite).
+  - **JIT (`nxn_jit_*`)**: LIMITED (default path: up to 64 buffers and 256 MiB, heap-admitted; `native.windowedJit` on by default since OS 1.4.4). Shared code memory is opt-in through `native.jitArena`. See the native kit guide. Cross-thread execution of published JIT code is LIMITED (workers must be joined before a rewrite).
   - **Guard pages (`nxn_mem_guard`)**: LIMITED (whole pages in app `malloc` blocks, max 32 ranges, `native.windowedGuardPages` on by default since OS 1.4.4).
   - **Fault handler (`nxn_fault_handler_set`)**: LIMITED (`native.windowedFaultHandler` on by default since OS 1.4.4; data aborts only; no SIMD/FPCR/`x17` edits; not a sandbox). Other fault classes, recursive faults, and safe-kill are UNSUPPORTED.
   - **Precise VM reserve/commit/decommit**: UNSUPPORTED (heap-backed compat VM). No per-app RAM guarantee.

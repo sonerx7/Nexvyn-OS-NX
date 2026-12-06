@@ -441,22 +441,21 @@ interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported. In Native SDK 
 `"grants"` key retain the previous setting-only behavior. To stay within the 10-object system `KCodeMemory` ceiling,
 allocate 1–2 large JIT buffers and sub-allocate inside the port, or opt into the shared code arena below.
 
-- **Shared code arena (`native.jitArena`, opt-in, OS 1.4.73).** Use 1.4.73 or later: 1.4.72 shipped the same arena but a
-  carved buffer resolved its views from its own handle (the wrong address), which 1.4.73 fixes. With the setting on, small
-  buffers are carved from one code-memory object per app instead of costing one kernel object each, so many small buffers
-  no longer run into the 10-object ceiling. One arena is at least 4 MiB and at most 32 MiB, carved in 4 KiB granules; a
-  carved buffer keeps the arena's `rw`/`rx` views plus its offset, and `nxn_jit_end_write` cleans only that buffer's range.
-  `nxn_jit_destroy` on a carved buffer returns its range; destroying the arena (or the app ending) returns every buffer
-  carved from it, and the handles of those buffers become invalid. The setting is off by default and has no user-interface
-  switch: enable it with `{"native":{"jitArena":true}}` in the settings file for a console run, and keep an interpreter
-  path meanwhile.
+- **Shared code arena (`native.jitArena`, opt-in).** Use OS 1.4.74 or later for port testing. Set
+  `{"native":{"jitArena":true}}` in the settings file. Live small buffers can share a code-memory object
+  and keep independent RW/RX offsets. New arenas reserve 4?32 MiB in 4 KiB granules. If padding prevents
+  admission or mapping, the ordinary buffer path is tried. Near requests retain independent RX mappings
+  with guard pages. The app destroys each returned handle with `nxn_jit_destroy`, and the host
+  releases the backing object when its last buffer is destroyed. Keep the interpreter fallback.
+  The arena stays off by default while physical-console validation is pending.
 
 - **RW/RX model.** `nxn_jit_create(bytes, &j)` returns a buffer with two views at different addresses: write through `rw`
   (never executed) and run from `rx` (never written). `nxn_jit_get` reads both pointers; call `nxn_jit_begin_write(j)` before
-  writing; `nxn_jit_end_write(j, offset, len)` after writing and before running (cleans caches for that range, len 0 =
-  all); `nxn_jit_destroy(j)` when done. Code with pc-relative data must be written for the `rx` address.
-- **Limits.** Up to 256 MB in total and 64 buffers per app, also bounded by the free memory above the system reserve
-  (`NXN_ERR_NO_MEMORY`). Everything is returned when the app ends or crashes.
+  writing; `nxn_jit_end_write(j, offset, len)` after writing and before running (cleans caches for that range. A zero length means from the offset to the end); `nxn_jit_destroy(j)` when done. Code with pc-relative data must be written for the `rx` address.
+- **Limits.** Ordinary buffers and arena backing objects share a 64-object and 256 MiB budget per app.
+  The opt-in path can track up to 256 live carved buffers within that budget. Kernel capacity and free
+  memory above the system reserve can limit allocations earlier (`NXN_ERR_NO_MEMORY`). Clean teardown
+  returns the mappings. An unsafe stop can retain mappings while thread ownership is unresolved.
 - **Your job.** The app serializes its own writes and executions: `nxn_jit_begin_write` is not a lock. No thread may run
   code in a buffer while it is rewritten or destroyed.
 - **Fault handler.** `nxn_fault_handler_set(fn, user)` receives data aborts of app code on the faulting thread and may resume
@@ -1400,7 +1399,7 @@ Header-only C++ helpers for Dear ImGui apps (include after `<imgui.h>` and `<nex
 
 All `nxn_jit.h` paths are on by default since OS 1.4.4 (console `NOT_RUN`; an explicit `false` turns a path off). Keep interpreter/checked fallbacks.
 **Types, enums, and callbacks:**
-- `nxn_jit` (1.0): opaque dual-view (`rw`/`rx`) JIT buffer handle (limits: 256 MiB total, 64 buffers/app, 10 `KCodeMemory` system-wide).
+- `nxn_jit` (1.0): opaque dual-view (`rw`/`rx`) JIT buffer handle (limits: 256 MiB total, 64 buffers per app by default, 10 `KCodeMemory` system-wide).
 - `nxn_jit_info` (1.0, sized): `size`, `reserved`, `rw`, `rx`, `bytes`.
 - `nxn_v128` (1.4): `{ uint64_t lo, hi; }` — 128-bit SIMD register value.
 - `nxn_fault` (1.0; extended in 1.4 from `abort_kind` onward): `size`, `kind` (`NXN_FAULT_DATA_ABORT = 1`, `NXN_FAULT_TRAP = 2`), `addr`, `esr`, `pc`, `sp`, `x[31]` (`x17` NOT restored on resume), `pstate` (NZCV bits 31..28 restored), `abort_kind` (`NXN_FAULT_ABORT_OTHER = 0`, `NXN_FAULT_ABORT_TRANSLATION = 1`, `NXN_FAULT_ABORT_PERMISSION = 2`, `NXN_FAULT_ABORT_ALIGNMENT = 3`), `trap` (`NXN_TRAP_NONE = 0`, `NXN_TRAP_BRK = 1`, `NXN_TRAP_UDF = 2`), `trap_imm`, `fpcr`, `fpsr`, `reserved`, `v[32]` (`nxn_v128`).

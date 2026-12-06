@@ -1,6 +1,6 @@
 # melonDS for Nexvyn OS
 
-A native Nintendo DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as a windowed `.nxvapp`.
+A native DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as a windowed `.nxvapp`.
 
 **Version:** `0.1.2` — rebuilt for Nexvyn OS 1.4.73 (fixed hosted `nxn_run` teardown); emulator core unchanged.
 
@@ -17,7 +17,7 @@ A native Nintendo DS emulator for Nexvyn OS, built on the melonDS 1.1 core and s
 
 ## Bring your own games
 
-No commercial Nintendo DS ROM, BIOS or firmware is included. Play only games you legally own. The two bundled homebrew titles are redistributable; Powder's licence permits copying the complete package without charge.
+No commercial DS ROM, BIOS or firmware is included. Play only games you legally own. The two bundled homebrew titles are redistributable; Powder's licence permits copying the complete package without charge.
 
 ## Build
 
@@ -37,8 +37,8 @@ The core is built with the Nexvyn native-kit toolchain; the windowed module is b
 
 - **melonDS 1.1:** GPL-3.0-or-later, https://github.com/melonDS-emu/melonDS
 - **Powder 118:** Copyright Jeff Lait; redistribution terms are in `source/data/powder-LICENSE.txt`.
-- **BoxTest:** devkitPro Nintendo DS example.
+- **BoxTest:** devkitPro DS example.
 - **Dear ImGui:** MIT, https://github.com/ocornut/imgui
 - **Frontend and port:** sonerx7.
 
-No Nintendo BIOS, firmware or commercial ROM is included or required for the bundled homebrew.
+No console BIOS, firmware or commercial ROM is included or required for the bundled homebrew.

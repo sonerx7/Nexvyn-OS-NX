@@ -9,11 +9,16 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 <p align="center"><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4"><img src=".github/assets/video/hero_30s.gif" width="70%" alt="30-second Nexvyn OS tour: click to play the video"></a><br><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/whatsnew_1.4.mp4">What's new in 1.4 (30 s tour)</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4">Watch the 30-second tour</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/overview.mp4">2-minute overview</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/blockcraft_trailer.mp4">BlockCraft trailer</a></p>
 <p align="center"><b>On YouTube:</b> <a href="https://www.youtube.com/@NexvynOSNX">channel</a> · <a href="https://www.youtube.com/watch?v=_DQouwS2TYQ">full showcase</a> · <a href="https://www.youtube.com/watch?v=3aze4gmaLnI">themes and the Doom port</a> · <a href="https://www.youtube.com/watch?v=5R1F_wDSVAM">BlockCraft</a> · <a href="https://www.youtube.com/watch?v=Wvk8iQVjDMw">WebGL in the browser</a></p>
-<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.4.73">Nexvyn OS 1.4.73 (v1.4.73)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
+<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.4.74">Nexvyn OS 1.4.74 (v1.4.74)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
 
 - One `.nro`, opened from the Homebrew Menu. No reboot, no partitioning.
 - A windowed desktop (Dock or taskbar layout), 70+ built-in apps and an App Market where every item is reviewed.
 - **Nexvyn OS SDK (SDK 1.16 & Native SDK 1.5):** 4 official primary language tracks (**Lua 5.4.7** with Generational GC, **JavaScript ES2023** on QuickJS-ng 0.17.0, **Python 3.12** on CPython 3.12.16, and **Native C/C++** with Frozen ABI v1), the **NXUI Retained & Semantic UI Engine (`nxui.*` & `nxn_nxui_*`)**, the **NexGFX PBR 3D renderer**, and an AI-ready SDK (`SDK/AI/llms.txt`).
+
+### What's new in 1.4.74
+
+- The opt-in shared JIT arena preserves the ordinary allocation path under memory or placement pressure, retains independent guarded near mappings and releases an empty arena.
+- The release includes the complete SDK ZIP. The [native kit guide](SDK/Guides/NATIVE_KIT.md) covers the JIT setting and interpreter fallback. Device validation of the arena remains open.
 
 ### What's new in 1.4.73
 
@@ -21,7 +26,7 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 ### What's new in 1.4.72
 
-- **Shared JIT code arena (`native.jitArena`, off by default):** many small JIT buffers share one code-memory object instead of spending one of the ten system objects each, so a multi-block JIT no longer drops to an interpreter because of the object quota. A near request skips arena space outside its reach, `nxn_jit_end_write` cleans only the buffer's range, and destroying the arena returns every buffer carved from it. Enable it with `{"native":{"jitArena":true}}`; a console run is still needed before it becomes the default.
+- Introduces the opt-in shared JIT arena. For port testing, use the corrected behavior in the current release.
 - Test-environment assets are versioned with this release.
 
 ### What's new in 1.4.71
@@ -31,8 +36,8 @@ Nexvyn OS **1.4.71** is the patch after 1.4.7 and reaches existing installations
 - **Patch updates are delivered:** the updater now also compares four-part version numbers, so a later patch may carry a fourth number.
 - **`nxn_run` in a module that Nexvyn OS started** no longer closes the app early: the loader keeps ownership of init and teardown and the native kit documents the entry contract (Native SDK change; rebuild the module to pick it up).
 - **`app.json` `"allocator": "system"`** selects the system heap for a port that needs one large contiguous block, and `"arena"` asks for the per-app arena; the launch log names the allocator actually used.
-- **Package signing:** the public SDK ships `tools/nxvapp_keygen.py` next to `nxvapp_pack.py`, so a developer key can be created without private tooling.
-- **Test environment:** the portable emulator builds ship as `NexvynTestEnv-emulator*.zip` with every release, and `tools/testenv_manifest.json` names the current release.
+- **Package signing:** the public SDK ships `nxvapp_keygen.py` next to `nxvapp_pack.py`, so a developer key can be created without private tooling.
+- **Test environment:** the portable emulator builds ship as `NexvynTestEnv-emulator*.zip` with every release, and the public SDK test-environment manifest names the current release.
 
 ### What's new in 1.4.6 and 1.4.7
 

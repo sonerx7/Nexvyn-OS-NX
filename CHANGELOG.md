@@ -1,5 +1,11 @@
 # Release notes / Changelog
 
+## [1.4.74]
+
+- The opt-in shared JIT arena falls back to an individually mapped buffer if arena padding prevents admission or mapping.
+- Near JIT requests keep independent mappings with the full executable span within reach and a guard page on each side. Releasing the last buffer in an arena returns its code-memory object.
+- Host tests exercise shared mappings, cache ranges, fault membership and cleanup. Device validation remains open and the arena remains off by default.
+
 ## [1.4.73]
 
 - Fixes the shared JIT code arena from 1.4.72: a carved buffer used its own empty code-memory handle for the rw/rx views, cache maintenance and fault membership instead of the arena's. Those now come from the arena that owns the object.
@@ -16,8 +22,8 @@
 - Patch release after 1.4.7, delivered through Settings > Software Update; settings, installed apps and data are preserved. The updater also compares four-part version numbers for later patches.
 - Native SDK: `nxn_run` in a module that Nexvyn OS started no longer shuts the app down early; the OS loader owns init and teardown, and the header documents the entry contract (rebuild the module to pick it up).
 - `app.json` `"allocator": "system"` selects the system heap for one app that needs a large contiguous block; the launch log names the allocator used.
-- The public SDK includes `tools/nxvapp_keygen.py` for developer package signing.
-- Test-environment assets are published with the release and versioned in `tools/testenv_manifest.json`.
+- The public SDK includes `nxvapp_keygen.py` for developer package signing.
+- Test-environment assets are published with the release and versioned in the public SDK test-environment manifest.
 
 ## [1.4.7]
 
