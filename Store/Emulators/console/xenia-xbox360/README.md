@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.xenia` |
-| **Version** | `0.5.6` |
+| **Version** | `0.5.7` |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: Xenia Canary) |
@@ -28,9 +28,10 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 
 **0.5.5 update:** adds the missing keyboard-map strings in all eight languages and syncs the Xenia NX version label.
 
-## Nexvyn OS 1.4.73 and system allocator (0.5.6)
+## Nexvyn OS 1.4.74 and system allocator (0.5.7)
 
 - **System allocator:** `app.json` now sets `"allocator": "system"` (OS 1.4.71), so the port can request one large contiguous block instead of the per-app heap arena. Older systems ignore the field.
+- **1.4.74 verified:** the 1.4.74 standard test emulator booted Nexvyn OS 1.4.74 and launched Yu-Gi-Oh! 5D's; the new `nxn_jit_end_write` offset/len semantics are respected. Real Vulkan presentation remains physical-Switch pending; the 1.4.74 Vulkan test emulator still aborts in its host buffer manager.
 - **Verified on 1.4.73:** the 1.4.73 standard test emulator booted Nexvyn OS 1.4.73, Yu-Gi-Oh! 5D's launched, and the shared code arena (`native.jitArena`) was enabled in the test profile.
 - **Vulkan test blocker:** the 1.4.73 Vulkan test emulator aborts inside its own host buffer manager with `ErrorOutOfDeviceMemory`; the standard emulator has no guest Vulkan. Direct Vulkan swapchain validation therefore remains hardware-pending.
 - **Test emulator exit:** the 1.4.73 standard emulator throws `InvalidMemoryRegionException` while shutting down after the run; the app itself had already returned cleanly.
@@ -68,7 +69,7 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch using th
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.4.4+** (`Native SDK 1.5`); **1.4.73+ recommended** for the system allocator and shared JIT arena.
-- **Known limits (0.5.6):** Retail Xbox 360 titles are demanding on Tegra X1; physical Switch profiling and direct Vulkan swapchain validation remain in progress. Under emulator environments without full physical-memory VM backend, large contiguous guest allocations may be capped.
+- **Known limits (0.5.7):** Retail Xbox 360 titles are demanding on Tegra X1; physical Switch profiling and direct Vulkan swapchain validation remain in progress. Under emulator environments without full physical-memory VM backend, large contiguous guest allocations may be capped.
 
 ## Licenses and credits
 
