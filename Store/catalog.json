@@ -11735,13 +11735,13 @@
         "ko": "Xenia는 AArch64 JIT, 내장 HLE BIOS(xboxkrnl + xam.xex) 및 Vulkan / OpenGL 기반의 Xenia Canary 코어를 Switch용 Nexvyn OS로 이식한 Xbox 360 에뮬레이터입니다. Port by sonerx7.\n\n• 내장 HLE Xbox 360 커널/플래시 BIOS — 외부 BIOS 불필요\n• 삭제 가능한 검증된 오픈소스 게임 2종(Anarch360 3D, Neon Break 2D) 포함 — 라이브러리에서 카드를 길게 눌러 삭제하거나 설정에서 복원 가능\n• -O3 + 빠른 FPCR A64 JIT, 성능 프리셋, FPS 제한, VSync, 자동 전체 화면 지원\n• 8개 언어 및 컨트롤러/터치 UI 완벽 지원(L + R + Minus로 메뉴 복귀).",
         "zh": "Xenia 将基于 AArch64 JIT、内置 HLE BIOS（xboxkrnl + xam.xex）与 Vulkan / OpenGL 的 Xenia Canary 核心移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 内置 HLE Xbox 360 内核/闪存 BIOS — 无需外部 BIOS 文件\n• 预置 2 款已验证且可删除的开源游戏（Anarch360 3D 与 Neon Break 2D），在游戏库长按卡片即可从存储删除，也可在设置中一键恢复\n• -O3 + 快速 FPCR A64 JIT、性能预设、FPS 上限、垂直同步和自动全屏\n• 完整支持 8 种语言、手柄与触控操作（L + R + Minus 返回菜单）。"
       },
-      "version": "0.5.3",
+      "version": "0.5.4",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 12603857,
-      "sha256": "12393bc57681952cbabe3fa865f895ff1a225b2ebf8cb5b35b1759401d282a3e",
+      "size": 12604412,
+      "sha256": "fe31a5f0a4839aafed55a533fb207bdddf5165bc2f210793c1c7462a88b1176a",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -11766,14 +11766,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.5.3: Added a keyboard input map, shown in Controls: WASD movement, Space/Backspace/J/K face buttons, Q/E shoulders, 1/2 triggers, arrow keys D-Pad, Enter/Esc Start/Back. The library now accepts .exe XEX files (ioquake360) in addition to .xex/.iso/.zar/.xcp and extensionless STFS packages. Includes the 0.5.2 loading screen, STFS cover/title detection, host-guest stack sync and compact-VM Vulkan shared-memory fix. Max FPS remains 270p with audio off.",
-        "tr": "0.5.3: Controls sekmesinde gosterilen klavye giris haritasi eklendi: WASD hareket, Space/Backspace/J/K yuz tuslari, Q/E omuzlar, 1/2 tetikler, ok tuslari D-Pad, Enter/Esc Start/Back. Kutuphane artik .xex/.iso/.zar/.xcp ve uzantisiz STFS paketlerine ek olarak .exe XEX dosyalarini (ioquake360) da kabul ediyor. 0.5.2 yukleme ekrani, STFS kapak/baslik algilama, host-guest stack senkronizasyonu ve compact-VM Vulkan paylasimli bellek duzeltmesi dahildir. Max FPS 270p ve ses kapali kalir.",
-        "de": "0.5.3: Tastatur-Eingabezuordnung im Controls-Tab: WASD-Bewegung, Space/Backspace/J/K als Gesichtstasten, Q/E Schultern, 1/2 Trigger, Pfeiltasten D-Pad, Enter/Esc Start/Back. Die Bibliothek akzeptiert jetzt auch .exe-XEX-Dateien (ioquake360) neben .xex/.iso/.zar/.xcp und erweiterungslosen STFS-Paketen. Enthält den Ladebildschirm, die STFS-Erkennung, Host-Guest-Stack-Synchronisierung und die Compact-VM-Vulkan-Speicherkorrektur aus 0.5.2.",
-        "es": "0.5.3: Mapa de teclado en Controls: movimiento WASD, botones Space/Backspace/J/K, hombros Q/E, gatillos 1/2, flechas para D-Pad, Enter/Esc Start/Back. La biblioteca acepta ahora archivos XEX .exe (ioquake360) además de .xex/.iso/.zar/.xcp y paquetes STFS sin extensión. Incluye la pantalla de carga, detección STFS, sincronización de pila host-guest y la corrección de memoria Vulkan compact-VM de 0.5.2.",
-        "fr": "0.5.3 : Mappage clavier dans Controls : déplacement WASD, boutons Space/Backspace/J/K, gâchettes Q/E, gâchettes 1/2, flèches pour le D-Pad, Enter/Esc Start/Back. La bibliothèque accepte désormais les fichiers XEX .exe (ioquake360) en plus des .xex/.iso/.zar/.xcp et des paquets STFS sans extension. Inclut l'écran de chargement, la détection STFS, la synchronisation de pile hôte-invité et le correctif mémoire Vulkan compact-VM de 0.5.2.",
-        "ja": "0.5.3: Controls タブにキーボード入力マップを追加。WASD 移動、Space/Backspace/J/K フェイスボタン、Q/E ショルダー、1/2 トリガー、矢印キー D-Pad、Enter/Esc Start/Back。ライブラリは .xex/.iso/.zar/.xcp と拡張子なし STFS に加えて .exe XEX（ioquake360）も受け付けます。0.5.2 のロード画面、STFS 検出、host-guest スタック同期、compact-VM Vulkan メモリ修正を含みます。",
-        "ko": "0.5.3: Controls 탭에 키보드 입력 맵을 추가했습니다. WASD 이동, Space/Backspace/J/K 페이스 버튼, Q/E 숄더, 1/2 트리거, 방향키 D-Pad, Enter/Esc Start/Back. 라이브러리가 .xex/.iso/.zar/.xcp 및 확장자 없는 STFS 패키지에 더해 .exe XEX(ioquake360)도 지원합니다. 0.5.2의 로딩 화면, STFS 감지, host-guest 스택 동기화, compact-VM Vulkan 메모리 수정이 포함됩니다.",
-        "zh": "0.5.3：在 Controls 标签加入键盘输入映射：WASD 移动、Space/Backspace/J/K 面键、Q/E 肩键、1/2 扳机、方向键 D-Pad、Enter/Esc Start/Back。游戏库现在除 .xex/.iso/.zar/.xcp 和无扩展名 STFS 包外，也接受 .exe XEX（ioquake360）。包含 0.5.2 的加载界面、STFS 检测、host-guest 栈同步和 compact-VM Vulkan 内存修复。"
+        "en": "0.5.4: Nexvyn OS 1.4.7 SDK alignment. While a title is running, the app keeps the system busy and re-requests the official loading performance hint every 10 seconds so the CPU boost can stay active when the OS grants it. Fixed the Xenia NX version label (v0.5.4) and repaired the double-encoded launcher/store metadata in all languages. The library, loading screen, STFS covers, keyboard map and compact-VM Vulkan memory fixes carry over. Note: the public test emulator is still v1.4.4; the 1.4.7 NRO needs the matching emulator build before Vulkan can be re-tested.",
+        "tr": "0.5.4: Nexvyn OS 1.4.7 SDK uyumu. Bir oyun calisirken uygulama sistemi mesgul tutuyor ve resmi yukleme performans ipucunu her 10 saniyede yeniden istiyor; boylece OS izin verdiginde CPU boost acik kalabiliyor. Xenia NX surum etiketi (v0.5.4) duzeltildi ve cift kodlanmis baslatici/magaza metinleri sekiz dilde onarildi. Kutuphane, yukleme ekrani, STFS kapaklari, klavye haritasi ve compact-VM Vulkan bellek duzeltmeleri korunuyor. Not: herkese acik test emulatoru hala v1.4.4; 1.4.7 NRO'nun Vulkan testi icin eslesen emulator derlemesi gerekiyor.",
+        "de": "0.5.4: Nexvyn OS 1.4.7 SDK-Ausrichtung. Während ein Titel läuft, hält die App das System beschäftigt und fordert alle 10 Sekunden den offiziellen Lade-Performance-Hinweis erneut an, damit der CPU-Boost aktiv bleibt, wenn das OS ihn gewährt. Die Versionsanzeige (v0.5.4) und die doppelt kodierten Launcher-/Store-Texte in allen Sprachen wurden korrigiert. Bibliothek, Ladebildschirm, STFS-Cover, Tastaturzuordnung und Compact-VM-Vulkan-Speicherkorrekturen bleiben enthalten. Hinweis: Der öffentliche Testemulator ist weiterhin v1.4.4; für den Vulkan-Test der 1.4.7-NRO ist der passende Emulator-Build nötig.",
+        "es": "0.5.4: Alineación con el SDK de Nexvyn OS 1.4.7. Mientras se ejecuta un título, la app mantiene el sistema ocupado y vuelve a pedir la sugerencia oficial de rendimiento de carga cada 10 segundos para que el boost de CPU siga activo cuando el OS lo conceda. Se corrigió la etiqueta de versión (v0.5.4) y los metadatos duplicados del launcher/store en todos los idiomas. Se mantienen la biblioteca, la pantalla de carga, las carátulas STFS, el mapa de teclado y las correcciones de memoria Vulkan compact-VM. Nota: el emulador de prueba público sigue siendo v1.4.4; la NRO 1.4.7 necesita el build de emulador correspondiente para volver a probar Vulkan.",
+        "fr": "0.5.4 : Alignement sur le SDK Nexvyn OS 1.4.7. Pendant l'exécution d'un titre, l'app maintient le système occupé et redemande l'indice de performance de chargement toutes les 10 secondes afin que le boost CPU reste actif lorsque l'OS l'accorde. L'étiquette de version (v0.5.4) et les métadonnées doublement encodées du launcher/store ont été corrigées dans toutes les langues. La bibliothèque, l'écran de chargement, les jaquettes STFS, le mappage clavier et les correctifs mémoire Vulkan compact-VM sont conservés. Note : l'émulateur de test public reste en v1.4.4 ; la NRO 1.4.7 nécessite le build d'émulateur correspondant pour retester Vulkan.",
+        "ja": "0.5.4: Nexvyn OS 1.4.7 SDK に整合。タイトル実行中は 10 秒ごとに公式のロード性能ヒントを再要求し、OS が許可した場合に CPU ブーストを維持できるようにしました。バージョン表記（v0.5.4）と二重エンコードされたランチャー/ストアのメタデータを全言語で修正しました。ライブラリ、ロード画面、STFS カバー、キーボードマップ、compact-VM Vulkan メモリ修正は継続します。注: 公開テストエミュレーターは v1.4.4 のままです。1.4.7 NRO の Vulkan 再テストには対応するエミュレータビルドが必要です。",
+        "ko": "0.5.4: Nexvyn OS 1.4.7 SDK 정합. 타이틀 실행 중 10초마다 공식 로딩 성능 힌트를 다시 요청해 OS가 허용할 때 CPU 부스트를 유지하도록 했습니다. 버전 표기(v0.5.4)와 이중 인코딩된 런처/스토어 메타데이터를 모든 언어에서 수정했습니다. 라이브러리, 로딩 화면, STFS 커버, 키보드 맵, compact-VM Vulkan 메모리 수정은 유지됩니다. 참고: 공개 테스트 에뮬레이터는 여전히 v1.4.4이며, 1.4.7 NRO의 Vulkan 재테스트에는 대응하는 에뮬레이터 빌드가 필요합니다.",
+        "zh": "0.5.4：对齐 Nexvyn OS 1.4.7 SDK。运行游戏时每 10 秒重新申请官方加载性能提示，使 OS 允许时 CPU 加速得以保持。修复了版本标识（v0.5.4）以及所有语言中重复编码的启动器/商店元数据。保留游戏库、加载界面、STFS 封面、键盘映射和 compact-VM Vulkan 内存修复。注意：公开测试模拟器仍为 v1.4.4；1.4.7 NRO 的 Vulkan 复测需要匹配的模拟器构建。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -11786,8 +11786,12 @@
       ],
       "players": "1",
       "added": "2026-12-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.5.4",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.5.3",
           "date": "2026-12-03"
