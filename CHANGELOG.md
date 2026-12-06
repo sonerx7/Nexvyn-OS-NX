@@ -1,5 +1,10 @@
 # Release notes / Changelog
 
+## [1.4.73]
+
+- Fixes the shared JIT code arena from 1.4.72: a carved buffer used its own empty code-memory handle for the rw/rx views, cache maintenance and fault membership instead of the arena's. Those now come from the arena that owns the object.
+- Test-environment assets are versioned with this release.
+
 ## [1.4.72]
 
 - Adds the shared JIT code arena: with `native.jitArena` on, small JIT buffers are carved from one code-memory object per app instead of costing one system object each, and `nxn_jit_end_write` cleans only the buffer's range. It is off by default until a console run proves it; enable it with `{"native":{"jitArena":true}}`.
