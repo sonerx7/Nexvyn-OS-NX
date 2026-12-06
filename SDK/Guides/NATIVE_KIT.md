@@ -439,7 +439,15 @@ For recompilers and fastmem. Everything is optional and on by default since OS 1
 interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported. In Native SDK 1.5, manifests that declare `"grants"`
 (e.g. `"grants": ["jit", "fault"]`) require both the global setting and the matching grant entry; manifests without a
 `"grants"` key retain the previous setting-only behavior. To stay within the 10-object system `KCodeMemory` ceiling,
-allocate 1–2 large JIT buffers and sub-allocate inside the port.
+allocate 1–2 large JIT buffers and sub-allocate inside the port, or opt into the shared code arena below.
+
+- **Shared code arena (`native.jitArena`, opt-in, OS 1.4.72).** With the setting on, small buffers are carved
+  from one code-memory object per app instead of costing one kernel object each, so many small buffers no longer run into
+  the 10-object ceiling. One arena is at least 4 MiB and at most 32 MiB, carved in 4 KiB granules; a carved buffer keeps
+  the arena's `rw`/`rx` views plus its offset, and `nxn_jit_end_write` cleans only that buffer's range. `nxn_jit_destroy`
+  on a carved buffer returns its range; destroying the arena (or the app ending) returns every buffer carved from it, and
+  the handles of those buffers become invalid. The setting is off by default and has no user-interface switch: enable it
+  with `{"native":{"jitArena":true}}` in the settings file for a console run, and keep an interpreter path meanwhile.
 
 - **RW/RX model.** `nxn_jit_create(bytes, &j)` returns a buffer with two views at different addresses: write through `rw`
   (never executed) and run from `rx` (never written). `nxn_jit_get` reads both pointers; call `nxn_jit_begin_write(j)` before

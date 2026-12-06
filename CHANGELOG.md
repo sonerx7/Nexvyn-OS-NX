@@ -1,5 +1,11 @@
 # Release notes / Changelog
 
+## [1.4.72]
+
+- Adds the shared JIT code arena: with `native.jitArena` on, small JIT buffers are carved from one code-memory object per app instead of costing one system object each, and `nxn_jit_end_write` cleans only the buffer's range. It is off by default until a console run proves it; enable it with `{"native":{"jitArena":true}}`.
+- Near JIT requests skip arena space outside their reach and take a later run inside it.
+- Test-environment assets are versioned with this release.
+
 ## [1.4.71]
 
 - Patch release after 1.4.7, delivered through Settings > Software Update; settings, installed apps and data are preserved. The updater also compares four-part version numbers for later patches.
