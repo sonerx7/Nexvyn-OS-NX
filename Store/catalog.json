@@ -10845,13 +10845,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.7.0",
+      "version": "0.8.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 5111649,
-      "sha256": "a723f6443ef06ec96303ec5397c1f2f29bf8019b68a7bf9bcb76037240a9322e",
+      "size": 5111664,
+      "sha256": "e2610dd082316d8a3a94a3c3c6bbc8040bfe83483be0d4b7cd01ac99cd9d0431",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10877,8 +10877,8 @@
         "zh": "PS4 模拟器 (Beta)"
       },
       "changelog": {
-        "en": "0.7.0 (Beta): Rebuilt against Nexvyn OS 1.4.7 / Native SDK 1.5. The Blink JIT now uses nxn_jit_create_near: its 32 MiB code cache is placed about 28 MiB from the interpreter (previously 27,823 MiB), inside AArch64 BL reach, so generated code no longer falls back to long-range calls. Retains batched fread/fgets/fgetc I/O, the 8 MiB PKG read-ahead, 14-button key remap, Max FPS / 3x Turbo profile and bundled-sample repair. Still beta: commercial IL2CPP titles such as HiQ Ace still stop inside libSceFios2; no universal 3x FPS guarantee.",
-        "tr": "0.7.0 (Beta): Nexvyn OS 1.4.7 / Native SDK 1.5 ile yeniden derlendi. Blink JIT artık nxn_jit_create_near kullanıyor: 32 MiB kod önbelleği yorumlayıcıdan yaklaşık 28 MiB uzağa yerleşiyor (önce 27.823 MiB), AArch64 BL menzilinde; üretilen kod uzun menzilli çağrılara düşmüyor. Toplu fread/fgets/fgetc G/Ç'si, 8 MiB PKG okuma ön belleği, 14 tuşluk atama, Max FPS / 3x Turbo profili ve gömülü örnek onarımı korunuyor. Hâlâ beta: HiQ Ace gibi ticari IL2CPP oyunları libSceFios2 içinde duruyor; evrensel 3x FPS garantisi yok."
+        "en": "0.8.0 (Beta): Built for Nexvyn OS 1.4.73 / Native SDK 1.5 and switched to the large-block system allocator. The near Blink JIT remains inside AArch64 BL reach (32 MiB cache, ~28 MiB from the interpreter) and the 1.4.73 shared JIT arena fix is available on the OS. Retains batched fread/fgets/fgetc, 8 MiB PKG read-ahead, 14-button key remap, Max FPS / 3x Turbo and bundled-sample repair. Still beta: commercial IL2CPP titles such as HiQ Ace still stop inside libSceFios2; no universal 3x FPS guarantee.",
+        "tr": "0.8.0 (Beta): Nexvyn OS 1.4.73 / Native SDK 1.5 için derlendi ve büyük bloklu sistem allocator'a geçti. Yakın Blink JIT AArch64 BL menzilinde kalıyor (32 MiB önbellek, yorumlayıcıdan ~28 MiB) ve OS'taki 1.4.73 paylaşımlı JIT arena düzeltmesi kullanılabilir. Toplu fread/fgets/fgetc, 8 MiB PKG okuma ön belleği, 14 tuşluk atama, Max FPS / 3x Turbo ve gömülü örnek onarımı korunuyor. Hâlâ beta: HiQ Ace gibi ticari IL2CPP oyunları libSceFios2 içinde duruyor; evrensel 3x FPS garantisi yok."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10891,8 +10891,12 @@
       ],
       "players": "1",
       "added": "2026-12-01",
-      "updated": "2026-12-03",
+      "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.8.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.7.0",
           "date": "2026-12-03"
