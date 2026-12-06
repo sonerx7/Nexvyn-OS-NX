@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 199,
+  "count": 200,
   "apps": [
     {
       "id": "aichat",
@@ -14241,16 +14241,7 @@
     },
     {
       "id": "com.nexvyn.melonds",
-      "name": {
-        "en": "melonDS",
-        "tr": "melonDS",
-        "de": "melonDS",
-        "es": "melonDS",
-        "fr": "melonDS",
-        "ja": "melonDS",
-        "ko": "melonDS",
-        "zh": "melonDS"
-      },
+      "name": "melonDS",
       "description": {
         "en": "melonDS 1.1 native core with a launcher, gamepad navigation, audio and save states. Includes two redistributable homebrew titles: Powder (2D) and BoxTest (3D demo). Use your own legally owned Nintendo DS ROMs for other games.",
         "tr": "Launcher, gamepad navigasyonu, ses ve kayıt durumlarıyla yerel melonDS 1.1 çekirdeği. Dağıtımı serbest iki homebrew oyun içerir: Powder (2D) ve BoxTest (3D demo). Diğer oyunlar için yasal sahip olduğunuz Nintendo DS ROM'larını kullanın.",
@@ -14266,8 +14257,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2566759,
-      "sha256": "6791856479004502b252d81ba1cdf87b94d1245590cc30386a637039e0dc3378",
+      "size": 2561551,
+      "sha256": "5a7b4929d3e8c8b6eb5181d86f71eff25c6302c437354612d6e31206f683f3ed",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -14306,13 +14297,17 @@
       "tech": "native",
       "features": [
         "offline",
-        "touch",
-        "controller"
+        "controller",
+        "touch"
       ],
       "players": "1",
       "added": "2026-12-06",
       "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.1.1",
           "date": "2026-12-06"
