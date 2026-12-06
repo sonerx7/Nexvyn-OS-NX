@@ -50,5 +50,5 @@
     "ko": "0.5.6: Nexvyn OS 1.4.73 정합. 매니페스트가 시스템 할당자(allocator: system, OS 1.4.71)를 선택해 앱 아레나 대신 큰 연속 블록을 요청할 수 있습니다. 1.4.73 표준 테스트 에뮬레이터에서 확인: Nexvyn OS 1.4.73 부팅, Yu-Gi-Oh! 5D's 실행, 공유 코드 아레나(native.jitArena) 활성. 1.4.73 Vulkan 테스트 에뮬레이터는 자체 호스트 버퍼 관리자에서 ErrorOutOfDeviceMemory로 중단되어 게스트 Vulkan은 하드웨어 검증 대기 중입니다. 0.5.5 키보드 맵, 로딩 화면, STFS 커버, compact-VM Vulkan 메모리 수정이 포함됩니다.",
     "zh": "0.5.6：对齐 Nexvyn OS 1.4.73。清单改用系统分配器（allocator: system，OS 1.4.71），可请求一个大的连续块而不是应用 arena。已在 1.4.73 标准测试模拟器验证：Nexvyn OS 1.4.73 启动，Yu-Gi-Oh! 5D's 运行，共享代码 arena（native.jitArena）已启用。1.4.73 Vulkan 测试模拟器在自身宿主缓冲区管理器中以 ErrorOutOfDeviceMemory 中止，因此来宾 Vulkan 仍需硬件验证。包含 0.5.5 的键盘映射、加载界面、STFS 封面和 compact-VM Vulkan 内存修复。"
   },
-  "version": "0.5.5"
+  "version": "0.5.6"
 }

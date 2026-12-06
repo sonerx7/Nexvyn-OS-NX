@@ -2,6 +2,9 @@
 
 A native Nintendo DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as a windowed `.nxvapp`.
 
+**Version:** `0.1.2` — rebuilt for Nexvyn OS 1.4.73 (fixed hosted `nxn_run` teardown); emulator core unchanged.
+
+
 ## Included
 
 - **melonDS 1.1 core** (GPL-3.0-or-later), statically linked into the windowed module.

@@ -12,7 +12,7 @@
     "touch"
   ],
   "players": "1",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minSdk": "1.16",
   "targetSdk": "1.16",
   "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
@@ -33,6 +33,10 @@
     },
     {
       "version": "0.1.1",
+      "date": "2026-12-06"
+    },
+    {
+      "version": "0.1.2",
       "date": "2026-12-06"
     }
   ],
@@ -57,14 +61,14 @@
     "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 Nintendo DS ROM。"
   },
   "changelog": {
-    "en": "First release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
-    "tr": "İlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
-    "de": "Erste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
-    "es": "Primera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
-    "fr": "Première version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
-    "ja": "初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
-    "ko": "첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
-    "zh": "首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
+    "en": "0.1.2: Rebuilt with Nexvyn OS 1.4.73 / Native SDK 1.5. The hosted launcher now uses the fixed nxn_run path, so the module no longer tears down early, and the 1.4.73 shared JIT arena is available on the OS. No emulator-core changes.\n\nFirst release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
+    "tr": "0.1.2: Nexvyn OS 1.4.73 / Native SDK 1.5 ile yeniden derlendi. Hosted launcher artık düzeltilmiş nxn_run yolunu kullanıyor; modül erken kapanmıyor ve OS'taki 1.4.73 paylaşımlı JIT arena kullanılabilir. Emülatör çekirdeğinde değişiklik yok.\n\nİlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
+    "de": "0.1.2: Neu gebaut mit Nexvyn OS 1.4.73 / Native SDK 1.5. Der gehostete Launcher nutzt den korrigierten nxn_run-Pfad, das Modul beendet sich nicht mehr früh, und die gemeinsame JIT-Arena von 1.4.73 ist verfügbar. Keine Änderungen am Emulator-Kern.\n\nErste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
+    "es": "0.1.2: Recompilado con Nexvyn OS 1.4.73 / Native SDK 1.5. El launcher alojado usa la ruta nxn_run corregida, el módulo ya no se cierra antes de tiempo y la arena JIT compartida de 1.4.73 está disponible. Sin cambios en el núcleo del emulador.\n\nPrimera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
+    "fr": "0.1.2 : Recompilé avec Nexvyn OS 1.4.73 / Native SDK 1.5. Le launcher hébergé utilise le chemin nxn_run corrigé, le module ne se ferme plus trop tôt et l'arène JIT partagée de 1.4.73 est disponible. Aucun changement du cœur de l'émulateur.\n\nPremière version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
+    "ja": "0.1.2: Nexvyn OS 1.4.73 / Native SDK 1.5 で再ビルド。ホスト型ランチャーは修正された nxn_run 経路を使い、モジュールが早期終了しなくなりました。1.4.73 の共有 JIT アリーナも利用できます。エミュレータコアの変更はありません。\n\n初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
+    "ko": "0.1.2: Nexvyn OS 1.4.73 / Native SDK 1.5로 재빌드했습니다. 호스팅 런처가 수정된 nxn_run 경로를 사용해 모듈이 조기 종료되지 않으며, 1.4.73 공유 JIT 아레나를 사용할 수 있습니다. 에뮬레이터 코어 변경은 없습니다.\n\n첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
+    "zh": "0.1.2：使用 Nexvyn OS 1.4.73 / Native SDK 1.5 重新构建。托管启动器使用修复后的 nxn_run 路径，模块不再提前退出，并可使用 1.4.73 共享 JIT 区域。模拟器核心无变化。\n\n首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
   },
   "permissions": [
     "files"
