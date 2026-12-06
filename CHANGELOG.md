@@ -1,5 +1,13 @@
 # Release notes / Changelog
 
+## [1.4.71]
+
+- Patch release after 1.4.7, delivered through Settings > Software Update; settings, installed apps and data are preserved. The updater also compares four-part version numbers for later patches.
+- Native SDK: `nxn_run` in a module that Nexvyn OS started no longer shuts the app down early; the OS loader owns init and teardown, and the header documents the entry contract (rebuild the module to pick it up).
+- `app.json` `"allocator": "system"` selects the system heap for one app that needs a large contiguous block; the launch log names the allocator used.
+- The public SDK includes `tools/nxvapp_keygen.py` for developer package signing.
+- Test-environment assets are published with the release and versioned in `tools/testenv_manifest.json`.
+
 ## [1.4.7]
 
 - Restores the native Vulkan runtime omitted from 1.4.6. It is built from the pinned Mesa driver revision used by the earlier Vulkan-enabled releases; no new ABI import is added and native apps keep their OpenGL fallback.

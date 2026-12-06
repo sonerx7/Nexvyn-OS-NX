@@ -80,6 +80,7 @@ library packages (`docs/NXVAPP_FORMAT.md` section 2 and 5).
   app was not running, `app.open(arg)` when it was.
 - `loadingHint` → optional, `true` for an app that loads a lot and has long frames meanwhile (SDK 1.13). The "not responding" dialog waits 120 s instead of 5 s; after that it may appear anyway. Nothing is ever closed automatically.
 - `fullscreenPause` → optional, `true` for a native app that runs fullscreen and wants the most free memory. While it is fullscreen and focused, the shell pauses its own desktop composition and releases its rebuildable caches (about 18 MiB of heap measured in the emulator), then restores them when the app leaves fullscreen, loses focus, is suspended or stops. This is the pause the shell setting `native.compositorPause` turns on for every app; the field turns it on for this app only, and the setting still works on its own. Older systems ignore the field.
+- `allocator` → optional, native apps (OS 1.4.71): `"system"` makes the app use the system heap instead of the per-app heap arena, for a port that needs one large contiguous block on a fragmented heap; `"arena"` asks for the arena. It overrides `native.windowedArenaByApp` and `native.windowedArena` for that app, the launch log names the allocator actually used, and older systems ignore the field.
 - `permissions` → what the app needs beyond its own folders. **Every permission is enforced** for apps installed on
   the SD card (SDK 1.4; before, only `network` and `files` were):
 
