@@ -2,7 +2,7 @@
 
 PlayStation Portable emulator for Nexvyn OS on Switch, ported from [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) by **sonerx7**.
 
-- **Version:** `0.5.6`
+- **Version:** `0.5.7`
 - **Category:** Emulators / Handheld
 - **Core:** PPSSPP (ARM64 JIT + Vertex JIT + OpenGL/GLES3 + FFmpeg)
 - **Built-in System & Games:** Embedded HLE PSP BIOS + `flash0` system fonts + 2 removable open-source PSP homebrew games (**Apotris PSP 4.1.0** 2D & **Phlipple 0.8.5** 3D)
@@ -40,4 +40,11 @@ PlayStation Portable emulator for Nexvyn OS on Switch, ported from [hrydgard/pps
 - Verified APOTRIS at 1280x586 / 35 FPS with the 24 MB ARM64 JIT reservation.
 - Keeps 0.5.4 language-label and card-metadata fixes, full USB keyboard map, and Interpreter (Compatibility) mode.
 - Requires Nexvyn OS 1.4.6+; 1.4.7 recommended.
+
+## 0.5.7
+
+- Uses Nexvyn OS 1.4.71 `"allocator": "system"` for the large UI atlas and `"fullscreenPause"` for fullscreen play.
+- On Nexvyn OS 1.4.73 APOTRIS measured **59 FPS** at 1280x586, 4.7 ms frame cost, zero-copy presentation.
+- Keeps the 0.5.4 language/card fixes, full USB keyboard map, 24 MB ARM64 JIT reservation and Interpreter (Compatibility) mode.
+- Requires Nexvyn OS 1.4.71+; 1.4.73 recommended.
 

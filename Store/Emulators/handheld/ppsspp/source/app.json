@@ -20,7 +20,7 @@
     "ko": "Nexvyn OS 1.4.4용 PlayStation Portable 에뮬레이터(ARM64 JIT + Turbo FPS).",
     "zh": "适用于 Nexvyn OS 1.4.4 的 PlayStation Portable 模拟器（ARM64 JIT + Turbo FPS）。"
   },
-  "version": "0.5.6",
+  "version": "0.5.7",
   "category": "games",
   "runtime": "native",
   "mode": "window",
@@ -42,5 +42,6 @@
   "mainStackKiB": 4096,
   "loadingHint": true,
   "fullscreenPause": true,
-  "minOs": "1.4.6"
+  "minOs": "1.4.71",
+  "allocator": "system"
 }
