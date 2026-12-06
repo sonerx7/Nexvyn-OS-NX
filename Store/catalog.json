@@ -8892,13 +8892,13 @@
         "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 DS ROM을 사용하세요.",
         "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
       },
-      "version": "0.1.4",
+      "version": "0.1.5",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2561553,
-      "sha256": "31beb55cbe9f6ce5587e322a578d747fcf1c514d1658dac6355a8fbc9e90ade7",
+      "size": 2566714,
+      "sha256": "779afefc9f028918ec60fe76c36188caf305480e96d270fb5307722706abe57a",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -8922,14 +8922,14 @@
         "zh": "DS 模拟器"
       },
       "changelog": {
-        "en": "0.1.2: Rebuilt with Nexvyn OS 1.4.73 / Native SDK 1.5. The hosted launcher now uses the fixed nxn_run path, so the module no longer tears down early, and the 1.4.73 shared JIT arena is available on the OS. No emulator-core changes.\n\nFirst release: launcher, Powder 2D, BoxTest 3D demo, audio and save states.",
-        "tr": "0.1.2: Nexvyn OS 1.4.73 / Native SDK 1.5 ile yeniden derlendi. Hosted launcher artık düzeltilmiş nxn_run yolunu kullanıyor; modül erken kapanmıyor ve OS'taki 1.4.73 paylaşımlı JIT arena kullanılabilir. Emülatör çekirdeğinde değişiklik yok.\n\nİlk sürüm: launcher, Powder 2D, BoxTest 3D demo, ses ve kayıt durumları.",
-        "de": "0.1.2: Neu gebaut mit Nexvyn OS 1.4.73 / Native SDK 1.5. Der gehostete Launcher nutzt den korrigierten nxn_run-Pfad, das Modul beendet sich nicht mehr früh, und die gemeinsame JIT-Arena von 1.4.73 ist verfügbar. Keine Änderungen am Emulator-Kern.\n\nErste Version: Launcher, Powder 2D, BoxTest 3D-Demo, Audio und Spielstände.",
-        "es": "0.1.2: Recompilado con Nexvyn OS 1.4.73 / Native SDK 1.5. El launcher alojado usa la ruta nxn_run corregida, el módulo ya no se cierra antes de tiempo y la arena JIT compartida de 1.4.73 está disponible. Sin cambios en el núcleo del emulador.\n\nPrimera versión: launcher, Powder 2D, BoxTest demo 3D, audio y estados guardados.",
-        "fr": "0.1.2 : Recompilé avec Nexvyn OS 1.4.73 / Native SDK 1.5. Le launcher hébergé utilise le chemin nxn_run corrigé, le module ne se ferme plus trop tôt et l'arène JIT partagée de 1.4.73 est disponible. Aucun changement du cœur de l'émulateur.\n\nPremière version : launcher, Powder 2D, BoxTest démo 3D, audio et sauvegardes d'état.",
-        "ja": "0.1.2: Nexvyn OS 1.4.73 / Native SDK 1.5 で再ビルド。ホスト型ランチャーは修正された nxn_run 経路を使い、モジュールが早期終了しなくなりました。1.4.73 の共有 JIT アリーナも利用できます。エミュレータコアの変更はありません。\n\n初回リリース: ランチャー、Powder 2D、BoxTest 3D デモ、オーディオ、セーブステート。",
-        "ko": "0.1.2: Nexvyn OS 1.4.73 / Native SDK 1.5로 재빌드했습니다. 호스팅 런처가 수정된 nxn_run 경로를 사용해 모듈이 조기 종료되지 않으며, 1.4.73 공유 JIT 아레나를 사용할 수 있습니다. 에뮬레이터 코어 변경은 없습니다.\n\n첫 릴리스: 런처, Powder 2D, BoxTest 3D 데모, 오디오, 세이브 스테이트.",
-        "zh": "0.1.2：使用 Nexvyn OS 1.4.73 / Native SDK 1.5 重新构建。托管启动器使用修复后的 nxn_run 路径，模块不再提前退出，并可使用 1.4.73 共享 JIT 区域。模拟器核心无变化。\n\n首个版本：启动器、Powder 2D、BoxTest 3D 演示、音频和存档状态。"
+        "en": "0.1.5: Repacks the 1.4.74-rebuilt module and launcher locales into a consistent Store package. The hosted nxn_run teardown fix is included, so the module no longer closes early; the 0.1.4 launcher localization fixes and the emulator core are unchanged.\n\n0.1.4: rebuilt for Nexvyn OS 1.4.74; fixed launcher localization keys and the Open ROM label; package metadata aligned. Powder 2D, BoxTest 3D, audio and save states included.",
+        "tr": "0.1.5: 1.4.74 ile yeniden derlenen modülü ve launcher çevirilerini tutarlı bir Store paketinde toplar. Hosted nxn_run kapanış düzeltmesi dahildir; modül erken kapanmaz; 0.1.4 launcher çeviri düzeltmeleri ve emülatör çekirdeği değişmedi.\n\n0.1.4: Nexvyn OS 1.4.74 için yeniden derlendi; launcher çeviri anahtarları ve Open ROM etiketi düzeltildi; paket metadatası hizalandı. Powder 2D, BoxTest 3D, ses ve kayıt durumları dahil.",
+        "de": "0.1.5: Packt das mit 1.4.74 neu gebaute Modul und die Launcher-Übersetzungen in ein konsistentes Store-Paket. Die Hosted-nxn_run-Teardown-Korrektur ist enthalten, das Modul beendet sich nicht mehr früh; 0.1.4-Launcher-Lokalisierung und Emulator-Kern bleiben unverändert.\n\n0.1.4: für Nexvyn OS 1.4.74 neu gebaut; Launcher-Übersetzungsschlüssel und Open-ROM-Beschriftung korrigiert; Paketmetadaten abgeglichen. Powder 2D, BoxTest 3D, Audio und Spielstände enthalten.",
+        "es": "0.1.5: Empaqueta de forma consistente el módulo recompilado para 1.4.74 y las traducciones del launcher. Incluye la corrección de cierre nxn_run alojado, por lo que el módulo ya no se cierra antes de tiempo; la localización del launcher 0.1.4 y el núcleo no cambian.\n\n0.1.4: recompilado para Nexvyn OS 1.4.74; corregidas las claves de traducción del launcher y la etiqueta Open ROM; metadatos del paquete alineados. Incluye Powder 2D, BoxTest 3D, audio y estados guardados.",
+        "fr": "0.1.5 : Regroupe le module recompilé pour 1.4.74 et les traductions du launcher dans un paquet Store cohérent. La correction de fermeture nxn_run hébergé est incluse, le module ne se ferme plus trop tôt ; la localisation du launcher 0.1.4 et le cœur restent inchangés.\n\n0.1.4 : recompilé pour Nexvyn OS 1.4.74 ; clés de traduction du launcher et libellé Open ROM corrigés ; métadonnées du paquet alignées. Powder 2D, BoxTest 3D, audio et sauvegardes inclus.",
+        "ja": "0.1.5: 1.4.74 で再ビルドしたモジュールとランチャー翻訳を一貫した Store パッケージにまとめます。ホスト型 nxn_run 終了修正を含み、モジュールが早期終了しません。0.1.4 のランチャー翻訳とエミュレータコアは変更ありません。\n\n0.1.4: Nexvyn OS 1.4.74 向けに再ビルド。ランチャーの翻訳キーと Open ROM 表示を修正し、パッケージメタデータを整合。Powder 2D、BoxTest 3D、オーディオ、セーブステートを同梱。",
+        "ko": "0.1.5: 1.4.74로 재빌드한 모듈과 런처 번역을 일관된 Store 패키지로 묶습니다. 호스팅 nxn_run 종료 수정이 포함되어 모듈이 조기 종료되지 않으며, 0.1.4 런처 번역과 에뮬레이터 코어는 변경되지 않습니다.\n\n0.1.4: Nexvyn OS 1.4.74용으로 재빌드. 런처 번역 키와 Open ROM 라벨을 수정하고 패키지 메타데이터를 정렬. Powder 2D, BoxTest 3D, 오디오, 세이브 스테이트 포함.",
+        "zh": "0.1.5：将 1.4.74 重新构建的模块和启动器翻译打包为一致的 Store 包。包含托管 nxn_run 退出修复，模块不再提前关闭；0.1.4 启动器本地化和模拟器核心保持不变。\n\n0.1.4：为 Nexvyn OS 1.4.74 重新构建；修复启动器翻译键和 Open ROM 标签；对齐包元数据。包含 Powder 2D、BoxTest 3D、音频和存档状态。"
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -8944,6 +8944,10 @@
       "added": "2026-12-06",
       "updated": "2026-12-06",
       "history": [
+        {
+          "version": "0.1.5",
+          "date": "2026-12-06"
+        },
         {
           "version": "0.1.3",
           "date": "2026-12-06"
@@ -10845,6 +10849,10 @@
         {
           "version": "0.6.6",
           "date": "2026-12-05"
+        },
+        {
+          "version": "0.6.8",
+          "date": "2026-12-06"
         }
       ]
     },
