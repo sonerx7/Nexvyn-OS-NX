@@ -176,5 +176,20 @@
   "lib.path": "Datei",
   "lib.unfav": "Aus Favoriten entfernen",
   "lib.fav": "Zu Favoriten",
-  "lib.never": "Nie"
+  "lib.never": "Nie",
+  "menu.game": "Spiel",
+  "menu.settings": "Einstellungen",
+  "menu.help": "Hilfe",
+  "menu.open_game": "Spiel öffnen...",
+  "menu.recent_prefix": "Zuletzt: ",
+  "menu.state_slot": "Statusplatz",
+  "menu.show_fps": "FPS-Anzeige zeigen",
+  "menu.mute": "Ton stumm",
+  "menu.graphics": "Grafik & Audio...",
+  "menu.controls": "Steuerung...",
+  "menu.system": "System & BIOS...",
+  "menu.about": "Über Play! PS2",
+  "menu.known_issues": "Bekannte Probleme",
+  "menu.controls_help": "Steuerungshilfe",
+  "help.issues_body": "Beta: Viele kommerzielle Spiele laufen langsamer als normal oder zeigen Grafikfehler. Bei einem Spiel, das mit einer Fehlermeldung stoppt, hilft oft ein anderes BIOS oder das Speed-Profil. Speicherstände laden in späteren Versionen eventuell nicht: Memory-Card-Spielstände behalten."
 }

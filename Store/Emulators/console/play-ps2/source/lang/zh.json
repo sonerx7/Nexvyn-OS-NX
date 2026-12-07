@@ -176,5 +176,20 @@
   "lib.path": "文件",
   "lib.unfav": "取消收藏",
   "lib.fav": "加入收藏",
-  "lib.never": "从未"
+  "lib.never": "从未",
+  "menu.game": "游戏",
+  "menu.settings": "设置",
+  "menu.help": "帮助",
+  "menu.open_game": "打开游戏...",
+  "menu.recent_prefix": "最近: ",
+  "menu.state_slot": "状态槽",
+  "menu.show_fps": "显示 FPS",
+  "menu.mute": "静音",
+  "menu.graphics": "图形和音频...",
+  "menu.controls": "控制...",
+  "menu.system": "系统和 BIOS...",
+  "menu.about": "关于 Play! PS2",
+  "menu.known_issues": "已知问题",
+  "menu.controls_help": "控制帮助",
+  "help.issues_body": "测试版：许多商业游戏运行速度低于全速或出现图形错误。遇到报错停止的游戏，换用其他 BIOS 或速度配置文件通常会有帮助。即时存档可能无法在以后的版本中读取：请保留记忆卡存档。"
 }

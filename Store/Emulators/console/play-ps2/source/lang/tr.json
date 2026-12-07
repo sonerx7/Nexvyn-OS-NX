@@ -176,5 +176,20 @@
   "lib.path": "Dosya",
   "lib.unfav": "Favorilerden çıkar",
   "lib.fav": "Favorilere ekle",
-  "lib.never": "Hiç"
+  "lib.never": "Hiç",
+  "menu.game": "Oyun",
+  "menu.settings": "Ayarlar",
+  "menu.help": "Yardım",
+  "menu.open_game": "Oyun Aç...",
+  "menu.recent_prefix": "Son: ",
+  "menu.state_slot": "Durum Yuvası",
+  "menu.show_fps": "FPS Göstergesini Göster",
+  "menu.mute": "Sesi Kapat",
+  "menu.graphics": "Grafik ve Ses...",
+  "menu.controls": "Kontroller...",
+  "menu.system": "Sistem ve BIOS...",
+  "menu.about": "Play! PS2 Hakkında",
+  "menu.known_issues": "Bilinen Sorunlar",
+  "menu.controls_help": "Kontrol Yardımı",
+  "help.issues_body": "Beta: birçok ticari oyun tam hızın altında çalışır veya grafik hataları gösterir. Hata mesajıyla duran bir oyun için çoğu zaman başka bir BIOS veya Hız profili işe yarar. Durum kayıtları sonraki bir sürümde açılmayabilir: memory card kayıtlarını saklayın."
 }

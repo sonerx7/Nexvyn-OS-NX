@@ -176,5 +176,20 @@
   "lib.path": "파일",
   "lib.unfav": "즐겨찾기에서 제거",
   "lib.fav": "즐겨찾기에 추가",
-  "lib.never": "없음"
+  "lib.never": "없음",
+  "menu.game": "게임",
+  "menu.settings": "설정",
+  "menu.help": "도움말",
+  "menu.open_game": "게임 열기...",
+  "menu.recent_prefix": "최근: ",
+  "menu.state_slot": "상태 슬롯",
+  "menu.show_fps": "FPS 표시",
+  "menu.mute": "음소거",
+  "menu.graphics": "그래픽 및 오디오...",
+  "menu.controls": "컨트롤...",
+  "menu.system": "시스템 및 BIOS...",
+  "menu.about": "Play! PS2 정보",
+  "menu.known_issues": "알려진 문제",
+  "menu.controls_help": "컨트롤 도움말",
+  "help.issues_body": "베타: 많은 상용 게임이 정상 속도보다 느리거나 그래픽 오류가 나타납니다. 오류 메시지와 함께 멈추는 게임은 다른 BIOS나 속도 프로필로 나아질 수 있습니다. 상태 저장은 이후 버전에서 불러오지 못할 수 있으니 메모리 카드 세이브를 보관하세요."
 }

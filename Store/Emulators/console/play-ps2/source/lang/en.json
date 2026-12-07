@@ -176,5 +176,20 @@
   "lib.path": "File",
   "lib.unfav": "Remove from Favorites",
   "lib.fav": "Add to Favorites",
-  "lib.never": "Never"
+  "lib.never": "Never",
+  "menu.game": "Game",
+  "menu.settings": "Settings",
+  "menu.help": "Help",
+  "menu.open_game": "Open Game...",
+  "menu.recent_prefix": "Recent: ",
+  "menu.state_slot": "State Slot",
+  "menu.show_fps": "Show FPS Overlay",
+  "menu.mute": "Mute Audio",
+  "menu.graphics": "Graphics & Audio...",
+  "menu.controls": "Controls...",
+  "menu.system": "System & BIOS...",
+  "menu.about": "About Play! PS2",
+  "menu.known_issues": "Known Issues",
+  "menu.controls_help": "Controls Help",
+  "help.issues_body": "Beta: many commercial games run below full speed or show graphics errors. A game that stops with an error message can often be helped by another BIOS or the Speed profile. Save states may not load in a later version: keep memory-card saves."
 }

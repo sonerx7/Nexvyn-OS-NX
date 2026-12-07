@@ -9954,13 +9954,13 @@
         "ko": "Play! PS2 (Beta)는 Play! HLE 코어(AArch64 JIT + OpenGL GS)를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .isz 및 홈브루 .elf 파일 실행\n• Sony BIOS 불필요 — 오픈소스 OpenPS2BIOS rom0 이미지를 포함하며 4MB BIOS도 가져올 수 있습니다\n• Speed/Balanced/Quality 프리셋, 해상도 스케일링, 실시간 FPS/EE HUD를 지원하는 AArch64 JIT\n• Joy-Con, Pro Controller, 터치 오버레이 및 메모리 카드 백업 지원\n• 오픈소스 홈브루 데모 2종(cubes, console) 포함. 상용 게임은 포함되지 않습니다\n• 0.2.3에서 시작 및 게임 실행 시 크래시를 수정했습니다.",
         "zh": "Play! PS2 (Beta) 将基于 Play! HLE 核心（AArch64 JIT + OpenGL GS）的 PlayStation 2 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持 PS2 .iso / .cue / .chd / .cso / .isz 及自制 .elf 文件\n• 无需 Sony BIOS — 内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 4MB BIOS\n• 支持 Speed/Balanced/Quality 预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持 Joy-Con、Pro Controller、触控覆盖层及记忆卡备份\n• 内含两个开源自制程序演示（cubes / console），不含商业游戏\n• 0.2.3 修复了启动时和开始游戏时的崩溃。"
       },
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3442943,
-      "sha256": "a7cb8ca767abce0ce6fceadc536a33f594cb5e5d8784fb3160f657d6b37da5b8",
+      "size": 3455266,
+      "sha256": "38bd1344a8aae1bbe7fbfd802e7eff105984280e732b554e320cdd3445e30f04",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -9971,7 +9971,9 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/2.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/3.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/4.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/5.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/5.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/6.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/screenshots/7.png"
       ],
       "featured": false,
       "license": "BSD-2-Clause",
@@ -9988,8 +9990,8 @@
         "zh": "PlayStation 2 模拟器 · sonerx7"
       },
       "changelog": {
-        "en": "0.3.0: Fixes app crashes while opening games: errors during disc loading now stop the game with a readable message instead of closing the app, JIT code memory grows in chunks instead of jumping to address 0 when full, and graphics errors are caught. Opens in a window with a full-screen button, Alt+Enter or ZL+ZR+R3; quick menu on ZL+ZR+L3. Library with search, sort, favorites, last played and play time; details show serial and region from SYSTEM.CNF. Built against Nexvyn OS 1.5.0.",
-        "tr": "0.3.0: Oyun açarken uygulamanın çökmesi giderildi: disk okuma hataları artık uygulamayı kapatmak yerine oyunu okunur bir mesajla durduruyor, JIT kod belleği dolunca 0 adresine atlamak yerine parça parça büyüyor ve grafik hataları yakalanıyor. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZL+ZR+R3; hızlı menü ZL+ZR+L3. Arama, sıralama, favoriler, son oynama ve oynama süreli kütüphane; ayrıntılarda SYSTEM.CNF'den seri no ve bölge. Nexvyn OS 1.5.0 ile derlendi."
+        "en": "0.3.1: Fixes the crash right after a game opens on the console: the JIT now patches block links through its writable memory view instead of the execute-only one, with cache maintenance. The quick menu now shows on top of the game. New OS menu bar: Game (open, recent games, pause/resume, reset, back to launcher, save/load state, state slot), View (full screen, FPS overlay, resolution, aspect ratio, filtering), Settings (performance profile, mute, volume, graphics/controls/system screens) and Help (about, known issues, controls).",
+        "tr": "0.3.1: Konsolda oyun açılır açılmaz oluşan çökme giderildi: JIT, blok bağlantılarını artık yalnızca çalıştırılabilen bellek görünümü yerine yazılabilir görünüm üzerinden yamalıyor ve önbellek bakımını yapıyor. Hızlı menü artık oyunun üstünde görünüyor. Yeni OS menü çubuğu: Oyun (aç, son oyunlar, duraklat/devam, sıfırla, kütüphaneye dön, durum kaydet/yükle, durum yuvası), Görünüm (tam ekran, FPS göstergesi, çözünürlük, en-boy oranı, filtreleme), Ayarlar (performans profili, sessiz, ses düzeyi, grafik/kontrol/sistem ekranları) ve Yardım (hakkında, bilinen sorunlar, kontroller)."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10004,6 +10006,10 @@
       "added": "2026-11-29",
       "updated": "2026-12-07",
       "history": [
+        {
+          "version": "0.3.1",
+          "date": "2026-12-07"
+        },
         {
           "version": "0.3.0",
           "date": "2026-12-07"

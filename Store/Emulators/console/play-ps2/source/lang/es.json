@@ -176,5 +176,20 @@
   "lib.path": "Archivo",
   "lib.unfav": "Quitar de favoritos",
   "lib.fav": "Añadir a favoritos",
-  "lib.never": "Nunca"
+  "lib.never": "Nunca",
+  "menu.game": "Juego",
+  "menu.settings": "Ajustes",
+  "menu.help": "Ayuda",
+  "menu.open_game": "Abrir juego...",
+  "menu.recent_prefix": "Reciente: ",
+  "menu.state_slot": "Ranura de estado",
+  "menu.show_fps": "Mostrar FPS",
+  "menu.mute": "Silenciar audio",
+  "menu.graphics": "Gráficos y audio...",
+  "menu.controls": "Controles...",
+  "menu.system": "Sistema y BIOS...",
+  "menu.about": "Acerca de Play! PS2",
+  "menu.known_issues": "Problemas conocidos",
+  "menu.controls_help": "Ayuda de controles",
+  "help.issues_body": "Beta: muchos juegos comerciales van por debajo de la velocidad completa o muestran errores gráficos. Si un juego se detiene con un mensaje de error, a menudo ayuda otra BIOS o el perfil Velocidad. Los estados guardados pueden no cargar en una versión posterior: conserva las partidas de la memory card."
 }

@@ -176,5 +176,20 @@
   "lib.path": "ファイル",
   "lib.unfav": "お気に入りから削除",
   "lib.fav": "お気に入りに追加",
-  "lib.never": "なし"
+  "lib.never": "なし",
+  "menu.game": "ゲーム",
+  "menu.settings": "設定",
+  "menu.help": "ヘルプ",
+  "menu.open_game": "ゲームを開く...",
+  "menu.recent_prefix": "最近: ",
+  "menu.state_slot": "ステートスロット",
+  "menu.show_fps": "FPS表示",
+  "menu.mute": "ミュート",
+  "menu.graphics": "グラフィックとオーディオ...",
+  "menu.controls": "操作設定...",
+  "menu.system": "システムとBIOS...",
+  "menu.about": "Play! PS2について",
+  "menu.known_issues": "既知の問題",
+  "menu.controls_help": "操作ヘルプ",
+  "help.issues_body": "ベータ版: 多くの市販ゲームは等速未満で動作するか、グラフィックの不具合が出ます。エラーで停止するゲームは、別のBIOSや速度優先プロファイルで改善することがあります。ステートセーブは今後のバージョンで読み込めない場合があります。メモリーカードのセーブを残してください。"
 }

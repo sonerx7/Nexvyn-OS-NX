@@ -176,5 +176,20 @@
   "lib.path": "Fichier",
   "lib.unfav": "Retirer des favoris",
   "lib.fav": "Ajouter aux favoris",
-  "lib.never": "Jamais"
+  "lib.never": "Jamais",
+  "menu.game": "Jeu",
+  "menu.settings": "Réglages",
+  "menu.help": "Aide",
+  "menu.open_game": "Ouvrir un jeu...",
+  "menu.recent_prefix": "Récent : ",
+  "menu.state_slot": "Emplacement d'état",
+  "menu.show_fps": "Afficher les FPS",
+  "menu.mute": "Couper le son",
+  "menu.graphics": "Graphismes et audio...",
+  "menu.controls": "Commandes...",
+  "menu.system": "Système et BIOS...",
+  "menu.about": "À propos de Play! PS2",
+  "menu.known_issues": "Problèmes connus",
+  "menu.controls_help": "Aide des commandes",
+  "help.issues_body": "Bêta : de nombreux jeux commerciaux tournent sous la pleine vitesse ou affichent des erreurs graphiques. Pour un jeu qui s'arrête avec un message d'erreur, un autre BIOS ou le profil Vitesse aide souvent. Les états de sauvegarde peuvent ne pas se charger dans une version ultérieure : gardez les sauvegardes de memory card."
 }
