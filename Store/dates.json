@@ -515,7 +515,7 @@
   "com.nexvyn.shadps4": {
     "added": "2026-12-01",
     "updated": "2026-12-07",
-    "version": "0.8.2",
+    "version": "0.8.3",
     "history": [
       {
         "version": "0.1.0",
@@ -575,6 +575,10 @@
       },
       {
         "version": "0.8.2",
+        "date": "2026-12-07"
+      },
+      {
+        "version": "0.8.3",
         "date": "2026-12-07"
       }
     ]

@@ -20,7 +20,7 @@
     "ko": "PlayStation 4 에뮬레이터 프로토타입 (x86_64 CPU 인터프리터 + Orbis HLE + OpenGL 4.3)",
     "zh": "PlayStation 4 模拟器原型 (x86_64 CPU 解释器 + Orbis HLE + OpenGL 4.3)"
   },
-  "version": "0.8.2",
+  "version": "0.8.3",
   "category": "games",
   "runtime": "native",
   "mode": "window",
