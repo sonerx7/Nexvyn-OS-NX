@@ -12,7 +12,7 @@ Summarizes `.nxvapp` bundle layout, `app.json` and `store.json` fields, icon rul
 | `minSdk` / `targetSdk` / `minNative` | `app.json` | Script SDK floor/target (current SDK `"1.16"`; `"2.0"` is only a target marker) and Native SDK floor (use `"1.3"` for 1.3 imports, requires `minSdk >= "1.10"`) |
 | `window` (`width`, `height`, `resizable`) | `app.json` | Initial content dimensions, `minWidth`/`minHeight`, and resize flag |
 | `gamepad` / `loadingHint` / `liveResize` | `app.json` | Gamepad routing (`L+R` returns cursor), 120 s load grace, and live resize opt-in |
-| `fullscreenPause` | `app.json` | `true`: pause the shell compositor while this native app is fullscreen and focused (same as `native.compositorPause`, per app) |
+| `fullscreenPause` | `app.json` | `true`: Full compositor pause (caches released) while this native app is fullscreen and focused, as `native.compositorPause: true` per app. Without it, OS 1.5.0+ uses the Light pause (GPU targets only) |
 | `permissions` / `fileTypes` / `shareTargets` | `app.json` | Enforced perms (`network`, `files`, `launch`, `notifications`, `games`), open-with, share types |
 | `memory` | `app.json` | Optional native heap pre-check in MB (`1..16384`) |
 | `kind` / `features` / `players` / `tech` | `store.json` | Optional App Market catalog metadata (`app`/`game`/`port`/`emulator`, input/3d tags) |

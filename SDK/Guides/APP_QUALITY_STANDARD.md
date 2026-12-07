@@ -4,7 +4,7 @@ The bar for any Nexvyn OS app, game or port before it is packaged or submitted. 
 [Product identity and quality](PRODUCT_QUALITY.md), [Input contract](INPUT_CONTRACT.md),
 [Localization contract](LOCALIZATION_CONTRACT.md) and [Ports and launchers](PORT_AND_LAUNCHER.md). It does not replace them.
 The detailed how-to for controls and for launcher layout is in the
-[Controls and touch standard](CONTROLS_AND_TOUCH_STANDARD.md) and the [Port launcher and settings standard](PORT_LAUNCHER_STANDARD.md).
+[Controls and touch standard](CONTROLS_AND_TOUCH_STANDARD.md) and the [Port launcher and settings standard](PORT_LAUNCHER_STANDARD.md). Ports build their screens with the [Port UI kit](PORT_UI_KIT.md), whose UI acceptance checklist reviewers apply.
 
 Each rule is **MUST** (do not ship without it) or **SHOULD** (ship without it only with a reason in the known issues).
 Each rule can be checked by running the app, reading a screenshot or reading a file.

@@ -1,0 +1,27 @@
+{
+  "id": "com.nexvyn.n2showcase.py",
+  "name": "N2 Python Chaos Lab",
+  "version": "2.0.0",
+  "build": 2003,
+  "type": "app",
+  "runtime": "python3",
+  "minSdk": "1.12",
+  "targetSdk": "2.0",
+  "targetNative": "2.0",
+  "uiApi": 2,
+  "uiTheme": 2,
+  "dataSchema": 1,
+  "author": "Nexvyn Team",
+  "category": "utilities",
+  "permissions": [],
+  "description": "Boundary-pushing CPython 3.12 showcase featuring a 3D Lorenz Chaos Attractor and high-precision neuro-analytics telemetry.",
+  "window": {
+    "width": 860,
+    "height": 560
+  },
+  "perfBudget": {
+    "maxRamMb": 48,
+    "targetFps": 60,
+    "profile": "utility"
+  }
+}

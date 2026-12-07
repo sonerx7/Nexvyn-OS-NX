@@ -2,7 +2,7 @@
 
 Java apps are compiled on the PC (`app.jar`) and run on the console with the miniJVM interpreter. The SDK is in the
 `nexvyn` package (`Gfx.rect`, `Ui.button`, `Sys.date`...). Full reference: `sdk/SDK.md` section 15; SDK sources:
-`sdk/java/nexvyn`; working sample: `romfs/Applications/hellojava.nxvapp` ("Hello Java"). Requires SDK 1.5.
+`sdk/java/nexvyn`; working sample: `sdk/public/Samples/java/hellojava.nxvapp` ("Hello Java"). Requires SDK 1.5.
 
 ## Bundle
 

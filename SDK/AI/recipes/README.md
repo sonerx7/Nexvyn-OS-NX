@@ -8,6 +8,7 @@ Start with the smallest runtime that fits the workload. Commands use `<repo>` fo
 | 3D game | [3d-game](3d-game.md) | [native-game3d](../../Samples/c/golden/native-game3d/) | Native; 128 MB |
 | Emulator port | [emulator-port](emulator-port.md) | [native-emu](../../Samples/c/golden/native-emu/) | Native interpreter; 256 MB |
 | Port | [port](port.md) | [native-port](../../Samples/c/golden/native-port/) | Native stand-in; 192 MB |
+| Networked app | [networked-app](networked-app.md) | [script-network](../golden/script-network/) | JavaScript 32 MB |
 | Productivity app | [productivity-app](productivity-app.md) | [native-app](../../Samples/c/golden/native-app/) | Lua 24 MB normally; native for native work |
 | Tool | [tool](tool.md) | [native-tool](../../Samples/c/golden/native-tool/) | Lua 24 MB normally; native for C library integration |
 | Script app | [script-app](script-app.md) | [script-utility](../golden/script-utility/), [script-network](../golden/script-network/) | Lua 24 MB / JavaScript 32 MB |

@@ -1,0 +1,19 @@
+{
+  "app_name": "Hello Python 3",
+  "tab_dice": "주사위",
+  "tab_notes": "메모",
+  "modules": "불러온 모듈",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "오늘",
+  "memory": "메모리",
+  "python_title": "CPython입니다",
+  "python_body": "언어 전체와 표준 라이브러리가 콘솔에서 실행됩니다. main.py를 열면 이 앱의 코드를 볼 수 있습니다.",
+  "roll": "주사위 100번 굴리기",
+  "reset": "초기화",
+  "dice_title": "{0}번 굴림",
+  "dice_empty": "주사위를 굴리면 통계가 표시됩니다",
+  "dice_stats": "평균 {0}  ·  표준편차 {1}  ·  최빈값 {2}",
+  "notes_title": "파일에 저장되는 메모",
+  "notes_hint": "한 줄을 쓰고 추가를 누르세요",
+  "add": "추가"
+}

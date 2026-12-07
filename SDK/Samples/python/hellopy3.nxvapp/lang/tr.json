@@ -1,0 +1,19 @@
+{
+  "app_name": "Merhaba Python 3",
+  "tab_dice": "Zar",
+  "tab_notes": "Notlar",
+  "modules": "Yüklü modüller",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "Bugün",
+  "memory": "Bellek",
+  "python_title": "Bu CPython",
+  "python_body": "Dilin tamamı ve standart kütüphane konsolda çalışıyor. Bu uygulamanın kodunu okumak için main.py'yi açın.",
+  "roll": "100 zar at",
+  "reset": "Sıfırla",
+  "dice_title": "{0} atış",
+  "dice_empty": "İstatistikleri görmek için zar atın",
+  "dice_stats": "Ortalama {0}  ·  standart sapma {1}  ·  en sık {2}",
+  "notes_title": "Dosyadaki notlar",
+  "notes_hint": "Bir satır yazıp Ekle'ye basın",
+  "add": "Ekle"
+}

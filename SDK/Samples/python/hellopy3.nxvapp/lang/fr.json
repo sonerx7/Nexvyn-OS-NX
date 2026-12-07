@@ -1,0 +1,19 @@
+{
+  "app_name": "Hello Python 3",
+  "tab_dice": "Dés",
+  "tab_notes": "Notes",
+  "modules": "Modules chargés",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "Aujourd'hui",
+  "memory": "Mémoire",
+  "python_title": "Voici CPython",
+  "python_body": "Tout le langage et la bibliothèque standard tournent sur la console. Ouvrez main.py pour lire le code de cette app.",
+  "roll": "Lancer 100 dés",
+  "reset": "Réinitialiser",
+  "dice_title": "{0} lancers",
+  "dice_empty": "Lancez les dés pour voir les statistiques",
+  "dice_stats": "Moyenne {0}  ·  écart type {1}  ·  le plus fréquent {2}",
+  "notes_title": "Notes dans un fichier",
+  "notes_hint": "Écrivez une ligne et appuyez sur Ajouter",
+  "add": "Ajouter"
+}

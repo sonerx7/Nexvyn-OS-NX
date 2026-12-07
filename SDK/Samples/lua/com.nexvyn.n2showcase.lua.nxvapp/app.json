@@ -1,0 +1,27 @@
+{
+  "id": "com.nexvyn.n2showcase.lua",
+  "name": "N2 Lua Quantum Studio",
+  "version": "2.0.0",
+  "build": 2001,
+  "type": "app",
+  "runtime": "lua",
+  "minSdk": "1.12",
+  "targetSdk": "2.0",
+  "targetNative": "2.0",
+  "uiApi": 2,
+  "uiTheme": 2,
+  "dataSchema": 1,
+  "author": "Nexvyn Team",
+  "category": "utilities",
+  "permissions": [],
+  "description": "Boundary-pushing Lua 5.4.7 showcase with 3D Cyber Helix, 32-band peak-hold audio spectrum, and Apple NXUI design tokens.",
+  "window": {
+    "width": 860,
+    "height": 560
+  },
+  "perfBudget": {
+    "maxRamMb": 16,
+    "targetFps": 60,
+    "profile": "utility"
+  }
+}

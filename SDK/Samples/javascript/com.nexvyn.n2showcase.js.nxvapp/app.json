@@ -1,0 +1,27 @@
+{
+  "id": "com.nexvyn.n2showcase.js",
+  "name": "N2 JS Hyper-Torus",
+  "version": "2.0.0",
+  "build": 2002,
+  "type": "app",
+  "runtime": "js",
+  "minSdk": "1.12",
+  "targetSdk": "2.0",
+  "targetNative": "2.0",
+  "uiApi": 2,
+  "uiTheme": 2,
+  "dataSchema": 1,
+  "author": "Nexvyn Team",
+  "category": "utilities",
+  "permissions": [],
+  "description": "Boundary-pushing JavaScript QuickJS-ng ES2023 showcase featuring real-time 3D wireframe torus rotation and multi-body orbital nebula.",
+  "window": {
+    "width": 860,
+    "height": 560
+  },
+  "perfBudget": {
+    "maxRamMb": 32,
+    "targetFps": 60,
+    "profile": "media/network"
+  }
+}

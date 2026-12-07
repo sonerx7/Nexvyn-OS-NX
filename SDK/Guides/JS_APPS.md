@@ -1,7 +1,7 @@
 # A Nexvyn OS app in JavaScript
 
 Nexvyn OS apps (`.nxvapp`) can be written in JavaScript as well as Lua. The API is the same; the full reference is
-`sdk/SDK.md` (section 11 "JavaScript"), and a working sample is `romfs/Applications/hellojs.nxvapp` ("Hello JS").
+`sdk/SDK.md` (section 11 "JavaScript"), and a working sample is `sdk/public/Samples/javascript/hellojs.nxvapp` ("Hello JS").
 
 ## How to choose it
 
@@ -82,7 +82,7 @@ The callbacks are the same as in Lua: `app.load(arg)`, `app.open(arg)`, `app.upd
 ## Checking on the PC
 
 ```
-node tools/js_check.mjs romfs/Applications/hellojs.nxvapp
+node tools/js_check.mjs sdk/public/Samples/javascript/hellojs.nxvapp
 ```
 
 It checks `app.json`, the syntax of every `.js` file and that every `TR("key")` translation used exists in

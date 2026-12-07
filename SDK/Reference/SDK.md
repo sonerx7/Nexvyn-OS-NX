@@ -79,7 +79,7 @@ library packages (`docs/NXVAPP_FORMAT.md` section 2 and 5).
   extension such as `".txt"`. The shared item arrives like a file the app was opened with: `app.load(arg)` when the
   app was not running, `app.open(arg)` when it was.
 - `loadingHint` → optional, `true` for an app that loads a lot and has long frames meanwhile (SDK 1.13). The "not responding" dialog waits 120 s instead of 5 s; after that it may appear anyway. Nothing is ever closed automatically.
-- `fullscreenPause` → optional, `true` for a native app that runs fullscreen and wants the most free memory. While it is fullscreen and focused, the shell pauses its own desktop composition and releases its rebuildable caches (about 18 MiB of heap measured in the emulator), then restores them when the app leaves fullscreen, loses focus, is suspended or stops. This is the pause the shell setting `native.compositorPause` turns on for every app; the field turns it on for this app only, and the setting still works on its own. Older systems ignore the field.
+- `fullscreenPause` → optional, `true` for a native app that runs fullscreen and wants the most free memory. While it is fullscreen and focused, the shell pauses its own desktop composition and releases its rebuildable caches (about 18 MiB of heap measured in the emulator), then restores them when the app leaves fullscreen, loses focus, is suspended or stops. This is the Full pause that the shell setting `native.compositorPause: true` turns on for every app; the field turns it on for this app only. Since OS 1.5.0, apps without the field get the Light pause while fullscreen (only GPU render targets are freed, nothing to rebuild on exit); `native.compositorPause: false` turns both off. Older systems ignore the field.
 - `allocator` → optional, native apps (OS 1.4.71): `"system"` makes the app use the system heap instead of the per-app heap arena, for a port that needs one large contiguous block on a fragmented heap; `"arena"` asks for the arena. It overrides `native.windowedArenaByApp` and `native.windowedArena` for that app, the launch log names the allocator actually used, and older systems ignore the field.
 - `permissions` → what the app needs beyond its own folders. **Every permission is enforced** for apps installed on
   the SD card (SDK 1.4; before, only `network` and `files` were):
@@ -198,9 +198,9 @@ Native SDK 1.4 (Nexvyn OS 1.4.2) adds VM and fault-path support for JIT emulator
 
 With `NEXVYN_VM_MMAP=1` the POSIX layer routes anonymous private `MAP_NORESERVE` mappings through auto-commit on
 backend A (protection is advisory there). Register `x17` is kept intact across VM faults, including write-watch faults.
-The OS can share code-memory objects across existing `nxn_jit_*` buffers with the experimental
-`native.jitArena` setting. See the native kit guide for the supported OS revision, limits, near placement,
-cache ranges and the interpreter fallback.
+The `native.jitArena` setting (on by default since OS 1.5.0; an explicit `false` turns it off) lets ordinary `nxn_jit_*` buffers share
+code-memory objects. The sharing is used when this setting is absent. See the native kit guide for limits,
+near placement, cache ranges and interpreter fallback.
 
 Status: host tests passed; only near JIT buffers and `nxn_vm_query` ran on an emulator; the fault-dependent features are
 not yet tested on a console. See the SDK guide `APP_QUALITY_STANDARD.md` (App quality standard) for the rules an app meets before it ships.
@@ -217,6 +217,10 @@ for ports and heavy native apps. Check capabilities or return values before usin
 The OS also logs the OpenGL extension list once per app when its context opens (including `GL_ARB_get_program_binary`
 presence) and counts the browser WebAssembly JIT code-memory object in resource reporting.
 Status: host tests, OS build, and emulator update/fresh-install tests passed; nothing ran on a console.
+
+Every system capability a native port can use, with header, calls, version and recorded status, is listed in the SDK guide
+`SYSTEM_CAPABILITIES.md`; the screens of a port (launcher, settings, overlay menu, controls mapping) follow the guide
+`PORT_UI_KIT.md`.
 
 ### Runtime providers and frameworks
 
@@ -746,7 +750,7 @@ net.get("https://api.example.com/x", function(res)
   if res.ok then print(res.body) else print(res.status, res.error) end
 end)
 net.get(url, {["Accept"]="application/json"}, callback)          -- extra headers
-net.post(url, body[, contentType], callback)                      -- default x-www-form-urlencoded
+net.post(url, body, contentType, callback)                       -- contentType is optional (default x-www-form-urlencoded)
 net.json(url, function(data, err) end)                            -- GET + json.decode
 net.download(url, "files/x.zip", function(ok, pathOrError) end, function(now, total) end)
 net.encode("a b&c")                                               -- URL-encode
@@ -1962,7 +1966,7 @@ app.draw = (w, h) => {
 };
 
 app.event = (e) => {
-  if (e.type === "keydown" and e.key === "space") {
+  if (e.type === "keydown" && e.key === "space") {
     count++;
     store.set("count", count);
   }
@@ -1970,7 +1974,7 @@ app.event = (e) => {
 ```
 
 A larger example (to-do list with `store`, a clock drawn with `gfx`, `await net.fetchJson`, ES modules) is
-`romfs/Applications/hellojs.nxvapp`. Check a bundle on the PC with `node tools/js_check.mjs path/to/App.nxvapp`.
+`sdk/public/Samples/javascript/hellojs.nxvapp`. Check a bundle on the PC with `node tools/js_check.mjs path/to/App.nxvapp`.
 ## 12. Python
 
 **Start-up (`"python3"`, Nexvyn OS 1.4.0).** The CPython interpreter and your imports start on a background thread
@@ -2213,7 +2217,7 @@ change. The callbacks, the `app` object and the SDK are the ones above; the diff
   3 seconds per callback as above. Not available in applet mode (too little memory). `sys.platform` is `"switch"`.
 - Builds without CPython (`tools/build_cpython.sh` not run) show "does not include Python 3" for these apps.
 - Check on the PC with `python tools/py_check.py <bundle>` (the `"python3"` runtime is detected; `--cpython` forces
-  it). Sample: `romfs/Applications/hellopy3.nxvapp`.
+  it). Sample: `sdk/public/Samples/python/hellopy3.nxvapp`.
 
 ### Complete example
 
@@ -2256,7 +2260,7 @@ def event(e):
 ```
 
 A larger example (to-do list with `store`, a clock drawn with `gfx`, `net.json` with a callback, several modules) is
-`romfs/Applications/hellopy.nxvapp`. Check a bundle on the PC with `python tools/py_check.py path/to/App.nxvapp`.
+`sdk/public/Samples/python/hellopy.nxvapp`. Check a bundle on the PC with `python tools/py_check.py path/to/App.nxvapp`.
 
 ## 13. Squirrel
 

@@ -2,7 +2,7 @@
 
 Use this page to port an SDL2, GL or Vulkan game or an emulator to a native Nexvyn OS app, or to write a native app from
 scratch. Details for every item are in `NATIVE_GUIDE.md` (first steps) and `NATIVE_KIT.md` (every header and command).
-Do the items in order. Report only what you really tested.
+Do the items in order. Report only what you really tested. Build every screen of the port with the [Port UI kit](PORT_UI_KIT.md); the list of system calls a port can use is in [System capabilities](SYSTEM_CAPABILITIES.md).
 
 ## 1. Before you start
 
@@ -66,7 +66,7 @@ Do the items in order. Report only what you really tested.
       `nxn_jit_begin_write` and `nxn_jit_end_write`, and
       publish the entry point after a successful end-write. Synchronize execution with the writer and join all users before
       destroying the buffer.
-      For the opt-in shared arena, follow the native kit guide and keep the interpreter path. Validate
+      For the shared arena (on by default since OS 1.5.0), follow the native kit guide and keep the interpreter path. Validate
       both on the console with the exact same port package.
 - [ ] Fastmem fault recovery uses the single handler registered with `nxn_fault_handler_set`. Forward unrelated faults to
       the normal crash path by returning 0. Keep the handler short and use the software memory path when the host denies it.

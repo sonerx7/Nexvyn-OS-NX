@@ -399,6 +399,12 @@ work. These priorities are below the shell (0x2C) and the system audio mixer (0x
 The app main thread keeps its existing policy. The grant is advisory and shares CPU time with other work. If the
 kernel refuses the selected placement, thread creation retries with the default core and the same priority limit.
 
+Without a hint, from OS 1.5.0 workers that ask for the default core run on the worker core the main thread does not
+use (core 2 while the main thread is on core 1), so a port's un-hinted threads (pthreads, SDL audio) no longer share
+core 0 with the shell. When the process mask offers no such core they stay on the default core. The owner setting
+`native.workerCore` overrides this: `0` restores the old default core, `1` or `2` picks a core, `-1` follows the
+main thread. A hint still takes precedence for the threads created while it is active.
+
 Build with the updated kit and use the same `minNative` required by the app's other imports. The kit's weak host
 import lets an older OS run the app with a grant of zero cores and normal priority. Standalone apps return the same
 values. Check the grant before sizing parallel work.
@@ -439,20 +445,22 @@ For recompilers and fastmem. Everything is optional and on by default since OS 1
 interpreter as the fallback. POSIX `PROT_EXEC` stays unsupported. In Native SDK 1.5, manifests that declare `"grants"`
 (e.g. `"grants": ["jit", "fault"]`) require both the global setting and the matching grant entry; manifests without a
 `"grants"` key retain the previous setting-only behavior. To stay within the 10-object system `KCodeMemory` ceiling,
-allocate 1–2 large JIT buffers and sub-allocate inside the port, or opt into the shared code arena below.
+allocate 1–2 large JIT buffers and sub-allocate inside the port, or use the shared code arena below.
 
-- **Shared code arena (`native.jitArena`, opt-in).** Use OS 1.4.74 or later for port testing. Set
-  `{"native":{"jitArena":true}}` in the settings file. Live small buffers can share a code-memory object
-  and keep independent RW/RX offsets. New arenas reserve 4?32 MiB in 4 KiB granules. If padding prevents
+- **Shared code arena (`native.jitArena`, on by default since OS 1.5.0).** Use OS 1.5.0 or later for port testing. Set
+  `{"native":{"jitArena":false}}` in the settings file to disable it. Live small buffers can share a code-memory object
+  and keep independent RW/RX offsets. New arenas reserve 4 to 32 MiB in 4 KiB granules. If padding prevents
   admission or mapping, the ordinary buffer path is tried. Near requests retain independent RX mappings
   with guard pages. The app destroys each returned handle with `nxn_jit_destroy`, and the host
   releases the backing object when its last buffer is destroyed. Keep the interpreter fallback.
-  The arena stays off by default while physical-console validation is pending.
+  The arena is used when the setting is absent. A stored
+  `false` keeps individually mapped buffers. Physical-console acceptance remains open.
 
 - **RW/RX model.** `nxn_jit_create(bytes, &j)` returns a buffer with two views at different addresses: write through `rw`
   (never executed) and run from `rx` (never written). `nxn_jit_get` reads both pointers; call `nxn_jit_begin_write(j)` before
   writing; `nxn_jit_end_write(j, offset, len)` after writing and before running (cleans caches for that range. A zero length means from the offset to the end); `nxn_jit_destroy(j)` when done. Code with pc-relative data must be written for the `rx` address.
-- **Limits.** Ordinary buffers and arena backing objects share a 64-object and 256 MiB budget per app.
+- **Limits.** Ordinary buffers and arena backing objects share a 64-object budget and a 512 MiB byte budget per app
+  (OS 1.5.0; 256 MiB before; owner setting `native.jitMaxMB`, clamped 64..1024).
   The opt-in path can track up to 256 live carved buffers within that budget. Kernel capacity and free
   memory above the system reserve can limit allocations earlier (`NXN_ERR_NO_MEMORY`). Clean teardown
   returns the mappings. An unsafe stop can retain mappings while thread ownership is unresolved.
@@ -639,7 +647,9 @@ the ability.
 While the app is fullscreen and focused, the shell pauses its own desktop composition and frees its rebuildable caches
 (about 18 MiB of heap, measured in the emulator); it restores them when the app leaves fullscreen, loses focus, is suspended or
 stops. Use it for memory-hungry ports and emulators that never need the desktop visible. It is pointless for a windowed app.
-It is the per-app version of the shell setting `native.compositorPause`; older systems ignore the field.
+Since 1.5.0 every fullscreen native app gets a Light pause by default (only GPU targets that come back without CPU work);
+the field asks for the Full release, the same as the shell setting `native.compositorPause` set to `true`. Older systems
+ignore the field.
 
 ## On-screen performance panel
 
@@ -1399,7 +1409,7 @@ Header-only C++ helpers for Dear ImGui apps (include after `<imgui.h>` and `<nex
 
 All `nxn_jit.h` paths are on by default since OS 1.4.4 (console `NOT_RUN`; an explicit `false` turns a path off). Keep interpreter/checked fallbacks.
 **Types, enums, and callbacks:**
-- `nxn_jit` (1.0): opaque dual-view (`rw`/`rx`) JIT buffer handle (limits: 256 MiB total, 64 buffers per app by default, 10 `KCodeMemory` system-wide).
+- `nxn_jit` (1.0): opaque dual-view (`rw`/`rx`) JIT buffer handle (limits: 512 MiB total from OS 1.5.0 (256 MiB before; `native.jitMaxMB`), 64 buffers per app by default, 10 `KCodeMemory` system-wide).
 - `nxn_jit_info` (1.0, sized): `size`, `reserved`, `rw`, `rx`, `bytes`.
 - `nxn_v128` (1.4): `{ uint64_t lo, hi; }` — 128-bit SIMD register value.
 - `nxn_fault` (1.0; extended in 1.4 from `abort_kind` onward): `size`, `kind` (`NXN_FAULT_DATA_ABORT = 1`, `NXN_FAULT_TRAP = 2`), `addr`, `esr`, `pc`, `sp`, `x[31]` (`x17` NOT restored on resume), `pstate` (NZCV bits 31..28 restored), `abort_kind` (`NXN_FAULT_ABORT_OTHER = 0`, `NXN_FAULT_ABORT_TRANSLATION = 1`, `NXN_FAULT_ABORT_PERMISSION = 2`, `NXN_FAULT_ABORT_ALIGNMENT = 3`), `trap` (`NXN_TRAP_NONE = 0`, `NXN_TRAP_BRK = 1`, `NXN_TRAP_UDF = 2`), `trap_imm`, `fpcr`, `fpsr`, `reserved`, `v[32]` (`nxn_v128`).

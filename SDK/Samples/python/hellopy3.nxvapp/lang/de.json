@@ -1,0 +1,19 @@
+{
+  "app_name": "Hallo Python 3",
+  "tab_dice": "Würfel",
+  "tab_notes": "Notizen",
+  "modules": "Geladene Module",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "Heute",
+  "memory": "Speicher",
+  "python_title": "Das ist CPython",
+  "python_body": "Die ganze Sprache und die Standardbibliothek laufen auf der Konsole. Öffne main.py, um den Code dieser App zu lesen.",
+  "roll": "100-mal würfeln",
+  "reset": "Zurücksetzen",
+  "dice_title": "{0} Würfe",
+  "dice_empty": "Würfle, um die Statistik zu sehen",
+  "dice_stats": "Mittelwert {0}  ·  Standardabweichung {1}  ·  am häufigsten {2}",
+  "notes_title": "Notizen in einer Datei",
+  "notes_hint": "Schreibe eine Zeile und tippe auf Hinzufügen",
+  "add": "Hinzufügen"
+}

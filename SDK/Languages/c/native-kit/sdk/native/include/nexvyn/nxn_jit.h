@@ -24,7 +24,8 @@
  *  - Host metadata/cache operations serialize with destroy. The app must still
  *    coordinate all raw rw writes and rx execution before rewriting or destroying
  *    a buffer; begin_write is not an execution lease or a cross-thread code lock.
- *  - The default path allows up to 64 buffers and 256 MiB per app, subject to available system resources.
+ *  - The default path allows up to 64 buffers and 512 MiB per app (OS 1.5.0; 256 MiB before; owner setting
+ *    native.jitMaxMB, 64..1024), subject to available system resources.
  *    The opt-in shared arena can back multiple ordinary buffers with one object. Near buffers use independent
  *    mappings so their RX guard pages are preserved. Clean teardown returns the mappings. An unsafe stop may retain
  *    resources until the host establishes that they are no longer in use.

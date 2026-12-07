@@ -1,0 +1,22 @@
+{
+  "id": "hello",
+  "name": {
+    "en": "Hello SDK",
+    "tr": "Merhaba SDK",
+    "de": "Hallo SDK",
+    "fr": "Hello SDK",
+    "es": "Hola SDK"
+  },
+  "category": "developer",
+  "version": "1.0.0",
+  "author": "Soner Çakır (sonerx7)",
+  "homepage": "https://github.com/sonerx7",
+  "icon": "icon.png",
+  "main": "main.lua",
+  "window": {
+    "width": 560,
+    "height": 420,
+    "resizable": false
+  },
+  "gamepad": false
+}

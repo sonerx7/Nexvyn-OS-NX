@@ -134,8 +134,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
-      "size": 10751849,
-      "sha256": "5abacf8c09a0a73c956ac8018b2f043d71382198ff9314ed93f5d78a5e76e51d",
+      "size": 10751522,
+      "sha256": "5cb713f4f227406a72444344fdf15a9b0e9138aa0fe86fef504bd496bf5e0e2a",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -159,6 +159,7 @@
         "ko": "MS-DOS 에뮬레이터(베타)",
         "zh": "MS-DOS 模拟器（测试版）"
       },
+      "minOs": "1.4.74",
       "minNative": "1.5",
       "kind": "emulator",
       "emuCategory": "pc",
@@ -171,9 +172,7 @@
       ],
       "players": "1",
       "beta": true,
-      "updated": "2026-12-06",
-      "minOs": "1.4.74",
-      "signer": "077C:F86A:30D3:656A"
+      "updated": "2026-12-06"
     },
     {
       "id": "com.sonerx7.portmarket",

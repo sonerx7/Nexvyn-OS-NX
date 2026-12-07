@@ -1,0 +1,19 @@
+{
+  "app_name": "Hello Python 3",
+  "tab_dice": "骰子",
+  "tab_notes": "笔记",
+  "modules": "已加载的模块",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "今天",
+  "memory": "内存",
+  "python_title": "这是 CPython",
+  "python_body": "完整的语言和标准库都在主机上运行。打开 main.py 即可阅读此应用的代码。",
+  "roll": "掷 100 次骰子",
+  "reset": "重置",
+  "dice_title": "{0} 次",
+  "dice_empty": "掷骰子后即可查看统计",
+  "dice_stats": "平均值 {0}  ·  标准差 {1}  ·  众数 {2}",
+  "notes_title": "保存在文件中的笔记",
+  "notes_hint": "写一行后按“添加”",
+  "add": "添加"
+}

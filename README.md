@@ -9,15 +9,40 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 <p align="center"><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4"><img src=".github/assets/video/hero_30s.gif" width="70%" alt="30-second Nexvyn OS tour: click to play the video"></a><br><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/whatsnew_1.4.mp4">What's new in 1.4 (30 s tour)</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4">Watch the 30-second tour</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/overview.mp4">2-minute overview</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/blockcraft_trailer.mp4">BlockCraft trailer</a></p>
 <p align="center"><b>On YouTube:</b> <a href="https://www.youtube.com/@NexvynOSNX">channel</a> · <a href="https://www.youtube.com/watch?v=_DQouwS2TYQ">full showcase</a> · <a href="https://www.youtube.com/watch?v=3aze4gmaLnI">themes and the Doom port</a> · <a href="https://www.youtube.com/watch?v=5R1F_wDSVAM">BlockCraft</a> · <a href="https://www.youtube.com/watch?v=Wvk8iQVjDMw">WebGL in the browser</a></p>
-<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.4.74">Nexvyn OS 1.4.74 (v1.4.74)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
+<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.5.0">Nexvyn OS 1.5.0 (v1.5.0)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
 
 - One `.nro`, opened from the Homebrew Menu. No reboot, no partitioning.
 - A windowed desktop (Dock or taskbar layout), 70+ built-in apps and an App Market where every item is reviewed.
 - **Nexvyn OS SDK (SDK 1.16 & Native SDK 1.5):** 4 official primary language tracks (**Lua 5.4.7** with Generational GC, **JavaScript ES2023** on QuickJS-ng 0.17.0, **Python 3.12** on CPython 3.12.16, and **Native C/C++** with Frozen ABI v1), the **NXUI Retained & Semantic UI Engine (`nxui.*` & `nxn_nxui_*`)**, the **NexGFX PBR 3D renderer**, and an AI-ready SDK (`SDK/AI/llms.txt`).
 
+### What's new in 1.5.0
+
+- **The shared JIT arena is on by default.** Small `nxn_jit_*` buffers of one app share a code-memory object, so ports stay under the 10-object system quota; `{"native":{"jitArena":false}}` turns it off. It falls back to an individually mapped buffer under memory or placement pressure, keeps guarded near mappings and releases an empty arena.
+- **More of the console for emulators and ports:**
+  - Worker threads run on the free app core.
+  - The per-app JIT budget is 512 MiB.
+  - File reads into guest memory are no longer split into 4 KiB requests.
+  - Hidden native apps pause while a window is fullscreen, unless they play sound.
+- **Memory comes back** when an app closes, including its guest RAM regions. A new desktop memory widget shows free RAM and cleans caches without closing apps.
+- **Faster downloads** (1 MiB write buffer, larger TCP windows), and **video** picks the HLS variant the console can play smoothly.
+- **Browser:**
+  - Developer console with saved logs.
+  - File picker uploads, with `input.files`, FileReader and FormData.
+  - System clipboard.
+  - `popover` and CSS `@container`.
+  - Captcha frames, hover events, login cookie fixes, and stricter CORS on redirects.
+- **Crash reports** carry merged error codes and exit reasons. Log lines are sent only with the user's permission.
+- **SDK 1.5.0 documentation:**
+  - Every script function and native symbol is listed with an example.
+  - New port UI kit and system capabilities guides.
+  - Rewritten recipes, and compile-checked examples.
+- Settings > About no longer freezes. The developer sample apps moved from the desktop to the SDK `Samples/` folder.
+- **Numbering:** the updater compares parts numerically, so the release after 1.4.74 is 1.5.0, not 1.4.8. Native SDK 1.5, script SDK 1.16 and ABI v1 are unchanged.
+- The release includes the complete SDK ZIP and the test-environment packages. Physical-console validation of the arena and of Vulkan output remains open.
+
 ### What's new in 1.4.74
 
-- The opt-in shared JIT arena preserves the ordinary allocation path under memory or placement pressure, retains independent guarded near mappings and releases an empty arena.
+- The shared JIT arena (opt-in in this release) preserves the ordinary allocation path under memory or placement pressure, retains independent guarded near mappings and releases an empty arena.
 - The release includes the complete SDK ZIP. The [native kit guide](SDK/Guides/NATIVE_KIT.md) covers the JIT setting and interpreter fallback. Device validation of the arena remains open.
 
 ### What's new in 1.4.73
@@ -26,7 +51,7 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 ### What's new in 1.4.72
 
-- Introduces the opt-in shared JIT arena. For port testing, use the corrected behavior in the current release.
+- Introduces the shared JIT arena (opt-in then, on by default since 1.5.0).
 - Test-environment assets are versioned with this release.
 
 ### What's new in 1.4.71
@@ -97,7 +122,7 @@ Nexvyn OS **1.4.1** delivers **Native SDK 1.3** (additive under frozen ABI v1; s
 - **Sparse VM & heap protection (`nxn_vm_*`):** `nxn_vm_reserve` / `nxn_vm_commit` / `nxn_vm_decommit` provide 64 KiB sparse backing in the stack region (Backend A), bounded by the largest free stack-region run (**about 511 MiB** measured on the console; a 4 GiB reservation is not available on this kernel, and 1 GiB was refused). Where 4 KiB page protection (`nxn_vm_protect`: `NONE`/`R`/`RW`) is needed, use the contiguous heap backend (**Backend H**), and check `nxn_vm_get` at startup for the active backend's capabilities. Opt-in `NEXVYN_VM_MMAP=1` routes anonymous `MAP_NORESERVE` mappings on protection-capable backends.
 - **Write-watch & race-free writes:** `nxn_vm_watch` and `nxn_vm_watch_collect` track 4 KiB dirty pages on protection-capable backends (`H`/`P` with `native.windowedFaultHandler` enabled; write-watch is not yet tested on a console), while `nxn_vm_write` copies app buffers into watched pages without dropping dirty tracking. Keep a software dirty-page path when protection or fault handling is unavailable.
 - **POSIX fault bridge (`SIGSEGV` / `SIGBUS`):** `sigaction` with `SA_SIGINFO` bridges AArch64 data aborts to `nxn_fault_handler_set` when enabled, passing `si_addr` (`SEGV_*`/`BUS_*`) and editable `ucontext_t` registers, SP, PC, and NZCV for register-edit and resume (**console-verified** on handheld; `x17` is not restored). Keep checked memory accesses as a fallback.
-- **JIT dual mapping & code-memory budget:** `nxn_jit_*` exposes dual-mapped W^X (`RW`/`RX`) code buffers (`native.windowedJit`, up to 64 buffers / 256 MiB per app). All code mappings share a system-wide kernel budget of **10 code-memory objects** (`nxn_jit_create` = 1, `.nxvmod` = 2, each `.nxvlib` = 2), so prefer fewer, larger JIT buffers and libraries and handle exhaustion cleanly.
+- **JIT dual mapping & code-memory budget:** `nxn_jit_*` exposes dual-mapped W^X (`RW`/`RX`) code buffers (`native.windowedJit`, up to 64 buffers / 512 MiB per app from OS 1.5.0). All code mappings share a system-wide kernel budget of **10 code-memory objects** (`nxn_jit_create` = 1, `.nxvmod` = 2, each `.nxvlib` = 2), so prefer fewer, larger JIT buffers and libraries and handle exhaustion cleanly.
 - **Frame pacing & compositor timestamps:** Call `nxn_display_set_interval` on the display-owning thread to lock swap interval `1` (60 fps) or `2` (**30 fps**, **console-verified** in handheld mode; dock switches not yet tested on a console) instead of sleep loops, and read `nxn_display_last_present_ns` for CPU-side compositor handoff timing.
 - **SDL3 GPU on Vulkan & OpenGL 4.3:** Windowed **SDL3 with the GPU API on Vulkan** (`sdl3-nexvyn` in the native kit sysroot, SPIR-V shaders) is **console-verified** for off-screen draw and present. **OpenGL 4.3 core / GLSL 4.30** (with `GL_TIMESTAMP` queries) and **SDL2** remain supported on the display-owning thread; keep an existing fallback until upload, present, and resize are validated for your port.
 - **Threads, stacks & hardware queries:** Set `"mainStackKiB"` in `app.json` (256–8192 KiB, default 512 KiB) instead of a trampoline thread, use `nxn_cpu_info_get` (`CTR_EL0` cache lines, core masks), `nxn_thread_cpu_ns`, `nxn_audio_stats_get`, `nxn_input_pad_motion`, `nxn_input_pad_sticks`, `nxn_rumble_pad`, and cancel obsolete 64-bit prefetch blocks with `nxn_stream_cancel`.

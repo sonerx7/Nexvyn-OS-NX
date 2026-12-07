@@ -1,10 +1,46 @@
 # Release notes / Changelog
 
+## [1.5.0]
+
+- Faster file reads for windowed native ports, with no rebuild needed. A `read` into guest memory that is not committed yet or is write-watched now goes through a bounce buffer of up to 1 MiB. Before, libnx fell back to one 4 KiB request per call for such memory. A regular file opened for reading with `fopen` gets a 64 KiB stdio buffer instead of 1 KiB (`nxwin_file.cpp`). The compat layer's `pread` no longer asks for the file size on every call and locks per descriptor; ports get this after a rebuild. Console throughput is not measured yet.
+- The shared JIT code arena is on by default; `{"native":{"jitArena":false}}` turns it off. It falls back to an individually mapped buffer when arena padding prevents admission or mapping, keeps guarded near mappings and returns the code-memory object with the last buffer.
+- Emulator ports get more of the console: a native app's worker threads that ask for the default core now run on the free app core (core 2 with the main thread on core 1) instead of core 0 with the desktop (`native.workerCore`, `0` restores the old placement), and the per-app JIT budget is 512 MiB instead of 256 MiB, still admitted against free memory (`native.jitMaxMB`). Not measured on a console yet.
+- Video picks what the console can play smoothly. An HLS master playlist keeps one variant, the largest picture the decoder keeps up with (software about 480p at 30 fps, 1080p with hardware decoding), plus its default audio. FFmpeg no longer fetches every variant, rendition and subtitle playlist in parallel, and unused streams are discarded in the demuxer (`media_caps.h`). The browser's MediaSource answers from the same caps. It no longer advertises H.264 4.1 / 1080p on real hardware while `media.hwdec` is off. VP9 is offered as profile 0, 8-bit, up to level 3.0 (4.1 with hardware decoding).
+- Defaults audit (`docs/current/n11/DEFAULTS_AUDIT.md`): the heavy workload profile (`perf.heavyWorkload`) is now on. While a window is fullscreen, hidden native apps that handle lifecycle events pause, unless they are playing sound. The fullscreen compositor pause is on in a Light form: it releases only GPU targets that come back without CPU work or file reads. `native.compositorPause` `false` turns it off, `true` keeps the old full release. `media.hwdec` stays off because of the 1.3.14 post-sleep crashes. Not measured on a console or emulator yet.
+- Memory comes back when an app closes. The heap of an app closed by pausing its threads is no longer held until shutdown; only chunks that hold a kernel wait word or thread state stay. The app's VM (guest RAM) regions are returned after the heap step.
+- Faster downloads: files are written through a 1 MiB buffer and TCP windows are larger (256 KiB receive, 2 MiB limit).
+- New desktop memory widget, added once to the top right of new and existing installs: it shows used and free RAM, and Clean empties image, texture and text caches and trims the heap without closing apps.
+- Settings > About no longer freezes: storage and Overlay measurements run on the Settings worker, with limits on time, depth and entries.
+- The developer sample apps (Hello in each language, N2 Showcase) no longer appear on the desktop; they live in the SDK under `Samples/`.
+- Browser:
+  - Developer console logs failed requests and saves to `Documents/browser-console.txt`.
+  - File inputs open the system file picker. Selected files reach scripts as `input.files` (FileReader, FormData, multipart fetch/XHR, `URL.createObjectURL`).
+  - `navigator.clipboard` uses the system clipboard.
+  - New: the HTML `popover` API and CSS `@container` queries.
+  - Hidden iframes load, so captcha widgets open. Hover events reach the page.
+  - Logins keep quoted cookie values, and cross-site `credentials:'include'` follows the CORS rules.
+  - Repeated Content-Security-Policy headers are merged.
+- Crash reports carry up to 10 merged error codes, the upload failure kind and a detailed exit reason. Log lines are sent only when the user allows them. A failed upload retries less and less often, at most once an hour.
+- SDK 1.5.0 documentation:
+  - Every script function (280) and native symbol (307) is listed with an example (`SCRIPT_API_COVERAGE.md`, `NATIVE_API_COVERAGE.md`).
+  - New guides: port UI kit (`PORT_UI_KIT.md`) and system capabilities (`SYSTEM_CAPABILITIES.md`).
+  - The game, emulator, port and productivity recipes were rewritten, and a network app recipe was added. SDK examples are compile-checked.
+- Numbered 1.5.0 because the updater compares parts numerically and 1.4.8 would rank below 1.4.74. Native SDK 1.5, script SDK 1.16 and ABI v1 are unchanged.
+- Host tests cover shared mappings, cache ranges, fault membership and cleanup. Physical-console validation of the arena and of Vulkan output remains open.
+
+### Fixes
+
+- Paused-heap reclaim keeps the memory words a paused thread waits on in the kernel (`svcArbitrateLock`, `svcWaitProcessWideKeyAtomic`, `svcWaitForAddress`): their heap chunks, and any VM region holding one, stay with the stopped app, so a later kernel write of a mutex tag cannot corrupt Nexvyn OS's heap. A thread whose wait cannot be read keeps the whole heap. The kept Vulkan context no longer points at the destroyed arena.
+- The bounce buffer of the native `read` import comes from the app's own heap, so a thread stopped between the read and the free no longer leaks it from Nexvyn OS's heap.
+- Browser `fetch` decides CORS from the final response URL: a same-origin request that a redirect takes to another origin needs `Access-Control-Allow-Origin` like any cross-origin request. With credentials `same-origin`, a redirect hop to another origin sends and stores no cookies.
+- Browser clipboard reads use up the user gesture: one `readText` / `read` per trusted click or key press, within 5 s.
+
+
 ## [1.4.74]
 
 - The opt-in shared JIT arena falls back to an individually mapped buffer if arena padding prevents admission or mapping.
 - Near JIT requests keep independent mappings with the full executable span within reach and a guard page on each side. Releasing the last buffer in an arena returns its code-memory object.
-- Host tests exercise shared mappings, cache ranges, fault membership and cleanup. Device validation remains open and the arena remains off by default.
+- Host tests exercise shared mappings, cache ranges, fault membership and cleanup. Device validation remained open; the arena was still off by default.
 
 ## [1.4.73]
 

@@ -1,10 +1,10 @@
-# Nexvyn OS 1.4.4 — AI & LLM Master Context Index (SDK 1.16 & Native SDK 1.5)
+# Nexvyn OS 1.5.0 — AI & LLM Master Context Index (SDK 1.16 & Native SDK 1.5)
 
 > Give this file (`SDK/AI/llms.txt`) together with `SDK/AI/system-prompt.md` to any AI coding assistant or LLM.
 > Everything documented here and in `SDK/Reference/SDK.md` exists in the Nexvyn OS runtime. Do NOT invent browser, Node.js, LÖVE, Pygame, or POSIX calls that are not in the contract.
 
 ## 1. Platform Overview
-- **System:** Nexvyn OS 1.4.4 (SDK 1.16, Native SDK 1.5, native ABI v1), a windowed desktop operating environment (`NexvynOS.nro`).
+- **System:** Nexvyn OS 1.5.0 (SDK 1.16, Native SDK 1.5, native ABI v1), a windowed desktop operating environment (`NexvynOS.nro`).
 - **Package Format:** `.nxvapp` v2 (folder `<Name>.nxvapp/` or deterministic zip with `app.json`, `icon.png` 256x256, `lang/en.json`, main source/binary, and `manifest.sha256`).
 - **Resolution & Modes:** Handheld 1280x720 and Docked 1920x1080; resizable windows (`gfx.size()` returns current `w, h`) and fullscreen mode; Light & Dark themes (`theme.*` and `nxui.tokens()`).
 - **Input Modes:** Multi-touch (`mousedown`/`mousemove`/`mouseup`, `touches`/`input.touches()` in SDK 1.16, two-finger `pinch`/`rotate`/`scroll`), Controller Cursor (left stick moves pointer, A clicks, X right-clicks, right stick scrolls), Direct Gamepad (`"gamepad": true`, `input.down`/`pressed`/`stick`/`action`), Spatial UI Focus (`nxui.moveFocus`, `nxui.activateFocused`), USB Keyboard & Mouse, and On-Screen Keyboard (OSK).
@@ -84,7 +84,12 @@ Available in Lua, JavaScript, Python (`nxui.*`) and Native C/C++ (`nxn_nxui_*` i
 - **Template F (Lua 3D PBR Scene):** `g3d.renderer("pbr")` + `g3d.shadows` + `g3d.postfx` + `g3d.addLight`
 
 ## 7. Document Map
+- Start here (runtime decision tree, build and deliver): `SDK/AI/AGENT.md`
 - Full API Contract: `SDK/Reference/SDK.md`
+- Every script function with arguments, reference section and examples: `SDK/Guides/SCRIPT_API_COVERAGE.md` (280 registered functions)
+- Every native C function with purpose and example: `SDK/Guides/NATIVE_API_COVERAGE.md` (all `nxn_*` / `ngfx_*` functions of `<nexvyn/*.h>`)
+- Recipes (complete, step by step): `SDK/AI/recipes/README.md`: 2D game (Lua), 3D game (Lua NexGFX or native GL / NexGFX / Vulkan), productivity app (Lua NXUI), networked app (JavaScript), port, emulator port (JIT, VM, fault handler, Vulkan/GL, input mapping, port UI kit)
+- Capabilities, limits and OS 1.5.0 facts (shared JIT arena, memory return, file read fast path, sample apps in `SDK/Samples/<lang>/`): `SDK/AI/CAPABILITIES.md`, `SDK/AI/map/SYSTEM.md`
 - Full AI System Prompt: `SDK/AI/system-prompt.md`
 - Strict AI Rules: `SDK/AI/AI_RULES.md`
 - Pre-Answer Checklist: `SDK/AI/checklist.md`
@@ -92,5 +97,6 @@ Available in Lua, JavaScript, Python (`nxui.*`) and Native C/C++ (`nxn_nxui_*` i
 - Native C/C++ Guide & Kit Reference: `SDK/Guides/NATIVE_GUIDE.md`, `SDK/Guides/NATIVE_KIT.md`, symbol index `SDK/Reference/NATIVE_API_INDEX.md`
 - Graphics and UI frameworks (OpenGL, Vulkan, Dear ImGui, SDL2/SDL3, NexGFX, native UI): `SDK/Guides/GRAPHICS_AND_UI_FRAMEWORKS.md`
 - Quality, controls and launcher standards: `SDK/Guides/APP_QUALITY_STANDARD.md`, `SDK/Guides/CONTROLS_AND_TOUCH_STANDARD.md`, `SDK/Guides/PORT_LAUNCHER_STANDARD.md`
+- Native port UI kit and system capability list: `SDK/Guides/PORT_UI_KIT.md`, `SDK/Guides/SYSTEM_CAPABILITIES.md`
 - Porting & Decompilation Hub: `SDK/Porting/README.md`, `SDK/Porting/CHECKLIST.md`, `SDK/Guides/PORTING_LARGE_GAMES.md`
 - Game & PBR Guides: `SDK/Guides/MAKE_A_GAME.md`, `SDK/Guides/PBR_GAME_RECIPE.md`, `SDK/Guides/GAME_FEEL.md`, `SDK/Guides/SOUND_DESIGN.md`

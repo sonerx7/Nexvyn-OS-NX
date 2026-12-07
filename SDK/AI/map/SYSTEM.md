@@ -16,16 +16,18 @@ Documents native system services (`nxn_sys.h`), power/battery state (`nxn_power.
 | `nxn_lib_open` / `sym` / `close` | `nxn_lib.h` | Loads `.nxvlib` shared libraries (`NXN_CAP_SHARED_LIBS`, `NXN_LIB_ABI_GEN` `"1"`) |
 | `nxn_jit_create` / `get` / `begin_write` / `end_write` | `nxn_jit.h` | Dual-view RW/RX JIT buffers (`NXN_CAP_JIT`, `native.windowedJit`, on by default since OS 1.4.4) |
 | `nxn_fault_handler_set` / `nxn_fault` | `nxn_jit.h` | Data-abort fastmem handler (`NXN_CAP_FAULT_HANDLER`, `native.windowedFaultHandler`, on by default since OS 1.4.4) |
+| `nxn_vm_reserve` / `commit` / `decommit` / `protect` / `release` | `nxn_vm.h` | Sparse guest address range; `NXN_VM_AUTO_COMMIT` backs granules on first touch (`NXN_CAP_VM_AUTO_COMMIT`) |
 | `nxn_mem_guard` / `NXN_GUARD_*` | `nxn_jit.h` | Page-aligned guards inside app `malloc` blocks (`NXN_CAP_GUARD_PAGES`) |
 
 ## Rules
 - Join all `nxn_thread_start` threads with `nxn_thread_join` before returning from entry; core 3 belongs to the system.
 - N4 capability scope (host+emulator proven; device not yet measured):
   - **Threads** (start/stop/join, TLS, mutex/cond): SUPPORTED.
-  - **JIT (`nxn_jit_*`)**: LIMITED (default path: up to 64 buffers and 256 MiB, heap-admitted; `native.windowedJit` on by default since OS 1.4.4). Shared code memory is opt-in through `native.jitArena`. See the native kit guide. Cross-thread execution of published JIT code is LIMITED (workers must be joined before a rewrite).
+  - **JIT (`nxn_jit_*`)**: LIMITED (default path: up to 64 buffers and 512 MiB from OS 1.5.0 (256 MiB before), heap-admitted; `native.windowedJit` on by default since OS 1.4.4). Shared code memory (the arena) is controlled by the OS setting `native.jitArena` (on by default since OS 1.5.0; `{"native":{"jitArena":false}}` opts out; not an `app.json` key). See the native kit guide. Cross-thread execution of published JIT code is LIMITED (workers must be joined before a rewrite).
   - **Guard pages (`nxn_mem_guard`)**: LIMITED (whole pages in app `malloc` blocks, max 32 ranges, `native.windowedGuardPages` on by default since OS 1.4.4).
   - **Fault handler (`nxn_fault_handler_set`)**: LIMITED (`native.windowedFaultHandler` on by default since OS 1.4.4; data aborts only; no SIMD/FPCR/`x17` edits; not a sandbox). Other fault classes, recursive faults, and safe-kill are UNSUPPORTED.
-  - **Precise VM reserve/commit/decommit**: UNSUPPORTED (heap-backed compat VM). No per-app RAM guarantee.
+  - **Sparse VM (`nxn_vm_*`)**: SUPPORTED where `nxn_vm_reserve` succeeds; backends P, A and H differ (see `nxn_vm_info`); check `NXN_VM_CAN_PROTECT` / `NXN_VM_SPARSE_RAM`. Console validation is open. No per-app RAM guarantee.
+  - **Closed apps (OS 1.5.0)**: memory of an app closed while its threads were paused is returned (heap and VM guest memory; `native.reclaimPausedHeap`). File reads into guest memory use a 1 MiB buffer.
 - Always provide an interpreter / checked-memory / serial fallback when optional capabilities return `NXN_ERR_UNSUPPORTED`.
 
 ## Pitfalls

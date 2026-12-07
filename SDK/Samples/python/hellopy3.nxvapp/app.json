@@ -1,0 +1,32 @@
+{
+  "id": "hellopy3",
+  "name": {
+    "en": "Hello Python 3",
+    "tr": "Merhaba Python 3",
+    "de": "Hallo Python 3",
+    "fr": "Hello Python 3",
+    "es": "Hola Python 3"
+  },
+  "description": {
+    "en": "CPython 3.12 with its standard library: statistics, dataclasses and files with open()",
+    "tr": "Standart kütüphanesiyle CPython 3.12: statistics, dataclasses ve open() ile dosyalar",
+    "de": "CPython 3.12 mit Standardbibliothek: statistics, dataclasses und Dateien mit open()",
+    "fr": "CPython 3.12 et sa bibliothèque standard : statistics, dataclasses et fichiers avec open()",
+    "es": "CPython 3.12 con su biblioteca estándar: statistics, dataclasses y archivos con open()"
+  },
+  "category": "developer",
+  "version": "1.0.0",
+  "author": "Soner Çakır (sonerx7)",
+  "homepage": "https://github.com/sonerx7",
+  "icon": "icon.png",
+  "runtime": "python3",
+  "main": "main.py",
+  "minSdk": "1.6",
+  "permissions": [],
+  "window": {
+    "width": 640,
+    "height": 520,
+    "resizable": false
+  },
+  "gamepad": false
+}

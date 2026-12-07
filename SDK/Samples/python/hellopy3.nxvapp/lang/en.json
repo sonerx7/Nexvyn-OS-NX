@@ -1,0 +1,19 @@
+{
+  "app_name": "Hello Python 3",
+  "tab_dice": "Dice",
+  "tab_notes": "Notes",
+  "modules": "Modules loaded",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "Today",
+  "memory": "Memory",
+  "python_title": "This is CPython",
+  "python_body": "The full language and the standard library run on the console. Open main.py to read this app.",
+  "roll": "Roll 100 Dice",
+  "reset": "Reset",
+  "dice_title": "{0} rolls",
+  "dice_empty": "Roll the dice to see the statistics",
+  "dice_stats": "Mean {0}  ·  standard deviation {1}  ·  most common {2}",
+  "notes_title": "Notes in a File",
+  "notes_hint": "Write a line and press Add",
+  "add": "Add"
+}

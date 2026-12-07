@@ -2,6 +2,7 @@
 
 Use this matrix before you promise a feature. "Supported" means proven on the host and in emulation; a physical
 device column is not measured yet. Treat every performance number below as a target, not a measured device result.
+Facts below are for Nexvyn OS 1.5.0 (script SDK 1.16, Native SDK 1.5, native ABI v1, unchanged).
 
 ## Platform capabilities (native C/C++ apps)
 
@@ -12,16 +13,22 @@ device column is not measured yet. Treat every performance number below as a tar
 | Shared GL context, GL on a worker thread | Unsupported | A second display is refused. Upload on the render thread; prepare data on workers. |
 | Vulkan (`NXN_CAP_VULKAN`, `NXN_GFX_API_VULKAN`) | On by default since Nexvyn OS 1.4.0, when the driver check passes | The OS has a Vulkan path (`<nexvyn/nxn_vk.h>`), included in release builds since 1.4.0 and verified on the console with the canary and the GPU load test. A successful driver check at start publishes bit 41, the Vulkan API flag and the driver's version; a failed check leaves them unset (`0.0`). The hidden setting `native.vulkanOff=1` turns it off for troubleshooting. Always check the capability and keep a GL fallback. |
 | Other GPU producers | Unsupported | Apart from GL and the Vulkan path above, no other GPU producer is available. |
-| Generated machine code (JIT) via RW/RX views (`nxn_jit_*`) | Limited | Requires the OS setting `native.windowedJit` (on by default since OS 1.4.4; an explicit `false` turns it off). The default path allows up to 64 buffers and 256 MiB per app, subject to system capacity and free heap. The opt-in arena shares code-memory objects. Check the native kit guide before enabling it and keep an interpreter fallback. |
+| Generated machine code (JIT) via RW/RX views (`nxn_jit_*`) | Limited | Requires the OS setting `native.windowedJit` (on by default since OS 1.4.4; an explicit `false` turns it off). A manifest with `"grants"` also needs `"jit"` in it. Default path: up to 64 buffers and 512 MiB per app (OS 1.5.0, OS setting `native.jitMaxMB` 64..1024; 256 MiB before), subject to system capacity and free heap. Since OS 1.5.0 small buffers share one code-memory object (the shared arena, `native.jitArena`, on by default; `{"native":{"jitArena":false}}` in the OS settings file opts out, which is an OS setting and not an `app.json` key). The system allows 10 code-memory objects, so allocate few large buffers or rely on the arena. Near JIT (`nxn_jit_create_near`) keeps independent mappings. Keep an interpreter fallback. |
 | Running published JIT code from several threads | Limited | Only after the app is quiescent: join workers before rewriting code. |
 | Native worker scheduling hints | Advisory | `nxn_thread_hint_request` in `nxn_sys.h` requests up to two cores for future windowed app workers and reports normal or lower-priority throughput. Older hosts and standalone apps return zero cores and normal priority. |
-| Precise virtual memory reserve/commit/decommit | Unsupported | A heap-backed compatibility VM is used. Do not design around large sparse address spaces. |
+| Sparse guest memory (`nxn_vm_*`, `nxn_vm.h`) | Supported, optional | `nxn_vm_reserve` gives a stable address range; commit/decommit/protect work on granules. With `NXN_VM_AUTO_COMMIT` (Native SDK 1.4, `NXN_CAP_VM_AUTO_COMMIT`, needs the fault handler setting) granules are backed on first access. Charged against the manifest `memory` value. Page-fault behavior and physical RAM accounting are not verified on a console. Check capabilities and fall back to plain allocation. |
+| Memory of a closed app | OS 1.5.0 | When an app is closed while its threads are paused, the OS now returns its heap and VM guest memory (setting `native.reclaimPausedHeap`, on by default). Still join your own workers on a normal exit. |
+| File reads into guest memory | OS 1.5.0 | Reads into uncommitted guest memory use a 1 MiB buffer and files opened for reading get a 64 KiB stream buffer. Installed ports benefit without a rebuild; the compat `pread` gain needs a rebuild. Console throughput is not measured. |
 | Guard pages (`nxn_mem_guard`) | Limited | On by default since OS 1.4.4 (`native.windowedGuardPages`; needs the app arena); whole pages inside the app's own malloc blocks; 32 ranges. |
 | Data-abort fault handler | Limited | Data aborts only; no SIMD/FPCR/x17 edits; not a sandbox. |
 | Other fault classes, recursive faults, safe kill | Unsupported | A crash ends the app. |
 | Memory isolation between apps | None | Window and fullscreen native apps run in-process. A bug can affect the OS session: test carefully. |
 | RAM guarantee per app | None | Stay inside the profile budget and handle allocation failure. |
 | x86 translation, PE/DLL loading, Wine-like layers, DirectX, Android apps | Excluded | Port the source instead. |
+
+## Where the samples are
+
+Sample apps ship as `.nxvapp` packages in `SDK/Samples/<lang>/` (`lua`, `javascript`, `python`, `c`, `squirrel`, `java`; in the source checkout `sdk/public/Samples/<lang>/`). Full native golden projects with sources are in `SDK/Samples/c/golden/`.
 
 ## Script runtimes
 

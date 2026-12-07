@@ -3,7 +3,7 @@
 Nexvyn OS compiles the `.c` files of a bundle with TinyCC **on the console** when the app opens; there is no build step
 on the PC. The API is the same as in the other languages, with underscores instead of dots in the names (`gfx.rect` →
 `gfx_rect`). Full reference: `sdk/SDK.md` section 14 and `romfs/System/C/include/nexvyn.h`; working sample:
-`romfs/Applications/helloc.nxvapp` ("Hello C"). Requires SDK 1.5.
+`sdk/public/Samples/c/helloc.nxvapp` ("Hello C"). Requires SDK 1.5.
 
 ## How to choose it
 

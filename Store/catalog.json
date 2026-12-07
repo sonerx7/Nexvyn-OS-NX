@@ -8897,8 +8897,8 @@
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2566714,
-      "sha256": "779afefc9f028918ec60fe76c36188caf305480e96d270fb5307722706abe57a",
+      "size": 2566708,
+      "sha256": "fbaeda8caee52e7a160edf366bdb13141d44672cda91425748a2cdc0f7a18e74",
       "minSdk": "1.16",
       "permissions": [
         "files"

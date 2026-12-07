@@ -1,0 +1,19 @@
+{
+  "app_name": "Hello Python 3",
+  "tab_dice": "サイコロ",
+  "tab_notes": "メモ",
+  "modules": "読み込まれたモジュール",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "今日",
+  "memory": "メモリ",
+  "python_title": "これは CPython です",
+  "python_body": "言語のすべてと標準ライブラリがコンソールで動きます。main.py を開くとこのアプリのコードを読めます。",
+  "roll": "サイコロを 100 回振る",
+  "reset": "リセット",
+  "dice_title": "{0} 回",
+  "dice_empty": "サイコロを振ると統計が表示されます",
+  "dice_stats": "平均 {0}  ·  標準偏差 {1}  ·  最頻値 {2}",
+  "notes_title": "ファイルに保存するメモ",
+  "notes_hint": "1 行書いて「追加」を押してください",
+  "add": "追加"
+}

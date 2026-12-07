@@ -4,13 +4,16 @@
  * utimensat validate the target path or descriptor and return 0 as a documented no-op that preserves existing times
  * (returning ENOENT/EBADF/EINVAL otherwise, never ENOSYS).
  *
- * pread/pwrite/pread64/pwrite64 preserve the file offset across seek+read/write under g_pos_mu, supporting 64-bit
- * offsets above 2 GiB alongside lseek64. */
+ * pread/pwrite/pread64/pwrite64 preserve the file offset across seek+read/write under a per-descriptor lock (one of
+ * NXC_POS_STRIPES, shared with lseek64), supporting 64-bit offsets above 2 GiB. The file size is asked only when a read
+ * fails (nxc_pos_io in nxc_rdbounce.h). Outside a window a read into memory the kernel cannot map for IPC goes through
+ * a heap bounce buffer (nxc_rd_bounced); in a window Nexvyn OS's read import does that itself. */
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <sys/iosupport.h>
 #include <sys/stat.h>
 #include <sys/time.h>
@@ -20,12 +23,17 @@
 #include "nexvyn/compat_posix.h"
 #include "nxc_internal.h"
 #include "nxc_path.h"
+#include "nxc_rdbounce.h"
 
 _Static_assert(sizeof(off_t) == 8 && sizeof(off64_t) == 8, "64-bit off_t/off64_t required");
 
 struct dirent* __real_readdir(DIR* dirp);
 
-static Mutex g_pos_mu;
+/* Positional I/O on one descriptor must not interleave with another seek on it; different descriptors only wait for
+ * each other when they share a stripe. */
+#define NXC_POS_STRIPES 16
+static Mutex g_pos_mu[NXC_POS_STRIPES];
+static Mutex* pos_lock(int fd) { return &g_pos_mu[(unsigned)fd % NXC_POS_STRIPES]; }
 
 static int valid_timespec(const struct timespec times[2]) {
     if (!times) return 1;
@@ -95,10 +103,63 @@ int utimensat(int dirfd, const char* path, const struct timespec times[2], int f
 /* ---- 64-bit seek and positional I/O ---- */
 
 off64_t lseek64(int fd, off64_t offset, int whence) {
-    mutexLock(&g_pos_mu);
+    if (fd < 0) return NXC_FAIL(EBADF);
+    Mutex* mu = pos_lock(fd);
+    mutexLock(mu);
     off64_t result = lseek(fd, offset, whence);
-    mutexUnlock(&g_pos_mu);
+    mutexUnlock(mu);
     return result;
+}
+
+static off_t pos_seek(void* ctx, off_t off, int whence) { return lseek(*(int*)ctx, off, whence); }
+
+#if !NXC_WINDOWED
+/* 1: every page of [buf, buf + len) is mapped read/write (what the kernel needs to map it for the file system). */
+static int pos_rw_ok(void* ctx, const void* buf, size_t len) {
+    (void)ctx;
+    uintptr_t a = (uintptr_t)buf, end = a + len;
+    if (end < a) return 0;
+    while (a < end) {
+        MemoryInfo mi;
+        u32 pi;
+        if (R_FAILED(svcQueryMemory(&mi, &pi, a)) || mi.type == MemType_Unmapped || (mi.perm & Perm_Rw) != Perm_Rw)
+            return 0;
+        const uintptr_t next = (uintptr_t)(mi.addr + mi.size);
+        if (next <= a) return 0;
+        a = next;
+    }
+    return 1;
+}
+static ssize_t pos_plain_read(void* ctx, void* buf, size_t len, uint64_t done) {
+    (void)done; /* the descriptor's offset moves with each read */
+    return read(*(int*)ctx, buf, len);
+}
+static void* pos_alloc(void* ctx, size_t len) {
+    (void)ctx;
+    return malloc(len);
+}
+static void pos_release(void* ctx, void* p) {
+    (void)ctx;
+    free(p);
+}
+#endif
+
+static ssize_t pos_rw(void* ctx, void* rbuf, const void* wbuf, size_t count) {
+    const int fd = *(int*)ctx;
+    if (wbuf) return write(fd, wbuf, count);
+#if NXC_WINDOWED
+    return read(fd, rbuf, count); /* Nexvyn OS's read import bounces when it has to (nxwin_file.cpp) */
+#else
+    const nxc_rd_ops ops = {pos_plain_read, pos_rw_ok, pos_alloc, pos_release, ctx, 0};
+    return nxc_rd_bounced(&ops, rbuf, count);
+#endif
+}
+
+static int pos_size(void* ctx, off_t* out) {
+    struct stat st;
+    if (fstat(*(int*)ctx, &st) != 0) return -1;
+    *out = st.st_size;
+    return 0;
 }
 
 static ssize_t pos_io(int fd, void* rbuf, const void* wbuf, size_t count, off_t offset) {
@@ -107,38 +168,13 @@ static ssize_t pos_io(int fd, void* rbuf, const void* wbuf, size_t count, off_t 
     if (fd < 0) return NXC_FAIL(EBADF);
     __handle* h = __get_handle(fd);
     if (!h || !h->refcount) return NXC_FAIL(EBADF);
-
-    mutexLock(&g_pos_mu);
-    off_t save = lseek(fd, 0, SEEK_CUR);
-    if (save < 0) {
-        int e = errno == ENOSYS ? ESPIPE : errno;
-        mutexUnlock(&g_pos_mu);
-        return NXC_FAIL(e);
-    }
-    if (count == 0) {
-        mutexUnlock(&g_pos_mu);
-        return 0;
-    }
-    if (rbuf) {  /* POSIX: a read at or past the end returns 0; the libnx file layer answers EIO there */
-        struct stat st;
-        if (fstat(fd, &st) == 0 && offset >= st.st_size) {
-            mutexUnlock(&g_pos_mu);
-            return 0;
-        }
-    }
-    if (lseek(fd, offset, SEEK_SET) < 0) {
-        int e = errno;
-        lseek(fd, save, SEEK_SET);
-        mutexUnlock(&g_pos_mu);
-        return NXC_FAIL(e);
-    }
-    ssize_t n = wbuf ? write(fd, wbuf, count) : read(fd, rbuf, count);
-    int io_err = (n < 0) ? errno : 0;
-    off_t restored = lseek(fd, save, SEEK_SET);
-    int restore_err = errno;
-    mutexUnlock(&g_pos_mu);
-    if (n < 0) return NXC_FAIL(io_err);
-    if (restored < 0) return NXC_FAIL(restore_err);
+    const nxc_pos_ops ops = {pos_seek, pos_rw, pos_size, &fd};
+    Mutex* mu = pos_lock(fd);
+    mutexLock(mu);
+    const ssize_t n = nxc_pos_io(&ops, rbuf, wbuf, count, offset);
+    const int e = errno;
+    mutexUnlock(mu);
+    errno = e;
     return n;
 }
 

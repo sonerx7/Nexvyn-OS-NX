@@ -241,6 +241,8 @@ Prioritized by how often real sites depend on it.
 | `<video>` / `<audio>` | hidden | inline playback with the system media player (FFmpeg: mp4/webm/mkv, mp3/aac/ogg, progressive http(s) and HLS): poster, play button, controls bar (play/pause, time, seek, mute, "Open in Video Player"); one plays at a time, nothing is made before the first play, a hidden tab frees its decoder. `HTMLMediaElement`: `play()/pause()/load()/canPlayType()`, `currentTime`, `duration`, `paused`, `ended`, `volume`, `muted`, `loop`, `playbackRate`, `videoWidth/Height`, `readyState`, `error` and the events `loadstart`, `loadedmetadata`, `canplay`, `play`, `playing`, `pause`, `timeupdate`, `ended`, `error`, `volumechange`. `seeking`, `buffered`, `seekable`, `networkState` and the `seeking`/`seeked`/`waiting` events are real state. MediaSource / SourceBuffer (`blob:` streams, as on YouTube) work for H.264 + AAC fragmented MP4 and WebM (see "Video" below) |
 | `<picture>` / `srcset` | first `<source>` with a srcset, ~600 px candidate | the first `<source>` whose `type` is decoded here and whose `media` holds; `srcset` by `sizes` and the width the picture gets (capped at 1280 px for memory) |
 | `<dialog>` | `open` attribute only | `show()`, `showModal()` (centered over a dimmed page, focus to `[autofocus]`), `close(value)`, `returnValue`, `requestClose()`, `cancel` / `close` events, Escape, `<form method=dialog>` |
+| `popover` | hidden content shown | `popover` (`auto`, `manual`, `hint` as auto), `showPopover()` / `hidePopover()` / `togglePopover(force)`, `popovertarget` / `popovertargetaction` buttons, `:popover-open`, `beforetoggle` (cancelable when opening) and queued, coalesced `toggle` events (`ToggleEvent`). An open popover is fixed, centered and above the page (UA style with the top `z-index`, like the modal dialog: no real top layer, so a transformed ancestor can still clip it). Auto popovers close on Escape, on a click outside them and their invoker, and when an unrelated auto popover opens; `:modal` matches a `showModal()` dialog |
+| `@container` | rules dropped | `container-type: inline-size / size`, `container-name`, the `container` shorthand, named and unnamed `@container` with `min-/max-width/height`, range syntax, `inline-size` / `block-size`, `orientation`, `aspect-ratio`, `and` / `or` / `not`, nested blocks. The sizes come from the previous layout: a page with container rules is laid out again (at most twice more) when a container's size changed, so the first paint already uses them. Not there: `style()` queries, `cqw` / `cqh` / `cqi` units, size containment of the container itself |
 | Forms | text, password, checkbox, radio, select, buttons | plus `range` (slider), `color` (color well), `number` (narrow field), date / time types (field with the format to type), `<progress>`, `<meter>` (low / high / optimum colors) |
 | `ResizeObserver` | one callback | checked after every layout; an entry whenever the size changes |
 | `matchMedia` | `matches` only | `change` events (`addEventListener`, `addListener`, `onchange`) on resize / zoom |
@@ -309,13 +311,14 @@ Market "Get", Settings > Apps) can hide it without moving code, but that only ch
 - **Frames**: hidden (`visibility: hidden`) and 0x0 iframes load and run, as challenge and sign-in widgets need:
   the style shortcuts that turn hidden absolute layers, 1x1 boxes and off-screen boxes into `display: none` no longer
   apply to frames (ad frames excepted), and layout gives such a frame a load-only item. `grid-template-columns/rows: subgrid` takes the parent grid's tracks (exact for items that
-  span the parent from its first line; the parent's gap is not inherited). Container queries stay off.
+  span the parent from its first line; the parent's gap is not inherited). Container queries: see `@container` in the
+  table above.
 - **Messages**: `postMessage` between frames, windows and message ports is dispatched with `isTrusted: true`, as
   browsers do; Turnstile's `api.js` drops untrusted messages from its frame, so the widget never appeared.
   Diagnosis (emulator, `tsprobe` page with the public always-pass test key): `api.js` loads, `turnstile.render`
   returns an id and inserts the hidden challenge frame, but the frame is never fetched and its messages would have
   been ignored. Fixed so far: trusted messages, frames kept by the style shortcuts, load-only layout items (host
-  test passes for the same markup). Still open: the frame that `api.js` creates by script gets no layout item in the
+  test passes for the same markup). Probable cause of the rest (see 3.10, not yet seen on a device): the frame `api.js` creates by script is `display: none`, which got no layout item in the
   running browser (no `frame load` line), so the widget does not appear yet; next step is to follow that
   script-created node through the DOM snapshot into `Page::syncIframes`. Each frame
   load now writes one `webjs` line (`frame <url>: HTTP <status>`, or the frame-ancestors refusal).
@@ -343,6 +346,59 @@ Market "Get", Settings > Apps) can hide it without moving code, but that only ch
 - **Probe**: `python tools/browser_stall.py --set heavy` loads donanimhaber.com, Wikipedia, GitHub and BBC News, takes
   a top and a scrolled shot per page and writes a `stats pageN` line (frames, worst frame). Results:
   `qa/screens/browser-1.4/RESULTS.md` ("Heavy sites").
+
+### 3.10 Real-site fixes (CAPTCHA frames, sign-in, hover)
+
+Found by reading code paths; host tests cover each rule, a device run on the real sites is still open.
+
+- **`display: none` frames load**: the layout used to drop an `<iframe>` that was `display: none` or sat inside such a
+  box, so a widget frame that a script creates hidden (Turnstile, reCAPTCHA, hCaptcha) was never fetched and the
+  checkbox never appeared. `addHiddenFrameItems` (`web_layout.cpp`) now gives every connected frame without a box a
+  load-only item (at most 6 per page); when the box appears, the same frame is shown and takes input. Frames of ad
+  containers (`Style::noLoad`, the ad id/class heuristic) stay unloaded. This was the open item of 3.8
+  ("script-created frame gets no layout item"). Test: `browser_display_none_iframe_is_loaded_but_ad_frames_are_not`.
+- **Hover events**: `mouseover`, `mouseout`, `mouseenter`, `mouseleave` and the `pointer*` variants were never sent
+  (only move/down/up/click), so hover menus, tooltips and widgets that wait for the pointer did not react.
+  `Page::scriptHover` reports a change of the element under the pointer (one script call per element crossed, also
+  when the pointer leaves the page or goes over a frame); `S.hover` in `prelude.js` runs out/leave on the old chain
+  and over/enter on the new one (enter/leave do not bubble).
+- **Cookies**: a quoted cookie value (`a="b"`) keeps its quotes and is sent back unchanged (the jar used to strip
+  them, which broke tokens that include the quotes). `fetch` / XHR with `credentials: 'include'` to another site now
+  send and store cookies; the SameSite rules and the third-party setting still decide per request (`doFetch`).
+- **Forms**: `type=range` / `type=color` values are submitted; textarea line breaks go out as CRLF.
+- **Network**: an empty reply (`CURLE_GOT_NOTHING`) on a GET/HEAD is retried once on a fresh HTTP/1.1 connection, as
+  the TLS / HTTP2 errors already were (a POST is never repeated for it).
+- **Developer console log**: the console now also lists failed requests (document, CSS, script, fetch/XHR, image, font,
+  frame: `Page::fetchResource` / `logRequestFailure`, text from `failedRequestLine` in `web_console.h`), and messages of
+  iframes land in the top page's list tagged with the frame URL. The save button writes the list to a new
+  `browser-console.txt` in the Documents folder (`paths::documents`, `consoleReport`) on a worker thread and notifies.
+  Test: `browser_multipart_body_carries_file_parts_and_console_report`.
+- **Feature-detect stubs**: `navigator.serviceWorker.ready` resolves to the matching registration (or a fallback one that
+  reports no push support) instead of never settling; `register` scopes default to the script's folder;
+  `document.fonts` is awaitable and iterable and `FontFace.loaded` resolves. Test: `tests/web/prelude_compat.test.cjs`
+  (`node tests/web/prelude_compat.test.cjs`).
+- **CSP**: repeated `Content-Security-Policy` headers are joined (`net::storeResponseHeader`) and a `frame-ancestors`
+  refusal in any policy of the list blocks the frame; other repeated headers still keep the last value. Tests:
+  `browser_repeated_csp_headers_are_joined_but_others_keep_the_last`,
+  `browser_iframe_csp_policy_list_requires_each_policy_to_allow_parent`.
+- **File inputs**: `<input type=file>` opens the native file picker (`Page::onPickFile`, wired in `app_browser.cpp`), reads
+  the file (8 MB cap), shows its name, fires input/change, and a `multipart/form-data` submit sends the content
+  (`multipartBody`); urlencoded and text/plain forms send only the file name. Scripts see the chosen file:
+  `input.files` is a `FileList` with one `File` (name, size, type from the extension, `lastModified` from the file),
+  rebuilt only when another file is chosen (`N.fileGen`), and `input.value` is `C:\fakepath\<name>` (setting `''`
+  clears it). The `File` works with `arrayBuffer` / `text` / `bytes` / `slice` / `stream`, `FileReader`
+  (`readAsArrayBuffer` / `Text` / `DataURL` / `BinaryString`, `loadstart` / `progress` / `load` / `loadend`, `abort`),
+  `new FormData(form)` (an empty file entry when nothing is chosen), `fd.append(name, file)`, `fetch` / XHR
+  `multipart/form-data` bodies with the bytes, and `URL.createObjectURL`. One file per input (no `multiple`), 8 MB.
+- **Clipboard**: `navigator.clipboard.writeText` / `write` (a `ClipboardItem` with `text/plain`) put text on the OS
+  clipboard; `readText` / `read` return it only within 5 s of a trusted click, tap or key press on the page, and each
+  read uses that gesture up (otherwise `NotAllowedError`), so a page cannot read the clipboard on its own or keep
+  reading it after one click. `navigator.userActivation` reports the same
+  state. Only `text/plain`.
+- **Overlays**: `z-index` keeps the full 32-bit range (was clamped to 100000, so a 2147483647 consent button lost to a
+  2147483646 backdrop) and stacking layers no longer overflow. Test: `browser_consent_buttons_stay_above_a_high_z_index_backdrop`.
+- **Guards** (already present, unchanged): script time budget with interrupt handler (`interruptHandler`, `web_js.cpp`) and
+  a 400000-node DOM cap (`kMaxNodes`).
 
 ## 4. Test pages and results
 
@@ -424,21 +480,24 @@ driver calls. Tests: `tests/html5/webgl-cubemap-fbo.html`, `webgl-cube-image.htm
 
 ## Video
 
-What plays (software decoding on the console CPU, `media::Player` / FFmpeg; hardware decoding stays off: `media.hwdec` defaults to off and nothing assumes it):
+What plays (software decoding on the console CPU, `media::Player` / FFmpeg; hardware decoding (`media.hwdec`) stays off by default; one rule set, `source/core/media_caps.h`, decides what is decodable for the player and for MSE):
 - Progressive `<video>` / `<audio>`: mp4, webm, mkv, mp3, aac, ogg from http(s) or local files. Events, `currentTime`, `seeking`, `buffered`.
-- HLS (`.m3u8`, VOD): the player picks the stream through FFmpeg's HLS demuxer. Target is H.264 up to about 480p.
-- MediaSource (`blob:` URL of `new MediaSource()`): `addSourceBuffer` for `video/mp4` (avc1 up to level 3.0, mp4a.40.x) and `video/webm` (VP8, Vorbis);
+- HLS (`.m3u8`, VOD and live): a master playlist is reduced to one variant, the largest picture the decoder keeps up
+  with (software: about 854x480 at 30 fps, a 60 fps variant counts double; hardware: 1080p), with its default audio
+  rendition. Subtitle and I-frame playlists are not fetched. When no variant fits, the cheapest one plays.
+- MediaSource (`blob:` URL of `new MediaSource()`): `addSourceBuffer` for `video/mp4` (avc1 up to level 3.0, 4.1 with hardware decoding;
+  mp4a.40.x) and `video/webm` (VP8, Vorbis, Opus, VP9 profile 0 8-bit up to level 3.0, 4.1 with hardware decoding);
   `appendBuffer` (async, `updating`, `updateend`), `remove`, `abort`, `timestampOffset`, `appendWindowStart/End`, `buffered`, `endOfStream`,
   `duration`. Data is parsed on a worker thread and held compressed (32 MiB cap per MediaSource, then `QuotaExceededError`); a broken stream only
-  fails its own MediaSource. `MediaSource.isTypeSupported`, `canPlayType` and `navigator.mediaCapabilities.decodingInfo` answer the same way, so
-  adaptive players choose a rung the console can decode (VP9, Opus, AV1 and H.264 above level 3.0 are reported unsupported unless `media.mse.vp9`,
-  `media.mse.opus` or real-hardware `media.hwdec` are on).
+  fails its own MediaSource. `MediaSource.isTypeSupported`, `canPlayType` and `navigator.mediaCapabilities.decodingInfo` answer from the same caps, so
+  adaptive players choose a rung the console can decode; AV1, HEVC, 10-bit VP9 and anything above the caps are reported unsupported. `media.mse.vp9` /
+  `media.mse.opus` (default on) set to false hide those codecs.
 
 Limits:
-- DRM / EME is impossible: no CDM; `requestMediaKeySystemAccess` rejects. Rented or protected streams never play.
+- Commercial DRM is impossible: there is no content decryption module, so Widevine, PlayReady and FairPlay reject and rented or protected streams never play. Only ClearKey works (see EME below).
 - 720p and above are not smooth in software decoding; 1080p needs hardware decoding that has not been verified on a console.
 - Not done: `requestVideoFrameCallback`, text tracks (WebVTT), Picture-in-Picture, `ManagedMediaSource`, real-site YouTube end to end (the player script
-  itself is heavy for the JS engine). Adaptive HLS bit-rate switching outside MSE is the FFmpeg default (first variant).
+  itself is heavy for the JS engine). HLS outside MSE does not switch bit rate during playback: the variant is chosen once when the stream opens.
 - Tests: `tests/html5/video-play.html`, `video-hls.html`, `video-mse.html` use self-generated clips (`tools/gen_html5_video.py`, no third-party media).
 - **Custom elements and Shadow DOM (basic)**: `customElements.define/get/whenDefined/upgrade/getName` upgrade existing and new elements (constructor, `connectedCallback`, `disconnectedCallback`, `attributeChangedCallback` with `observedAttributes`). `attachShadow()` returns a flattened shadow root (a `display:contents` box that is the host's first child; `host`, `mode`, `shadowRoot` work, `<slot>` projection and style scoping do not).
 - **EME (ClearKey only)**: `navigator.requestMediaKeySystemAccess('org.w3.clearkey')`, `MediaKeys`, `MediaKeySession` (`generateRequest`, `update` with the ClearKey JSON license, `keystatuseschange`), `video.setMediaKeys()` and the `encrypted` event for CENC fMP4 in MSE. The demuxer decrypts cenc-aes-ctr with the key from the page's license (one key per MediaSource). Widevine, PlayReady and FairPlay reject with `NotSupportedError`: they need a content decryption module that is not available here and is not faked. Test: `tests/html5/eme-clearkey.html`.
@@ -500,6 +559,9 @@ a fake pair that works on that server alone.
 
 - WebGL buffer and draw ranges (`bufferSubData`, `getBufferSubData`, `drawElements`, `drawRangeElements`) are checked without adding offset and size, so huge offsets cannot wrap around the bounds check; script numbers are clamped before they become 64-bit integers.
 - `new Worker(url)` accepts only same-origin scripts, the page's own `blob:` URLs and `data:` URLs (a local page may use local files); anything else throws a `SecurityError`.
-- A redirect to another origin drops `Authorization`, `Cookie`, `Proxy-Authorization` and CSRF-token headers. The sign-in redirect allowance for third-party cookies is kept separately for private tabs and cleared with them.
+- A redirect to another origin drops `Authorization`, `Cookie`, `Proxy-Authorization` and CSRF-token headers. A `fetch`
+  with credentials `same-origin` (the default) sends and stores no cookies on a hop to another origin
+  (`NavRequest::cookieOrigin`), and CORS is decided from the final response URL: a same-origin request redirected to
+  another origin is checked like any cross-origin one (`fetchCrossOrigin`). The sign-in redirect allowance for third-party cookies is kept separately for private tabs and cleared with them.
 - Private tabs neither read nor write the in-memory bytecode cache (the disk cache was already off). A cached bytecode entry is used only when its key, an independent source hash and the source length all match (cache generation `kBytecodeGen` 2; older `bc1_*` files are simply ignored and pruned).
 - Background file writes no longer hold the lock the main thread takes while they write; closing the last private tab also drops private IndexedDB databases; a failed `WebAssembly.Instance` link releases the imports it registered.

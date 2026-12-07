@@ -2,7 +2,7 @@
 
 Squirrel is a small language common in game engines, with a syntax close to C++ and JavaScript (classes,
 inheritance, closures, generators, separate integers and floats). In Nexvyn OS the API is the same as in Lua/Python;
-full reference: `sdk/SDK.md` section 13; working sample: `romfs/Applications/hellosq.nxvapp` ("Hello Squirrel").
+full reference: `sdk/SDK.md` section 13; working sample: `sdk/public/Samples/squirrel/hellosq.nxvapp` ("Hello Squirrel").
 Requires SDK 1.5.
 
 ## How to choose it

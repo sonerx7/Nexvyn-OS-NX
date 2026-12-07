@@ -1,0 +1,28 @@
+{
+  "id": "com.nexvyn.n2showcase.c",
+  "name": "N2 C CyberDrive (AOT Native)",
+  "version": "2.3.0",
+  "build": 2304,
+  "type": "app",
+  "runtime": "native",
+  "mode": "window",
+  "main": "cyberdrive.nxvmod",
+  "targetNative": "2.0",
+  "minNative": "1.2",
+  "uiApi": 2,
+  "uiTheme": 2,
+  "dataSchema": 1,
+  "author": "Nexvyn Team",
+  "category": "utilities",
+  "permissions": [],
+  "description": "Official 4th Track: Boundary-pushing AOT Native C/C++ showcase compiled via devkitA64 GCC with 3D Warp Starfield and Retro Synthwave Grid.",
+  "window": {
+    "width": 860,
+    "height": 560
+  },
+  "perfBudget": {
+    "maxRamMb": 32,
+    "targetFps": 60,
+    "profile": "game"
+  }
+}

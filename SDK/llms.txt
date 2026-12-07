@@ -40,7 +40,9 @@
 - [AI/languages/c.md](AI/languages/c.md): language pack: C script (TinyCC)
 - [AI/languages/squirrel.md](AI/languages/squirrel.md): language pack: Squirrel (frozen)
 - [AI/languages/java.md](AI/languages/java.md): language pack: Java (frozen)
-- [AI/recipes/README.md](AI/recipes/README.md): recipes per product type: 2D game, 3D game, port, emulator port, productivity app, script app, tool
+- [AI/recipes/README.md](AI/recipes/README.md): recipes per product type: 2D game, 3D game, port, emulator port, productivity app, networked app, script app, tool
+- [Guides/SCRIPT_API_COVERAGE.md](Guides/SCRIPT_API_COVERAGE.md): every registered script function with arguments, reference section and examples
+- [Guides/NATIVE_API_COVERAGE.md](Guides/NATIVE_API_COVERAGE.md): every native C function of the headers with purpose and example
 - [AI/tasks/make-game.md](AI/tasks/make-game.md): task: make a game
 - [AI/tasks/make-3d-game.md](AI/tasks/make-3d-game.md): task: make a 3D game
 - [AI/tasks/make-utility.md](AI/tasks/make-utility.md): task: make a utility
@@ -71,6 +73,8 @@
 - [Guides/APP_QUALITY_STANDARD.md](Guides/APP_QUALITY_STANDARD.md): checkable MUST/SHOULD release rules
 - [Guides/CONTROLS_AND_TOUCH_STANDARD.md](Guides/CONTROLS_AND_TOUCH_STANDARD.md): action-first controls, touch targets, multitouch gestures, focus and accessibility
 - [Guides/PORT_LAUNCHER_STANDARD.md](Guides/PORT_LAUNCHER_STANDARD.md): launcher and settings standard for ports
+- [Guides/PORT_UI_KIT.md](Guides/PORT_UI_KIT.md): screens of a native port (launcher, settings, overlay, mapping) with nxn_os_* and a UI acceptance checklist
+- [Guides/SYSTEM_CAPABILITIES.md](Guides/SYSTEM_CAPABILITIES.md): every system capability a native port can use, with header, calls, version and recorded status
 - [Guides/LOCALIZATION_CONTRACT.md](Guides/LOCALIZATION_CONTRACT.md): eight-language contract and checks
 - [Guides/PORT_AND_LAUNCHER.md](Guides/PORT_AND_LAUNCHER.md): native ports and launchers
 - [Guides/PORTING_LARGE_GAMES.md](Guides/PORTING_LARGE_GAMES.md): porting a large PC game or engine

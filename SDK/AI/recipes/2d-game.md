@@ -1,48 +1,178 @@
-# 2D game
+# Build a 2D game with Lua
 
-Use for a small 2D game built from scripted simulation and drawing.
+Build a 20-second target game. Click or tap the moving square, or press A / Enter while it is near the center. The title, pause and results screens all expose an action for controller, keyboard and pointer. Keep the best score across sessions.
 
-## Runtime choice
+## Create the bundle
 
-Lua for a small, bounded 2D simulation with no native dependencies. Choose native for heavy CPU work or large dependency graphs.
-
-## Create
-
-Run script commands from `<repo>`. Run native commands from `<kit>`, which means `SDK/Languages/c/native-kit`. `<project>` means an absolute project path and `<name>` its CMake project name. Create into an absent destination.
+Run these commands from the folder containing `SDK/`. Use a new project directory and replace the example ID with one you own.
 
 ```text
-python SDK/Tools/nxv/nxv.py create game-2d --profile game --runtime lua --dir SDK/AI/golden/game-2d
+python SDK/Tools/nxv/nxv.py create "Amber Chase" --id com.example.amberchase --profile game --runtime lua --dir work/amber-chase
 ```
 
-Golden source: `SDK/AI/golden/game-2d/`. Creation produces the stock template; the golden contains small documented adaptations. Read its README before using it as a starting point.
+Keep the generated manifest, icon and eight locale files. In `app.json`, use `"type": "game"`, `"category": "games"`, `"runtime": "lua"`, `"main": "main.lua"`, `"gamepad": true`, `"minSdk": "1.12"` and `"targetSdk": "1.16"`. Remove the generated `targetNative` field. Set a minimum content size of 480 × 320. This game needs no permissions and uses a generated tone.
 
-## File layout and APIs
+## Implement the playable round
 
-`main.lua`, `app.json`, `icon.png`, `lang/*.json`. The example moves a target, supports pointer hits and timed confirm/Enter scoring, pauses, and saves the best score.
+Replace `main.lua` with the following. The normalized target position and timer depend on elapsed seconds. Buttons and targets share their bounds with hit testing. A pointer action requires press and release inside the same control. The OS sends cancelled releases with `e.cancel`; focus loss and suspension also clear pending actions and captures.
 
-`gfx`, `input`, `store`, `TR`; lifecycle callbacks on `app`. `gfx.rect`/`gfx.text` render, `input.pressed` is a controller edge, `input.key` reads held keys. `nexvyn.game` is an optional Lua game module for larger games; this golden uses plain gfx/input.
+```lua
+local app = {}
+local state, x, remaining, score, best = "title", 0, 20, 0, 0
+local focused, suspended, armed = true, false, false
+local capture, pointer_action
 
-## Performance budget
+local function save()
+    store.set("best", best)
+end
 
-Game profile: 128 MB RAM budget, 60 fps, even with the explicit Lua override.
+local function pause()
+    if state == "play" then state = "paused" end
+    capture, pointer_action, armed = nil, nil, false
+    audio.stopAll()
+    save()
+end
 
-These are proposed device targets, not measurements: frame work P95 <= 16.667 ms at 60 Hz; late presents <= 1%; resize request-to-present P95 <= 50 ms; launch-to-window <= 50 ms; memory growth <= ~43 KB per open/close cycle after warm-up; GPU lock wait P95 <= 5 ms. There is no guaranteed RAM allocation per app. Host or emulator results are never device measurements.
+local function start()
+    state, x, remaining, score = "play", 0, 20, 0
+end
 
-## Checklist
+local function bounds(w, h)
+    local size = math.min(56, w / 8, h / 5)
+    return {16, h - 62, 176, 46},
+           {16 + x * math.max(0, w - 32 - size), h * 0.47, size, size}
+end
 
-- [ ] No compile step is needed for Lua/JavaScript. From `<repo>` run `python SDK/Tools/nxv/nxv.py check <project>`; require exit 0.
-- [ ] Run the app on the console (Studio > Run, or copy it to `sdmc:/NexvynOS/Applications/`): the default PC-side check does not execute callbacks or prove language/runtime correctness.
-- [ ] Design: inspect layout at minimum size, theme/accessibility changes, long text and all input methods. Native `check-design` is not applicable to scripts.
-- [ ] Verify complete `lang/{en,tr,de,es,fr,ja,ko,zh}.json`, every TR key and identical placeholders; use UTF-8 and test CJK glyphs.
-- [ ] Run `python SDK/Tools/nxv/nxv.py pack <project> -o <repo>/SDK/AI/golden/.packages/<name>.nxvapp`; output must be outside the source bundle. Store packages may be unsigned; signing covers the file manifest.
-- [ ] Exercise `app.suspend`, `app.resume`, `app.focus` and `app.close`: save state, pause simulation/audio, ignore stale network replies and reset clocks after resume.
-- [ ] Resize: derive layout from draw dimensions. Script rendering is host-owned; do not call native display APIs or spin while the host reports Busy. Verify recovery during resize transitions.
-- [ ] Test action held, pressed, released and cancellation independently. Use edges for one-shot actions and cancel captures on focus loss/suspend; no phantom activation on resume.
-- [ ] Test docked/handheld, keyboard, controller cursor/actions and touch, minimum-size windows and fullscreen changes.
-- [ ] Measure the proposed device budget on hardware and remove package outputs after verification.
+local function contains(rect, x0, y0)
+    return x0 >= rect[1] and x0 < rect[1] + rect[3]
+       and y0 >= rect[2] and y0 < rect[2] + rect[4]
+end
 
-## Common mistakes
+function app.load()
+    best = tonumber(store.get("best", 0)) or 0
+end
 
-Allocating/loading assets per frame; treating held input as repeated clicks; replaying a stale press after suspend; scaling game speed by render count; assuming this tiny example meets a full game art/audio quality bar.
+function app.update(dt)
+    if not focused or suspended then return end
+    local confirm = input.pressed("a") or input.key("enter")
+    local toggle = input.pressed("plus") or input.key("escape")
+    if not armed then
+        armed = not (confirm or toggle or input.down("a") or input.down("plus"))
+        return
+    end
+    local action = pointer_action
+    pointer_action = nil
 
-Verification evidence and limits: [golden results](../golden/RESULTS.md). The checklists above describe work to perform for a product; they are not claims of completed device or interactive testing.
+    if state == "title" or state == "results" then
+        if confirm or action == "button" then start() end
+        return
+    end
+    if state == "paused" then
+        if confirm or toggle or action == "button" then state = "play" end
+        return
+    end
+    if toggle or action == "button" then pause(); return end
+
+    if action == "target" or (confirm and math.abs(x - 0.5) < 0.13) then
+        score = score + 1
+        best = math.max(best, score)
+        audio.tone(660, 0.07, 0.3, "triangle")
+    end
+    local step = math.min(math.max(dt, 0), 0.05)
+    remaining = math.max(0, remaining - step)
+    x = (x + step * 0.25) % 1
+    if remaining == 0 then
+        state = "results"
+        capture = nil
+        save()
+    end
+end
+
+function app.draw(w, h)
+    local button, target = bounds(w, h)
+    local label = ({title = "start", play = "pause", paused = "resume", results = "retry"})[state]
+    gfx.clear("#101D35")
+    gfx.color("#F8EDD4")
+    gfx.text(TR("title"), 16, 16, 24, "bold", "left", w - 32)
+    gfx.text(TR("score", tostring(score), tostring(best)), 16, 52, 16, "sans", "left", w - 32)
+    gfx.text(TR("time", tostring(math.ceil(remaining))), 16, 80, 16, "sans", "left", w - 32)
+    if state == "play" then
+        gfx.text(TR("hint"), 16, 108, 16, "sans", "left", w - 32)
+        gfx.color("#F4B85D")
+        gfx.rect(table.unpack(target))
+    elseif state == "paused" or state == "results" then
+        gfx.text(TR(state), 16, 108, 20, "bold", "left", w - 32)
+    end
+    gfx.color("#334C72")
+    gfx.rect(table.unpack(button))
+    gfx.color("#F8EDD4")
+    gfx.text(TR(label), button[1], button[2] + 10, 16, "bold", "center", button[3])
+end
+
+function app.event(e)
+    if not focused or suspended or not armed or e.button ~= "left" then return end
+    local w, h = gfx.size()
+    local button, target = bounds(w, h)
+    if e.type == "mousedown" then
+        capture = nil
+        if contains(button, e.x, e.y) then capture = "button"
+        elseif state == "play" and contains(target, e.x, e.y) then capture = "target" end
+    elseif e.type == "mouseup" then
+        if not e.cancel then
+            if capture == "button" and contains(button, e.x, e.y) then pointer_action = "button"
+            elseif capture == "target" and state == "play" and contains(target, e.x, e.y) then
+                pointer_action = "target"
+            end
+        end
+        capture = nil
+    end
+end
+
+function app.focus(active)
+    focused = active
+    if not active then pause() end
+end
+function app.suspend() suspended = true; pause() end
+function app.resume() suspended, armed = false, false end
+function app.close() audio.stopAll(); save() end
+
+return app
+```
+
+The clock above advances only during play and caps each update at 50 ms, so a long stall cannot consume the round. If you add a music file, start it with `audio.music("data/loop.ogg")`, call `audio.musicPause(true)` on pause and `audio.musicPause(false)` after a deliberate resume, and call `audio.musicStop()` on close. Short effects and music have separate controls.
+
+## Localize, check and package
+
+Put these keys in each of `lang/en.json`, `tr.json`, `de.json`, `es.json`, `fr.json`, `ja.json`, `ko.json` and `zh.json`. Translate the values while keeping identical placeholder identities and counts.
+
+```json
+{
+  "title": "Amber Chase",
+  "score": "Score {0} · Best {1}",
+  "time": "Time {0} s",
+  "hint": "Tap the square or press A / Enter near the center.",
+  "start": "Start",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "results": "Round complete",
+  "retry": "Play again"
+}
+```
+
+Replace the placeholder icon. Then run from the folder containing `SDK/`. Create the output directory first and keep the archive outside the source bundle.
+
+```text
+python SDK/Tools/nxv/nxv.py check work/amber-chase
+python SDK/Tools/nxv/nxv_i18n.py --check work/amber-chase
+python SDK/Tools/nxv/nxv.py pack work/amber-chase -o work/amber-chase.nxvapp
+```
+
+Run the bundle in Studio or install the archive on a compatible Nexvyn OS device. The standalone checker covers bundle structure and locale data. A checker message saying Lua validation was skipped means the host tool did not execute the callbacks.
+
+- Verify A, Enter, mouse and touch during the title, play, pause and results screens. Release a capture outside the control and lose focus during a press. Neither action should score.
+- Suspend during play. Check that the timer and audio stop and that resume waits for a fresh action. Reopen after beating the high score.
+- Resize to the minimum supported window and inspect long translations and CJK text. Check that the square and pause button can still be hit at their drawn positions.
+- Measure frame time on the target device if you are aiming for 60 fps. Use 16.7 ms per frame as the budget.
+
+The [minimal game sample](../golden/game-2d/main.lua) shows the original moving-target mechanic. The [recorded sample checks](../golden/RESULTS.md) apply to that sample. Use the [SDK reference](../../Reference/SDK.md) for the lifecycle, drawing, input and audio signatures.

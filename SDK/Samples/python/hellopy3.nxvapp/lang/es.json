@@ -1,0 +1,19 @@
+{
+  "app_name": "Hola Python 3",
+  "tab_dice": "Dados",
+  "tab_notes": "Notas",
+  "modules": "Módulos cargados",
+  "squares": "sum(x * x for x in 1..10)",
+  "today": "Hoy",
+  "memory": "Memoria",
+  "python_title": "Esto es CPython",
+  "python_body": "Todo el lenguaje y la biblioteca estándar funcionan en la consola. Abre main.py para leer el código de esta app.",
+  "roll": "Tirar 100 dados",
+  "reset": "Reiniciar",
+  "dice_title": "{0} tiradas",
+  "dice_empty": "Tira los dados para ver las estadísticas",
+  "dice_stats": "Media {0}  ·  desviación estándar {1}  ·  más frecuente {2}",
+  "notes_title": "Notas en un archivo",
+  "notes_hint": "Escribe una línea y pulsa Añadir",
+  "add": "Añadir"
+}

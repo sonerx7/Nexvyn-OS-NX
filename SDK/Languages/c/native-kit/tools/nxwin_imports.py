@@ -71,10 +71,16 @@ socket accept bind connect listen recv recvfrom recvmsg send sendto sendmsg shut
 getsockname getpeername getaddrinfo gethostbyname gethostbyaddr getnameinfo socketInitialize socketExit
 """.split()
 
+# file reads: served by source/runtimes/nxwin_file.cpp (read through a bounce buffer when the kernel cannot map the
+# destination for IPC; a 64 KiB stdio buffer for regular files opened for reading)
+FILE_NAMES = """
+read _read_r fopen _fopen_r fdopen _fdopen_r freopen _freopen_r
+""".split()
+
 # names Nexvyn OS serves with its own per-app version (source/runtimes/nxwin_api.cpp); they are in the list like any
 # other name, but the generated table does not reference the C library's copy
 OVERRIDES = {"eglGetProcAddress", "exit", "_exit", "_Exit", "quick_exit", "abort", "__assert_func", "__assert", "__stack_chk_fail",
-             "atexit", "__cxa_atexit", "at_quick_exit", "chdir", "raise", "__chk_fail"} | set(NET_NAMES)
+             "atexit", "__cxa_atexit", "at_quick_exit", "chdir", "raise", "__chk_fail"} | set(NET_NAMES) | set(FILE_NAMES)
 
 
 # Archive members that cannot be linked into Nexvyn OS: a member is bad when it needs a symbol no archive of the link

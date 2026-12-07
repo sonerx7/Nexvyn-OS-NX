@@ -1,7 +1,7 @@
 # A Nexvyn OS app in Python
 
 Nexvyn OS apps (`.nxvapp`) can be written in Python as well as Lua and JavaScript. The API is the same; the full
-reference is `sdk/SDK.md` (section 12 "Python"), and a working sample is `romfs/Applications/hellopy.nxvapp`
+reference is `sdk/SDK.md` (section 12 "Python"), and a working sample is `sdk/public/Samples/python/hellopy.nxvapp`
 ("Hello Python"). Python support arrived with SDK 1.3: put `"minSdk": "1.3"` in `app.json`.
 
 ## How to choose it
@@ -147,13 +147,13 @@ None of the pocketpy differences above apply: generator expressions, `try`/`fina
 
 Not there: threads, `subprocess`, `ctypes`, `ssl` (use `net.*` for HTTPS), `unicodedata`, `sqlite3`, `asyncio`, C
 extension modules from pip. `sys.exit()` closes the window. Full list: `sdk/SDK.md`, section 12, "CPython". A
-working sample is `romfs/Applications/hellopy3.nxvapp`; `python tools/py_check.py` checks python3 bundles with this
+working sample is `sdk/public/Samples/python/hellopy3.nxvapp`; `python tools/py_check.py` checks python3 bundles with this
 PC's Python (3.12) instead of the pocketpy rules (`--cpython` forces it for any bundle).
 
 ## Checking on the PC
 
 ```
-python tools/py_check.py romfs/Applications/hellopy.nxvapp
+python tools/py_check.py sdk/public/Samples/python/hellopy.nxvapp
 ```
 
 It checks `app.json`, the syntax of every `.py` file and the patterns that do not work on the console, that every
