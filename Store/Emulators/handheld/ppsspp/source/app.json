@@ -20,7 +20,7 @@
     "ko": "Nexvyn OS용 PlayStation Portable 에뮬레이터 (ARM64 JIT, 성능 HUD, 세이브 스테이트 관리).",
     "zh": "适用于 Nexvyn OS 的 PlayStation Portable 模拟器（ARM64 JIT、性能 HUD、即时存档管理）。"
   },
-  "version": "0.6.0",
+  "version": "0.6.1",
   "category": "games",
   "runtime": "native",
   "mode": "window",
