@@ -8892,13 +8892,13 @@
         "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 DS ROM을 사용하세요.",
         "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
       },
-      "version": "0.2.1",
+      "version": "0.2.2",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 2985390,
-      "sha256": "ba0f900fd1c054045fb0839b7ff297e5af4bdafb99141f0ff849f4729c085ee9",
+      "size": 3006897,
+      "sha256": "8edbd0c588be32eea073add64b8ee64a62584c981b52739798ca330841a6df76",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -8910,7 +8910,9 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/4.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/5.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/6.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/7.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/7.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/8.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/screenshots/9.png"
       ],
       "featured": false,
       "license": "GPL-3.0-or-later",
@@ -8927,8 +8929,8 @@
         "zh": "DS 模拟器"
       },
       "changelog": {
-        "en": "0.2.1: All-new melonDS for Nexvyn OS. Opens in a window with a full-screen button, Alt+Enter or ZR+Plus. New launcher with a game library (grid and list, banner icons, search, sort, favorites, details panel), save states with thumbnails, global and per-game settings (video, audio, emulation, firmware, folders), DS button remapping, system and help pages. In-game menu with save/load state, settings and full screen. Homebrew games that need an SD card now boot (a virtual SD card is created per game). The interpreter is the default for accuracy; JIT is an experimental option. Stick-as-stylus option, all 8 languages.",
-        "tr": "0.2.1: Nexvyn OS için baştan yenilenen melonDS. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZR+Artı. Yeni launcher: oyun kütüphanesi (ızgara ve liste, banner simgeleri, arama, sıralama, favoriler, ayrıntı paneli), küçük resimli kayıt durumları, genel ve oyuna özel ayarlar (görüntü, ses, emülasyon, firmware, klasörler), DS tuş ataması, sistem ve yardım sayfaları. Oyun içi menüde kayıt/yükleme, ayarlar ve tam ekran. SD kart isteyen homebrew oyunlar artık açılıyor (her oyun için sanal SD kart oluşturulur). Doğruluk için varsayılan yorumlayıcı; JIT deneysel seçenek. Analog çubukla kalem seçeneği, 8 dilin tamamı."
+        "en": "0.2.2: New OS menu bar. Game: add game/folder, play, recent games, pause, reset, stop, save/load state 1-4. View: full screen, FPS, layout, swap screens, screen gap, rotation, integer scaling, smoothing. Emulation: JIT (still off by default), renderer, frame skip, lid, microphone, mute, settings, controls, cheats. Help: about, known issues, controls. JIT code is written only through the writable view of the JIT buffer, as the console requires.",
+        "tr": "0.2.2: Yeni OS menü çubuğu. Oyun: oyun/klasör ekle, oynat, son oyunlar, duraklat, sıfırla, durdur, durum kaydet/yükle 1-4. Görünüm: tam ekran, FPS, yerleşim, ekran değiştir, ekran boşluğu, döndürme, tam sayı ölçekleme, yumuşatma. Emülasyon: JIT (varsayılan hâlâ kapalı), renderer, kare atlama, kapak, mikrofon, sessiz, ayarlar, kontroller, hileler. Yardım: hakkında, bilinen sorunlar, kontroller. JIT kodu artık konsolun istediği gibi yalnızca yazılabilir görünüm üzerinden yazılıyor."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -8941,8 +8943,12 @@
       ],
       "players": "1",
       "added": "2026-12-06",
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "history": [
+        {
+          "version": "0.2.2",
+          "date": "2026-12-08"
+        },
         {
           "version": "0.2.1",
           "date": "2026-12-07"
@@ -10058,13 +10064,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.4.74 필요.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.4.74。"
       },
-      "version": "0.6.0",
+      "version": "0.6.1",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 38070821,
-      "sha256": "d60396f31517c8ee5e444c610a29db1085d45ad7bcaeb93307a6827e29a2c447",
+      "size": 38089032,
+      "sha256": "a92c100a209be2896b0f2c27de4095e02489c9d247a5c5ce39b87a83d6a9bf09",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -10075,7 +10081,9 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/3.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/4.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/5.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/6.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/6.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/7.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/screenshots/8.png"
       ],
       "featured": false,
       "license": "GPL-2.0-or-later",
@@ -10092,8 +10100,8 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.6.0: Fixes the crash when starting homebrew games (a memory view was placed outside its block and corrupted the heap) and the 'executable not found' error for games in PSP/GAME. The default Turbo profile no longer skips every second frame, which halved the frame rate you saw. JIT code memory is reserved before boot; a fallback to the interpreter is logged and shown. The shader cache is kept between runs and the loading boost lasts until the game is up. Opens in a window with a full-screen button, Alt+Enter or L3+R3. New launcher: grid and list views, search, sort, filters, favorites, last played and play time, per-game settings, save-state manager. Optional performance HUD (FPS, speed, CPU and GPU mode, timings).",
-        "tr": "0.6.0: Homebrew oyunları başlatırken oluşan çökme (bir bellek görünümü bloğunun dışına konup heap'i bozuyordu) ve PSP/GAME içindeki oyunlardaki 'executable bulunamadı' hatası giderildi. Varsayılan Turbo profili artık her ikinci kareyi atlamıyor; bu, görülen kare hızını yarıya indiriyordu. JIT kod belleği açılıştan önce ayrılıyor; yorumlayıcıya düşüş loglanıyor ve gösteriliyor. Shader önbelleği korunuyor, yükleme hızlandırması oyun açılana kadar sürüyor. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya L3+R3. Yeni launcher: ızgara ve liste, arama, sıralama, filtreler, favoriler, son oynama ve oynama süresi, oyuna özel ayarlar, kayıt durumu yöneticisi. İsteğe bağlı performans göstergesi (FPS, hız, CPU ve GPU modu, süreler)."
+        "en": "0.6.1: Steadier frame rate: every preset now runs in step with the display (vsync), which removes the 20-70 FPS swings; saved settings are updated. Auto frameskip now works: a late frame skips at most one draw and the game keeps full speed. New presets: Performance, Balanced (new default: 1x, auto frameskip) and Quality (2x, linear, 4x aniso). New OS menu bar: Game, View, Settings and Help; preset, render scale, filter and volume changes apply at once. Fixed: About, search, text input and the file picker no longer close the app. JIT code patching now always opens the JIT buffer for writing, as the console requires.",
+        "tr": "0.6.1: Daha kararlı kare hızı: tüm ön ayarlar artık ekranla senkron (vsync) çalışıyor, 20-70 FPS dalgalanması gitti; kayıtlı ayarlar güncellenir. Otomatik kare atlama artık çalışıyor: geciken karede en fazla bir çizim atlanır, oyun tam hızda kalır. Yeni ön ayarlar: Performans, Dengeli (yeni varsayılan: 1x, otomatik kare atlama) ve Kalite (2x, doğrusal filtre, 4x aniso). Yeni OS menü çubuğu: Oyun, Görünüm, Ayarlar, Yardım; ön ayar, çözünürlük, filtre ve ses değişiklikleri anında uygulanır. Düzeltme: Hakkında, arama, metin girişi ve dosya seçici artık uygulamayı kapatmıyor. JIT kod yamaları artık konsolun istediği gibi JIT belleğini yazma için açıyor."
       },
       "minOs": "1.4.74",
       "minNative": "1.4",
@@ -10108,8 +10116,12 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "history": [
+        {
+          "version": "0.6.1",
+          "date": "2026-12-08"
+        },
         {
           "version": "0.6.0",
           "date": "2026-12-07"
