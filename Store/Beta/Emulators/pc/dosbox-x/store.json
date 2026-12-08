@@ -6,7 +6,7 @@
   "source": "https://github.com/joncampbell123/dosbox-x",
   "sourceUrl": "https://github.com/joncampbell123/dosbox-x",
   "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "players": "1",
   "age": "everyone",
   "minSdk": "1.16",
@@ -56,7 +56,7 @@
   ],
   "minOs": "1.4.74",
   "changelog": {
-    "en": "1.1.0: Fixes the crash when starting a game (sdmc: paths were taken for archives), the crash when closing the window, and the dynamic core running without executable memory. Opens in a window with a full-screen button, Alt+Enter or L+R+Minus. New launcher: game library in grid and list views with search, sort, favorites, recent games and play time, details panel with per-game settings and save states with thumbnails, tabbed settings (video, audio, controls, system, paths), controls remapping, help and a first-run screen. Pad shortcuts: L+R+Plus menu, L+R+ZL save state, L+R+ZR load state.",
-    "tr": "1.1.0: Oyun başlatırken oluşan çökme (sdmc: yolları arşiv sanılıyordu), pencere kapatılırken oluşan çökme ve dinamik çekirdeğin çalıştırılabilir bellek olmadan çalışması giderildi. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya L+R+Eksi. Yeni launcher: arama, sıralama, favoriler, son oyunlar ve oynama süreli ızgara/liste kütüphane, oyuna özel ayarlar ve küçük resimli kayıt durumları içeren ayrıntı paneli, sekmeli ayarlar (görüntü, ses, kontroller, sistem, klasörler), tuş ataması, yardım ve ilk açılış ekranı. Kol kısayolları: L+R+Artı menü, L+R+ZL kaydet, L+R+ZR yükle."
+    "en": "1.1.1 (Beta): New OS menu bar. Launcher: play, DOS prompt, add games, recent games, full screen, CPU speed presets, machine type, CPU core, settings, controls, help. In game: pause, reset, quit, save/load state 1-4, full screen, CPU speed (Auto, Max, 3000-50000, faster/slower), mount or change a CD image, insert a floppy, mount a folder as a drive, swap floppy, about. Fixed: saving a state crashed the app (the core tried to open a remark box through a shell). The dynamic CPU core's first cache setup now opens the JIT buffer for writing.",
+    "tr": "1.1.1 (Beta): Yeni OS menü çubuğu. Başlatıcıda: oynat, DOS istemi, oyun ekle, son oyunlar, tam ekran, CPU hız ön ayarları, makine tipi, CPU çekirdeği, ayarlar, kontroller, yardım. Oyunda: duraklat, sıfırla, çık, durum kaydet/yükle 1-4, tam ekran, CPU hızı (Otomatik, Maksimum, 3000-50000, hızlandır/yavaşlat), CD imajı tak/değiştir, disket tak, klasörü sürücü olarak bağla, disket değiştir, hakkında. Düzeltme: durum kaydetme uygulamayı çökertiyordu (çekirdek kabuk üzerinden not penceresi açmaya çalışıyordu). Dinamik CPU çekirdeğinin ilk önbellek kurulumu artık JIT belleğini yazma için açıyor."
   }
 }
