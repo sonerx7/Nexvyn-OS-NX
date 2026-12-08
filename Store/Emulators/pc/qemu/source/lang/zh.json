@@ -55,7 +55,8 @@
     "snapshots_yes": "可用（qcow2 磁盘）",
     "snapshots_no": "快照需要 qcow2 磁盘镜像",
     "never": "从未",
-    "none": "无"
+    "none": "无",
+    "snapshots_no_short": "需要 qcow2 磁盘"
   },
   "welcome": {
     "title": "欢迎使用 QEMU",
@@ -144,6 +145,7 @@
     "paths": "路径",
     "about": "关于",
     "start_fullscreen": "以全屏启动虚拟机",
+    "pause_in_background": "在后台时暂停虚拟机",
     "scale": "画面大小",
     "smooth": "平滑画面",
     "show_fps": "显示每秒画面更新次数",
@@ -154,8 +156,6 @@
     "pointer": "指针",
     "pointer_speed": "摇杆指针速度：{0}",
     "mapping": "手柄按键",
-    "press_button": "请按一个键...",
-    "conflict": "此按键被使用了两次",
     "mapping_fixed": "十字键：方向键。左摇杆：指针。右摇杆：滚轮。+：菜单。这些是固定的。",
     "reset_mapping": "重置按键",
     "code_cache": "代码缓存",
@@ -163,7 +163,9 @@
     "accel": "处理器模拟",
     "accel_value": "TCG + Nexvyn JIT",
     "path_vms": "虚拟机设置和镜像",
-    "path_bios": "固件（内置）"
+    "path_bios": "固件（内置）",
+    "reset_all": "重置所有设置",
+    "reset_all_done": "所有设置已恢复为默认值。"
   },
   "about": {
     "version": "版本",
@@ -219,11 +221,15 @@
   },
   "loading": {
     "title": "正在启动 {0}",
-    "machine": "正在准备虚拟机...",
-    "firmware": "正在启动固件...",
     "hint": "固件绘制出第一帧画面后，虚拟机屏幕就会出现。",
     "slow": "比平时更久。较大的光盘镜像和较多内存会让启动变慢。",
-    "cancel": "停止并关闭"
+    "cancel": "停止并关闭",
+    "stage_machine": "正在创建虚拟机并打开磁盘",
+    "stage_translator": "正在准备处理器翻译器",
+    "stage_firmware": "正在加载固件和设备",
+    "stage_picture": "正在启动固件，等待第一个画面",
+    "stopping": "正在停止虚拟机...",
+    "seconds_fmt": "%d 秒"
   },
   "menu": {
     "paused": "已暂停",
@@ -245,13 +251,16 @@
     "media_changed": "已更换光盘",
     "media_ejected": "已弹出光盘",
     "media_failed": "无法更换光盘：{0}",
-    "not_floppy": "该文件不是软盘镜像（360 KB 到 2.88 MB）。"
+    "not_floppy": "该文件不是软盘镜像（360 KB 到 2.88 MB）。",
+    "mapping": "手柄按键映射"
   },
   "confirm": {
     "delete_title": "删除虚拟机",
     "delete_body": "要从列表中移除“{0}”吗？镜像文件仍保留在 SD 卡上。",
     "reset_body": "现在重置虚拟机吗？客户系统中未保存的工作将丢失。",
-    "stop_body": "停止虚拟机并关闭 QEMU 吗？客户系统中未保存的工作将丢失。"
+    "stop_body": "停止虚拟机并关闭 QEMU 吗？客户系统中未保存的工作将丢失。",
+    "reset_all_title": "重置所有设置",
+    "reset_all_body": "将所有设置（包括手柄按键）恢复为默认值？您的虚拟机、磁盘镜像和语言保持不变。"
   },
   "game": {
     "updates": "每秒画面更新 {0} 次",
@@ -288,6 +297,31 @@
     "cache_value": "代码缓存：{0} MB",
     "all_settings": "全部设置...",
     "controls": "控制...",
-    "controls_help": "控制帮助"
+    "controls_help": "控制帮助",
+    "reset_defaults": "恢复默认设置..."
+  },
+  "btn": {
+    "up": "上",
+    "down": "下",
+    "left": "左",
+    "right": "右"
+  },
+  "map": {
+    "title": "手柄按键映射",
+    "open": "更改按键...",
+    "intro": "选择一个操作，然后按下要分配的手柄按键。虚拟机收到左侧的键盘按键或鼠标按键。",
+    "kind_key": "键盘按键",
+    "kind_mouse": "鼠标按键",
+    "also": "与此相同的按键：{0}",
+    "fixed_title": "固定操作",
+    "menu_short": "虚拟机菜单",
+    "layout_note": "按键名称与 Switch 手柄一致（A 在右，B 在下）。",
+    "press_title": "为 {0} 按下一个按键",
+    "press_body": "请在 5 秒内按下手柄按键。B 取消；按住 B 可分配 B。＋、－和十字键固定不变。",
+    "saved": "{0} 现在使用 {1}",
+    "timeout": "未按下按键：映射未更改。",
+    "fixed_button": "＋、－和十字键无法分配。",
+    "reset_done": "按键已恢复默认",
+    "shared_warning": "两个操作共用一个按键：请在“更改按键”中修改。"
   }
 }

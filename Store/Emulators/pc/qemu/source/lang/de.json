@@ -55,7 +55,8 @@
     "snapshots_yes": "Verfügbar (qcow2-Festplatte)",
     "snapshots_no": "Snapshots brauchen ein qcow2-Festplatten-Image",
     "never": "Nie",
-    "none": "Keins"
+    "none": "Keins",
+    "snapshots_no_short": "Brauchen qcow2-Disk"
   },
   "welcome": {
     "title": "Willkommen bei QEMU",
@@ -144,6 +145,7 @@
     "paths": "Pfade",
     "about": "Info",
     "start_fullscreen": "Maschinen im Vollbild starten",
+    "pause_in_background": "Maschine im Hintergrund anhalten",
     "scale": "Bildgröße",
     "smooth": "Weiches Bild",
     "show_fps": "Bildschirm-Updates pro Sekunde zeigen",
@@ -154,8 +156,6 @@
     "pointer": "Zeiger",
     "pointer_speed": "Stick-Zeigertempo: {0}",
     "mapping": "Controller-Tasten",
-    "press_button": "Taste drücken...",
-    "conflict": "Diese Taste ist doppelt belegt",
     "mapping_fixed": "Steuerkreuz: Pfeiltasten. Linker Stick: Zeiger. Rechter Stick: Mausrad. + öffnet das Menü. Diese sind fest.",
     "reset_mapping": "Tasten zurücksetzen",
     "code_cache": "Code-Cache",
@@ -163,7 +163,9 @@
     "accel": "Prozessor-Emulation",
     "accel_value": "TCG mit dem Nexvyn-JIT",
     "path_vms": "Maschinen-Einstellungen und Bilder",
-    "path_bios": "Firmware (enthalten)"
+    "path_bios": "Firmware (enthalten)",
+    "reset_all": "Alle Einstellungen zurücksetzen",
+    "reset_all_done": "Alle Einstellungen sind wieder auf Standard."
   },
   "about": {
     "version": "Version",
@@ -219,11 +221,15 @@
   },
   "loading": {
     "title": "{0} wird gestartet",
-    "machine": "Maschine wird vorbereitet...",
-    "firmware": "Firmware startet...",
     "hint": "Das Bild der Maschine erscheint, sobald die Firmware ihr erstes Bild zeichnet.",
     "slow": "Das dauert länger als üblich. Große CD-Images und viel Speicher starten langsamer.",
-    "cancel": "Stoppen und schließen"
+    "cancel": "Stoppen und schließen",
+    "stage_machine": "Maschine wird erstellt, Disks werden geöffnet",
+    "stage_translator": "Prozessor-Übersetzer wird vorbereitet",
+    "stage_firmware": "Firmware und Geräte werden geladen",
+    "stage_picture": "Firmware startet, warte auf das erste Bild",
+    "stopping": "Maschine wird angehalten...",
+    "seconds_fmt": "%d s"
   },
   "menu": {
     "paused": "Pausiert",
@@ -245,13 +251,16 @@
     "media_changed": "Medium gewechselt",
     "media_ejected": "Medium ausgeworfen",
     "media_failed": "Medium konnte nicht gewechselt werden: {0}",
-    "not_floppy": "Diese Datei ist kein Disketten-Image (360 KB bis 2,88 MB)."
+    "not_floppy": "Diese Datei ist kein Disketten-Image (360 KB bis 2,88 MB).",
+    "mapping": "Controller-Belegung"
   },
   "confirm": {
     "delete_title": "Maschine löschen",
     "delete_body": "\"{0}\" aus der Liste löschen? Die Image-Dateien bleiben auf der SD-Karte.",
     "reset_body": "Maschine jetzt neu starten? Ungespeicherte Arbeit im Gast geht verloren.",
-    "stop_body": "Maschine stoppen und QEMU schließen? Ungespeicherte Arbeit im Gast geht verloren."
+    "stop_body": "Maschine stoppen und QEMU schließen? Ungespeicherte Arbeit im Gast geht verloren.",
+    "reset_all_title": "Alle Einstellungen zurücksetzen",
+    "reset_all_body": "Alle Einstellungen einschließlich der Controller-Tasten auf Standard zurücksetzen? Ihre Maschinen, deren Disk-Images und die Sprache bleiben unverändert."
   },
   "game": {
     "updates": "{0} Bild-Updates/s",
@@ -288,6 +297,31 @@
     "cache_value": "Code-Cache: {0} MB",
     "all_settings": "Alle Einstellungen...",
     "controls": "Steuerung...",
-    "controls_help": "Hilfe zur Steuerung"
+    "controls_help": "Hilfe zur Steuerung",
+    "reset_defaults": "Auf Standard zurücksetzen..."
+  },
+  "btn": {
+    "up": "Oben",
+    "down": "Unten",
+    "left": "Links",
+    "right": "Rechts"
+  },
+  "map": {
+    "title": "Controller-Belegung",
+    "open": "Tasten ändern...",
+    "intro": "Wählen Sie eine Aktion und drücken Sie dann die Controller-Taste dafür. Der Gast erhält die links genannte Taste oder Maustaste.",
+    "kind_key": "Tastaturtaste",
+    "kind_mouse": "Maustaste",
+    "also": "Gleiche Taste wie: {0}",
+    "fixed_title": "Feste Belegung",
+    "menu_short": "Maschinenmenü",
+    "layout_note": "Die Tasten heißen wie auf dem Switch-Controller (A rechts, B unten).",
+    "press_title": "Taste für {0} drücken",
+    "press_body": "Drücken Sie innerhalb von 5 Sekunden eine Controller-Taste. B bricht ab; B gedrückt halten weist B zu. Plus, Minus und das Steuerkreuz bleiben fest.",
+    "saved": "{0} liegt jetzt auf {1}",
+    "timeout": "Keine Taste gedrückt: Die Belegung bleibt gleich.",
+    "fixed_button": "Plus, Minus und das Steuerkreuz sind nicht belegbar.",
+    "reset_done": "Tasten auf Standard zurückgesetzt",
+    "shared_warning": "Zwei Aktionen teilen sich eine Taste: Unter „Tasten ändern“ beheben."
   }
 }

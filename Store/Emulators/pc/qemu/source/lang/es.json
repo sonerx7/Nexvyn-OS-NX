@@ -55,7 +55,8 @@
     "snapshots_yes": "Disponibles (disco qcow2)",
     "snapshots_no": "Las instantáneas requieren una imagen de disco qcow2",
     "never": "Nunca",
-    "none": "Ninguna"
+    "none": "Ninguna",
+    "snapshots_no_short": "Requieren disco qcow2"
   },
   "welcome": {
     "title": "Te damos la bienvenida a QEMU",
@@ -144,6 +145,7 @@
     "paths": "Rutas",
     "about": "Acerca de",
     "start_fullscreen": "Iniciar máquinas en pantalla completa",
+    "pause_in_background": "Pausar la máquina en segundo plano",
     "scale": "Tamaño de imagen",
     "smooth": "Imagen suavizada",
     "show_fps": "Mostrar actualizaciones de pantalla por segundo",
@@ -154,8 +156,6 @@
     "pointer": "Puntero",
     "pointer_speed": "Velocidad del puntero con stick: {0}",
     "mapping": "Botones del mando",
-    "press_button": "Pulsa un botón...",
-    "conflict": "Este botón se usa dos veces",
     "mapping_fixed": "Cruceta: teclas de flecha. Stick izquierdo: puntero. Stick derecho: rueda. + abre el menú. Son fijos.",
     "reset_mapping": "Restablecer botones",
     "code_cache": "Caché de código",
@@ -163,7 +163,9 @@
     "accel": "Emulación del procesador",
     "accel_value": "TCG con el JIT de Nexvyn",
     "path_vms": "Ajustes e imágenes de las máquinas",
-    "path_bios": "Firmware (incluido)"
+    "path_bios": "Firmware (incluido)",
+    "reset_all": "Restablecer todos los ajustes",
+    "reset_all_done": "Todos los ajustes vuelven a sus valores predeterminados."
   },
   "about": {
     "version": "Versión",
@@ -219,11 +221,15 @@
   },
   "loading": {
     "title": "Iniciando {0}",
-    "machine": "Preparando la máquina...",
-    "firmware": "Iniciando el firmware...",
     "hint": "La pantalla de la máquina aparece en cuanto el firmware dibuja su primera imagen.",
     "slow": "Esto tarda más de lo normal. Las imágenes de CD grandes y mucha memoria arrancan más despacio.",
-    "cancel": "Detener y cerrar"
+    "cancel": "Detener y cerrar",
+    "stage_machine": "Creando la máquina y abriendo los discos",
+    "stage_translator": "Preparando el traductor del procesador",
+    "stage_firmware": "Cargando el firmware y los dispositivos",
+    "stage_picture": "Iniciando el firmware, esperando la primera imagen",
+    "stopping": "Deteniendo la máquina...",
+    "seconds_fmt": "%d s"
   },
   "menu": {
     "paused": "En pausa",
@@ -245,13 +251,16 @@
     "media_changed": "Disco cambiado",
     "media_ejected": "Disco expulsado",
     "media_failed": "No se pudo cambiar el disco: {0}",
-    "not_floppy": "Ese archivo no es una imagen de disquete (360 KB a 2,88 MB)."
+    "not_floppy": "Ese archivo no es una imagen de disquete (360 KB a 2,88 MB).",
+    "mapping": "Asignación del mando"
   },
   "confirm": {
     "delete_title": "Eliminar máquina",
     "delete_body": "¿Eliminar \"{0}\" de la lista? Los archivos de imagen se quedan en la tarjeta SD.",
     "reset_body": "¿Reiniciar la máquina ahora? Se pierde el trabajo no guardado del invitado.",
-    "stop_body": "¿Detener la máquina y cerrar QEMU? Se pierde el trabajo no guardado del invitado."
+    "stop_body": "¿Detener la máquina y cerrar QEMU? Se pierde el trabajo no guardado del invitado.",
+    "reset_all_title": "Restablecer todos los ajustes",
+    "reset_all_body": "¿Devolver todos los ajustes a sus valores predeterminados, incluidos los botones del mando? Tus máquinas, sus imágenes de disco y el idioma no cambian."
   },
   "game": {
     "updates": "{0} actualizaciones de pantalla/s",
@@ -288,6 +297,31 @@
     "cache_value": "Caché de código: {0} MB",
     "all_settings": "Todos los ajustes...",
     "controls": "Controles...",
-    "controls_help": "Ayuda de controles"
+    "controls_help": "Ayuda de controles",
+    "reset_defaults": "Restablecer valores predeterminados..."
+  },
+  "btn": {
+    "up": "Arriba",
+    "down": "Abajo",
+    "left": "Izquierda",
+    "right": "Derecha"
+  },
+  "map": {
+    "title": "Asignación del mando",
+    "open": "Cambiar botones...",
+    "intro": "Elige una acción y pulsa el botón del mando para ella. El invitado recibe la tecla o el botón del ratón de la izquierda.",
+    "kind_key": "Tecla del teclado",
+    "kind_mouse": "Botón del ratón",
+    "also": "Mismo botón que: {0}",
+    "fixed_title": "Controles fijos",
+    "menu_short": "Menú de la máquina",
+    "layout_note": "Los botones se nombran como en el mando de Switch (A a la derecha, B abajo).",
+    "press_title": "Pulsa un botón para {0}",
+    "press_body": "Pulsa un botón del mando en 5 segundos. B cancela; mantén B para asignar B. Más, Menos y la cruceta son fijos.",
+    "saved": "{0} ahora está en {1}",
+    "timeout": "No se pulsó ningún botón: la asignación no cambió.",
+    "fixed_button": "Más, Menos y la cruceta no se pueden asignar.",
+    "reset_done": "Botones restablecidos",
+    "shared_warning": "Dos acciones comparten un botón: corrígelo en Cambiar botones."
   }
 }

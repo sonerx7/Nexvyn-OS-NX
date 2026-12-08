@@ -63,8 +63,8 @@
     ]
   },
   "beta:com.nexvyn.dosboxx": {
-    "updated": "2026-12-08",
-    "version": "1.1.1"
+    "updated": "2026-12-09",
+    "version": "1.1.3"
   },
   "beta:com.nexvyn.emu.bochs": {
     "updated": "2026-12-04",
@@ -203,8 +203,8 @@
   },
   "com.nexvyn.melonds": {
     "added": "2026-12-06",
-    "updated": "2026-12-08",
-    "version": "0.2.2",
+    "updated": "2026-12-09",
+    "version": "0.2.4",
     "history": [
       {
         "version": "0.1.1",
@@ -229,6 +229,10 @@
       {
         "version": "0.2.2",
         "date": "2026-12-08"
+      },
+      {
+        "version": "0.2.4",
+        "date": "2026-12-09"
       }
     ]
   },
@@ -245,8 +249,8 @@
   },
   "com.nexvyn.play-ps2": {
     "added": "2026-11-29",
-    "updated": "2026-12-07",
-    "version": "0.3.1",
+    "updated": "2026-12-09",
+    "version": "0.3.3",
     "history": [
       {
         "version": "0.1.0",
@@ -275,6 +279,10 @@
       {
         "version": "0.3.1",
         "date": "2026-12-07"
+      },
+      {
+        "version": "0.3.3",
+        "date": "2026-12-09"
       }
     ]
   },
@@ -381,8 +389,8 @@
   },
   "com.nexvyn.ppsspp": {
     "added": "2026-11-23",
-    "updated": "2026-12-08",
-    "version": "0.6.1",
+    "updated": "2026-12-09",
+    "version": "0.6.3",
     "history": [
       {
         "version": "0.2.0",
@@ -439,13 +447,17 @@
       {
         "version": "0.6.1",
         "date": "2026-12-08"
+      },
+      {
+        "version": "0.6.3",
+        "date": "2026-12-09"
       }
     ]
   },
   "com.nexvyn.qemu": {
     "added": "2026-12-03",
-    "updated": "2026-12-08",
-    "version": "11.1.6",
+    "updated": "2026-12-09",
+    "version": "11.1.8",
     "history": [
       {
         "version": "11.1.4",
@@ -458,6 +470,10 @@
       {
         "version": "11.1.6",
         "date": "2026-12-08"
+      },
+      {
+        "version": "11.1.8",
+        "date": "2026-12-09"
       }
     ]
   },
@@ -527,15 +543,19 @@
       {
         "version": "0.7.2",
         "date": "2026-12-08"
+      },
+      {
+        "version": "0.7.4",
+        "date": "2026-12-09"
       }
     ],
-    "updated": "2026-12-08",
-    "version": "0.7.2"
+    "updated": "2026-12-09",
+    "version": "0.7.4"
   },
   "com.nexvyn.shadps4": {
     "added": "2026-12-01",
-    "updated": "2026-12-07",
-    "version": "0.8.3",
+    "updated": "2026-12-09",
+    "version": "0.8.5",
     "history": [
       {
         "version": "0.1.0",
@@ -600,13 +620,17 @@
       {
         "version": "0.8.3",
         "date": "2026-12-07"
+      },
+      {
+        "version": "0.8.5",
+        "date": "2026-12-09"
       }
     ]
   },
   "com.nexvyn.xenia": {
     "added": "2026-12-02",
-    "updated": "2026-12-08",
-    "version": "0.6.1",
+    "updated": "2026-12-09",
+    "version": "0.6.3",
     "history": [
       {
         "version": "0.1.0",
@@ -667,6 +691,10 @@
       {
         "version": "0.6.1",
         "date": "2026-12-08"
+      },
+      {
+        "version": "0.6.3",
+        "date": "2026-12-09"
       }
     ]
   },

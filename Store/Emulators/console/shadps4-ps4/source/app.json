@@ -20,7 +20,7 @@
     "ko": "PlayStation 4 에뮬레이터 프로토타입 (x86_64 CPU 인터프리터 + Orbis HLE + OpenGL 4.3)",
     "zh": "PlayStation 4 模拟器原型 (x86_64 CPU 解释器 + Orbis HLE + OpenGL 4.3)"
   },
-  "version": "0.8.3",
+  "version": "0.8.5",
   "category": "games",
   "runtime": "native",
   "mode": "window",
@@ -31,6 +31,7 @@
     "minHeight": 480,
     "resizable": true
   },
+  "minOs": "1.5.1",
   "minSdk": "1.16",
   "targetSdk": "1.16",
   "minNative": "1.5",
@@ -44,6 +45,7 @@
   ],
   "memory": 1536,
   "mainStackKiB": 4096,
+  "threadStackKiB": 1024,
   "loadingHint": true,
   "fullscreenPause": true,
   "grants": [

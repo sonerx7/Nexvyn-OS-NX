@@ -20,7 +20,7 @@
     "ko": "Nexvyn OS용 DOSBox-X MS-DOS 에뮬레이터.",
     "zh": "适用于 Nexvyn OS 的 DOSBox-X MS-DOS 模拟器。"
   },
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "games",
   "runtime": "native",
   "mode": "window",
@@ -36,6 +36,7 @@
   ],
   "memory": 512,
   "mainStackKiB": 2048,
+  "threadStackKiB": 1024,
   "loadingHint": true,
   "fullscreenPause": true,
   "grants": [
@@ -43,5 +44,5 @@
     "fault"
   ],
   "allocator": "system",
-  "minOs": "1.4.74"
+  "minOs": "1.5.1"
 }

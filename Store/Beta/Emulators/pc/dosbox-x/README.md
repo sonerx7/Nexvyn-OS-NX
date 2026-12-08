@@ -1,46 +1,32 @@
-# DOSBox-X (Beta, Nexvyn OS 1.4.74)
+# DOSBox-X 1.1.3 (Beta, Nexvyn OS 1.5.1)
 
-Signed 1.4.74 build of DOSBox-X 2026.12.01. The app starts, the launcher
-renders, and the DOSBox-X frontend initializes SDL2 audio, the Switch
-controller, fullscreen and the bundled games.
+DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
+`grants: ["jit","fault"]`, `allocator: "system"`, `threadStackKiB: 1024`.
 
-## 1.4.74 result
+## Test result (test environment, not a console)
 
-- Built against Native SDK 1.5 / ABI v1 with `grants: ["jit","fault"]`,
-  `allocator: "system"`, `minOs: 1.4.74`.
-- Test package and store package are signed with developer key
-  `077C:F86A:30D3:656A`.
-- The DOS session still stops after `COMMAND.COM`; the standard 1.4.74 test
-  emulator exits `0xE0434352` before a session screenshot. The launcher
-  screenshot is the only on-device evidence in this package.
-
-## Why the FPS is not there yet
-
-DOSBox-X's `core_dynrec` still allocates executable memory with
-`mmap(PROT_EXEC)`, which the OS answers with `ENOTSUP`. The port has not yet
-been moved to the 1.4.74 shared JIT arena / RW-RX path. PPSSPP 0.5.8 proves
-the path: 24 MB carved from one code-memory object and **60 FPS** on 1.4.74.
-The same `nxn_jit_create` / `nxn_jit_get` / `nxn_jit_begin_write` /
-`nxn_jit_end_write` / `nxn_jit_destroy` sequence (see PPSSPP's
-`Common/CodeBlock.h`) must be applied to the DOSBox-X cache layer before a
-real guest frame and a performance number can be claimed.
+- Launcher, game library, settings and the DOS prompt open in a window.
+- Digger runs with the dynamic CPU core: the JIT buffer comes from
+  `nxn_jit_create_near` (rw/rx views), and the picture is correct.
+- SDL2 audio plays without underruns in the 5 s log.
+- 1.1.3: starting a game shows a loading screen with the real start-up
+  steps until the game's first frame (Digger: 3.7 s, 14 steps), then the
+  game in a window. Settings > Reset all and the key capture work.
+- Not yet tested on a Switch console.
 
 ## Included
 
 - 8-language launcher, game library, settings and help.
+- Loading screen while a game starts; games open in a window; Reset all
+  settings; controller-to-DOS-key screen with key capture.
 - **Digger** (1983) and **SkyRoads** (1993), freeware, in
   `source/data/games`; seeded into `sdmc:/dosbox-x/games`.
-- `HELLO.BAT`, the DOSBox-X core, SB16/OPL/GUS and the mapper.
+- The DOSBox-X core, SB16/OPL/GUS and the mapper.
 
-## Beta limitation / Nexvyn OS asks
+## Open
 
-- `COMMAND.COM` + `0xC0000005`/emulator exit on 1.4.74 standard and Vulkan.
-- The DOSBox-X dynrec must use the 1.4.74 JIT arena; do not rely on
-  `PROT_EXEC`.
-- Direct scanout / GPU-lock-free present, 8-bit palette path.
-- Test emulator stability (`vkprobe` / standard slot .NET exit).
-- App Market stable signer/`build_store.py` chain and physical Switch proof.
+- Console proof: real-mode and protected-mode games with sound, keyboard,
+  relative mouse and controller.
+- The package is unsigned; the entry stays in `Store/Beta/` until it is signed.
 
-No commercial games, BIOS or proprietary files are included. This entry
-stays in `Store/Beta/` until a real guest frame, input, audio and clean
-shutdown are demonstrated on 1.4.74.
+No commercial games, BIOS or proprietary files are included.

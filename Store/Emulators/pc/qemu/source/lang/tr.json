@@ -55,7 +55,8 @@
     "snapshots_yes": "Kullanılabilir (qcow2 disk)",
     "snapshots_no": "Anlık görüntü için qcow2 sabit disk imajı gerekir",
     "never": "Hiç",
-    "none": "Yok"
+    "none": "Yok",
+    "snapshots_no_short": "qcow2 disk gerekir"
   },
   "welcome": {
     "title": "QEMU'ya hoş geldiniz",
@@ -144,6 +145,7 @@
     "paths": "Konumlar",
     "about": "Hakkında",
     "start_fullscreen": "Makineleri tam ekran başlat",
+    "pause_in_background": "Arka planda makineyi duraklat",
     "scale": "Görüntü boyutu",
     "smooth": "Yumuşak görüntü",
     "show_fps": "Saniyedeki ekran güncellemelerini göster",
@@ -154,8 +156,6 @@
     "pointer": "İşaretçi",
     "pointer_speed": "Çubuk işaretçi hızı: {0}",
     "mapping": "Kumanda düğmeleri",
-    "press_button": "Bir düğmeye basın...",
-    "conflict": "Bu düğme iki kez kullanılıyor",
     "mapping_fixed": "Yön tuşları: ok tuşları. Sol çubuk: işaretçi. Sağ çubuk: kaydırma tekerleği. + menüyü açar. Bunlar sabittir.",
     "reset_mapping": "Düğmeleri sıfırla",
     "code_cache": "Kod önbelleği",
@@ -163,7 +163,9 @@
     "accel": "İşlemci emülasyonu",
     "accel_value": "Nexvyn JIT ile TCG",
     "path_vms": "Makine ayarları ve resimleri",
-    "path_bios": "Yazılım (pakete dahil)"
+    "path_bios": "Yazılım (pakete dahil)",
+    "reset_all": "Tüm ayarları sıfırla",
+    "reset_all_done": "Tüm ayarlar varsayılana döndü."
   },
   "about": {
     "version": "Sürüm",
@@ -219,11 +221,15 @@
   },
   "loading": {
     "title": "{0} başlatılıyor",
-    "machine": "Makine hazırlanıyor...",
-    "firmware": "Yazılım başlatılıyor...",
     "hint": "Yazılım ilk görüntüsünü çizer çizmez makinenin ekranı görünür.",
     "slow": "Bu her zamankinden uzun sürüyor. Büyük CD imajları ve büyük bellek boyutları daha yavaş başlar.",
-    "cancel": "Durdur ve kapat"
+    "cancel": "Durdur ve kapat",
+    "stage_machine": "Makine oluşturuluyor, diskler açılıyor",
+    "stage_translator": "İşlemci çeviricisi hazırlanıyor",
+    "stage_firmware": "Ürün yazılımı ve aygıtlar yükleniyor",
+    "stage_picture": "Ürün yazılımı başlıyor, ilk görüntü bekleniyor",
+    "stopping": "Makine durduruluyor...",
+    "seconds_fmt": "%d sn"
   },
   "menu": {
     "paused": "Duraklatıldı",
@@ -245,13 +251,16 @@
     "media_changed": "Disk değiştirildi",
     "media_ejected": "Disk çıkarıldı",
     "media_failed": "Disk değiştirilemedi: {0}",
-    "not_floppy": "Bu dosya bir disket imajı değil (360 KB - 2,88 MB)."
+    "not_floppy": "Bu dosya bir disket imajı değil (360 KB - 2,88 MB).",
+    "mapping": "Kumanda tuş ataması"
   },
   "confirm": {
     "delete_title": "Makineyi sil",
     "delete_body": "\"{0}\" listeden silinsin mi? İmaj dosyaları SD kartta kalır.",
     "reset_body": "Makine şimdi yeniden başlatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur.",
-    "stop_body": "Makine durdurulup QEMU kapatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur."
+    "stop_body": "Makine durdurulup QEMU kapatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur.",
+    "reset_all_title": "Tüm ayarları sıfırla",
+    "reset_all_body": "Kumanda tuşları dahil tüm ayarlar varsayılana dönsün mü? Makineleriniz, disk imajları ve dil olduğu gibi kalır."
   },
   "game": {
     "updates": "{0} ekran güncellemesi/sn",
@@ -288,6 +297,31 @@
     "cache_value": "Kod önbelleği: {0} MB",
     "all_settings": "Tüm ayarlar...",
     "controls": "Kontroller...",
-    "controls_help": "Kontrol yardımı"
+    "controls_help": "Kontrol yardımı",
+    "reset_defaults": "Varsayılana dön..."
+  },
+  "btn": {
+    "up": "Yukarı",
+    "down": "Aşağı",
+    "left": "Sol",
+    "right": "Sağ"
+  },
+  "map": {
+    "title": "Kumanda tuş ataması",
+    "open": "Tuşları değiştir...",
+    "intro": "Bir eylem seçin, sonra onun için kumanda tuşuna basın. Misafir sistem soldaki klavye tuşunu ya da fare düğmesini alır.",
+    "kind_key": "Klavye tuşu",
+    "kind_mouse": "Fare düğmesi",
+    "also": "Aynı tuş: {0}",
+    "fixed_title": "Sabit kontroller",
+    "menu_short": "Makine menüsü",
+    "layout_note": "Tuş adları Switch kumandasındaki gibidir (A sağda, B altta).",
+    "press_title": "{0} için bir tuşa basın",
+    "press_body": "5 saniye içinde bir kumanda tuşuna basın. B iptal eder; B'yi basılı tutarsanız B atanır. Artı, Eksi ve yön tuşları sabittir.",
+    "saved": "{0} artık {1} tuşunda",
+    "timeout": "Tuşa basılmadı: atama değişmedi.",
+    "fixed_button": "Artı, Eksi ve yön tuşları atanamaz.",
+    "reset_done": "Tuşlar varsayılana döndü",
+    "shared_warning": "İki eylem aynı tuşu kullanıyor: Tuşları değiştir'den düzeltin."
   }
 }

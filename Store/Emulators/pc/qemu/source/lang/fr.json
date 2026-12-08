@@ -55,7 +55,8 @@
     "snapshots_yes": "Disponibles (disque qcow2)",
     "snapshots_no": "Les instantanés demandent une image de disque qcow2",
     "never": "Jamais",
-    "none": "Aucun"
+    "none": "Aucun",
+    "snapshots_no_short": "Disque qcow2 requis"
   },
   "welcome": {
     "title": "Bienvenue dans QEMU",
@@ -144,6 +145,7 @@
     "paths": "Chemins",
     "about": "À propos",
     "start_fullscreen": "Démarrer les machines en plein écran",
+    "pause_in_background": "Mettre la machine en pause en arrière-plan",
     "scale": "Taille de l'image",
     "smooth": "Image lissée",
     "show_fps": "Afficher les mises à jour d'écran par seconde",
@@ -154,8 +156,6 @@
     "pointer": "Pointeur",
     "pointer_speed": "Vitesse du pointeur au stick : {0}",
     "mapping": "Boutons de la manette",
-    "press_button": "Appuyez sur un bouton...",
-    "conflict": "Ce bouton est utilisé deux fois",
     "mapping_fixed": "Croix directionnelle : flèches. Stick gauche : pointeur. Stick droit : molette. + ouvre le menu. Ces commandes sont fixes.",
     "reset_mapping": "Réinitialiser les boutons",
     "code_cache": "Cache de code",
@@ -163,7 +163,9 @@
     "accel": "Émulation du processeur",
     "accel_value": "TCG avec le JIT de Nexvyn",
     "path_vms": "Paramètres et images des machines",
-    "path_bios": "Micrologiciel (inclus)"
+    "path_bios": "Micrologiciel (inclus)",
+    "reset_all": "Réinitialiser tous les réglages",
+    "reset_all_done": "Tous les réglages sont revenus aux valeurs par défaut."
   },
   "about": {
     "version": "Version",
@@ -219,11 +221,15 @@
   },
   "loading": {
     "title": "Démarrage de {0}",
-    "machine": "Préparation de la machine...",
-    "firmware": "Démarrage du micrologiciel...",
     "hint": "L'écran de la machine apparaît dès que le micrologiciel dessine sa première image.",
     "slow": "C'est plus long que d'habitude. Les grosses images de CD et beaucoup de mémoire démarrent plus lentement.",
-    "cancel": "Arrêter et fermer"
+    "cancel": "Arrêter et fermer",
+    "stage_machine": "Création de la machine et ouverture des disques",
+    "stage_translator": "Préparation du traducteur de processeur",
+    "stage_firmware": "Chargement du micrologiciel et des périphériques",
+    "stage_picture": "Démarrage du micrologiciel, attente de la première image",
+    "stopping": "Arrêt de la machine...",
+    "seconds_fmt": "%d s"
   },
   "menu": {
     "paused": "En pause",
@@ -245,13 +251,16 @@
     "media_changed": "Disque changé",
     "media_ejected": "Disque éjecté",
     "media_failed": "Impossible de changer le disque : {0}",
-    "not_floppy": "Ce fichier n'est pas une image de disquette (360 Ko à 2,88 Mo)."
+    "not_floppy": "Ce fichier n'est pas une image de disquette (360 Ko à 2,88 Mo).",
+    "mapping": "Configuration de la manette"
   },
   "confirm": {
     "delete_title": "Supprimer la machine",
     "delete_body": "Retirer « {0} » de la liste ? Les fichiers image restent sur la carte SD.",
     "reset_body": "Réinitialiser la machine maintenant ? Le travail non enregistré dans l'invité sera perdu.",
-    "stop_body": "Arrêter la machine et fermer QEMU ? Le travail non enregistré dans l'invité sera perdu."
+    "stop_body": "Arrêter la machine et fermer QEMU ? Le travail non enregistré dans l'invité sera perdu.",
+    "reset_all_title": "Réinitialiser tous les réglages",
+    "reset_all_body": "Remettre tous les réglages par défaut, y compris les boutons de la manette ? Vos machines, leurs images disque et la langue ne changent pas."
   },
   "game": {
     "updates": "{0} mises à jour d'écran/s",
@@ -288,6 +297,31 @@
     "cache_value": "Cache de code : {0} Mo",
     "all_settings": "Tous les réglages...",
     "controls": "Commandes...",
-    "controls_help": "Aide des commandes"
+    "controls_help": "Aide des commandes",
+    "reset_defaults": "Rétablir les valeurs par défaut..."
+  },
+  "btn": {
+    "up": "Haut",
+    "down": "Bas",
+    "left": "Gauche",
+    "right": "Droite"
+  },
+  "map": {
+    "title": "Configuration de la manette",
+    "open": "Changer les boutons...",
+    "intro": "Choisissez une action, puis appuyez sur le bouton de la manette voulu. L'invité reçoit la touche ou le bouton de souris indiqué à gauche.",
+    "kind_key": "Touche du clavier",
+    "kind_mouse": "Bouton de la souris",
+    "also": "Même bouton que : {0}",
+    "fixed_title": "Commandes fixes",
+    "menu_short": "Menu de la machine",
+    "layout_note": "Les boutons portent les noms de la manette Switch (A à droite, B en bas).",
+    "press_title": "Appuyez sur un bouton pour {0}",
+    "press_body": "Appuyez sur un bouton de la manette dans les 5 secondes. B annule ; maintenez B pour attribuer B. Plus, Moins et la croix restent fixes.",
+    "saved": "{0} est maintenant sur {1}",
+    "timeout": "Aucun bouton pressé : la configuration n'a pas changé.",
+    "fixed_button": "Plus, Moins et la croix ne peuvent pas être attribués.",
+    "reset_done": "Boutons réinitialisés",
+    "shared_warning": "Deux actions partagent un bouton : corrigez-le dans Changer les boutons."
   }
 }

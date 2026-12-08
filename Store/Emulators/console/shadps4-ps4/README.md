@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.8.1` (Beta) |
+| **Version** | `0.8.5` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
@@ -33,8 +33,9 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
 
 ## Version, requirements and known issues
 
-- Requires **Nexvyn OS 1.4.3+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.8.1 Beta):**
+- Requires **Nexvyn OS 1.5.1+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
+- **Known limits (0.8.5 Beta):**
+  - 0.8.5: games open in a window by default; a loading card shows real boot steps with Cancel; Balanced defaults (75% resolution, 60 FPS) and "Reset all settings"; button remapping with press-to-assign, also in game.
   - Experimental beta focused on PS4 homebrew testing; commercial PS4 games are not expected to boot or run.
   - OS 1.4.73 / Native SDK 1.5: large-block system allocator is enabled for this port; the 32 MiB near Blink JIT sits ~28 MiB from the interpreter, and the 1.4.73 shared JIT code arena is available.
   - Native SDK 1.5 / OS 1.4.7: the Blink JIT code cache uses nxn_jit_create_near and sits ~28 MiB from the interpreter (inside AArch64 BL reach), replacing the previous 27,823 MiB placement.

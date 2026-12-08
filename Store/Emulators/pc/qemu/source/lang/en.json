@@ -55,7 +55,8 @@
     "snapshots_yes": "Available (qcow2 disk)",
     "snapshots_no": "Snapshots need a qcow2 hard disk image",
     "never": "Never",
-    "none": "None"
+    "none": "None",
+    "snapshots_no_short": "Need a qcow2 disk"
   },
   "welcome": {
     "title": "Welcome to QEMU",
@@ -144,6 +145,7 @@
     "paths": "Paths",
     "about": "About",
     "start_fullscreen": "Start machines in full screen",
+    "pause_in_background": "Pause the machine in the background",
     "scale": "Picture size",
     "smooth": "Smooth picture",
     "show_fps": "Show screen updates per second",
@@ -154,16 +156,16 @@
     "pointer": "Pointer",
     "pointer_speed": "Stick pointer speed: {0}",
     "mapping": "Controller buttons",
-    "press_button": "Press a button...",
-    "conflict": "This button is used twice",
-    "mapping_fixed": "D-pad: arrow keys. Left stick: pointer. Right stick: scroll wheel. + opens the menu. These are fixed.",
+    "mapping_fixed": "D-pad: arrow keys. Left stick: pointer. Right stick: scroll wheel. +: machine menu. These are fixed.",
     "reset_mapping": "Reset buttons",
     "code_cache": "Code cache",
     "code_cache_hint": "Memory for translated guest code. A bigger cache helps large systems. Applies to the next machine you start.",
     "accel": "Processor emulation",
     "accel_value": "TCG with the Nexvyn JIT",
     "path_vms": "Machine settings and pictures",
-    "path_bios": "Firmware (included)"
+    "path_bios": "Firmware (included)",
+    "reset_all": "Reset all settings",
+    "reset_all_done": "All settings are back to their defaults."
   },
   "about": {
     "version": "Version",
@@ -219,11 +221,15 @@
   },
   "loading": {
     "title": "Starting {0}",
-    "machine": "Preparing the machine...",
-    "firmware": "Starting the firmware...",
     "hint": "The machine shows its screen as soon as the firmware draws its first picture.",
     "slow": "This takes longer than usual. Large CD images and big memory sizes start slower.",
-    "cancel": "Stop and close"
+    "cancel": "Stop and close",
+    "stage_machine": "Creating the machine and opening the disks",
+    "stage_translator": "Preparing the processor translator",
+    "stage_firmware": "Loading the firmware and devices",
+    "stage_picture": "Starting the firmware, waiting for the first picture",
+    "stopping": "Stopping the machine...",
+    "seconds_fmt": "%d s"
   },
   "menu": {
     "paused": "Paused",
@@ -245,13 +251,16 @@
     "media_changed": "Disc changed",
     "media_ejected": "Disc ejected",
     "media_failed": "Could not change the disc: {0}",
-    "not_floppy": "That file is not a floppy image (360 KB to 2.88 MB)."
+    "not_floppy": "That file is not a floppy image (360 KB to 2.88 MB).",
+    "mapping": "Controller mapping"
   },
   "confirm": {
     "delete_title": "Delete machine",
     "delete_body": "Delete \"{0}\" from the list? The image files stay on the SD card.",
     "reset_body": "Restart the machine now? Unsaved work in the guest is lost.",
-    "stop_body": "Stop the machine and close QEMU? Unsaved work in the guest is lost."
+    "stop_body": "Stop the machine and close QEMU? Unsaved work in the guest is lost.",
+    "reset_all_title": "Reset all settings",
+    "reset_all_body": "Put every setting back to its default, including the controller buttons? Your machines, their disk images and the language stay as they are."
   },
   "game": {
     "updates": "{0} screen updates/s",
@@ -288,6 +297,31 @@
     "cache_value": "Code cache: {0} MB",
     "all_settings": "All settings...",
     "controls": "Controls...",
-    "controls_help": "Controls help"
+    "controls_help": "Controls help",
+    "reset_defaults": "Reset to defaults..."
+  },
+  "btn": {
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right"
+  },
+  "map": {
+    "title": "Controller mapping",
+    "open": "Change buttons...",
+    "intro": "Choose an action, then press the controller button for it. The guest receives the key or mouse button on the left.",
+    "kind_key": "Keyboard key",
+    "kind_mouse": "Mouse button",
+    "also": "Same button as: {0}",
+    "fixed_title": "Fixed controls",
+    "menu_short": "Machine menu",
+    "layout_note": "Buttons are named as on the Switch controller (A right, B bottom).",
+    "press_title": "Press a button for {0}",
+    "press_body": "Press a controller button within 5 seconds. B cancels; hold B to assign B. Plus, Minus and the D-pad stay fixed.",
+    "saved": "{0} is now on {1}",
+    "timeout": "No button pressed: the mapping did not change.",
+    "fixed_button": "Plus, Minus and the D-pad cannot be assigned.",
+    "reset_done": "Buttons reset to the defaults",
+    "shared_warning": "Two actions share a button: open Change buttons to fix it."
   }
 }

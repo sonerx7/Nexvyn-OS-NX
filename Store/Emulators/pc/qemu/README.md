@@ -1,45 +1,42 @@
 # QEMU (PC Emulator)
 
-QEMU 11.1.4 for Nexvyn OS: a PC system emulator built from the latest stable
+QEMU 11.1.4 for Nexvyn OS 1.5.1: a PC system emulator built from the stable
 QEMU source with the Nexvyn platform patches. The app uses the x86_64 softmmu
-target, SeaBIOS, the TCG interpreter and QEMU's SDL2 frontend through the
-Nexvyn SDL2 driver.
+target, SeaBIOS and the TCG JIT (`grants: ["jit"]`). Its own window shows the
+guest; there is no SDL2 frontend.
 
 ## What is included
 
-- `qemu.nxvmod` — QEMU 11.1.4 (x86_64, TCG interpreter, SDL2)
-- `data/bios/` — SeaBIOS, SeaVGABIOS and the x86 option ROMs
-- `data/disk.img` — a removable KolibriOS 0.7.7 floppy demo (GPL-2.0)
-- `NOTICE.md` — third-party licenses and the KolibriOS checksum
+- `qemu.nxvmod`: QEMU 11.1.4 (x86_64, TCG JIT) with the VM library UI
+- `data/bios/`: SeaBIOS, SeaVGABIOS and the x86 option ROMs
+- `data/disk.img`: the KolibriOS 0.7.7 floppy demo (GPL-2.0)
+- `NOTICE.md`: third-party licenses and the KolibriOS checksum
 
 ## Using your own OS
 
-The app first looks for `disk.img` in its **data** folder (File Manager →
-Applications → QEMU). If it is not there, the bundled KolibriOS demo is used.
+- **Try it: KolibriOS** starts the bundled demo.
+- **New machine** creates a machine from a disk image and/or a CD image.
+- Starting a machine shows a loading screen with its steps; machines open in a
+  window (View > Full screen, the in-game button or Alt+Enter switch).
+- While a machine runs, the menu bar changes or ejects the CD and changes the
+  floppy.
 
-- Raw hard-disk images: copy the image as `disk.img` into the app's data
-  folder. It is attached as an IDE disk.
-- Floppy images (exactly 1,474,560 bytes): the same path is attached as a
-  floppy and booted with `-boot a`.
-- Remove or rename `disk.img` to return to the bundled demo.
-
-No external BIOS is required. Networking and audio are disabled in this
-release. The guest runs on the TCG interpreter, so a large PC OS boots slower
-than it would on a desktop; the port prioritises compatibility.
+No external BIOS is required. Networking and audio are off in this release. A
+large PC OS boots slower than on a desktop.
 
 ## Controls
 
 - **Keyboard / mouse**: USB keyboard and mouse, or the Nexvyn pointer
-- **Controller**: mapped to the SDL2 game controller; D-pad and sticks move,
-  A/B map to the first two buttons
+- **Controller**: moves the pointer and sends keys; change the buttons on the
+  controller mapping screen (Settings > Controls, or the machine menu)
 - **Touch**: acts as a mouse pointer
-- **Close the window**: QEMU exits cleanly
+- The machine pauses while the window is in the background (Settings)
+- Settings > Reset all settings (or Settings > Reset to defaults in the menu bar)
+  puts every setting back to its default; machines and language stay
 
 ## Building
 
-See `Emulators/qemu/PORT.md` in the source repository. QEMU is built with the
-Nexvyn native kit, the windowed sysroot (PIC glib/pixman) and the SDL2-Nexvyn
-driver, then linked as a `.nxvmod`.
+See `Emulators/qemu/PORT.md` in the source repository.
 
 ## Credits
 

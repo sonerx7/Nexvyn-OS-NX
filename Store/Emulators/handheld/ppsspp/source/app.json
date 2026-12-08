@@ -20,14 +20,14 @@
     "ko": "Nexvyn OS용 PlayStation Portable 에뮬레이터 (ARM64 JIT, 성능 HUD, 세이브 스테이트 관리).",
     "zh": "适用于 Nexvyn OS 的 PlayStation Portable 模拟器（ARM64 JIT、性能 HUD、即时存档管理）。"
   },
-  "version": "0.6.1",
+  "version": "0.6.3",
   "category": "games",
   "runtime": "native",
   "mode": "window",
   "minSdk": "1.16",
   "targetSdk": "1.16",
-  "minNative": "1.4",
-  "targetNative": "1.4",
+  "minNative": "1.5",
+  "targetNative": "1.5",
   "main": "ppsspp.nxvmod",
   "gamepad": true,
   "liveResize": true,
@@ -49,6 +49,6 @@
   "mainStackKiB": 4096,
   "loadingHint": true,
   "fullscreenPause": true,
-  "minOs": "1.4.74",
+  "minOs": "1.5.1",
   "allocator": "system"
 }
