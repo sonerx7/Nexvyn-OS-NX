@@ -20,7 +20,7 @@
     "ko": "네이티브 melonDS 1.1 코어, 런처, 오디오, 세이브 스테이트를 갖춘 Nexvyn OS용 Nintendo DS 에뮬레이터. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함.",
     "zh": "适用于 Nexvyn OS 的 Nintendo DS 模拟器，采用原生 melonDS 1.1 核心、启动器、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。"
   },
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "sonerx7",
   "category": "games",
   "icon": "icon.png",

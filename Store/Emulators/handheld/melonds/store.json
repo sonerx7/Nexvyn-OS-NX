@@ -12,7 +12,7 @@
     "touch"
   ],
   "players": "1",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "minSdk": "1.16",
   "targetSdk": "1.16",
   "featured": false,
@@ -37,8 +37,8 @@
     "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
   },
   "changelog": {
-    "en": "0.2.1: All-new melonDS for Nexvyn OS. Opens in a window with a full-screen button, Alt+Enter or ZR+Plus. New launcher with a game library (grid and list, banner icons, search, sort, favorites, details panel), save states with thumbnails, global and per-game settings (video, audio, emulation, firmware, folders), DS button remapping, system and help pages. In-game menu with save/load state, settings and full screen. Homebrew games that need an SD card now boot (a virtual SD card is created per game). The interpreter is the default for accuracy; JIT is an experimental option. Stick-as-stylus option, all 8 languages.",
-    "tr": "0.2.1: Nexvyn OS için baştan yenilenen melonDS. Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZR+Artı. Yeni launcher: oyun kütüphanesi (ızgara ve liste, banner simgeleri, arama, sıralama, favoriler, ayrıntı paneli), küçük resimli kayıt durumları, genel ve oyuna özel ayarlar (görüntü, ses, emülasyon, firmware, klasörler), DS tuş ataması, sistem ve yardım sayfaları. Oyun içi menüde kayıt/yükleme, ayarlar ve tam ekran. SD kart isteyen homebrew oyunlar artık açılıyor (her oyun için sanal SD kart oluşturulur). Doğruluk için varsayılan yorumlayıcı; JIT deneysel seçenek. Analog çubukla kalem seçeneği, 8 dilin tamamı."
+    "en": "0.2.2: New OS menu bar. Game: add game/folder, play, recent games, pause, reset, stop, save/load state 1-4. View: full screen, FPS, layout, swap screens, screen gap, rotation, integer scaling, smoothing. Emulation: JIT (still off by default), renderer, frame skip, lid, microphone, mute, settings, controls, cheats. Help: about, known issues, controls. JIT code is written only through the writable view of the JIT buffer, as the console requires.",
+    "tr": "0.2.2: Yeni OS menü çubuğu. Oyun: oyun/klasör ekle, oynat, son oyunlar, duraklat, sıfırla, durdur, durum kaydet/yükle 1-4. Görünüm: tam ekran, FPS, yerleşim, ekran değiştir, ekran boşluğu, döndürme, tam sayı ölçekleme, yumuşatma. Emülasyon: JIT (varsayılan hâlâ kapalı), renderer, kare atlama, kapak, mikrofon, sessiz, ayarlar, kontroller, hileler. Yardım: hakkında, bilinen sorunlar, kontroller. JIT kodu artık konsolun istediği gibi yalnızca yazılabilir görünüm üzerinden yazılıyor."
   },
   "permissions": [
     "files"
