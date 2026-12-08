@@ -10791,7 +10791,7 @@
         "ko": "rpcs3 (Playstation 3 Emulator · Beta)는 RPCS3-Libretro, 듀얼 매핑 JIT 및 AArch64 PPU+SPU LLVM 리컴파일러를 탑재한 Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터입니다. 이식: sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 안정성: 게임 시작 시 충돌(display-rate 초기화) 수정, PKG 자동 시작 1회 제한, Switch에서 PPU 컴파일 온디맨드, 디스크 이미지 중단 대신 명확한 펌웨어 안내 추가; SD 카드의 PS3UPDAT.PUP 자동 복사.\n• 새로운 `FPS 목표(VBlank)` 설정(60/120/180 Hz)과 `3x 터보` 프로필: 180 Hz VBlank, RSX 1/4 해상도, 프레임 제한 해제로 최대 3배의 프레임률. 호스트 페이싱이 목표를 따르고 오버레이에 실측/목표 FPS를 표시합니다.\n• PPU LLVM + SPU LLVM JIT 동시 지원(`.obj.gz` 모듈 캐시 및 인터프리터 전환 포함)\n• Nexvyn OS 1.4.4+ 기능 통합: RW/RX JIT, `nxn_power_perf_hint` 부스트, `NXN_DISPLAY_NO_VSYNC`, CPU/배터리 진단\n• 오픈소스 PS3 홈브류 데모 3종(Hexahedron3D, SpinPong2D, BasicWater3D)이 포함되며, 상용 게임·PS3 펌웨어(PUP)·저작권 시스템 파일은 포함하지 않습니다.\n• 0.6.6 (OS 1.4.7): 펌웨어 설치/PPU 컴파일 중 `nxn_app_busy`를 사용해 OS의 응답 없음 대화상자를 억제합니다. VBlank 목록(목록의 30 fps 타이틀은 120 Hz VBlank, 60 fps 출력), 프론트엔드 프레임 페이싱, 진행 오버레이, RSX 스킵 카운터, 편집 가능한 `vblank_unlock.txt` 추가. 3x FPS 목표 유지.\n• 0.6.7 (OS 1.4.73): 1.5GB RPCS3 힙용 `allocator: system`, `native.jitArena`(1.4.72+ 설정, 1.4.73 carved-buffer 수정), 수정된 1.4.73 테스트 환경. 3x FPS 목표 유지.\n• 0.6.8 (OS 1.4.74): 공유 JIT 아레나 폴백, near-JIT 독립 RX+guard 매핑, 아레나 반환/잠금. 번들 Hexahedron이 1.4.74 표준 테스트에서 RSX 16.0 FPS(1280x720) guest flip에 도달. 플레이 가능한 guest/Vulkan RSX는 남음. 3x 유지.",
         "zh": "rpcs3 (Playstation 3 Emulator · Beta) 将基于 RPCS3-Libretro、双映射 JIT 及 AArch64 PPU+SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Switch（Nexvyn OS）。移植作者：sonerx7 (https://github.com/sonerx7)。\n\n• 0.6.1 稳定性：修复游戏启动崩溃（display-rate 初始化）、PKG 自动启动仅一次、Switch 上按需编译 PPU，并以清晰的固件提示代替中断光盘镜像；SD 卡上的 PS3UPDAT.PUP 会自动复制。\n• 新增 `FPS 目标（VBlank）` 设置（60/120/180 Hz）与 `3x 加速` 配置：180 Hz VBlank、RSX 四分之一分辨率、无帧率上限，最高可达原始帧率的 3 倍；主机节奏跟随目标，叠加层显示实时/目标 FPS。\n• 同时启用 PPU LLVM JIT 与 SPU LLVM JIT（支持 `.obj.gz` 模块缓存与解释器回退）\n• 深度适配 Nexvyn OS 1.4.4+：RW/RX JIT、`nxn_power_perf_hint` 性能加速、`NXN_DISPLAY_NO_VSYNC`、CPU 与电池监控\n• 内置三款开源 PS3 自制演示（Hexahedron3D、SpinPong2D、BasicWater3D）；不包含商业游戏、PS3 固件（PUP）或受版权保护的系统文件。\n• 0.6.6（OS 1.4.7）：在固件安装/PPU 编译期间使用 `nxn_app_busy`，避免 OS 显示“无响应”对话框；新增 VBlank 列表（列表中 30 fps 作品使用 120 Hz VBlank、60 fps 输出）、前端帧节奏、进度叠加层、RSX 跳过计数及可编辑的 `vblank_unlock.txt`。保留 3x FPS 目标。\n• 0.6.7（OS 1.4.73）：1.5 GB RPCS3 堆使用 `allocator: system`，支持 `native.jitArena`（1.4.72+ 设置；1.4.73 carved-buffer 修复）及修正后的 1.4.73 测试环境；保留 3x FPS 目标。\n• 0.6.8（OS 1.4.74）：共享 JIT 区回退、near-JIT 独立 RX+guard 映射、区归还/并发锁；内置 Hexahedron 在 1.4.74 标准测试中以 RSX 16.0 FPS（1280x720）达到 guest flip。可玩 guest/Vulkan RSX 仍待完成；保留 3x。"
       },
-      "version": "0.7.1",
+      "version": "0.7.2",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/icon.png",
@@ -10805,13 +10805,15 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/4.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/5.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/6.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/7.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/7.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/8.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/screenshots/9.png"
       ],
       "featured": false,
       "license": "GPL-2.0-only",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/rpcs3-ps3.nxvapp",
-      "size": 57260517,
-      "sha256": "c7388a50fa78d8ddc7b083a46e9044cf9bde3224ef1be91852e3ea7350568eb1",
+      "size": 57275574,
+      "sha256": "826e2e20e1afd2e489feba570abc9129e8f2d45c117e938cef945d50cfc753b1",
       "minSdk": "1.16",
       "targetSdk": "1.16",
       "subtitle": {
@@ -10825,8 +10827,8 @@
         "zh": "PS3 模拟器（Beta）"
       },
       "changelog": {
-        "en": "0.7.1 (Beta): Much faster first boot. Firmware libraries compile only when a game loads them, PPU code uses the fastest LLVM level by default, and a new memory allocator speeds up compiling (Minecraft's game code: about 43 min instead of about 3 h in testing; later starts reuse the cache). Fixed the crash at \"Applying PPU Code\" that hit every game (JIT data was placed too far from the code) and the hang at \"Linking PPU Modules\" in large games (JIT memory raised to 256 MiB). The compile screen and window title show the stage, X/Y, percent and minutes left. A game that stops with a fatal error now shows why. Interrupting the compile keeps finished modules. Still beta: commercial games are not playable yet; in testing they stop shortly after the SPU starts.",
-        "tr": "0.7.1 (Beta): Çok daha hızlı ilk açılış. Sistem kütüphaneleri yalnızca oyun yüklediğinde derleniyor, PPU kodu varsayılan olarak en hızlı LLVM seviyesini kullanıyor ve yeni bellek ayırıcı derlemeyi hızlandırıyor (Minecraft oyun kodu testte yaklaşık 3 saat yerine yaklaşık 43 dk; sonraki açılışlar önbelleği kullanır). Her oyunda görülen \"Applying PPU Code\" çökmesi (JIT verisi koddan çok uzağa yerleşiyordu) ve büyük oyunlarda \"Linking PPU Modules\" donması (JIT belleği 256 MiB'e çıkarıldı) düzeltildi. Derleme ekranı ve pencere başlığı aşamayı, X/Y'yi, yüzdeyi ve kalan dakikayı gösteriyor. Ölümcül hatayla duran oyun artık nedenini gösteriyor. Derlemeyi yarıda kesmek biten modülleri korur. Hâlâ beta: ticari oyunlar henüz oynanamıyor; testte SPU başladıktan kısa süre sonra duruyorlar."
+        "en": "0.7.2 (Beta): Fixed the crash when a game opens: a JIT gateway load was dropped at encoding time, and an HLE trampoline read a field with the wrong width. Every JIT code write now goes through the writable view, as the console requires (SPU patch points and branch patches, asmjit helper code, LLVM relocations). New OS menu bar: Game, View, Settings and Help, in 8 languages. The bundled Hexahedron demo now draws in testing. Still beta: commercial games are not playable yet.",
+        "tr": "0.7.2 (Beta): Oyun açılınca oluşan çökme giderildi: JIT geçidindeki bir yükleme kodlama sırasında kayboluyordu, HLE köprüsü de bir alanı yanlış genişlikte okuyordu. Tüm JIT kod yazmaları artık konsolun istediği gibi yazılabilir görünümden geçiyor (SPU yama noktaları ve dal yamaları, asmjit yardımcı kodu, LLVM relocation'ları). Yeni OS menü çubuğu: Oyun, Görünüm, Ayarlar, Yardım (8 dil). Paketteki Hexahedron demosu testte artık görüntü veriyor. Hâlâ beta: ticari oyunlar henüz oynanamıyor."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10839,8 +10841,12 @@
       ],
       "players": "1",
       "added": "2026-11-30",
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "history": [
+        {
+          "version": "0.7.2",
+          "date": "2026-12-08"
+        },
         {
           "version": "0.7.1",
           "date": "2026-12-07"
