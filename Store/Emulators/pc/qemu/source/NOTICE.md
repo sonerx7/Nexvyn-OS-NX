@@ -37,15 +37,19 @@ SDL 2.28.5 (devkitPro fork with the Nexvyn OS drivers), zlib license,
 Copyright (c) 1997-2026 Sam Lantinga. The Nexvyn SDL2 video, audio and input
 drivers are part of the Nexvyn native SDK.
 
-## KolibriOS starter image
+## KolibriOS demo image
 
-`data/disk.img` is the KolibriOS 0.7.7.0-9265-g4aca4e10 English floppy image,
-Copyright (c) 2004-2026 the KolibriOS Team, licensed under GPL-2.0.
-SHA-256: `cf8495f41a8e8a36c686d317b407a52cf86d8925035df25f220964efd60e3f5c`.
-Source: <https://git.kolibrios.org>, build:
-<https://builds.kolibrios.org/ci/0.7.7.0-9265-g4aca4e10/en_US/kolibrios-0.7.7.0-9265-g4aca4e10-en_US.img>.
-It is a removable sample; delete `data/disk.img` or place your own bootable
-raw image at the app's data folder as `disk.img`.
+`data/disk.img` is the official KolibriOS English floppy image, build
+0.7.7.0-9272-g275c7e28 (en_US), unmodified. Copyright (c) 2004-2026 the
+KolibriOS Team, licensed under GPL-2.0 (some programs inside carry their own
+free licenses). Downloaded from
+<https://builds.kolibrios.org/ci/0.7.7.0-9272-g275c7e28/en_US/kolibrios-0.7.7.0-9272-g275c7e28-en_US.img>
+and checked against the project's `sha256sums.txt`:
+SHA-256 `fbc2241819e4e0535ee5c6a8fea7153eaa6f007c9997d4335c35260710c52df1`.
+Source: <https://git.kolibrios.org/KolibriOS/kolibrios>, commit `275c7e28`.
+`data/KolibriOS-README.txt` beside the image repeats the license and the
+written source offer. The image is a removable sample: delete `data/disk.img`
+or place your own bootable raw image at the app's data folder as `disk.img`.
 
 ## QEMU logo
 

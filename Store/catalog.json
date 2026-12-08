@@ -10262,13 +10262,13 @@
         "ko": "QEMU 11.1.4가 Nexvyn OS에 PC 시스템 에뮬레이션을 제공합니다. 이 빌드는 x86_64 softmmu 타깃, SeaBIOS, TCG 인터프리터, Nexvyn SDL2 드라이버를 통한 SDL2 프런트엔드를 사용하여 게스트 영상, USB 키보드, 마우스, 터치, 컨트롤러 입력이 앱 창에서 동작합니다.\n\n• Nexvyn 플랫폼 패치가 적용된 QEMU 11.1.4(최신 안정판)\n• RAW x86 디스크 이미지를 부팅하며 플로피 이미지(1.44MB)는 플로피로 연결\n• 바로 사용할 수 있는 삭제 가능한 KolibriOS 0.7.7 플로피 데모 포함\n• 외부 BIOS 파일 불필요: SeaBIOS와 VGA 옵션 ROM 포함\n• 사용자 이미지는 앱 데이터 폴더에 disk.img로 넣으세요. 포함된 데모는 그대로 유지됩니다\n\n최대 호환성을 위해 TCG 인터프리터를 사용하며 실행 시 JIT 권한이 필요하지 않습니다. PC급 게스트는 데스크톱보다 느리게 부팅됩니다. 향후 릴리스에서 Nexvyn A64 JIT를 사용할 수 있습니다. 이 릴리스에서는 네트워크와 오디오가 비활성화되어 있습니다.",
         "zh": "QEMU 11.1.4 为 Nexvyn OS 带来 PC 系统模拟。此构建使用 x86_64 softmmu 目标、SeaBIOS、TCG 解释器，并通过 Nexvyn SDL2 驱动使用 SDL2 前端，因此来宾视频、USB 键盘、鼠标、触摸和手柄输入都能在应用窗口内工作。\n\n• 已应用 Nexvyn 平台补丁的 QEMU 11.1.4（最新稳定版）\n• 启动 RAW x86 磁盘镜像；软盘镜像（1.44 MB）作为软盘挂载\n• 内置可删除的 KolibriOS 0.7.7 软盘演示，开箱即用\n• 无需外部 BIOS：已内置 SeaBIOS 和 VGA 选项 ROM\n• 将自己的镜像作为 disk.img 放入应用数据文件夹；内置演示保持不变\n\n为获得最大兼容性使用 TCG 解释器，运行时不需要 JIT 权限。PC 级来宾启动会比桌面慢；未来版本可使用 Nexvyn A64 JIT。此版本禁用了网络和音频。"
       },
-      "version": "11.1.5",
+      "version": "11.1.6",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/qemu.nxvapp",
-      "size": 10094216,
-      "sha256": "d421349efeb070d11b4a1c2a6010c31acc7e3b9dc89f2a02fd84c828684a896e",
+      "size": 10118090,
+      "sha256": "bffbe0071f2307ca82031c6cf5ea9f61945303b7b799adee22f7a76dde9d5a2d",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -10276,7 +10276,10 @@
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/2.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/3.png",
         "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/4.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/5.png"
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/5.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/6.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/7.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/screenshots/8.png"
       ],
       "featured": false,
       "license": "GPL-2.0-or-later",
@@ -10293,8 +10296,8 @@
         "zh": "QEMU 11.1.4 · x86_64 · SDL2 · sonerx7"
       },
       "changelog": {
-        "en": "11.1.5: Fixes the start-up crash on Nexvyn OS 1.5.0 (coroutines now start on their own stack). Opens in a window with a full-screen button, Alt+Enter or ZL+Plus. New launcher: VM library in grid and list views with favorites, details panel, VM editor (machine, CPU, RAM, VGA, disk, CD-ROM, boot order), tabbed settings and a first-run screen. Floppy images boot from the floppy drive, and the guest PS/2 keyboard and mouse controller is back. Closing a running VM no longer stops the system. All 8 languages.",
-        "tr": "11.1.5: Nexvyn OS 1.5.0'daki açılış çökmesi giderildi (coroutine'ler artık kendi yığınlarında başlıyor). Pencerede açılır; tam ekran düğmesi, Alt+Enter veya ZL+Artı. Yeni launcher: ızgara ve liste görünümlü VM kütüphanesi, favoriler, ayrıntı paneli, VM düzenleyici (makine, CPU, RAM, VGA, disk, CD-ROM, açılış sırası), sekmeli ayarlar ve ilk açılış ekranı. Disket kalıpları disket sürücüsünden açılır, misafir PS/2 klavye ve fare denetleyicisi geri geldi. Çalışan VM'i kapatmak artık sistemi durdurmuyor. 8 dilin tamamı."
+        "en": "11.1.6: OS menu bar (Machine, View, Settings, Help). One-click \"Try it: KolibriOS\" with the 0.7.7.0-9272 image (GPL-2.0; license and source offer included). Change or eject the CD while the machine runs, and change the floppy. Clicks and typed text now reach the guest reliably: no lost clicks, stuck Shift or dropped letters. Fixed the hang after Stop or a guest power-off; the app now closes and reopens cleanly.",
+        "tr": "11.1.6: OS menü çubuğu (Makine, Görünüm, Ayarlar, Yardım). Tek tıkla \"Dene: KolibriOS\" (0.7.7.0-9272 imajı, GPL-2.0; lisans ve kaynak teklifi dahil). Makine çalışırken CD değiştirme/çıkarma ve disket değiştirme. Tıklamalar ve yazılan metin misafire güvenilir şekilde ulaşıyor: kayıp tık, takılı Shift veya düşen harf yok. Durdur veya misafir kapanışı sonrası donma düzeltildi; uygulama temiz kapanıp yeniden açılıyor."
       },
       "minNative": "1.5",
       "kind": "emulator",
@@ -10308,8 +10311,12 @@
       ],
       "players": "1",
       "added": "2026-12-03",
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "history": [
+        {
+          "version": "11.1.6",
+          "date": "2026-12-08"
+        },
         {
           "version": "11.1.5",
           "date": "2026-12-07"

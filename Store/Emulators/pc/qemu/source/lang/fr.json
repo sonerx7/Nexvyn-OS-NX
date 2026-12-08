@@ -5,7 +5,8 @@
     "back": "Retour",
     "cancel": "Annuler",
     "on": "Oui",
-    "off": "Non"
+    "off": "Non",
+    "ok": "OK"
   },
   "status": {
     "ready": "Prête",
@@ -27,7 +28,8 @@
     "browse": "Parcourir...",
     "remove": "Retirer",
     "save": "Enregistrer",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "try_demo": "Essayer : KolibriOS"
   },
   "library": {
     "title": "Machines virtuelles",
@@ -168,7 +170,8 @@
     "emulator": "Émulateur",
     "firmware": "Micrologiciel",
     "license": "Licence",
-    "body": "QEMU est un logiciel libre du projet QEMU, sous licence GNU GPL version 2. Le code source et les correctifs Nexvyn OS accompagnent les notes du paquet."
+    "body": "QEMU est un logiciel libre du projet QEMU, sous licence GNU GPL version 2. Le code source et les correctifs Nexvyn OS accompagnent les notes du paquet.",
+    "dialog": "QEMU {0} pour Nexvyn OS\nQEMU 11.1.4, PC x86_64, TCG avec le JIT Nexvyn, SeaBIOS.\nLicence : GNU GPL version 2.\nDémo incluse : KolibriOS (GPL-2.0), voir data/KolibriOS-README.txt dans le dossier de l'app."
   },
   "act": {
     "enter": "Entrée",
@@ -208,7 +211,11 @@
     "mouse": "Souris",
     "mouse_action": "Déplace et clique dans la machine",
     "tips": "Conseils",
-    "tips_body": "QEMU fait tourner une machine par session : arrêter la machine ferme QEMU. Utilisez Éteindre dans le menu pour que l'invité s'arrête proprement. Le processeur est émulé, donc les systèmes de bureau modernes sont lents ; DOS, KolibriOS, FreeDOS et les petits Linux marchent le mieux."
+    "tips_body": "QEMU fait tourner une machine par session : arrêter la machine ferme QEMU. Utilisez Éteindre dans le menu pour que l'invité s'arrête proprement. Le processeur est émulé, donc les systèmes de bureau modernes sont lents ; DOS, KolibriOS, FreeDOS et les petits Linux marchent le mieux.",
+    "about": "À propos de QEMU",
+    "known_issues": "Limites connues",
+    "known_issues_body": "Pas de réseau ni de carte son dans l'invité. Les instantanés exigent une image disque qcow2. QEMU exécute une machine par session : arrêter une machine ferme l'app ; rouvrez QEMU pour en démarrer une autre. Le processeur est émulé, les grands systèmes modernes sont donc lents.",
+    "controls_body": "Clavier : chaque touche va à l'invité. Alt+Entrée : plein écran. F12 : menu de la machine.\nSouris : déplace le pointeur de l'invité.\nManette : croix = flèches, stick gauche = pointeur, stick droit = molette, + = menu, ZL + + = plein écran.\nTactile : toucher = clic, glisser = déplacer le pointeur, deux doigts = clic droit."
   },
   "loading": {
     "title": "Démarrage de {0}",
@@ -233,7 +240,12 @@
     "keyboard_short": "Touches",
     "snapshot_saved": "Instantané enregistré",
     "snapshot_loaded": "Instantané chargé",
-    "snapshot_failed": "Échec de l'instantané : {0}"
+    "snapshot_failed": "Échec de l'instantané : {0}",
+    "change_cd": "Changer de CD...",
+    "media_changed": "Disque changé",
+    "media_ejected": "Disque éjecté",
+    "media_failed": "Impossible de changer le disque : {0}",
+    "not_floppy": "Ce fichier n'est pas une image de disquette (360 Ko à 2,88 Mo)."
   },
   "confirm": {
     "delete_title": "Supprimer la machine",
@@ -242,7 +254,8 @@
     "stop_body": "Arrêter la machine et fermer QEMU ? Le travail non enregistré dans l'invité sera perdu."
   },
   "game": {
-    "updates": "{0} mises à jour d'écran/s"
+    "updates": "{0} mises à jour d'écran/s",
+    "paused": "En pause - Machine > Pause pour reprendre"
   },
   "error": {
     "title": "La machine ne peut pas démarrer",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL n'est pas disponible",
     "no_picker": "Le sélecteur de fichiers n'est pas disponible dans cette version de Nexvyn OS.",
     "pick_failed": "Impossible de choisir le fichier. Réessayez."
+  },
+  "mb": {
+    "machine": "Machine",
+    "view": "Affichage",
+    "settings": "Réglages",
+    "help": "Aide",
+    "new_machine": "Nouvelle machine...",
+    "edit_machine": "Modifier la machine...",
+    "pause": "Pause",
+    "eject_cd": "Éjecter le CD",
+    "change_floppy": "Changer de disquette...",
+    "ingame_menu": "Menu de la machine",
+    "fullscreen": "Plein écran",
+    "ram_value": "Mémoire : {0} Mo",
+    "cpus_value": "Processeurs : {0}",
+    "accel_tcg": "Accélérateur : TCG (JIT)",
+    "cache_value": "Cache de code : {0} Mo",
+    "all_settings": "Tous les réglages...",
+    "controls": "Commandes...",
+    "controls_help": "Aide des commandes"
   }
 }

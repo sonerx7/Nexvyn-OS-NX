@@ -5,7 +5,8 @@
     "back": "Geri",
     "cancel": "İptal",
     "on": "Açık",
-    "off": "Kapalı"
+    "off": "Kapalı",
+    "ok": "Tamam"
   },
   "status": {
     "ready": "Hazır",
@@ -27,7 +28,8 @@
     "browse": "Gözat...",
     "remove": "Kaldır",
     "save": "Kaydet",
-    "delete": "Sil"
+    "delete": "Sil",
+    "try_demo": "Dene: KolibriOS"
   },
   "library": {
     "title": "Sanal makineler",
@@ -168,7 +170,8 @@
     "emulator": "Emülatör",
     "firmware": "Yazılım",
     "license": "Lisans",
-    "body": "QEMU, QEMU projesinin GNU GPL sürüm 2 ile lisanslanan özgür yazılımıdır. Kaynak kodu ve Nexvyn OS yamaları paket notlarındadır."
+    "body": "QEMU, QEMU projesinin GNU GPL sürüm 2 ile lisanslanan özgür yazılımıdır. Kaynak kodu ve Nexvyn OS yamaları paket notlarındadır.",
+    "dialog": "Nexvyn OS için QEMU {0}\nQEMU 11.1.4, x86_64 PC, Nexvyn JIT ile TCG, SeaBIOS.\nLisans: GNU GPL sürüm 2.\nPaketteki demo: KolibriOS (GPL-2.0), uygulama klasöründe data/KolibriOS-README.txt dosyasına bakın."
   },
   "act": {
     "enter": "Enter",
@@ -208,7 +211,11 @@
     "mouse": "Fare",
     "mouse_action": "Makinede hareket eder ve tıklar",
     "tips": "İpuçları",
-    "tips_body": "QEMU oturum başına bir makine çalıştırır: makineyi durdurmak QEMU'yu kapatır. Konuk sistemin düzgün kapanması için menüdeki Kapat'ı kullanın. İşlemci emüle edildiğinden modern masaüstü sistemler yavaş çalışır; DOS, KolibriOS, FreeDOS ve küçük Linux sistemleri en iyi sonucu verir."
+    "tips_body": "QEMU oturum başına bir makine çalıştırır: makineyi durdurmak QEMU'yu kapatır. Konuk sistemin düzgün kapanması için menüdeki Kapat'ı kullanın. İşlemci emüle edildiğinden modern masaüstü sistemler yavaş çalışır; DOS, KolibriOS, FreeDOS ve küçük Linux sistemleri en iyi sonucu verir.",
+    "about": "QEMU hakkında",
+    "known_issues": "Bilinen sınırlar",
+    "known_issues_body": "Konukta ağ ve ses kartı yok. Anlık görüntü için qcow2 disk imajı gerekir. QEMU her oturumda tek makine çalıştırır: makineyi durdurmak uygulamayı kapatır; başka bir makine için QEMU'yu yeniden açın. İşlemci öykünüldüğü için büyük, modern sistemler yavaş çalışır.",
+    "controls_body": "Klavye: her tuş konuğa gider. Alt+Enter: tam ekran. F12: makine menüsü.\nFare: konuk imlecini hareket ettirir.\nKumanda: yön tuşları = ok tuşları, sol çubuk = imleç, sağ çubuk = tekerlek, + = menü, ZL + + = tam ekran.\nDokunma: dokun = tıkla, sürükle = imleci taşı, iki parmak = sağ tık."
   },
   "loading": {
     "title": "{0} başlatılıyor",
@@ -233,7 +240,12 @@
     "keyboard_short": "Tuşlar",
     "snapshot_saved": "Anlık görüntü kaydedildi",
     "snapshot_loaded": "Anlık görüntü yüklendi",
-    "snapshot_failed": "Anlık görüntü başarısız: {0}"
+    "snapshot_failed": "Anlık görüntü başarısız: {0}",
+    "change_cd": "CD değiştir...",
+    "media_changed": "Disk değiştirildi",
+    "media_ejected": "Disk çıkarıldı",
+    "media_failed": "Disk değiştirilemedi: {0}",
+    "not_floppy": "Bu dosya bir disket imajı değil (360 KB - 2,88 MB)."
   },
   "confirm": {
     "delete_title": "Makineyi sil",
@@ -242,7 +254,8 @@
     "stop_body": "Makine durdurulup QEMU kapatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur."
   },
   "game": {
-    "updates": "{0} ekran güncellemesi/sn"
+    "updates": "{0} ekran güncellemesi/sn",
+    "paused": "Duraklatıldı - Makine > Duraklat ile sürdürün"
   },
   "error": {
     "title": "Makine başlatılamıyor",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL kullanılamıyor",
     "no_picker": "Dosya seçici Nexvyn OS'un bu sürümünde yok.",
     "pick_failed": "Dosya seçilemedi. Yeniden deneyin."
+  },
+  "mb": {
+    "machine": "Makine",
+    "view": "Görünüm",
+    "settings": "Ayarlar",
+    "help": "Yardım",
+    "new_machine": "Yeni makine...",
+    "edit_machine": "Makineyi düzenle...",
+    "pause": "Duraklat",
+    "eject_cd": "CD'yi çıkar",
+    "change_floppy": "Disketi değiştir...",
+    "ingame_menu": "Makine menüsü",
+    "fullscreen": "Tam ekran",
+    "ram_value": "Bellek: {0} MB",
+    "cpus_value": "İşlemci: {0}",
+    "accel_tcg": "Hızlandırıcı: TCG (JIT)",
+    "cache_value": "Kod önbelleği: {0} MB",
+    "all_settings": "Tüm ayarlar...",
+    "controls": "Kontroller...",
+    "controls_help": "Kontrol yardımı"
   }
 }

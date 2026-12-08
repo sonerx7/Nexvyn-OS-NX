@@ -5,7 +5,8 @@
     "back": "Zurück",
     "cancel": "Abbrechen",
     "on": "An",
-    "off": "Aus"
+    "off": "Aus",
+    "ok": "OK"
   },
   "status": {
     "ready": "Bereit",
@@ -27,7 +28,8 @@
     "browse": "Wählen...",
     "remove": "Entfernen",
     "save": "Speichern",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "try_demo": "Ausprobieren: KolibriOS"
   },
   "library": {
     "title": "Virtuelle Maschinen",
@@ -168,7 +170,8 @@
     "emulator": "Emulator",
     "firmware": "Firmware",
     "license": "Lizenz",
-    "body": "QEMU ist freie Software des QEMU-Projekts unter der GNU GPL Version 2. Quellcode und Nexvyn OS-Patches liegen den Paketnotizen bei."
+    "body": "QEMU ist freie Software des QEMU-Projekts unter der GNU GPL Version 2. Quellcode und Nexvyn OS-Patches liegen den Paketnotizen bei.",
+    "dialog": "QEMU {0} für Nexvyn OS\nQEMU 11.1.4, x86_64-PC, TCG mit dem Nexvyn-JIT, SeaBIOS.\nLizenz: GNU GPL Version 2.\nMitgelieferte Demo: KolibriOS (GPL-2.0), siehe data/KolibriOS-README.txt im App-Ordner."
   },
   "act": {
     "enter": "Enter",
@@ -208,7 +211,11 @@
     "mouse": "Maus",
     "mouse_action": "Bewegt und klickt in der Maschine",
     "tips": "Tipps",
-    "tips_body": "QEMU startet eine Maschine pro Sitzung: Stoppen der Maschine schließt QEMU. Nutze Ausschalten im Menü, damit der Gast sauber herunterfährt. Der Prozessor wird emuliert, daher laufen moderne Desktop-Systeme langsam; DOS, KolibriOS, FreeDOS und kleine Linux-Systeme eignen sich am besten."
+    "tips_body": "QEMU startet eine Maschine pro Sitzung: Stoppen der Maschine schließt QEMU. Nutze Ausschalten im Menü, damit der Gast sauber herunterfährt. Der Prozessor wird emuliert, daher laufen moderne Desktop-Systeme langsam; DOS, KolibriOS, FreeDOS und kleine Linux-Systeme eignen sich am besten.",
+    "about": "Über QEMU",
+    "known_issues": "Bekannte Grenzen",
+    "known_issues_body": "Kein Netzwerk und keine Soundkarte im Gast. Snapshots brauchen ein qcow2-Disk-Image. QEMU führt eine Maschine pro Sitzung aus: Das Stoppen einer Maschine schließt die App; öffne QEMU erneut, um eine andere zu starten. Der Prozessor wird emuliert, große moderne Systeme laufen daher langsam.",
+    "controls_body": "Tastatur: Jede Taste geht an den Gast. Alt+Enter: Vollbild. F12: Maschinenmenü.\nMaus: bewegt den Gast-Zeiger.\nController: Steuerkreuz = Pfeiltasten, linker Stick = Zeiger, rechter Stick = Mausrad, + = Menü, ZL + + = Vollbild.\nTouch: Tippen = Klick, Ziehen = Zeiger bewegen, zwei Finger = Rechtsklick."
   },
   "loading": {
     "title": "{0} wird gestartet",
@@ -233,7 +240,12 @@
     "keyboard_short": "Tasten",
     "snapshot_saved": "Snapshot gespeichert",
     "snapshot_loaded": "Snapshot geladen",
-    "snapshot_failed": "Snapshot fehlgeschlagen: {0}"
+    "snapshot_failed": "Snapshot fehlgeschlagen: {0}",
+    "change_cd": "CD wechseln...",
+    "media_changed": "Medium gewechselt",
+    "media_ejected": "Medium ausgeworfen",
+    "media_failed": "Medium konnte nicht gewechselt werden: {0}",
+    "not_floppy": "Diese Datei ist kein Disketten-Image (360 KB bis 2,88 MB)."
   },
   "confirm": {
     "delete_title": "Maschine löschen",
@@ -242,7 +254,8 @@
     "stop_body": "Maschine stoppen und QEMU schließen? Ungespeicherte Arbeit im Gast geht verloren."
   },
   "game": {
-    "updates": "{0} Bild-Updates/s"
+    "updates": "{0} Bild-Updates/s",
+    "paused": "Pausiert - Maschine > Pause setzt fort"
   },
   "error": {
     "title": "Die Maschine kann nicht starten",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL ist nicht verfügbar",
     "no_picker": "Die Dateiauswahl gibt es in dieser Version von Nexvyn OS nicht.",
     "pick_failed": "Die Datei konnte nicht gewählt werden. Versuche es erneut."
+  },
+  "mb": {
+    "machine": "Maschine",
+    "view": "Ansicht",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "new_machine": "Neue Maschine...",
+    "edit_machine": "Maschine bearbeiten...",
+    "pause": "Pause",
+    "eject_cd": "CD auswerfen",
+    "change_floppy": "Diskette wechseln...",
+    "ingame_menu": "Maschinenmenü",
+    "fullscreen": "Vollbild",
+    "ram_value": "Speicher: {0} MB",
+    "cpus_value": "Prozessoren: {0}",
+    "accel_tcg": "Beschleuniger: TCG (JIT)",
+    "cache_value": "Code-Cache: {0} MB",
+    "all_settings": "Alle Einstellungen...",
+    "controls": "Steuerung...",
+    "controls_help": "Hilfe zur Steuerung"
   }
 }

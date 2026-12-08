@@ -5,7 +5,8 @@
     "back": "返回",
     "cancel": "取消",
     "on": "开",
-    "off": "关"
+    "off": "关",
+    "ok": "确定"
   },
   "status": {
     "ready": "就绪",
@@ -27,7 +28,8 @@
     "browse": "浏览...",
     "remove": "移除",
     "save": "保存",
-    "delete": "删除"
+    "delete": "删除",
+    "try_demo": "试用：KolibriOS"
   },
   "library": {
     "title": "虚拟机",
@@ -168,7 +170,8 @@
     "emulator": "模拟器",
     "firmware": "固件",
     "license": "许可证",
-    "body": "QEMU 是 QEMU 项目的自由软件，采用 GNU GPL 第 2 版许可。源代码和 Nexvyn OS 补丁见软件包说明。"
+    "body": "QEMU 是 QEMU 项目的自由软件，采用 GNU GPL 第 2 版许可。源代码和 Nexvyn OS 补丁见软件包说明。",
+    "dialog": "适用于 Nexvyn OS 的 QEMU {0}\nQEMU 11.1.4，x86_64 PC，使用 Nexvyn JIT 的 TCG，SeaBIOS。\n许可证：GNU GPL 第 2 版。\n内置演示：KolibriOS（GPL-2.0），见应用文件夹中的 data/KolibriOS-README.txt。"
   },
   "act": {
     "enter": "回车",
@@ -208,7 +211,11 @@
     "mouse": "鼠标",
     "mouse_action": "在虚拟机中移动和单击",
     "tips": "提示",
-    "tips_body": "QEMU 每次运行一台虚拟机：停止虚拟机会关闭 QEMU。请使用菜单中的“关机”让客户系统正常关闭。处理器是模拟的，所以现代桌面系统会很慢；DOS、KolibriOS、FreeDOS 和小型 Linux 效果最好。"
+    "tips_body": "QEMU 每次运行一台虚拟机：停止虚拟机会关闭 QEMU。请使用菜单中的“关机”让客户系统正常关闭。处理器是模拟的，所以现代桌面系统会很慢；DOS、KolibriOS、FreeDOS 和小型 Linux 效果最好。",
+    "about": "关于 QEMU",
+    "known_issues": "已知限制",
+    "known_issues_body": "客户机没有网络和声卡。快照需要 qcow2 磁盘镜像。QEMU 每次会话只运行一台机器：停止机器会关闭应用；要启动另一台机器，请重新打开 QEMU。处理器是模拟的，所以大型现代系统运行较慢。",
+    "controls_body": "键盘：所有按键都发送给客户机。Alt+Enter：全屏。F12：机器菜单。\n鼠标：移动客户机指针。\n手柄：方向键 = 箭头键，左摇杆 = 指针，右摇杆 = 滚轮，+ = 菜单，ZL + + = 全屏。\n触摸：轻点 = 单击，拖动 = 移动指针，双指 = 右键。"
   },
   "loading": {
     "title": "正在启动 {0}",
@@ -233,7 +240,12 @@
     "keyboard_short": "按键",
     "snapshot_saved": "快照已保存",
     "snapshot_loaded": "快照已载入",
-    "snapshot_failed": "快照失败：{0}"
+    "snapshot_failed": "快照失败：{0}",
+    "change_cd": "更换光盘...",
+    "media_changed": "已更换光盘",
+    "media_ejected": "已弹出光盘",
+    "media_failed": "无法更换光盘：{0}",
+    "not_floppy": "该文件不是软盘镜像（360 KB 到 2.88 MB）。"
   },
   "confirm": {
     "delete_title": "删除虚拟机",
@@ -242,7 +254,8 @@
     "stop_body": "停止虚拟机并关闭 QEMU 吗？客户系统中未保存的工作将丢失。"
   },
   "game": {
-    "updates": "每秒画面更新 {0} 次"
+    "updates": "每秒画面更新 {0} 次",
+    "paused": "已暂停 - 机器 > 暂停 可继续"
   },
   "error": {
     "title": "虚拟机无法启动",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL 不可用",
     "no_picker": "此版本的 Nexvyn OS 不提供文件选择器。",
     "pick_failed": "无法选择文件，请重试。"
+  },
+  "mb": {
+    "machine": "机器",
+    "view": "视图",
+    "settings": "设置",
+    "help": "帮助",
+    "new_machine": "新建机器...",
+    "edit_machine": "编辑机器...",
+    "pause": "暂停",
+    "eject_cd": "弹出光盘",
+    "change_floppy": "更换软盘...",
+    "ingame_menu": "机器菜单",
+    "fullscreen": "全屏",
+    "ram_value": "内存：{0} MB",
+    "cpus_value": "处理器：{0}",
+    "accel_tcg": "加速器：TCG (JIT)",
+    "cache_value": "代码缓存：{0} MB",
+    "all_settings": "全部设置...",
+    "controls": "控制...",
+    "controls_help": "控制帮助"
   }
 }

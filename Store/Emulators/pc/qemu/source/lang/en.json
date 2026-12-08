@@ -5,7 +5,8 @@
     "back": "Back",
     "cancel": "Cancel",
     "on": "On",
-    "off": "Off"
+    "off": "Off",
+    "ok": "OK"
   },
   "status": {
     "ready": "Ready",
@@ -27,7 +28,8 @@
     "browse": "Browse...",
     "remove": "Remove",
     "save": "Save",
-    "delete": "Delete"
+    "delete": "Delete",
+    "try_demo": "Try it: KolibriOS"
   },
   "library": {
     "title": "Virtual machines",
@@ -168,7 +170,8 @@
     "emulator": "Emulator",
     "firmware": "Firmware",
     "license": "License",
-    "body": "QEMU is free software by the QEMU project, licensed under the GNU GPL version 2. The source code and the Nexvyn OS patches ship with the package notes."
+    "body": "QEMU is free software by the QEMU project, licensed under the GNU GPL version 2. The source code and the Nexvyn OS patches ship with the package notes.",
+    "dialog": "QEMU {0} for Nexvyn OS\nQEMU 11.1.4, x86_64 PC, TCG with the Nexvyn JIT, SeaBIOS.\nLicense: GNU GPL version 2.\nBundled demo: KolibriOS (GPL-2.0), see data/KolibriOS-README.txt in the app folder."
   },
   "act": {
     "enter": "Enter",
@@ -208,7 +211,11 @@
     "mouse": "Mouse",
     "mouse_action": "Moves and clicks in the machine",
     "tips": "Tips",
-    "tips_body": "QEMU runs one machine per session: stopping the machine closes QEMU. Use Power off in the menu so the guest can shut down cleanly. The processor is emulated, so modern desktop systems run slowly; DOS, KolibriOS, FreeDOS and small Linux systems work best."
+    "tips_body": "QEMU runs one machine per session: stopping the machine closes QEMU. Use Power off in the menu so the guest can shut down cleanly. The processor is emulated, so modern desktop systems run slowly; DOS, KolibriOS, FreeDOS and small Linux systems work best.",
+    "about": "About QEMU",
+    "known_issues": "Known limits",
+    "known_issues_body": "No network and no sound card in the guest. Snapshots need a qcow2 disk image. QEMU runs one machine per session: stopping a machine closes the app; open QEMU again to start another one. The processor is emulated, so large modern systems run slowly.",
+    "controls_body": "Keyboard: every key goes to the guest. Alt+Enter: full screen. F12: machine menu.\nMouse: moves the guest pointer.\nController: D-pad = arrow keys, left stick = pointer, right stick = wheel, + = menu, ZL + + = full screen.\nTouch: tap = click, drag = move the pointer, two fingers = right click."
   },
   "loading": {
     "title": "Starting {0}",
@@ -233,7 +240,12 @@
     "keyboard_short": "Keys",
     "snapshot_saved": "Snapshot saved",
     "snapshot_loaded": "Snapshot loaded",
-    "snapshot_failed": "Snapshot failed: {0}"
+    "snapshot_failed": "Snapshot failed: {0}",
+    "change_cd": "Change CD...",
+    "media_changed": "Disc changed",
+    "media_ejected": "Disc ejected",
+    "media_failed": "Could not change the disc: {0}",
+    "not_floppy": "That file is not a floppy image (360 KB to 2.88 MB)."
   },
   "confirm": {
     "delete_title": "Delete machine",
@@ -242,7 +254,8 @@
     "stop_body": "Stop the machine and close QEMU? Unsaved work in the guest is lost."
   },
   "game": {
-    "updates": "{0} screen updates/s"
+    "updates": "{0} screen updates/s",
+    "paused": "Paused - Machine > Pause resumes"
   },
   "error": {
     "title": "The machine cannot start",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL is not available",
     "no_picker": "The file picker is not available in this version of Nexvyn OS.",
     "pick_failed": "The file could not be chosen. Try again."
+  },
+  "mb": {
+    "machine": "Machine",
+    "view": "View",
+    "settings": "Settings",
+    "help": "Help",
+    "new_machine": "New machine...",
+    "edit_machine": "Edit machine...",
+    "pause": "Pause",
+    "eject_cd": "Eject CD",
+    "change_floppy": "Change floppy...",
+    "ingame_menu": "Machine menu",
+    "fullscreen": "Full screen",
+    "ram_value": "Memory: {0} MB",
+    "cpus_value": "Processors: {0}",
+    "accel_tcg": "Accelerator: TCG (JIT)",
+    "cache_value": "Code cache: {0} MB",
+    "all_settings": "All settings...",
+    "controls": "Controls...",
+    "controls_help": "Controls help"
   }
 }

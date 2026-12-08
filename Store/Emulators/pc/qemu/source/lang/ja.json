@@ -5,7 +5,8 @@
     "back": "戻る",
     "cancel": "キャンセル",
     "on": "オン",
-    "off": "オフ"
+    "off": "オフ",
+    "ok": "OK"
   },
   "status": {
     "ready": "準備完了",
@@ -27,7 +28,8 @@
     "browse": "参照...",
     "remove": "外す",
     "save": "保存",
-    "delete": "削除"
+    "delete": "削除",
+    "try_demo": "試す: KolibriOS"
   },
   "library": {
     "title": "仮想マシン",
@@ -168,7 +170,8 @@
     "emulator": "エミュレーター",
     "firmware": "ファームウェア",
     "license": "ライセンス",
-    "body": "QEMU は QEMU プロジェクトのフリーソフトウェアで、GNU GPL バージョン 2 でライセンスされています。ソースコードと Nexvyn OS 向けパッチはパッケージのノートに記載されています。"
+    "body": "QEMU は QEMU プロジェクトのフリーソフトウェアで、GNU GPL バージョン 2 でライセンスされています。ソースコードと Nexvyn OS 向けパッチはパッケージのノートに記載されています。",
+    "dialog": "Nexvyn OS 用 QEMU {0}\nQEMU 11.1.4、x86_64 PC、Nexvyn JIT による TCG、SeaBIOS。\nライセンス: GNU GPL バージョン 2。\n同梱デモ: KolibriOS (GPL-2.0)。アプリフォルダーの data/KolibriOS-README.txt を参照してください。"
   },
   "act": {
     "enter": "Enter",
@@ -208,7 +211,11 @@
     "mouse": "マウス",
     "mouse_action": "マシン内で移動とクリック",
     "tips": "ヒント",
-    "tips_body": "QEMU は 1 セッションで 1 台のマシンを動かします。マシンを止めると QEMU も閉じます。ゲストを正しく終了するにはメニューの「電源オフ」を使ってください。プロセッサーはエミュレートされるため、最新のデスクトップ OS は遅くなります。DOS、KolibriOS、FreeDOS、小さな Linux が最適です。"
+    "tips_body": "QEMU は 1 セッションで 1 台のマシンを動かします。マシンを止めると QEMU も閉じます。ゲストを正しく終了するにはメニューの「電源オフ」を使ってください。プロセッサーはエミュレートされるため、最新のデスクトップ OS は遅くなります。DOS、KolibriOS、FreeDOS、小さな Linux が最適です。",
+    "about": "QEMU について",
+    "known_issues": "既知の制限",
+    "known_issues_body": "ゲストにネットワークとサウンドカードはありません。スナップショットには qcow2 ディスクイメージが必要です。QEMU は 1 セッションに 1 台のマシンを実行します。マシンを停止するとアプリが閉じます。別のマシンを起動するには QEMU をもう一度開いてください。CPU はエミュレートされるため、大きな最新システムは遅くなります。",
+    "controls_body": "キーボード: すべてのキーがゲストに送られます。Alt+Enter: 全画面。F12: マシンメニュー。\nマウス: ゲストのポインターを動かします。\nコントローラー: 十字キー = 矢印キー、左スティック = ポインター、右スティック = ホイール、+ = メニュー、ZL + + = 全画面。\nタッチ: タップ = クリック、ドラッグ = ポインター移動、2 本指 = 右クリック。"
   },
   "loading": {
     "title": "{0} を起動中",
@@ -233,7 +240,12 @@
     "keyboard_short": "キー",
     "snapshot_saved": "スナップショットを保存しました",
     "snapshot_loaded": "スナップショットを読み込みました",
-    "snapshot_failed": "スナップショットに失敗しました: {0}"
+    "snapshot_failed": "スナップショットに失敗しました: {0}",
+    "change_cd": "CD を交換...",
+    "media_changed": "ディスクを交換しました",
+    "media_ejected": "ディスクを取り出しました",
+    "media_failed": "ディスクを交換できません: {0}",
+    "not_floppy": "このファイルはフロッピーイメージではありません (360 KB - 2.88 MB)。"
   },
   "confirm": {
     "delete_title": "マシンを削除",
@@ -242,7 +254,8 @@
     "stop_body": "マシンを止めて QEMU を閉じますか? ゲスト内の保存していない作業は失われます。"
   },
   "game": {
-    "updates": "画面更新 {0} 回/秒"
+    "updates": "画面更新 {0} 回/秒",
+    "paused": "一時停止中 - マシン > 一時停止 で再開"
   },
   "error": {
     "title": "マシンを起動できません",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL を使用できません",
     "no_picker": "この Nexvyn OS のバージョンではファイル選択を使えません。",
     "pick_failed": "ファイルを選べませんでした。もう一度試してください。"
+  },
+  "mb": {
+    "machine": "マシン",
+    "view": "表示",
+    "settings": "設定",
+    "help": "ヘルプ",
+    "new_machine": "新しいマシン...",
+    "edit_machine": "マシンを編集...",
+    "pause": "一時停止",
+    "eject_cd": "CD を取り出す",
+    "change_floppy": "フロッピーを交換...",
+    "ingame_menu": "マシンメニュー",
+    "fullscreen": "全画面",
+    "ram_value": "メモリ: {0} MB",
+    "cpus_value": "プロセッサー: {0}",
+    "accel_tcg": "アクセラレーター: TCG (JIT)",
+    "cache_value": "コードキャッシュ: {0} MB",
+    "all_settings": "すべての設定...",
+    "controls": "操作...",
+    "controls_help": "操作ヘルプ"
   }
 }

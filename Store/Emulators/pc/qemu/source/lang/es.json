@@ -5,7 +5,8 @@
     "back": "Atrás",
     "cancel": "Cancelar",
     "on": "Sí",
-    "off": "No"
+    "off": "No",
+    "ok": "Aceptar"
   },
   "status": {
     "ready": "Lista",
@@ -27,7 +28,8 @@
     "browse": "Examinar...",
     "remove": "Quitar",
     "save": "Guardar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "try_demo": "Pruébalo: KolibriOS"
   },
   "library": {
     "title": "Máquinas virtuales",
@@ -168,7 +170,8 @@
     "emulator": "Emulador",
     "firmware": "Firmware",
     "license": "Licencia",
-    "body": "QEMU es software libre del proyecto QEMU con licencia GNU GPL versión 2. El código fuente y los parches de Nexvyn OS acompañan a las notas del paquete."
+    "body": "QEMU es software libre del proyecto QEMU con licencia GNU GPL versión 2. El código fuente y los parches de Nexvyn OS acompañan a las notas del paquete.",
+    "dialog": "QEMU {0} para Nexvyn OS\nQEMU 11.1.4, PC x86_64, TCG con el JIT de Nexvyn, SeaBIOS.\nLicencia: GNU GPL versión 2.\nDemo incluida: KolibriOS (GPL-2.0), consulta data/KolibriOS-README.txt en la carpeta de la app."
   },
   "act": {
     "enter": "Intro",
@@ -208,7 +211,11 @@
     "mouse": "Ratón",
     "mouse_action": "Mueve y hace clic en la máquina",
     "tips": "Consejos",
-    "tips_body": "QEMU ejecuta una máquina por sesión: detener la máquina cierra QEMU. Usa Apagar en el menú para que el invitado se cierre bien. El procesador se emula, así que los sistemas de escritorio modernos van lentos; DOS, KolibriOS, FreeDOS y los Linux pequeños funcionan mejor."
+    "tips_body": "QEMU ejecuta una máquina por sesión: detener la máquina cierra QEMU. Usa Apagar en el menú para que el invitado se cierre bien. El procesador se emula, así que los sistemas de escritorio modernos van lentos; DOS, KolibriOS, FreeDOS y los Linux pequeños funcionan mejor.",
+    "about": "Acerca de QEMU",
+    "known_issues": "Límites conocidos",
+    "known_issues_body": "Sin red ni tarjeta de sonido en el invitado. Las instantáneas necesitan una imagen de disco qcow2. QEMU ejecuta una máquina por sesión: detener una máquina cierra la app; abre QEMU de nuevo para iniciar otra. El procesador se emula, así que los sistemas modernos grandes van lentos.",
+    "controls_body": "Teclado: todas las teclas van al invitado. Alt+Enter: pantalla completa. F12: menú de la máquina.\nRatón: mueve el puntero del invitado.\nMando: cruceta = flechas, stick izquierdo = puntero, stick derecho = rueda, + = menú, ZL + + = pantalla completa.\nTáctil: tocar = clic, arrastrar = mover el puntero, dos dedos = clic derecho."
   },
   "loading": {
     "title": "Iniciando {0}",
@@ -233,7 +240,12 @@
     "keyboard_short": "Teclas",
     "snapshot_saved": "Instantánea guardada",
     "snapshot_loaded": "Instantánea cargada",
-    "snapshot_failed": "Error en la instantánea: {0}"
+    "snapshot_failed": "Error en la instantánea: {0}",
+    "change_cd": "Cambiar CD...",
+    "media_changed": "Disco cambiado",
+    "media_ejected": "Disco expulsado",
+    "media_failed": "No se pudo cambiar el disco: {0}",
+    "not_floppy": "Ese archivo no es una imagen de disquete (360 KB a 2,88 MB)."
   },
   "confirm": {
     "delete_title": "Eliminar máquina",
@@ -242,7 +254,8 @@
     "stop_body": "¿Detener la máquina y cerrar QEMU? Se pierde el trabajo no guardado del invitado."
   },
   "game": {
-    "updates": "{0} actualizaciones de pantalla/s"
+    "updates": "{0} actualizaciones de pantalla/s",
+    "paused": "En pausa - Máquina > Pausa para seguir"
   },
   "error": {
     "title": "La máquina no puede iniciarse",
@@ -256,5 +269,25 @@
     "opengl": "OpenGL no está disponible",
     "no_picker": "El selector de archivos no está disponible en esta versión de Nexvyn OS.",
     "pick_failed": "No se pudo elegir el archivo. Inténtalo de nuevo."
+  },
+  "mb": {
+    "machine": "Máquina",
+    "view": "Vista",
+    "settings": "Ajustes",
+    "help": "Ayuda",
+    "new_machine": "Nueva máquina...",
+    "edit_machine": "Editar máquina...",
+    "pause": "Pausa",
+    "eject_cd": "Expulsar CD",
+    "change_floppy": "Cambiar disquete...",
+    "ingame_menu": "Menú de la máquina",
+    "fullscreen": "Pantalla completa",
+    "ram_value": "Memoria: {0} MB",
+    "cpus_value": "Procesadores: {0}",
+    "accel_tcg": "Acelerador: TCG (JIT)",
+    "cache_value": "Caché de código: {0} MB",
+    "all_settings": "Todos los ajustes...",
+    "controls": "Controles...",
+    "controls_help": "Ayuda de controles"
   }
 }
