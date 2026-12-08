@@ -1,5 +1,13 @@
 # Release notes / Changelog
 
+## [1.5.2]
+
+- AI Chat works out of the box. It is installed by default (new and updated systems, once; removing it later sticks), sits on the desktop, and the first-run setup has an "AI assistant" step. The default provider is a free, keyless one (Pollinations), so the first message needs no account or key.
+- More free providers: OpenRouter (free models) and Groq join Gemini and NVIDIA as free-key providers; the settings sheet marks each provider "Free", "No key" or "Key needed" and explains how to get a key.
+- On-device models (offline): llama.cpp (CPU) runs small GGUF models on the console. AI Chat lists five models (SmolLM2 360M and 1.7B, Qwen2.5 0.5B and 1.5B, Llama 3.2 1B), checks free memory before downloading, downloads them to the SD card, and returns the model's memory when the window closes. Verified in the emulator with SmolLM2 360M (real reply); not tested on a console, and speed there is not measured.
+- App Market: it always opens on Discover. Discover gains Top 10 games, Top 10 apps, hidden gems, recently updated, "made with Nexvyn Studio" and developer shelves; the toolbar has a prominent Back button and its text no longer overflows in narrow windows (the Beta button and tabs fall back to icons).
+- Setup wizard (8 languages) and AI Chat / App Market strings translated.
+
 ## [1.5.1]
 
 - `pthread_detach` works: libnx has no `__syscall_thread_detach`, so it returned 88 (ENOSYS) and `std::thread::detach()` aborted the app. Nexvyn OS now defines it (`threadreg.cpp`); detached threads are joined once they end (at every detach and four times a second from the manager tick), which frees their handle, stack and libnx record. `PTHREAD_CREATE_DETACHED` is honoured (`nxw_pthread_create`).
