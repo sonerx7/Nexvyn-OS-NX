@@ -277,7 +277,11 @@
     "thread": "QEMU 无法启动工作线程。请关闭其他应用后重试。",
     "opengl": "OpenGL 不可用",
     "no_picker": "此版本的 Nexvyn OS 不提供文件选择器。",
-    "pick_failed": "无法选择文件，请重试。"
+    "pick_failed": "无法选择文件，请重试。",
+    "disk_readonly": "无法以写入方式打开磁盘映像。它可能位于只读文件夹中：请复制到你自己的文件夹后重新选择。",
+    "disk_copy": "无法将演示磁盘复制到应用的数据文件夹。请清理 SD 卡空间后重试。",
+    "start_failed": "QEMU 无法启动这台机器。下方显示 QEMU 给出的原因。",
+    "restart_needed": "每次打开应用，QEMU 只能启动一台机器。要启动机器，请关闭 QEMU 后重新打开。"
   },
   "mb": {
     "machine": "机器",

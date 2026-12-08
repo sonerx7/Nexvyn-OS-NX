@@ -277,7 +277,11 @@
     "thread": "QEMU konnte seinen Arbeits-Thread nicht starten. Schließe andere Apps und versuche es erneut.",
     "opengl": "OpenGL ist nicht verfügbar",
     "no_picker": "Die Dateiauswahl gibt es in dieser Version von Nexvyn OS nicht.",
-    "pick_failed": "Die Datei konnte nicht gewählt werden. Versuche es erneut."
+    "pick_failed": "Die Datei konnte nicht gewählt werden. Versuche es erneut.",
+    "disk_readonly": "Das Disk-Image kann nicht zum Schreiben geöffnet werden. Es liegt vielleicht in einem schreibgeschützten Ordner: Kopiere es in einen eigenen Ordner und wähle es erneut.",
+    "disk_copy": "Die Demo-Diskette konnte nicht in den Datenordner der App kopiert werden. Schaffe Platz auf der SD-Karte und versuche es erneut.",
+    "start_failed": "QEMU konnte diese Maschine nicht starten. Der Grund, den QEMU meldet, steht unten.",
+    "restart_needed": "QEMU kann pro App-Sitzung eine Maschine starten. Schließe QEMU und öffne es erneut, um eine Maschine zu starten."
   },
   "mb": {
     "machine": "Maschine",

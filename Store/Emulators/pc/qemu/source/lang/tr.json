@@ -277,7 +277,11 @@
     "thread": "QEMU çalışma iş parçacığını başlatamadı. Diğer uygulamaları kapatıp yeniden deneyin.",
     "opengl": "OpenGL kullanılamıyor",
     "no_picker": "Dosya seçici Nexvyn OS'un bu sürümünde yok.",
-    "pick_failed": "Dosya seçilemedi. Yeniden deneyin."
+    "pick_failed": "Dosya seçilemedi. Yeniden deneyin.",
+    "disk_readonly": "Disk kalıbı yazmak için açılamıyor. Salt okunur bir klasörde olabilir: kendi klasörünüze kopyalayıp yeniden seçin.",
+    "disk_copy": "Demo diski uygulamanın veri klasörüne kopyalanamadı. SD kartta yer açıp yeniden deneyin.",
+    "start_failed": "QEMU bu makineyi başlatamadı. QEMU'nun verdiği neden aşağıda.",
+    "restart_needed": "QEMU uygulama her açıldığında bir makine başlatabilir. Bir makine başlatmak için QEMU'yu kapatıp yeniden açın."
   },
   "mb": {
     "machine": "Makine",

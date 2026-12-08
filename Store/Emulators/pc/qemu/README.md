@@ -14,10 +14,14 @@ guest; there is no SDL2 frontend.
 
 ## Using your own OS
 
-- **Try it: KolibriOS** starts the bundled demo.
+- **Try it: KolibriOS** starts the bundled demo. Its disk is copied to the
+  app's data folder on first start, because the package folder is read-only.
 - **New machine** creates a machine from a disk image and/or a CD image.
 - Starting a machine shows a loading screen with its steps; machines open in a
-  window (View > Full screen, the in-game button or Alt+Enter switch).
+  window (View > Full screen, the in-game button or Alt+Enter switch). The app
+  remembers full screen or window for the next launch.
+- If a machine cannot start (for example a broken or read-only disk), the app
+  shows the reason and stays open.
 - While a machine runs, the menu bar changes or ejects the CD and changes the
   floppy.
 

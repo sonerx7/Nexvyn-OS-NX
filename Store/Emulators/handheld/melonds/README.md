@@ -2,7 +2,7 @@
 
 A native DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as a windowed `.nxvapp`.
 
-**Version:** `0.1.5` — 1.4.74-rebuilt module and launcher locales in a consistent package; hosted `nxn_run` teardown fixed; core unchanged.
+**Version:** `0.2.5` — window mode remembered across starts (full screen stays full screen); every file picker shows only the files it can open.
 
 
 ## Included

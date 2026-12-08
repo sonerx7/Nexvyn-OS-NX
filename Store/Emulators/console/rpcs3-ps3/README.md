@@ -5,7 +5,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.rpcs3` |
-| **Version** | `0.7.4` (Beta) |
+| **Version** | `0.7.5` (Beta) |
 | **Platform** | Switch (Nexvyn OS 1.5.1+) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
@@ -19,6 +19,7 @@ RPCS3 (Beta) runs the RPCS3-Libretro core inside Nexvyn OS on Switch using dual-
 - **Native Launcher:** Manage your PS3 game library (`Library`, `Settings`, `Controls`, `System`, `Help` tabs) in 8 live languages, inspect CPU/battery/firmware diagnostics, and launch discs/packages with controller or touch input.
 - **Native 1.5 Integration:** Built for Nexvyn OS 1.4.4+ with `grants: ["jit", "fault"]`, `mainStackKiB: 4096`, `nxn_power_perf_hint` CPU boost during loads/compilation, `NXN_DISPLAY_NO_VSYNC` unpaced RSX swap, `nxn_cpu_info_get` & `nxn_power_get` diagnostics, and `nxn_app_busy` heartbeat support.
 - **PPU + SPU LLVM Active:** AArch64 LLVM is statically linked for both PPU and SPU code generation (with persistent `.obj.gz` module caching, 48 KB / 384-function module chunking and an optional PPU Interpreter toggle in Settings).
+- **0.7.5:** fixes the cause of the console crash at every game start (the core read the `cntvct_el0` timer, which Nexvyn OS does not let apps read; it now reads `cntpct_el0`); a core-init error returns to the library with the reason; the app reopens in the window mode you left it in; Add game shows only files the core can start (`.pkg .iso .elf .self .bin .sfo .sfb`), the firmware picker only `.pup`.
 - **0.7.4 UI:** games start behind a loading screen with real stages (PPU/SPU compile counts, time left, Cancel); Stop during the compile returns to the library at once; windowed start, stable default profile, Settings > Reset to Defaults, a button mapping screen with press-to-assign and conflict warning (also in the in-game menu, L3+R3), and a tidier details panel.
 - **Stability (0.6.1):** Fixed the game-start crash (display-rate init), made PKG auto-start one-shot, forced on-demand PPU compilation on Switch, and added a clear firmware preflight instead of aborting disc images; `PS3UPDAT.PUP` on the SD card is copied automatically.
 - **0.6.8 / OS 1.4.74:** 1.4.74 shared-JIT-arena fallback, near-JIT independent RX mappings with guard pages, arena return/concurrency lock; the bundled Hexahedron reached a **guest flip at RSX 16.0 FPS (1280x720)** on the 1.4.74 standard test env. Playable guest and Vulkan RSX remain open.

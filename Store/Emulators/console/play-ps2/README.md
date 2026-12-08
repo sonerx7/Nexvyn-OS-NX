@@ -2,7 +2,7 @@
 
 PlayStation 2 emulator for Nexvyn OS on Switch, ported from [jpd002/Play-](https://github.com/jpd002/Play-) by **sonerx7**.
 
-- **Status:** Beta (`0.3.3`) — loading screen while a game starts, button mapping screen, stable defaults with Reset All Settings
+- **Status:** Beta (`0.3.4`) — window mode remembered across starts, file pickers show only loadable types
 - **Category:** Emulators / Console
 - **Core:** Play! HLE (AArch64 JIT + OpenGL GS)
 - **Formats:** `.iso`, `.cue/.bin`, `.chd`, `.cso`, `.isz`, `.elf`
