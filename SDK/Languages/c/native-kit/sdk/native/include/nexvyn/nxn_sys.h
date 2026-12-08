@@ -37,6 +37,35 @@ NXN_API nxn_result nxn_memory_budget_get(nxn_memory_budget* out);
  * The check uses the cached sample, does not allocate and can race other apps. */
 NXN_API nxn_result nxn_memory_budget_request(uint64_t working_set_bytes);
 
+/* ---------------------------------------------------------------- clocks and temperature (read only) */
+/* What the current clocks are (nxn_power_thermal.clock_kind). */
+typedef enum nxn_clock_kind {
+    NXN_CLOCK_DEFAULT = 0,    /* the system's own clocks */
+    NXN_CLOCK_OFFICIAL = 1,   /* the highest official performance configuration */
+    NXN_CLOCK_BOOST = 2,      /* the official load boost */
+    NXN_CLOCK_OVERCLOCK = 3   /* the user's overclock (Settings > Performance) */
+} nxn_clock_kind;
+
+typedef struct nxn_power_thermal {
+    uint32_t size;          /* in: sizeof the caller's struct (NXN_STRUCT_INIT); out: bytes filled */
+    uint32_t reserved;
+    uint32_t cpu_hz, gpu_hz, mem_hz;  /* current clocks, 0 unknown */
+    int32_t soc_milli_c;    /* SoC temperature in thousandths of a degree Celsius, INT32_MIN unknown */
+    int32_t pcb_milli_c;    /* board temperature, INT32_MIN unknown */
+    int32_t cpu_load[4];    /* % per core, -1 unknown; core 3 belongs to the system */
+    int32_t gpu_load;       /* %, -1 unknown */
+    uint32_t clock_kind;    /* nxn_clock_kind */
+    uint32_t thermal_steps; /* times the thermal watchdog stepped the clocks down since the mode was chosen */
+    uint32_t docked;        /* 1 docked, 0 handheld */
+    uint32_t reserved2;
+} nxn_power_thermal;
+
+/* Read-only snapshot of clocks, temperatures and load, the numbers of the performance overlay (lock-free, never
+ * changes a setting, no permission). With NXN_CAP_POWER_THERMAL only: NXN_ERR_UNSUPPORTED in an emulator and in a
+ * stand-alone .nro. NXN_ERR_INVALID when out is null or out->size < 8. Fills min(out->size, sizeof) bytes and sets
+ * out->size to that. Values refresh about once a second. Thread: any app thread. Memory: none. Since Nexvyn OS 1.5.1. */
+NXN_API nxn_result nxn_power_thermal_get(nxn_power_thermal* out);
+
 /* ---------------------------------------------------------------- threads */
 typedef struct nxn_thread nxn_thread; /* opaque */
 typedef void (*nxn_thread_fn)(void* arg);
@@ -184,6 +213,9 @@ typedef enum nxn_thread_hint_priority {
 
 /* Sets the app-wide hint for future worker threads and returns the number of cores granted (0..2).
  * Zero clears the hint. Throughput yields to normal-priority work. The grant is advisory.
+ * It places only threads made with nxn_thread_start (and threads made with threadCreate on the default core).
+ * pthread / std::thread threads are not placed: libnx creates them at priority 0x3B and then allows the whole
+ * process core mask, after the OS chose a core, so the hint (and its priority floor) has no effect on them.
  * Older hosts and standalone apps return zero and report normal priority.
  * Thread: any app thread. Memory: granted_priority may be NULL and is written during the call. */
 uint32_t nxn_thread_hint_request(uint32_t worker_cores, nxn_thread_hint_priority priority,

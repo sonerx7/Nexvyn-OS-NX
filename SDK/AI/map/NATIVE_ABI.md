@@ -42,7 +42,7 @@ Defines the frozen C-only Native ABI v1 boundary, struct versioning, capability 
 | `nxn_vk_available` / `nxn_vk_proc` | `nxn_vk.h` | Weak Vulkan dispatch check (`NXN_CAP_VULKAN` + `NXN_GFX_API_VULKAN`); always keep a GL fallback |
 | `ngfx_*` / `nxn_ngfx_backend` | `nexgfx_native.h`, `nexgfx_backend.h` | NexGFX 1.0 PBR scene renderer (`NXN_CAP_NEXGFX`, separate `NGFX_ERR_*` codes) and host backend table |
 | `minNative` / `targetNative` | `app.json` | Minimum Native SDK required and tested behavior target (e.g. `"1.4"` for `NXN_FAULT_TRAP`; separate from `minSdk`) |
-| `mainStackKiB` / `memory` / `loadingHint` / `liveResize` / `fullscreenPause` / `vulkan` / `permissions` | `app.json` | Hosted main stack (`256..8192` KiB, default `512`), heap budget (`1..16384` MiB), 120 s load hint, live resize, fullscreen compositor pause, Vulkan check, and `"network"` / `"notifications"` permissions |
+| `mainStackKiB` / `threadStackKiB` / `memory` / `loadingHint` / `liveResize` / `fullscreenPause` / `vulkan` / `permissions` | `app.json` | Hosted main stack (`256..8192` KiB, default `512`; `threadStackKiB` `128..8192`, default `128`, OS 1.5.1, is the default pthread stack), heap budget (`1..16384` MiB), 120 s load hint, live resize, fullscreen compositor pause, Vulkan check, and `"network"` / `"notifications"` permissions |
 
 ## Rules
 - C ABI boundary only; no C++ types, exceptions, or `thread_local` may cross `nxn_*` calls.

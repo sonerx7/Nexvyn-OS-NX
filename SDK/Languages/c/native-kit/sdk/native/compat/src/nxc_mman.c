@@ -448,6 +448,7 @@ int mprotect(void* addr, size_t length, int prot) {
 #if NXC_VM_MMAP
     const uint32_t vm_perm = vm_prot(prot);
 #endif
+    int warn_heap = 0;
     mutexLock(&g_map_mu);
     for (size_t check = 0; check < len; check += NXC_PAGE) {
         nxc_map* m = find_locked((uint8_t*)addr + check);
@@ -481,8 +482,16 @@ int mprotect(void* addr, size_t length, int prot) {
         }
 #endif
         m->prot = prot; /* advisory: recorded, never enforced for heap mappings */
+#if NXC_VM_MMAP
+        if (!m->vm && prot != (PROT_READ | PROT_WRITE)) warn_heap = 1;
+#else
+        if (prot != (PROT_READ | PROT_WRITE)) warn_heap = 1;
+#endif
     }
     mutexUnlock(&g_map_mu);
+    if (warn_heap)  /* once per app: code that expects a fault on a protected page silently keeps writing */
+        nxc_unsupported("mprotect of a heap mapping",
+                        "the protection is recorded but not enforced (pages stay read / write); map with nxn_vm for real protection");
     return 0;
 }
 

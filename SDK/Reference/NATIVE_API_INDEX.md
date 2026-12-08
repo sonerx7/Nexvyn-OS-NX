@@ -88,6 +88,7 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `NXN_CAP_MEMORY_BUDGET` | capability macro | `nxn_app.h` | 1.2 | Capability bit (`nxn_caps.features`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `NXN_CAP_VM_AUTO_COMMIT` | capability macro | `nxn_app.h` | 1.4 | `native.windowedFaultHandler` + `"fault"` grant | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `NXN_CAP_APP_BUSY` | capability macro | `nxn_app.h` | 1.5 | Capability bit (`nxn_caps.features`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP_POWER_THERMAL` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.1) | Capability bit (`nxn_caps.features`), real hardware only | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `nxn_init_params` | struct | `nxn_app.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `nxn_caps` | struct | `nxn_app.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `nxn_info` | struct | `nxn_app.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
@@ -411,6 +412,9 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_sleep_ns` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_memory_budget_get` | function (`NXN_API`) | `nxn_sys.h` | 1.2 | `NXN_CAP_MEMORY_BUDGET` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_memory_budget_request` | function (`NXN_API`) | `nxn_sys.h` | 1.2 | `NXN_CAP_MEMORY_BUDGET` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_power_thermal_get` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.1) | `NXN_CAP_POWER_THERMAL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_power_thermal` | struct | `nxn_sys.h` | 1.5 (OS 1.5.1) | `NXN_CAP_POWER_THERMAL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_clock_kind` | enum | `nxn_sys.h` | 1.5 (OS 1.5.1) | `NXN_CAP_POWER_THERMAL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_start` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_join` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_log` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |

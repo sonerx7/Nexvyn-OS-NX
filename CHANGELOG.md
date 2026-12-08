@@ -1,5 +1,21 @@
 # Release notes / Changelog
 
+## [1.5.1]
+
+- `pthread_detach` works: libnx has no `__syscall_thread_detach`, so it returned 88 (ENOSYS) and `std::thread::detach()` aborted the app. Nexvyn OS now defines it (`threadreg.cpp`); detached threads are joined once they end (at every detach and four times a second from the manager tick), which frees their handle, stack and libnx record. `PTHREAD_CREATE_DETACHED` is honoured (`nxw_pthread_create`).
+- The per-app thread table holds 256 threads at the same time instead of 64 over the app's life. Records of threads whose end is proven leave the table at the app's next thread creation; their GL call counters carry over to the stats line. Above the limit one log line says so.
+- New optional `app.json` field `"threadStackKiB"` (128-8192): stack of pthreads that ask for no size. Missing keeps libnx's 128 KiB.
+- `svcSetThreadPriority` imported by an app is clamped to 0x2D-0x3F (user-visible behaviour change for apps that raised a thread to 0x2C or above), logged once per app.
+- pthread placement: libnx resets a pthread's core mask after the create hook, so `native.workerCore` and the worker hint never placed pthreads. New setting `native.workerAffinity` (`free` default = unchanged, `app` = cores 1-2, `pinned` = one core) applies on the new thread.
+- Measurement: `perf.overlay` is drawn on the full-screen direct path; every app log starts with a `start:` line (cores, stack, heap, reserve, memory request, JIT cap, clocks); the `native.coreStats` line counts threads with no fixed core instead of dropping them; `native.threadStats` (default off) logs a per-thread table every 5 s and a summary at the app's end; `pthread_setname_np` is a new host import.
+- Memory of a closed or crashed app comes back on the system heap too. An app with `"allocator": "system"` (RPCS3 0.6.7 and later) or without the heap arena (`minNative` before 1.1) used Nexvyn OS's own heap, and every block it left stayed there until Nexvyn OS restarted: the next app was refused with "not enough memory" while nothing was open, and Clean on the memory widget could not help. Its blocks are now recorded (`nxwin_ptrset.h`) and given back at a clean end, a crash or a stop, with the same rule as the arena for a paused thread's blocks. Allocation is unchanged (same allocator, same addresses).
+- Crashed and stopped apps return their heap again. Up to 1.5.0 an app that had made more than 64 threads in its life lost every reclaim (heap, code memory, streams) until Nexvyn OS restarted; emulator ports reach that within minutes. With the 256-at-a-time table this no longer happens.
+- `getline` / `getdelim` grow the caller's buffer with the app's own allocator; the C library's versions resized an arena block with Nexvyn OS's allocator. `posix_memalign` is a new host import (a module calling it failed to load).
+- Native SDK compat (rebuild to get it): `getrlimit(RLIMIT_STACK)` reports the thread's real stack instead of 8 MiB, `CLOCK_THREAD_CPUTIME_ID` reports the thread's CPU time, and the first `mprotect` of a heap mapping that cannot be enforced is logged once.
+- New read-only `nxn_power_thermal_get` (`nxn_sys.h`, `NXN_CAP_POWER_THERMAL` bit 45, real hardware only): clocks, temperatures, load, clock kind, thermal steps and dock state, the numbers of the performance overlay. An emulator returns `NXN_ERR_UNSUPPORTED`.
+- Emulator only: closing a thread waits 2 ms and a detached thread is joined 10 ms after it ends, because the emulator still reads an ending thread's memory after it signals the end. The console path is unchanged.
+- Native SDK 1.5, script SDK 1.16 and ABI v1 unchanged (add-only: one call, one struct, one cap bit, five host imports). Not measured on a console yet.
+
 ## [1.5.0]
 
 - Faster file reads for windowed native ports, with no rebuild needed. A `read` into guest memory that is not committed yet or is write-watched now goes through a bounce buffer of up to 1 MiB. Before, libnx fell back to one 4 KiB request per call for such memory. A regular file opened for reading with `fopen` gets a 64 KiB stdio buffer instead of 1 KiB (`nxwin_file.cpp`). The compat layer's `pread` no longer asks for the file size on every call and locks per descriptor; ports get this after a rebuild. Console throughput is not measured yet.

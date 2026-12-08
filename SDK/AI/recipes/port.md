@@ -154,7 +154,7 @@ Typical reasons:
 - **Threads.** `thread_local` needs `"minNative": "1.1"` or newer (setting `native.windowedTls`, capability
   `NXN_CAP_TLS`). For a single-threaded core a plain static is simpler. `SDL_SetThreadPriority` does nothing. Join
   every thread at exit. Ask for worker cores first with `nxn_thread_hint_request(2, NXN_THREAD_HINT_THROUGHPUT, &got)`
-  (0 granted: plan for one worker).
+  (0 granted: plan for one worker). The hint places `nxn_thread_start` threads only, not `pthread` / `std::thread`.
 - **Missing call.** A symbol the host does not offer fails the build's load check (section 8). Replace it, wrap it in
   the compat layer, or `#ifdef __SWITCH__`-style guard it in a patch.
 

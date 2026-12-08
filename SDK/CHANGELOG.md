@@ -2,8 +2,29 @@
 
 SDK-facing changes since Nexvyn OS 1.3.0, newest first. Taken from the release notes of each Nexvyn OS version and,
 where marked, from the headers and tools in this folder. Browser, App Market and desktop changes that do not touch
-the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.4.4**, SDK **1.16**,
+the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.5.1**, SDK **1.16**,
 Native SDK **1.5**, native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
+
+## 1.5.1 (Native SDK 1.5, candidate)
+
+Host tests, OS build and emulator runs passed; nothing ran on a console yet. All additions are add-only on ABI v1.
+
+- `pthread_detach` works (`std::thread::detach()` no longer ends the app); `PTHREAD_CREATE_DETACHED` is honoured. 256 threads per app at the same time instead of 64 over the app's life.
+- `app.json` `"threadStackKiB"` (128 to 8192): stack of pthreads that ask for no size.
+- `svcSetThreadPriority` from an app is clamped to 0x2D-0x3F (logged once).
+- New host imports: `pthread_setname_np`, `posix_memalign`, `getline`, `getdelim` (the last two grow the buffer with the app's allocator).
+- `nxn_power_thermal_get` (`nxn_sys.h`, `NXN_CAP_POWER_THERMAL` bit 45, real hardware only): read-only clocks, temperatures, load, clock kind, thermal steps, dock state. An emulator returns `NXN_ERR_UNSUPPORTED`.
+- Memory of an app that ends, crashes or is stopped goes back on the system heap too (`"allocator": "system"`, `minNative` before 1.1).
+- Compat layer (rebuild to get it): `getrlimit(RLIMIT_STACK)` reports the thread's real stack, `CLOCK_THREAD_CPUTIME_ID` the thread's CPU time, an unenforceable `mprotect` on a heap mapping logs once.
+- Measurement: `perf.overlay` over full-screen apps, a `start:` line in every app log, `native.threadStats` per-thread tables, setting `native.workerAffinity` (`free` default, `app`, `pinned`).
+
+## 1.5.0 (Native SDK 1.5)
+
+- Faster file reads for windowed ports without a rebuild (1 MiB bounce buffer for reads into guest memory, 64 KiB stdio buffer); the compat `pread` gain needs a rebuild.
+- The shared JIT code arena is on by default (`{"native":{"jitArena":false}}` turns it off); per-app JIT budget 512 MiB (`native.jitMaxMB`).
+- Worker threads that ask for the default core run on the free app core (`native.workerCore`, `0` restores core 0).
+- The heap of an app closed by pausing its threads comes back (`native.reclaimPausedHeap`, default on), then its VM regions.
+- Documentation: every script function and native symbol listed with an example (`SCRIPT_API_COVERAGE.md`, `NATIVE_API_COVERAGE.md`), new guides `PORT_UI_KIT.md` and `SYSTEM_CAPABILITIES.md`, rewritten recipes. Native SDK 1.5, SDK 1.16 and ABI v1 unchanged.
 
 ## Tools update after 1.4.4 (2026-12-02)
 

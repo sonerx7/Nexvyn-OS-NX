@@ -142,6 +142,8 @@ NXN_API void nxn_request_return(nxn_return_reason reason, int32_t code, const ch
 #define NXN_CAP_VM_AUTO_COMMIT (UINT64_C(1) << 43)
 /* nxn_app_busy: the app can extend its not-responding deadline during heavy work */
 #define NXN_CAP_APP_BUSY (UINT64_C(1) << 44)
+/* nxn_power_thermal_get answers (Nexvyn OS 1.5.1 on real hardware; an emulator has no clock or thermal service) */
+#define NXN_CAP_POWER_THERMAL (UINT64_C(1) << 45)
 
 /* Build-time graphics API availability bits of nxn_caps.gfx_apis (never starts a driver). */
 enum {

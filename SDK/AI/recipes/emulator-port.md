@@ -101,6 +101,51 @@ if (nxn_thread_start(&tp, &emu_thread) != NXN_OK) { /* run slices on the main th
 Join every thread before you return (`nxn_thread_join`). Join the emulation thread before you destroy a JIT buffer or
 release guest memory.
 
+### 3.1 Thread types and priority (OS 1.5.1 facts, not measured on a console)
+
+| Thread | Priority | Core | Placed by the worker hint |
+|---|---|---|---|
+| App main thread | `0x2D` | `native.appCore` (default core 1), pinned | no |
+| `nxn_thread_start` | `0x2D` or lower (throughput hint: `0x30` or lower) | the requested core, pinned | yes |
+| `pthread` / `std::thread` | `0x3B` | libnx sets the whole process mask with no preferred core, after the OS chose a core | no (see `native.workerAffinity`) |
+
+- `0x3B` is the only time-sliced priority level. A CPU-bound thread stays at `0x3B`. `0x2D` and higher-priority values
+  are only for threads that block every frame.
+- `svcSetThreadPriority` called by the app is clamped to `0x2D..0x3F` (`0x2C` is the OS main thread, `0x2B` the audio
+  mixer). The first clamp is logged once per app as a warning. The clamp at creation (never above `0x2D`) is unchanged.
+- The worker hint and `native.workerCore` reach only `nxn_thread_start` threads (and threads made with the default
+  core). They do not place pthreads. The owner setting `native.workerAffinity` does: `free` (default for now: any core of
+  the process mask), `app` (cores 1 and 2 only, the kernel balances), `pinned` (one core each). Core 0 and core 3 are
+  never given. The OS default will be chosen after a console measurement.
+- `sysconf(_SC_NPROCESSORS_ONLN)` is the core count of the process mask (3 for apps). `sigaltstack` returns success
+  without installing an alternate stack.
+
+### 3.2 Detached threads and stacks
+
+- `pthread_detach` works since OS 1.5.1 (`0`, or `EINVAL` for a null or invalid handle). Before, it returned `ENOSYS`
+  and `std::thread::detach()` threw `std::system_error`. The OS joins a detached thread once it ends (handle closed,
+  stack and libnx record freed). Up to 512 detached threads may wait to end at once; above that they run and end
+  normally, but their handle and stack stay allocated.
+- `pthread_create` with `PTHREAD_CREATE_DETACHED` starts the thread detached (libnx ignored the attribute before).
+- Default stack of a pthread / `std::thread` that asks for no size: `128 KiB`. Set `"threadStackKiB"` in `app.json`
+  (`128` to `8192`, rounded up to `4 KiB`) to change it; explicit sizes are never changed. Stack is real memory (60
+  threads x 1 MiB = 60 MiB), so keep the default unless a thread needs more. The main thread has `"mainStackKiB"`.
+- An app may have 256 threads tracked at once. Threads whose end is proven leave the table at the next thread
+  creation. Above 256 at once the thread is untracked and the app's code and heap stay mapped until the OS restarts.
+
+### 3.3 Measuring threads
+
+- `native.threadStats` (owner setting, default off, read at app start): every 5 s the app's log gets
+  `threads: N tracked, M running, K ended and dropped; busiest ...` and up to 8 lines with name, priority, preferred
+  core (`-1` none), allowed core mask and CPU % of one core. At the normal end of the app: frames, GPU lock wait total
+  and per-thread CPU seconds (top 8).
+- Name threads with `pthread_setname_np(thread, name)` (new host import; names over 39 characters are cut; `ESRCH`
+  for a thread the app does not track). The name shows in the thread table, crash and hang reports and the stats
+  above. Before, every pthread was named `worker`.
+- The log of a windowed native app starts with one `start:` line: core masks, worker core, pthread placement mode,
+  pthread stack, free heap, memory request, JIT cap, clocks and whether the build has Vulkan.
+- `perf.overlay` is also drawn on the full-screen direct path, over the app's frame.
+
 ## 4. CPU core
 
 ### 4.1 Interpreter first
@@ -170,6 +215,9 @@ Rules:
   indirect branch.
 - Serialize writes and execution yourself. No thread may run code in a buffer while it is rewritten or destroyed.
   Publish the entry point only after `nxn_jit_end_write` succeeded.
+- Pass the real written range to `nxn_jit_end_write(h, offset, len)`: cache maintenance covers only that range. `len` 0
+  means from `offset` to the end of the buffer (the whole buffer when `offset` is 0), so avoid it for small writes in a
+  large buffer.
 - Keep x17 out of JIT instructions that may fault: the resume path clobbers it.
 - Always keep the interpreter. Choose the engine once at start from `nxn_capability_query`, and fall back when
   `emit` returns `nullptr` or `create` failed. Console verification of JIT is `NOT_RUN`; do not claim it.
@@ -313,7 +361,7 @@ Display rules:
   surface, retry next frame", update viewport and sizes only after `NXN_OK`. The frame loop in [3d-game.md](3d-game.md) (section B3)
   is the pattern.
 - Pacing: `nxn_display_swap` paces to the display. For a 30 Hz guest call `nxn_display_set_interval(disp, 2)`.
-  `NXN_DISPLAY_NO_VSYNC` is for fast-forward only; a fast-forward must not outrun audio pacing.
+  `NXN_DISPLAY_NO_VSYNC` publishes the frame and does not wait; it is for fast-forward only, and a fast-forward must not outrun audio pacing.
 - Vulkan: the swapchain format is `VK_FORMAT_R8G8B8A8_UNORM` / sRGB non-linear, FIFO present only, 2 or 3 images, usage
   only color attachment, transfer source and transfer destination. Recreate the swapchain on `VK_ERROR_OUT_OF_DATE_KHR`.
   The surface comes from `nxn_vk_proc("nxn_vk_wsi_create_surface")`. Build with `NEXVYN_VK_SHIMS=1` after

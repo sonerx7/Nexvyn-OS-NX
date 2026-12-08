@@ -54,7 +54,7 @@ Set `"minNative": "1.5"` when using the Native 1.5 imports (`nxn_app_busy`, `nxn
 Set `"minNative": "1.3"` when a package requires the [new imports](SDK_VERSIONS.md#native-sdk-releases).
 Use the region abilities returned by `nxn_vm_get` for VM selection. On the display owner thread,
 use the [GL pacing API](NATIVE_GRAPHICS.md) to set the interval and sample the compositor handoff.
-Use `nxn_cpu_info_get` for CPU dispatch and core masks and `mainStackKiB` for the hosted main thread's stack.
+Use `nxn_cpu_info_get` for CPU dispatch and core masks and `mainStackKiB` for the hosted main thread's stack (and, since OS 1.5.1, `threadStackKiB` for the default stack of pthreads).
 The [limits reference](NATIVE_LIMITS.md) covers worker placement, wait APIs, JIT and diagnostics.
 
 Use `nxn_input_pad_motion`, `nxn_input_pad_sticks` and `nxn_rumble_pad` with the same pad index as
@@ -155,7 +155,7 @@ What changes for the app:
 | Crashes | a fault in any thread of the app closes its window ("<app> stopped"), writes the crash line to its log and a report to `System/Logs/Crashes`; Nexvyn OS keeps running. The app still shares Nexvyn OS's process: a wild write can damage it, and there is no kernel memory isolation. |
 
 Settings `native.windowed` (default on) turns windowed native apps off; `native.enabled` turns both modes off;
-`native.windowedArena` is the global override. When unset, `minNative` 1.1 or later gets an arena and older packages use the OS allocator. In OS 1.4.6, `native.windowedArenaByApp` is a settings object whose keys are exact app IDs and whose values are booleans. For example, `{"native":{"windowedArenaByApp":{"example.port":false}}}` disables the arena for that port on its next launch. From OS 1.4.71 a package can decide for itself: `"allocator": "system"` in `app.json` selects the OS heap for that app (a port that needs one large contiguous block) and `"allocator": "arena"` asks for the arena; the field beats both settings and the launch log names the allocator used. Leave the port's `minNative` as declared to keep its existing TLS behavior. Allocations through the OS allocator must be freed by the port at close. `native.memoryReserveMB` (default 64) is
+`native.windowedArena` is the global override. When unset, `minNative` 1.1 or later gets an arena and older packages use the OS allocator. In OS 1.4.6, `native.windowedArenaByApp` is a settings object whose keys are exact app IDs and whose values are booleans. For example, `{"native":{"windowedArenaByApp":{"example.port":false}}}` disables the arena for that port on its next launch. From OS 1.4.71 a package can decide for itself: `"allocator": "system"` in `app.json` selects the OS heap for that app (a port that needs one large contiguous block) and `"allocator": "arena"` asks for the arena; the field beats both settings and the launch log names the allocator used. Leave the port's `minNative` as declared to keep its existing TLS behavior. From OS 1.5.1 an app on the OS allocator (either way) has its live blocks recorded, and the ones it leaves are given back when it ends, crashes or is stopped (a block holding a paused thread's state stays, as with the arena); still free your memory on a normal exit. `native.memoryReserveMB` (default 64) is
 the memory the apps' heaps leave free for Nexvyn OS.
 
 ## Examples
@@ -214,6 +214,14 @@ free heap, shell reserve and estimated bytes available above that reserve.
 estimate. It creates no reservation. Handle allocation failure independently.
 On an older host, use weak imports and check that the functions are present. Standalone
 builds return `NXN_ERR_UNSUPPORTED`.
+
+Clocks and temperature (OS 1.5.1, read only): check `NXN_CAP_POWER_THERMAL` (bit 45), initialize an
+`nxn_power_thermal` with `NXN_STRUCT_INIT` and call `nxn_power_thermal_get`. It fills the current CPU, GPU and
+memory clocks in Hz, the SoC and board temperatures in thousandths of a degree (`INT32_MIN` unknown), the load per
+core and of the GPU (`-1` unknown), the clock kind (`NXN_CLOCK_DEFAULT`, `_OFFICIAL`, `_BOOST`, `_OVERCLOCK`), the
+thermal step-downs and the dock state: the numbers of the performance overlay, refreshed about once a second. It
+changes nothing and needs no permission. An emulator and a stand-alone `.nro` return `NXN_ERR_UNSUPPORTED` (the bit
+is off there). Use it to adapt quality (frame skip, resolution) and to put the clocks in a bug report.
 
 Signatures (`<nexvyn/nxn_sys.h>`): `nxn_result nxn_memory_budget_get(nxn_memory_budget* out)` and
 `nxn_result nxn_memory_budget_request(uint64_t working_set_bytes)`. The struct has `free_heap_bytes`,
@@ -399,9 +407,14 @@ work. These priorities are below the shell (0x2C) and the system audio mixer (0x
 The app main thread keeps its existing policy. The grant is advisory and shares CPU time with other work. If the
 kernel refuses the selected placement, thread creation retries with the default core and the same priority limit.
 
-Without a hint, from OS 1.5.0 workers that ask for the default core run on the worker core the main thread does not
-use (core 2 while the main thread is on core 1), so a port's un-hinted threads (pthreads, SDL audio) no longer share
-core 0 with the shell. When the process mask offers no such core they stay on the default core. The owner setting
+Without a hint, from OS 1.5.0 workers that ask for the default core (`nxn_thread_start` with the default core, SDL
+audio) run on the worker core the main thread does not use (core 2 while the main thread is on core 1), so they no
+longer share core 0 with the shell. pthreads and `std::thread` are not placed by this setting or by the hint: libnx
+creates them at priority 0x3B and then allows them on the whole process mask, after the OS chose a core. The owner
+setting `native.workerAffinity` (OS 1.5.1, read at app start) changes that: `free` (default for now, pending a
+console measurement) leaves them on any core of the mask, `app` keeps them on cores 1 and 2 (the kernel balances),
+`pinned` gives each one core. Core 0 and core 3 are never given by `app` or `pinned`. When the process mask offers no
+such core, workers stay on the default core. The owner setting
 `native.workerCore` overrides this: `0` restores the old default core, `1` or `2` picks a core, `-1` follows the
 main thread. A hint still takes precedence for the threads created while it is active.
 
@@ -1172,8 +1185,9 @@ Global rules across all `<nexvyn/*.h>` headers (`nxn_base.h`):
 | `targetNative` | string | `minNative` (else `"1.0"`) | Native behavior level tested against; e.g. `"1.4"` opts into `NXN_FAULT_TRAP` delivery (`BRK`/`UDF`), `"2.0"` enables responsive defaults. |
 | `minSdk` / `targetSdk` | string | `"1.10"` | Script SDK floor required by the package format and tested SDK behavior target. |
 | `mainStackKiB` | number | `512` KiB (`256..8192`) | Hosted main-thread stack size, rounded up to a multiple of `4` KiB; out-of-range/invalid values are ignored (Native 1.3). |
+| `threadStackKiB` | number | `128` KiB (`128..8192`) | OS 1.5.1: default stack of the app's `pthread` / `std::thread` threads that ask for no stack size, rounded up to a multiple of `4` KiB; missing/invalid keeps `128` KiB. Explicit stack sizes are never changed. Stack is real memory (60 threads x 1 MiB = 60 MiB). Does not change `getrlimit(RLIMIT_STACK)` (still `8 MiB`). |
 | `memory` | number | none (`1..16384` MiB) | Heap budget requested at launch; checked against free heap minus OS reserve and bounds `nxn_vm_*` charges; out-of-range ignored. |
-| `grants` | string[] | omitted | Native 1.5 optional permission gates: `"jit"` (`NXN_CAP_JIT`) and `"fault"` (`NXN_CAP_FAULT_HANDLER` / `NXN_VM_AUTO_COMMIT`). Global OS settings remain master switches; omitting `"grants"` preserves setting-only behavior; unknown entries are logged once and ignored. |
+| `grants` | string[] | omitted | Native 1.5 optional permission gates: `"jit"` (`NXN_CAP_JIT`) and `"fault"` (`NXN_CAP_FAULT_HANDLER`, `NXN_VM_AUTO_COMMIT`, `nxn_vm_watch`, `nxn_vm_watch_collect`, `nxn_vm_write`). Global OS settings remain master switches; omitting `"grants"` preserves setting-only behavior; unknown entries are logged once and ignored. |
 | `permissions` | string[] | `[]` | Enforced native permissions: `"network"` (BSD sockets/resolver) and `"notifications"` (`nxn_notify`), queryable via `nxn_perm_query` / `nxn_perm_request`. |
 | `loadingHint` | boolean | `false` | SDK 1.13: extends the not-responding dialog ceiling from 5 s to 120 s once a frame is shown. Native 1.5 apps can also extend dynamically with `nxn_app_busy`. |
 | `liveResize` | boolean | host policy | Windowed apps with `minNative` >= `"1.1"`: opts into or out of live resize delivery (subject to `native.liveResize`). |
@@ -1422,7 +1436,7 @@ All `nxn_jit.h` paths are on by default since OS 1.4.4 (console `NOT_RUN`; an ex
 | `nxn_jit_create_near(bytes, anchor, max_distance, out)` | Allocates JIT buffer with `rx` within `max_distance` (<= 128 MiB) of `anchor` with guard pages on both sides. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_UNSUPPORTED` | 1.4 | `NXN_CAP_JIT` (`native.windowedJit` + `"jit"` grant) |
 | `nxn_jit_get(j, out)` | Reads `rw`, `rx`, and `bytes` into `nxn_jit_info`. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
 | `nxn_jit_begin_write(j)` | Pre-write hook (not an execution lock; app synchronizes writes vs execution). | Writing thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
-| `nxn_jit_end_write(j, offset, len)` | Cleans dcache (`rw`) and invalidates icache (`rx`) for `[offset, offset+len)` (`len == 0` = whole buffer). | Writing thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
+| `nxn_jit_end_write(j, offset, len)` | Cleans dcache (`rw`) and invalidates icache (`rx`) for `[offset, offset+len)` (`len == 0` = from `offset` to the end of the buffer; the whole buffer when `offset` is `0`). | Writing thread | `NXN_OK`, `NXN_ERR_INVALID` | 1.0 | `NXN_CAP_JIT` |
 | `nxn_jit_destroy(j)` | Frees JIT handle and both mappings (NULL ignored; no thread may execute in it). | Any app thread | void | 1.0 | `NXN_CAP_JIT` |
 | `nxn_fault_handler_set(fn, user)` | Installs/clears (`fn == NULL`) single app fault handler (`NXN_FAULT_TRAP` requires `targetNative` >= `"1.4"`). | Any app thread (callback on faulting thread) | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.0 | `NXN_CAP_FAULT_HANDLER` (`native.windowedFaultHandler` + `"fault"` grant) |
 | `nxn_mem_guard(block, offset, len, mode)` | Protects a 4 KiB-aligned subrange of an app `malloc`/`memalign` block (max 32 ranges; never pass guarded range to `nxn_*`/libc). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY` | 1.0 | `NXN_CAP_GUARD_PAGES` (`native.windowedGuardPages`) |

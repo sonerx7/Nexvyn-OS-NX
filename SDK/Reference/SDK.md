@@ -213,6 +213,8 @@ for ports and heavy native apps. Check capabilities or return values before usin
 | `app.json` (`"grants"`) | `"grants": ["jit", "fault"]` gates `NXN_CAP_JIT` and `NXN_CAP_FAULT_HANDLER` alongside the global settings (`native.windowedJit`, `native.windowedFaultHandler`). Manifests without a `grants` key keep the setting-only behavior; unknown grant names are logged and ignored. |
 | `nxn_app.h` | `nxn_app_busy(seconds)` (capability `NXN_CAP_APP_BUSY`, bit 44): marks the app as working for `seconds` (clamped to 1..600) so the not-responding check waits until the deadline; repeated calls extend it up to 600 s from now. A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`. When a native app stops responding, the OS writes one all-thread hang report per episode (PC, SP, backtrace). |
 | `nxn_power.h` | `nxn_power_perf_hint(hint)` (`NXN_PERF_NORMAL`, `NXN_PERF_LOADING`): requests the existing official loading CPU boost only, capped at 20 s with a 60 s cooldown after a hint-only boost ends. The user's `perf.loadBoost` and `perf.official` settings stay masters. A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`. |
+| `nxn_sys.h` (OS 1.5.1) | `nxn_power_thermal_get(&out)` (capability `NXN_CAP_POWER_THERMAL`, bit 45, real hardware only): read-only clocks, temperatures, per-core and GPU load, clock kind, thermal step-downs and dock state, the numbers of the performance overlay. An emulator and a stand-alone `.nro` return `NXN_ERR_UNSUPPORTED`. |
+| `app.json` (OS 1.5.1) | `"threadStackKiB"` (128 to 8192): stack of pthreads that ask for no size. Thread hygiene: `pthread_detach` works, 256 threads at the same time, `svcSetThreadPriority` clamped to 0x2D-0x3F, `pthread_setname_np`, `posix_memalign`, `getline` / `getdelim` are host imports. |
 
 The OS also logs the OpenGL extension list once per app when its context opens (including `GL_ARB_get_program_binary`
 presence) and counts the browser WebAssembly JIT code-memory object in resource reporting.
@@ -338,7 +340,7 @@ Keep patterns anchored and simple, or split long text first.
 
 **Performance panel.** Switch on the on-screen panel with Ctrl+Alt+P (or L+R+ZL+ZR on a controller; it is the setting
 `perf.overlay`, off by default). It shows frame time and its phases, skipped frames, RAM and GPU lock time for the
-whole system. Use it to tune your app: open the app, watch the numbers while it is busy and again while it idles
+whole system. Since OS 1.5.1 it is also drawn over the app's frame on the full-screen direct path (`native.fullscreenDirect`); before, only on the composed desktop. Use it to tune your app: open the app, watch the numbers while it is busy and again while it idles
 (see *Idle apps*: returning `false` from `update` should lower the frame cost). Quote numbers from the console, not from an emulator.
 `fullscreenPause` (section 1) is documented for native apps; script apps do not need it.
 

@@ -16,7 +16,9 @@ Auto-commit lets a large region stay uncommitted. The first touch of an uncommit
 Requirements:
 
 - `native.windowedFaultHandler` is on (the default since OS 1.4.4) and, when `app.json` declares `"grants"`, it lists
-  `"fault"`. Without it, `nxn_vm_reserve` answers `NXN_ERR_UNSUPPORTED`.
+  `"fault"`. Without it, `nxn_vm_reserve` answers `NXN_ERR_UNSUPPORTED`. The `"fault"` grant also gates
+  `nxn_fault_handler_set`, `nxn_vm_watch`, `nxn_vm_watch_collect` and `nxn_vm_write` (each answers
+  `NXN_ERR_UNSUPPORTED` without it).
 - The region uses a sparse backend. The H backend never serves auto-commit, so an `NXN_VM_AUTO_COMMIT` reserve that
   only H could serve also answers `NXN_ERR_UNSUPPORTED`. Add `NXN_VM_NEED_SPARSE` to make the choice explicit.
 

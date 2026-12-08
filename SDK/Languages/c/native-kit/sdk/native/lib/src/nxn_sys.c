@@ -13,6 +13,11 @@ nxn_result nxn_memory_budget_get(nxn_memory_budget* out) {
     return NXN_ERR_UNSUPPORTED;
 }
 
+nxn_result nxn_power_thermal_get(nxn_power_thermal* out) {
+    if (!out || out->size < 8) return NXN_ERR_INVALID;
+    return NXN_ERR_UNSUPPORTED; /* a stand-alone .nro has no clock service of Nexvyn OS */
+}
+
 nxn_result nxn_memory_budget_request(uint64_t working_set_bytes) {
     (void)working_set_bytes;
     return NXN_ERR_UNSUPPORTED;

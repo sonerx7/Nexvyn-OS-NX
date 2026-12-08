@@ -253,7 +253,12 @@ int getrlimit(int resource, struct rlimit* rl) {
     if (!rl) return NXC_FAIL(EFAULT);
     rl->rlim_cur = rl->rlim_max = RLIM_INFINITY;
     if (resource == RLIMIT_NOFILE) rl->rlim_cur = rl->rlim_max = 1024;
-    if (resource == RLIMIT_STACK) rl->rlim_cur = 8u << 20;
+    if (resource == RLIMIT_STACK) {
+        /* What the calling thread really has (a pthread gets libnx's 128 KiB unless it asks, or app.json
+         * "threadStackKiB" in a window), not Linux's 8 MiB: code sizing its recursion or locals by it stays inside. */
+        Thread* self = threadGetSelf();
+        rl->rlim_cur = self && self->stack_sz ? (rlim_t)self->stack_sz : (rlim_t)(128u << 10);
+    }
     if (resource == RLIMIT_CORE) rl->rlim_cur = rl->rlim_max = 0;
     return 0;
 }
@@ -296,8 +301,8 @@ static int map_clock(clockid_t* id, int* cpu) {
         case CLOCK_MONOTONIC_COARSE:
         case CLOCK_BOOTTIME:
         case CLOCK_BOOTTIME_ALARM: *id = CLOCK_MONOTONIC; return 0;
-        case CLOCK_PROCESS_CPUTIME_ID:
-        case CLOCK_THREAD_CPUTIME_ID: *cpu = 1; return 0;
+        case CLOCK_PROCESS_CPUTIME_ID: *cpu = 1; return 0;
+        case CLOCK_THREAD_CPUTIME_ID: *cpu = 2; return 0;
         default: return -1;
     }
 }
@@ -306,8 +311,18 @@ int __wrap_clock_gettime(clockid_t id, struct timespec* ts) {
     int cpu;
     if (!ts) return NXC_FAIL(EFAULT);
     if (map_clock(&id, &cpu) != 0) return NXC_FAIL(EINVAL);
+    if (cpu == 2) {
+        /* CLOCK_THREAD_CPUTIME_ID: the calling thread's own CPU time (the kernel's tick count of the thread) */
+        uint64_t d = nxn_thread_cpu_ns();
+        if (d) {
+            ts->tv_sec = (time_t)(d / 1000000000ull);
+            ts->tv_nsec = (long)(d % 1000000000ull);
+            return 0;
+        }
+    }
     if (cpu) {
-        /* The kernel gives no CPU time of a process or thread: report the time since the first call (an upper bound). */
+        /* No CPU time of the whole process (nor of the thread when the kernel does not report it): the time since the
+         * first call (an upper bound). */
         static uint64_t start;
         uint64_t now = nxc_now_ns();
         if (!start) start = now;

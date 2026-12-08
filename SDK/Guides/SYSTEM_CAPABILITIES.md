@@ -110,6 +110,7 @@ nxn_app_busy(60);                        /* before a long, healthy load */
 | Capability | Header | Calls | Since | Status |
 |---|---|---|---|---|
 | Memory budget (`NXN_CAP_MEMORY_BUDGET`) | `nxn_sys.h` | `nxn_memory_budget_get`, `nxn_memory_budget_request` | Native 1.2 | not stated |
+| Clocks and temperature (`NXN_CAP_POWER_THERMAL`) | `nxn_sys.h` | `nxn_power_thermal_get` (read only) | OS 1.5.1 | emulator: `NXN_ERR_UNSUPPORTED`; console `NOT_RUN` |
 | App heap and manifest `"memory"` | `app.json` | `"memory"` (MiB, 1 to 16384) | not stated | not stated |
 | Allocator choice | `app.json` | `"allocator": "arena"` or `"system"` | OS 1.4.71 | not stated |
 
@@ -249,6 +250,7 @@ report per episode (Native 1.5). Status: host. See `NATIVE_KIT.md` for the repor
 | `fullscreenPause` | Shell frees caches while the app is fullscreen and focused | not stated |
 | `vulkan` | Declares a Vulkan-aware module; does not switch Vulkan on | not stated |
 | `mainStackKiB` | Main thread stack, 256 to 8192 | Native 1.3 |
+| `threadStackKiB` | Default pthread stack, 128 to 8192 | OS 1.5.1 |
 | `window` | `width`, `height`, `minWidth`, `minHeight`, `resizable` | not stated |
 
 ## 10. Packaging
