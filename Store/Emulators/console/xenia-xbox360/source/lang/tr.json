@@ -20,6 +20,8 @@
   "error.data_incompatible": "Bu ROM biçimi desteklenmiyor.",
   "error.vk_init": "Vulkan grafik aygıtı başlatılamadı.",
   "error.vk_unavail": "Bu sistemde Vulkan kullanılamıyor.",
+  "gpu.vk_fallback": "Vulkan başlatılamadı (%s). Bu oyun CPU önizlemesiyle çalışıyor.",
+  "gpu.vk_fail_quit": "Vulkan başlatılamadı (%s). Xenia şimdi kapanıyor; bir sonraki oyun CPU önizlemesiyle başlar.",
   "tab.library": "Kütüphane",
   "tab.settings": "Ayarlar",
   "tab.controls": "Kontroller",

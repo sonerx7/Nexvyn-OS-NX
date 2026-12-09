@@ -20,6 +20,8 @@
   "error.data_incompatible": "不支持此 ROM 格式。",
   "error.vk_init": "无法初始化 Vulkan 设备。",
   "error.vk_unavail": "当前系统不支持 Vulkan。",
+  "gpu.vk_fallback": "无法启动 Vulkan（%s）。此游戏使用 CPU 预览运行。",
+  "gpu.vk_fail_quit": "无法启动 Vulkan（%s）。Xenia 现在关闭；下次启动游戏将使用 CPU 预览。",
   "tab.library": "游戏库",
   "tab.settings": "设置",
   "tab.controls": "控制",

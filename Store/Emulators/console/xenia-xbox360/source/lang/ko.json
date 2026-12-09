@@ -20,6 +20,8 @@
   "error.data_incompatible": "지원되지 않는 ROM 형식입니다.",
   "error.vk_init": "Vulkan 장치를 초기화할 수 없습니다.",
   "error.vk_unavail": "이 시스템에서 Vulkan을 사용할 수 없습니다.",
+  "gpu.vk_fallback": "Vulkan을 시작할 수 없습니다(%s). 이 게임은 CPU 미리보기로 실행됩니다.",
+  "gpu.vk_fail_quit": "Vulkan을 시작할 수 없습니다(%s). Xenia를 종료합니다. 다음 게임은 CPU 미리보기로 시작됩니다.",
   "tab.library": "라이브러리",
   "tab.settings": "설정",
   "tab.controls": "조작",

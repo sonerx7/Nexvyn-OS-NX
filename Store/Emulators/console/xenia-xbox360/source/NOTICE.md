@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This port packages Xenia Canary (Xbox 360 Emulator Research Project) for Nexvyn OS on Nintendo Switch.
+This port packages Xenia Canary (Xbox 360 Emulator Research Project) for Nexvyn OS.
 
 - **Xenia Canary**: BSD 3-Clause License (see `LICENSE`)
 - **xbyak_aarch64**: BSD 3-Clause License

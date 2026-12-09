@@ -20,6 +20,8 @@
   "error.data_incompatible": "Ce format de ROM n'est pas pris en charge.",
   "error.vk_init": "Impossible d'initialiser le périphérique Vulkan.",
   "error.vk_unavail": "Vulkan est indisponible sur ce système.",
+  "gpu.vk_fallback": "Vulkan n'a pas pu démarrer (%s). Ce jeu utilise l'aperçu CPU.",
+  "gpu.vk_fail_quit": "Vulkan n'a pas pu démarrer (%s). Xenia se ferme maintenant ; le prochain jeu utilisera l'aperçu CPU.",
   "tab.library": "Bibliothèque",
   "tab.settings": "Paramètres",
   "tab.controls": "Contrôles",

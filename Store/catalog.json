@@ -12201,13 +12201,13 @@
         "ko": "Xenia는 Switch용 Nexvyn OS에 Xbox 360 에뮬레이션을 제공합니다. AArch64 (A64) JIT를 갖춘 Xenia Canary 코어, 내장 HLE 커널(xboxkrnl + xam), 가벼운 CPU 미리보기를 사용합니다(실제 GPU를 쓰는 Vulkan은 설정 > 비디오에서 선택 가능, 실험 기능). Port by sonerx7.\n\n• BIOS 파일 불필요, 오픈 소스 데모 게임 2개(Anarch360, Neon Break) 포함\n• .xex, .iso, Games on Demand, XBLA/STFS 패키지를 SD 카드에서 바로 열고, 손상되었거나 지원하지 않는 파일은 알기 쉬운 오류로 알려 줍니다\n• 커버 이미지 라이브러리, 검색, 정렬, 필터, 즐겨찾기, 마지막 플레이, 플레이 시간, 게임별 시작 모드\n• 기본은 창 모드, 버튼·Alt + Enter·ZL + ZR + R3로 전체 화면, FPS와 CPU·GPU 백엔드를 보여 주는 HUD\n• 작은 홈브루 타이틀은 잘 실행되지만 대부분의 상용 게임은 이 하드웨어에 너무 무겁습니다.",
         "zh": "Xenia 为 Switch 上的 Nexvyn OS 带来 Xbox 360 模拟：采用带 AArch64 (A64) JIT 的 Xenia Canary 核心、内置 HLE 内核（xboxkrnl + xam），以及轻量的 CPU 预览（可在 设置 > 视频 中选择使用真实 GPU 的 Vulkan，属实验功能）。Port by sonerx7。\n\n• 无需 BIOS 文件；附带两款开源演示游戏（Anarch360 和 Neon Break）\n• 直接从 SD 卡打开 .xex、.iso、Games on Demand 和 XBLA/STFS 游戏包，损坏或不支持的文件会给出清楚的错误提示\n• 带封面的游戏库，支持搜索、排序、筛选、收藏、上次游玩和游玩时间；可按游戏设置启动方式\n• 默认以窗口运行；用按钮、Alt + Enter 或 ZL + ZR + R3 切换全屏；HUD 显示 FPS、CPU 与 GPU 后端\n• 小型自制游戏运行良好；大多数商业游戏对此硬件来说过于沉重。"
       },
-      "version": "0.6.6",
+      "version": "0.6.7",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 12696980,
-      "sha256": "fb82099c9a05942500ab8ea7440d6bb401940413347ccb3d9afd77a117ad2593",
+      "size": 12699522,
+      "sha256": "4b6027e56520aa3b01e340743973adff356ef0eaab75aa91fcd97e3033458ca3",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -12236,14 +12236,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.6.6: Vulkan can be chosen again: Settings > Video > GPU Backend offers CPU preview and Vulkan, the choice is saved, and each game can override it in its details. Vulkan uses the real GPU through the Nexvyn OS driver and is experimental: it could not be tested yet, so the CPU preview stays the default. Menus stay short and the in-game toolbar keeps one row; in a narrow window or with the touch pad it shows Menu, Full screen and Stop. The log now shows the load hints, the code memory in use and the thread count at Stop.",
-        "tr": "0.6.6: Vulkan yeniden seçilebiliyor: Ayarlar > Görüntü > GPU Arka Ucu, CPU önizleme ve Vulkan seçeneklerini sunuyor, seçim kaydediliyor ve her oyun kendi ayrıntılarında bunu değiştirebiliyor. Vulkan, Nexvyn OS sürücüsü üzerinden gerçek GPU’yu kullanıyor ve deneysel: henüz test edilemedi, bu yüzden varsayılan CPU önizleme olarak kalıyor. Menüler kısa kalıyor ve oyun içi araç çubuğu tek satır; dar pencerede ya da dokunmatik kol açıkken Menü, Tam ekran ve Durdur düğmelerini gösteriyor. Günlük artık yükleme ipuçlarını, kullanılan kod belleğini ve Durdur anındaki iş parçacığı sayısını gösteriyor.",
-        "de": "0.6.6: Vulkan ist wieder wählbar: Einstellungen > Video > GPU-Backend bietet CPU-Vorschau und Vulkan, die Wahl wird gespeichert, und jedes Spiel kann sie in seinen Details überschreiben. Vulkan nutzt die echte GPU über den Nexvyn-OS-Treiber und ist experimentell: Es konnte noch nicht getestet werden, daher bleibt die CPU-Vorschau Standard. Die Menüs bleiben kurz, und die Spielleiste bleibt einzeilig; in einem schmalen Fenster oder mit Touch-Pad zeigt sie Menü, Vollbild und Stopp. Das Protokoll zeigt jetzt die Lade-Hinweise, den belegten Code-Speicher und die Thread-Zahl beim Stoppen.",
-        "es": "0.6.6: Vulkan vuelve a poder elegirse: Ajustes > Vídeo > Motor gráfico (GPU) ofrece vista previa por CPU y Vulkan, la elección se guarda y cada juego puede cambiarla en sus detalles. Vulkan usa la GPU real mediante el controlador de Nexvyn OS y es experimental: aún no se pudo probar, así que la vista previa por CPU sigue como predeterminada. Los menús siguen siendo cortos y la barra del juego ocupa una sola fila; en una ventana estrecha o con el mando táctil muestra Menú, Pantalla completa y Detener. El registro muestra ahora los avisos de carga, la memoria de código en uso y el número de hilos al detener.",
-        "fr": "0.6.6 : Vulkan peut de nouveau être choisi : Paramètres > Vidéo > Moteur GPU propose l'aperçu CPU et Vulkan, le choix est enregistré, et chaque jeu peut le remplacer dans ses détails. Vulkan utilise le vrai GPU via le pilote de Nexvyn OS et reste expérimental : il n'a pas encore pu être testé, l'aperçu CPU reste donc le choix par défaut. Les menus restent courts et la barre en jeu tient sur une ligne ; dans une fenêtre étroite ou avec la manette tactile, elle affiche Menu, Plein écran et Arrêter. Le journal indique désormais les signaux de chargement, la mémoire de code utilisée et le nombre de threads à l'arrêt.",
-        "ja": "0.6.6: Vulkan を再び選べるようになりました。設定 > ビデオ > GPUバックエンド で CPU プレビューと Vulkan を選べ、選択は保存され、ゲームごとに詳細画面で変更できます。Vulkan は Nexvyn OS のドライバーを通じて実際の GPU を使う実験的な機能です。まだテストできていないため、既定は CPU プレビューのままです。メニューは短く保たれ、ゲーム中のツールバーは 1 行です。狭いウィンドウやタッチパッド使用時は メニュー、全画面、停止 を表示します。ログに読み込みヒント、使用中のコードメモリ、停止時のスレッド数が出るようになりました。",
-        "ko": "0.6.6: Vulkan을 다시 선택할 수 있습니다. 설정 > 비디오 > GPU 백엔드에서 CPU 미리보기와 Vulkan 중 고를 수 있고, 선택은 저장되며, 게임마다 상세 정보에서 바꿀 수 있습니다. Vulkan은 Nexvyn OS 드라이버를 통해 실제 GPU를 쓰는 실험 기능입니다. 아직 테스트하지 못해 기본값은 CPU 미리보기로 유지됩니다. 메뉴는 짧게 유지되고 게임 중 도구 모음은 한 줄입니다. 좁은 창이나 터치 패드 사용 시 메뉴, 전체 화면, 중지만 표시합니다. 이제 로그에 로딩 힌트, 사용 중인 코드 메모리, 중지 시 스레드 수가 기록됩니다.",
-        "zh": "0.6.6：可以再次选择 Vulkan：设置 > 视频 > GPU 后端 提供 CPU 预览和 Vulkan，选择会被保存，每个游戏还可在详情中单独设置。Vulkan 通过 Nexvyn OS 驱动使用真实 GPU，属于实验功能：目前尚未能测试，因此默认仍为 CPU 预览。菜单保持简短，游戏内工具栏只占一行；在窄窗口或开启触控手柄时显示 菜单、全屏 和 停止。日志现在会记录加载提示、使用中的代码内存以及停止时的线程数。"
+        "en": "0.6.7: Vulkan is updated for Nexvyn OS 1.5.3 but stays a choice: the CPU preview remains the default in Settings > Video, because no Vulkan game picture is confirmed yet. If Vulkan is not available, the game runs with the CPU preview. If Vulkan fails after it started, Xenia closes cleanly and the next game start uses the CPU preview. Crashes on the Vulkan fallback path are fixed.",
+        "tr": "0.6.7: Vulkan, Nexvyn OS 1.5.3 için güncellendi ama seçenek olarak kalıyor: Vulkan ile oyun görüntüsü henüz doğrulanmadığı için Ayarlar > Görüntü altında varsayılan CPU önizleme. Vulkan yoksa oyun CPU önizlemesiyle açılır. Vulkan başladıktan sonra hata verirse Xenia düzgünce kapanır ve sonraki oyun CPU önizlemesiyle başlar. Vulkan geri dönüş yolundaki çökmeler giderildi.",
+        "de": "0.6.7: Vulkan ist für Nexvyn OS 1.5.3 aktualisiert, bleibt aber eine Option: Die CPU-Vorschau bleibt Standard unter Einstellungen > Video, da noch kein Spielbild über Vulkan bestätigt ist. Ist Vulkan nicht verfügbar, läuft das Spiel mit der CPU-Vorschau. Scheitert Vulkan nach dem Start, wird Xenia sauber beendet und der nächste Spielstart nutzt die CPU-Vorschau. Abstürze beim Vulkan-Rückfall sind behoben.",
+        "es": "0.6.7: Vulkan se actualiza para Nexvyn OS 1.5.3 pero sigue siendo una opción: la vista previa CPU sigue siendo la predeterminada en Ajustes > Vídeo, porque aún no hay imagen de juego confirmada con Vulkan. Si Vulkan no está disponible, el juego usa la vista previa CPU. Si Vulkan falla tras iniciarse, Xenia se cierra limpiamente y el próximo juego usa la vista previa CPU. Se corrigen los cierres en el paso de respaldo de Vulkan.",
+        "fr": "0.6.7 : Vulkan est mis à jour pour Nexvyn OS 1.5.3 mais reste un choix : l'aperçu CPU reste le mode par défaut dans Réglages > Vidéo, car aucune image de jeu via Vulkan n'est encore confirmée. Si Vulkan n'est pas disponible, le jeu utilise l'aperçu CPU. Si Vulkan échoue après le démarrage, Xenia se ferme proprement et le prochain jeu utilise l'aperçu CPU. Les plantages lors du repli Vulkan sont corrigés.",
+        "ja": "0.6.7: Vulkan を Nexvyn OS 1.5.3 向けに更新しましたが、選択肢のままです。Vulkan でのゲーム画面がまだ確認されていないため、設定 > ビデオの既定は CPU プレビューのままです。Vulkan が使えない場合、ゲームは CPU プレビューで動作します。Vulkan が開始後に失敗した場合、Xenia は正常に終了し、次のゲームは CPU プレビューで起動します。Vulkan フォールバック時のクラッシュを修正しました。",
+        "ko": "0.6.7: Vulkan을 Nexvyn OS 1.5.3에 맞게 업데이트했지만 선택 항목으로 남습니다. Vulkan 게임 화면이 아직 확인되지 않아 설정 > 비디오의 기본값은 CPU 미리보기입니다. Vulkan을 쓸 수 없으면 게임은 CPU 미리보기로 실행됩니다. Vulkan이 시작 후 실패하면 Xenia가 정상 종료되고 다음 게임은 CPU 미리보기로 시작됩니다. Vulkan 대체 경로의 충돌을 수정했습니다.",
+        "zh": "0.6.7：Vulkan 已针对 Nexvyn OS 1.5.3 更新，但仍是可选项：由于尚未确认 Vulkan 游戏画面，设置 > 视频中的默认项仍为 CPU 预览。Vulkan 不可用时，游戏使用 CPU 预览运行。Vulkan 启动后失败时，Xenia 会正常关闭，下次启动游戏使用 CPU 预览。修复了 Vulkan 回退路径上的崩溃。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -12257,8 +12257,12 @@
       ],
       "players": "1",
       "added": "2026-12-02",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "history": [
+        {
+          "version": "0.6.7",
+          "date": "2026-12-10"
+        },
         {
           "version": "0.6.6",
           "date": "2026-12-09"
