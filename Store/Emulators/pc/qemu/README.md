@@ -34,6 +34,10 @@ large PC OS boots slower than on a desktop.
 - **Controller**: moves the pointer and sends keys; change the buttons on the
   controller mapping screen (Settings > Controls, or the machine menu)
 - **Touch**: acts as a mouse pointer
+- **Touch controls** (Settings > Controls, off by default): an on-screen controller with d-pad, A/B/X/Y,
+  L/R/ZL/ZR, Minus and a pointer stick; its buttons follow the controller mapping
+- **Menu bar**: Machine, Media (CD, floppy, snapshots), View, Hardware (RAM, number of CPUs), Settings and Help;
+  CPU model, video card and the code cache are in Edit machine and Settings
 - The machine pauses while the window is in the background (Settings)
 - Settings > Reset all settings (or Settings > Reset to defaults in the menu bar)
   puts every setting back to its default; machines and language stay

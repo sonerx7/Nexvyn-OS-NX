@@ -155,6 +155,8 @@
     "audio_unavailable": "El sonido no está disponible en esta versión: el invitado funciona sin salida de tarjeta de sonido.",
     "pointer": "Puntero",
     "pointer_speed": "Velocidad del puntero con stick: {0}",
+    "touch_pad": "Controles táctiles",
+    "touch_pad_hint": "Muestra un mando en la pantalla mientras una máquina funciona. Sus botones actúan como los botones de Switch de Botones del mando; su palanca mueve el puntero. Los toques sobre el mando no llegan al invitado.",
     "mapping": "Botones del mando",
     "mapping_fixed": "Cruceta: teclas de flecha. Stick izquierdo: puntero. Stick derecho: rueda. + abre el menú. Son fijos.",
     "reset_mapping": "Restablecer botones",
@@ -285,6 +287,8 @@
   },
   "mb": {
     "machine": "Máquina",
+    "media": "Medios",
+    "hardware": "Hardware",
     "view": "Vista",
     "settings": "Ajustes",
     "help": "Ayuda",

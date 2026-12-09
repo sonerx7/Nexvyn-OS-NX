@@ -155,6 +155,8 @@
     "audio_unavailable": "Bu sürümde ses yok: konuk sistem ses kartı çıkışı olmadan çalışır.",
     "pointer": "İşaretçi",
     "pointer_speed": "Çubuk işaretçi hızı: {0}",
+    "touch_pad": "Dokunmatik kontroller",
+    "touch_pad_hint": "Makine çalışırken ekranda bir kumanda gösterir. Tuşları Kumanda tuşları bölümündeki Switch tuşları gibi çalışır; çubuğu işaretçiyi oynatır. Kumandaya dokunmak misafire gitmez.",
     "mapping": "Kumanda düğmeleri",
     "mapping_fixed": "Yön tuşları: ok tuşları. Sol çubuk: işaretçi. Sağ çubuk: kaydırma tekerleği. + menüyü açar. Bunlar sabittir.",
     "reset_mapping": "Düğmeleri sıfırla",
@@ -285,6 +287,8 @@
   },
   "mb": {
     "machine": "Makine",
+    "media": "Ortam",
+    "hardware": "Donanım",
     "view": "Görünüm",
     "settings": "Ayarlar",
     "help": "Yardım",

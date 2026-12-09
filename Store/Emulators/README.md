@@ -2,7 +2,7 @@
 
 - [Handheld](handheld/) (4)
 - [Console](console/) (7)
-- [PC / Computer](pc/) (2)
+- [PC / Computer](pc/) (3)
 - [Arcade](arcade/) (0)
 - [Multi-System](multi/) (1)
 - [Others](other/) (0)

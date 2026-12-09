@@ -1,4 +1,4 @@
-# DOSBox-X 1.1.4 (Beta, Nexvyn OS 1.5.1)
+# DOSBox-X 1.1.5 (Nexvyn OS 1.5.1)
 
 DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
 `grants: ["jit","fault"]`, `allocator: "system"`, `threadStackKiB: 1024`.
@@ -14,7 +14,11 @@ DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
   game in a window. Settings > Reset all and the key capture work.
 - 1.1.4: the window mode (full screen or window) is remembered across starts; file pickers list only the
   extensions DOSBox-X can load.
-- Not yet tested on a Switch console.
+- 1.1.5: new launcher in the same layout as the other Nexvyn emulators (library with a detail card, search,
+  sort, grid or list and favorites; Settings with tabs and Reset all; Help; a page per game); sharp text in full
+  screen (the surface uses the screen's real pixels); on-screen touch controls (Settings > Controls, off by
+  default); shorter menus with a save-state slot picker.
+- The test environment ignores page permissions, so these results are not console proof.
 
 ## Included
 
@@ -29,6 +33,5 @@ DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
 
 - Console proof: real-mode and protected-mode games with sound, keyboard,
   relative mouse and controller.
-- The package is unsigned; the entry stays in `Store/Beta/` until it is signed.
 
 No commercial games, BIOS or proprietary files are included.

@@ -155,6 +155,8 @@
     "audio_unavailable": "Sound is not available in this version: the guest runs without a sound card output.",
     "pointer": "Pointer",
     "pointer_speed": "Stick pointer speed: {0}",
+    "touch_pad": "Touch controls",
+    "touch_pad_hint": "Shows a controller on the screen while a machine runs. Its buttons work like the Switch buttons in Controller buttons; its stick moves the pointer. Touches on the controller do not reach the guest.",
     "mapping": "Controller buttons",
     "mapping_fixed": "D-pad: arrow keys. Left stick: pointer. Right stick: scroll wheel. +: machine menu. These are fixed.",
     "reset_mapping": "Reset buttons",
@@ -285,6 +287,8 @@
   },
   "mb": {
     "machine": "Machine",
+    "media": "Media",
+    "hardware": "Hardware",
     "view": "View",
     "settings": "Settings",
     "help": "Help",

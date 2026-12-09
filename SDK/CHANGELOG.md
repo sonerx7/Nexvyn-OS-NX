@@ -5,6 +5,17 @@ where marked, from the headers and tools in this folder. Browser, App Market and
 the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.5.1**, SDK **1.16**,
 Native SDK **1.5**, native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
 
+## 1.5.3 (Native SDK 1.5, candidate)
+
+Host tests and OS build passed; nothing ran on a console yet. No ABI change.
+
+- Allocation in a windowed app on the per-app heap no longer takes the OS-wide RAM admission lock unless the heap must grow (`malloc`, `calloc`, `memalign`); no rebuild needed.
+- Measurement: app logs get `clocks now:` / `clocks at the end:` lines (CPU / GPU / MEM MHz and clock kind) and, by default, a close summary with thread priority, core and mask; setting `native.closeSummary` (default on) turns them off.
+Speed only; no new symbol, no ABI change, ABI v1 stays add-only. Rebuild an app to get the library changes. Not measured on a console.
+- `nxn_fs_read` and the `nxn_file_write*` helpers move big blocks with `read()` / `write()` requests of up to 1 MiB instead of 1 KiB stdio refills (the C library gives every `FILE` a 1 KiB buffer on the console, so one file-system request per KiB). Results, names, atomic temp-then-rename and error codes are the same.
+- Compat layer: `fopen` of a regular file in a full-screen app now sets a 64 KiB stdio buffer (read, `+`) or 32 KiB (`w`, `a`). A windowed app already got this from Nexvyn OS. `setvbuf` called by the app afterwards still wins.
+- Nexvyn OS side (no app change needed): a windowed app opening a file for write or append gets a 32 KiB buffer (was 1 KiB); `.nxvapp` install is faster (see the release notes).
+
 ## 1.5.1 (Native SDK 1.5, candidate)
 
 Host tests, OS build and emulator runs passed; nothing ran on a console yet. All additions are add-only on ABI v1.

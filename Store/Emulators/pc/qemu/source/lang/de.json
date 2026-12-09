@@ -155,6 +155,8 @@
     "audio_unavailable": "Ton ist in dieser Version nicht verfügbar: der Gast läuft ohne Soundausgabe.",
     "pointer": "Zeiger",
     "pointer_speed": "Stick-Zeigertempo: {0}",
+    "touch_pad": "Touch-Steuerung",
+    "touch_pad_hint": "Zeigt während eine Maschine läuft einen Controller auf dem Bildschirm. Seine Tasten wirken wie die Switch-Tasten unter Controller-Tasten; sein Stick bewegt den Zeiger. Berührungen auf dem Controller erreichen den Gast nicht.",
     "mapping": "Controller-Tasten",
     "mapping_fixed": "Steuerkreuz: Pfeiltasten. Linker Stick: Zeiger. Rechter Stick: Mausrad. + öffnet das Menü. Diese sind fest.",
     "reset_mapping": "Tasten zurücksetzen",
@@ -285,6 +287,8 @@
   },
   "mb": {
     "machine": "Maschine",
+    "media": "Medien",
+    "hardware": "Hardware",
     "view": "Ansicht",
     "settings": "Einstellungen",
     "help": "Hilfe",

@@ -2,7 +2,7 @@
 
 A native DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as a windowed `.nxvapp`.
 
-**Version:** `0.2.5` — window mode remembered across starts (full screen stays full screen); every file picker shows only the files it can open.
+**Version:** `0.2.7` — the ARM JIT works and is on by default (NDS-03 fixed: an LDM that loads pc wrote its base register back after the mode switch; test env, BoxTest: ARM9 about 1.7 ms a frame against 5.0-5.4 ms with the interpreter; console speed not measured yet), the app falls back to the interpreter with a one-time notice when the system has no code memory left, and the touch pad's Start/Select sit under L/R, off the DS screens. Still included from 0.2.6: threaded software 3D, the Performance settings group, the 5 s perf log line, short menus with a State menu and slot pickers.
 
 
 ## Included

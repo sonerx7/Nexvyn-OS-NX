@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 200,
+  "count": 201,
   "apps": [
     {
       "id": "aichat",
@@ -7912,6 +7912,93 @@
       ]
     },
     {
+      "id": "com.nexvyn.dosboxx",
+      "name": {
+        "en": "DOSBox-X",
+        "tr": "DOSBox-X",
+        "de": "DOSBox-X",
+        "es": "DOSBox-X",
+        "fr": "DOSBox-X",
+        "ja": "DOSBox-X",
+        "ko": "DOSBox-X",
+        "zh": "DOSBox-X"
+      },
+      "description": {
+        "en": "DOSBox-X 2026.12.01 for Nexvyn OS 1.5.1. Launcher with a game library, Digger (1983) and SkyRoads (1993), SDL2 audio, keyboard, mouse and Switch controller. Games run in a window or full screen. No commercial games or BIOS.",
+        "tr": "Nexvyn OS 1.5.1 için DOSBox-X 2026.12.01. Oyun kütüphaneli başlatıcı, Digger (1983) ve SkyRoads (1993), SDL2 ses, klavye, fare ve Switch kumandası. Oyunlar pencerede veya tam ekranda çalışır. Ticari oyun/BIOS yok.",
+        "de": "DOSBox-X 2026.12.01 für Nexvyn OS 1.5.1. Launcher mit Spielebibliothek, Digger (1983) und SkyRoads (1993), SDL2-Audio, Tastatur, Maus und Switch-Controller. Spiele laufen im Fenster oder im Vollbild. Keine kommerziellen Spiele/BIOS.",
+        "es": "DOSBox-X 2026.12.01 para Nexvyn OS 1.5.1. Lanzador con biblioteca de juegos, Digger (1983) y SkyRoads (1993), audio SDL2, teclado, ratón y mando Switch. Los juegos se ejecutan en ventana o a pantalla completa. Sin juegos comerciales/BIOS.",
+        "fr": "DOSBox-X 2026.12.01 pour Nexvyn OS 1.5.1. Lanceur avec bibliothèque de jeux, Digger (1983) et SkyRoads (1993), audio SDL2, clavier, souris et manette Switch. Les jeux tournent en fenêtre ou en plein écran. Aucun jeu commercial/BIOS.",
+        "ja": "Nexvyn OS 1.5.1 向け DOSBox-X 2026.12.01。ゲームライブラリ付きランチャー、Digger (1983)、SkyRoads (1993)、SDL2 オーディオ、キーボード、マウス、Switch コントローラー。ゲームはウィンドウまたは全画面で動作します。商用ゲーム/BIOS なし。",
+        "ko": "Nexvyn OS 1.5.1용 DOSBox-X 2026.12.01. 게임 라이브러리가 있는 런처, Digger(1983), SkyRoads(1993), SDL2 오디오, 키보드, 마우스, Switch 컨트롤러. 게임은 창 또는 전체 화면에서 실행됩니다. 상용 게임/BIOS 없음.",
+        "zh": "适用于 Nexvyn OS 1.5.1 的 DOSBox-X 2026.12.01。带游戏库的启动器，Digger (1983) 和 SkyRoads (1993)，SDL2 音频、键盘、鼠标和 Switch 手柄。游戏可在窗口或全屏中运行。不含商业游戏/BIOS。"
+      },
+      "version": "1.1.5",
+      "author": "",
+      "category": "games",
+      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/icon.png",
+      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
+      "size": 14655666,
+      "sha256": "af37daeb75ebb835293b9e238023404c26e5a9a7ea66f44d1207056529237691",
+      "minSdk": "1.16",
+      "permissions": [
+        "files"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/1.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/2.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/3.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/4.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/5.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/6.png",
+        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/dosbox-x/screenshots/7.png"
+      ],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Emulators/pc/dosbox-x",
+      "targetSdk": "1.16",
+      "subtitle": {
+        "en": "MS-DOS emulator",
+        "tr": "MS-DOS emülatörü",
+        "de": "MS-DOS-Emulator",
+        "es": "Emulador MS-DOS",
+        "fr": "Émulateur MS-DOS",
+        "ja": "MS-DOS エミュレーター",
+        "ko": "MS-DOS 에뮬레이터",
+        "zh": "MS-DOS 模拟器"
+      },
+      "changelog": {
+        "en": "1.1.5: New launcher in the same layout as the other Nexvyn emulators: a game library with a detail card, search, sort, grid or list and favorites; Settings with tabs and Reset all; Help and a page per game. Text is sharp in full screen. On-screen touch controls (Settings > Controls, off by default). Shorter menus: save states are chosen in a slot picker. DOSBox-X leaves Beta.",
+        "tr": "1.1.5: Diğer Nexvyn emülatörleriyle aynı düzende yeni başlatıcı: ayrıntı kartlı oyun kütüphanesi, arama, sıralama, ızgara veya liste ve favoriler; sekmeli Ayarlar ve Tümünü sıfırla; Yardım ve her oyun için bir sayfa. Tam ekranda yazılar net. Ekran üstü dokunmatik kontroller (Ayarlar > Kontroller, varsayılan kapalı). Menüler kısaldı: durum kayıtları bir yuva seçicide seçiliyor. DOSBox-X Beta'dan çıktı.",
+        "de": "1.1.5: Neuer Launcher im selben Aufbau wie die anderen Nexvyn-Emulatoren: Spielebibliothek mit Detailkarte, Suche, Sortierung, Raster oder Liste und Favoriten; Einstellungen mit Tabs und Alles zurücksetzen; Hilfe und eine Seite pro Spiel. Text ist im Vollbild scharf. Touch-Steuerung auf dem Bildschirm (Einstellungen > Steuerung, standardmäßig aus). Kürzere Menüs: Spielstände werden in einer Slot-Auswahl gewählt. DOSBox-X verlässt die Beta.",
+        "es": "1.1.5: Nuevo lanzador con el mismo diseño que los demás emuladores de Nexvyn: biblioteca de juegos con ficha de detalles, búsqueda, orden, cuadrícula o lista y favoritos; Ajustes con pestañas y Restablecer todo; Ayuda y una página por juego. El texto se ve nítido a pantalla completa. Controles táctiles en pantalla (Ajustes > Controles, desactivados por defecto). Menús más cortos: los estados guardados se eligen en un selector de ranuras. DOSBox-X sale de la beta.",
+        "fr": "1.1.5 : nouveau lanceur avec la même disposition que les autres émulateurs Nexvyn : bibliothèque de jeux avec fiche détaillée, recherche, tri, grille ou liste et favoris ; Réglages à onglets et Tout réinitialiser ; Aide et une page par jeu. Le texte est net en plein écran. Commandes tactiles à l'écran (Réglages > Commandes, désactivées par défaut). Menus plus courts : les sauvegardes d'état se choisissent dans un sélecteur d'emplacements. DOSBox-X sort de la bêta.",
+        "ja": "1.1.5: ほかの Nexvyn エミュレーターと同じレイアウトの新しいランチャー。詳細カード付きのゲームライブラリ、検索、並べ替え、グリッドまたはリスト、お気に入り。タブ付きの設定と「すべてリセット」、ヘルプ、ゲームごとのページ。全画面で文字がくっきり表示されます。画面上のタッチ操作（設定 > 操作、初期設定はオフ）。メニューを短くし、ステートセーブはスロット選択画面で選びます。DOSBox-X はベータを卒業しました。",
+        "ko": "1.1.5: 다른 Nexvyn 에뮬레이터와 같은 배치의 새 런처: 상세 카드가 있는 게임 라이브러리, 검색, 정렬, 그리드 또는 목록, 즐겨찾기; 탭이 있는 설정과 모두 초기화; 도움말과 게임별 페이지. 전체 화면에서 글자가 선명합니다. 화면 터치 컨트롤(설정 > 컨트롤, 기본값 끔). 메뉴가 짧아졌고 상태 저장은 슬롯 선택기에서 고릅니다. DOSBox-X가 베타를 벗어났습니다.",
+        "zh": "1.1.5：新的启动器与其他 Nexvyn 模拟器布局一致：带详情卡片的游戏库，支持搜索、排序、网格或列表和收藏；带标签页的设置和“全部重置”；帮助以及每个游戏的页面。全屏时文字清晰。屏幕触控操作（设置 > 操作，默认关闭）。菜单更短：即时存档在存档位选择器中选择。DOSBox-X 结束测试版。"
+      },
+      "minOs": "1.5.1",
+      "minNative": "1.5",
+      "kind": "emulator",
+      "emuCategory": "pc",
+      "tech": "native",
+      "features": [
+        "offline",
+        "touch",
+        "controller",
+        "keyboard"
+      ],
+      "players": "1",
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "history": [
+        {
+          "version": "1.1.5",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
       "id": "com.sonerx7.blocks",
       "name": {
         "en": "Falling Blocks",
@@ -8892,13 +8979,13 @@
         "ko": "런처, 게임패드 탐색, 오디오, 세이브 스테이트를 갖춘 네이티브 melonDS 1.1 코어. 재배포 가능한 홈브루 2종(Powder 2D, BoxTest 3D 데모) 포함. 다른 게임은 합법적으로 소유한 DS ROM을 사용하세요.",
         "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
       },
-      "version": "0.2.5",
+      "version": "0.2.7",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/melonds/melonds.nxvapp",
-      "size": 3028740,
-      "sha256": "67415041e882ebf5110c1ef7ce903628baeba80dcacc3aaa637b8b5b37a14018",
+      "size": 3048116,
+      "sha256": "e8b7a82f8435b5cea3c8d384e0b10a790ba041134d9963303c0eeec729319769",
       "minSdk": "1.16",
       "permissions": [
         "files"
@@ -8929,14 +9016,14 @@
         "zh": "DS 模拟器"
       },
       "changelog": {
-        "en": "0.2.5: The window mode is remembered: if you switch to full screen and close the app, it opens full screen next time (and in a window if you left it in a window). Every file picker now shows only the files it can open: games (.nds, .dsi, .ids, .srl), BIOS and firmware (.bin, .rom, .img) and cheats (.mch, .txt).",
-        "tr": "0.2.5: Pencere kipi hatırlanıyor: tam ekrana geçip uygulamayı kapatırsanız bir sonraki açılışta tam ekran açılır (pencerede bıraktıysanız pencerede açılır). Tüm dosya seçiciler artık yalnızca açabildiği dosyaları gösteriyor: oyunlar (.nds, .dsi, .ids, .srl), BIOS ve firmware (.bin, .rom, .img) ve hileler (.mch, .txt).",
-        "de": "0.2.5: Der Fenstermodus wird gemerkt: Wer in den Vollbildmodus wechselt und die App schließt, bekommt sie beim nächsten Start im Vollbild (und im Fenster, wenn sie im Fenster beendet wurde). Alle Dateiauswahlen zeigen jetzt nur Dateien, die sie öffnen können: Spiele (.nds, .dsi, .ids, .srl), BIOS und Firmware (.bin, .rom, .img) und Cheats (.mch, .txt).",
-        "es": "0.2.5: Se recuerda el modo de ventana: si cambias a pantalla completa y cierras la app, se abrirá a pantalla completa la próxima vez (y en ventana si la dejaste en ventana). Todos los selectores de archivos muestran ahora solo los archivos que pueden abrir: juegos (.nds, .dsi, .ids, .srl), BIOS y firmware (.bin, .rom, .img) y trucos (.mch, .txt).",
-        "fr": "0.2.5 : Le mode de fenêtre est mémorisé : si vous passez en plein écran et fermez l'app, elle s'ouvre en plein écran la fois suivante (et en fenêtre si vous l'aviez laissée en fenêtre). Tous les sélecteurs de fichiers n'affichent plus que les fichiers qu'ils peuvent ouvrir : jeux (.nds, .dsi, .ids, .srl), BIOS et firmware (.bin, .rom, .img) et cheats (.mch, .txt).",
-        "ja": "0.2.5: ウィンドウモードを記憶するようになりました。全画面に切り替えてアプリを閉じると、次回も全画面で開きます (ウィンドウのまま閉じた場合はウィンドウで開きます)。すべてのファイル選択画面で、開けるファイルだけを表示します: ゲーム (.nds, .dsi, .ids, .srl)、BIOS とファームウェア (.bin, .rom, .img)、チート (.mch, .txt)。",
-        "ko": "0.2.5: 창 모드를 기억합니다. 전체 화면으로 바꾸고 앱을 닫으면 다음에도 전체 화면으로 열리고, 창 모드로 닫았다면 창으로 열립니다. 모든 파일 선택 창이 열 수 있는 파일만 보여 줍니다: 게임(.nds, .dsi, .ids, .srl), BIOS와 펌웨어(.bin, .rom, .img), 치트(.mch, .txt).",
-        "zh": "0.2.5：现在会记住窗口模式：切换到全屏后关闭应用，下次会以全屏打开（如果是在窗口模式下关闭的，则以窗口打开）。所有文件选择器现在只显示能打开的文件：游戏（.nds、.dsi、.ids、.srl）、BIOS 和固件（.bin、.rom、.img）以及金手指（.mch、.txt）。"
+        "en": "0.2.7: The JIT now works and is on by default. A bug in the ARM JIT left BoxTest on a white screen: when a game returned from an interrupt, the JIT updated the stack pointer after it had already switched CPU mode, so the game's own stack was corrupted. With that fixed, the ARM9 takes about 1.7 ms a frame in the test environment instead of 5 ms with the interpreter; speed on the console is not measured yet. Your settings and per-game settings switch to the JIT once; you can turn it off in Settings if a game misbehaves. If the system has no memory left for compiled code (for example, while other emulators are running), melonDS no longer quits: it tells you once and runs the game with the interpreter. Start and Select of the on-screen touch controls now sit under L and R, so no button covers the DS screens.",
+        "tr": "0.2.7: JIT artık çalışıyor ve varsayılan olarak açık. ARM JIT'teki bir hata BoxTest'i beyaz ekranda bırakıyordu: oyun bir kesmeden dönerken JIT yığın işaretçisini CPU kipi değiştikten sonra güncelliyordu, bu yüzden oyunun kendi yığını bozuluyordu. Bu düzeltildi; test ortamında ARM9 bir kare için yorumlayıcıdaki 5 ms yerine yaklaşık 1,7 ms harcıyor. Konsoldaki hız henüz ölçülmedi. Genel ayarlarınız ve oyuna özel ayarlarınız bir kez JIT'e geçiyor; bir oyun sorun çıkarırsa Ayarlar'dan kapatabilirsiniz. Sistemde derlenmiş kod için bellek kalmadığında (örneğin başka emülatörler açıkken) melonDS artık kapanmıyor: bunu bir kez bildiriyor ve oyunu yorumlayıcıyla çalıştırıyor. Ekran üstü dokunmatik kontrollerdeki Start ve Select artık L ve R'nin altında; hiçbir tuş DS ekranlarını örtmüyor.",
+        "de": "0.2.7: Der JIT funktioniert jetzt und ist standardmäßig an. Ein Fehler im ARM-JIT ließ BoxTest auf einem weißen Bildschirm stehen: Bei der Rückkehr aus einem Interrupt aktualisierte der JIT den Stackpointer erst nach dem Wechsel des CPU-Modus, sodass der Stack des Spiels beschädigt wurde. Mit der Korrektur braucht der ARM9 in der Testumgebung etwa 1,7 ms pro Bild statt 5 ms mit dem Interpreter; die Geschwindigkeit auf der Konsole ist noch nicht gemessen. Ihre Einstellungen und die Einstellungen pro Spiel werden einmal auf den JIT umgestellt; macht ein Spiel Probleme, schalten Sie ihn unter Einstellungen aus. Hat das System keinen Speicher mehr für kompilierten Code (etwa wenn andere Emulatoren laufen), beendet sich melonDS nicht mehr: Es meldet das einmal und führt das Spiel mit dem Interpreter aus. Start und Select der Touch-Steuerung auf dem Bildschirm liegen jetzt unter L und R, sodass keine Taste die DS-Bildschirme verdeckt.",
+        "es": "0.2.7: El JIT ya funciona y está activado por defecto. Un error en el JIT de ARM dejaba BoxTest en una pantalla blanca: al volver de una interrupción, el JIT actualizaba el puntero de pila después de cambiar el modo de la CPU, así que la pila del propio juego se corrompía. Con la corrección, en el entorno de pruebas el ARM9 tarda unos 1,7 ms por fotograma en lugar de 5 ms con el intérprete; la velocidad en la consola aún no se ha medido. Tus ajustes y los ajustes de cada juego pasan al JIT una sola vez; puedes desactivarlo en Ajustes si un juego falla. Si el sistema no tiene memoria libre para código compilado (por ejemplo, con otros emuladores abiertos), melonDS ya no se cierra: lo avisa una vez y ejecuta el juego con el intérprete. Start y Select de los controles táctiles en pantalla están ahora debajo de L y R, así que ningún botón tapa las pantallas de la DS.",
+        "fr": "0.2.7 : Le JIT fonctionne maintenant et il est activé par défaut. Un bogue du JIT ARM laissait BoxTest sur un écran blanc : au retour d'une interruption, le JIT mettait à jour le pointeur de pile après avoir changé le mode du processeur, ce qui corrompait la pile du jeu. Avec la correction, l'ARM9 prend environ 1,7 ms par image dans l'environnement de test au lieu de 5 ms avec l'interpréteur ; la vitesse sur la console n'est pas encore mesurée. Vos réglages et les réglages par jeu passent une fois au JIT ; vous pouvez le désactiver dans Réglages si un jeu pose problème. Si le système n'a plus de mémoire pour le code compilé (par exemple quand d'autres émulateurs tournent), melonDS ne quitte plus : il vous prévient une fois et lance le jeu avec l'interpréteur. Start et Select des commandes tactiles à l'écran sont maintenant sous L et R, donc aucun bouton ne couvre les écrans de la DS.",
+        "ja": "0.2.7: JIT が動作するようになり、既定でオンになりました。ARM JIT の不具合で BoxTest が白い画面のままでした。ゲームが割り込みから戻るとき、JIT が CPU モードを切り替えた後にスタックポインタを更新していたため、ゲーム自身のスタックが壊れていました。修正後、テスト環境では ARM9 の 1 フレームあたりの時間がインタープリタの 5 ms から約 1.7 ms になりました。本体での速度はまだ測定していません。全体の設定とゲームごとの設定は一度だけ JIT に切り替わります。ゲームの動作がおかしい場合は 設定 でオフにできます。コンパイル済みコード用のメモリがシステムに残っていない場合 (他のエミュレーターが動いているときなど)、melonDS は終了せず、一度だけ知らせてインタープリタでゲームを動かします。画面タッチ操作の START と SELECT は L と R の下に移り、DS の画面を覆うボタンはなくなりました。",
+        "ko": "0.2.7: 이제 JIT가 작동하며 기본값이 켜짐입니다. ARM JIT의 버그로 BoxTest가 흰 화면에 멈춰 있었습니다. 게임이 인터럽트에서 돌아올 때 JIT가 CPU 모드를 바꾼 뒤에 스택 포인터를 갱신해서 게임 자신의 스택이 망가졌습니다. 이를 고친 뒤 테스트 환경에서 ARM9의 프레임당 시간이 인터프리터의 5 ms에서 약 1.7 ms로 줄었습니다. 본체 속도는 아직 측정하지 않았습니다. 전체 설정과 게임별 설정은 한 번 JIT로 바뀌며, 게임이 이상하게 동작하면 설정에서 끌 수 있습니다. 시스템에 컴파일된 코드용 메모리가 남지 않았을 때(예: 다른 에뮬레이터가 실행 중일 때) melonDS는 더 이상 종료되지 않고, 한 번 알린 뒤 인터프리터로 게임을 실행합니다. 화면 터치 컨트롤의 Start와 Select가 L과 R 아래로 옮겨져 DS 화면을 가리는 버튼이 없습니다.",
+        "zh": "0.2.7：JIT 现在可以正常工作，并默认开启。ARM JIT 中的一个错误曾让 BoxTest 停在白屏：游戏从中断返回时，JIT 在切换 CPU 模式之后才更新栈指针，导致游戏自己的栈被破坏。修复后，在测试环境中 ARM9 每帧耗时约 1.7 毫秒，而解释器需要 5 毫秒；主机上的速度尚未测量。你的全局设置和各游戏设置会一次性切换到 JIT；如果某个游戏运行异常，可以在 设置 中关闭。当系统没有剩余内存用于编译代码时（例如其他模拟器正在运行），melonDS 不再退出，而是提示一次，并用解释器运行游戏。屏幕触控按键中的 Start 和 Select 现在位于 L 和 R 下方，不会再有按键遮住 DS 屏幕。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -8952,6 +9039,10 @@
       "added": "2026-12-06",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "0.2.7",
+          "date": "2026-12-09"
+        },
         {
           "version": "0.2.5",
           "date": "2026-12-09"
@@ -9975,13 +10066,13 @@
         "ko": "Play! PS2 (Beta)는 Play! HLE 코어(AArch64 JIT + OpenGL GS)를 Switch용 Nexvyn OS로 이식한 PlayStation 2 에뮬레이터 베타 버전입니다. Port by sonerx7.\n\n• PS2 .iso, .cue/.bin, .chd, .cso, .isz 및 홈브루 .elf 파일 실행\n• Sony BIOS 불필요 — 오픈소스 OpenPS2BIOS rom0 이미지를 포함하며 4MB BIOS도 가져올 수 있습니다\n• Speed/Balanced/Quality 프리셋, 해상도 스케일링, 실시간 FPS/EE HUD를 지원하는 AArch64 JIT\n• Joy-Con, Pro Controller, 터치 오버레이 및 메모리 카드 백업 지원\n• 오픈소스 홈브루 데모 2종(cubes, console) 포함. 상용 게임은 포함되지 않습니다\n• 0.2.3에서 시작 및 게임 실행 시 크래시를 수정했습니다.",
         "zh": "Play! PS2 (Beta) 将基于 Play! HLE 核心（AArch64 JIT + OpenGL GS）的 PlayStation 2 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持 PS2 .iso / .cue / .chd / .cso / .isz 及自制 .elf 文件\n• 无需 Sony BIOS — 内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 4MB BIOS\n• 支持 Speed/Balanced/Quality 预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持 Joy-Con、Pro Controller、触控覆盖层及记忆卡备份\n• 内含两个开源自制程序演示（cubes / console），不含商业游戏\n• 0.2.3 修复了启动时和开始游戏时的崩溃。"
       },
-      "version": "0.3.4",
+      "version": "0.3.5",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/play-ps2/play-ps2.nxvapp",
-      "size": 3489609,
-      "sha256": "c4d9d4411d86e7fa87b68e90eb821cbb483b466b8aec87e7064dbe63ddf60ebf",
+      "size": 3497085,
+      "sha256": "794db99e389aecf582abb55fe497e1e9eb6f04bb42c12b7f8115c06dd621bc5a",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -10011,14 +10102,14 @@
         "zh": "PlayStation 2 模拟器 · sonerx7"
       },
       "changelog": {
-        "en": "0.3.4: The window mode is remembered: if you switch to full screen and close the app, it opens in full screen next time (and in a window if you left it in a window). Open-file dialogs show only the file types each one can load (games, BIOS, covers).",
-        "tr": "0.3.4: Pencere modu hatırlanıyor: tam ekrana geçip uygulamayı kapatırsanız bir sonraki açılışta tam ekran açılır (pencerede bıraktıysanız pencerede açılır). Dosya açma pencereleri yalnızca ilgili türleri gösterir (oyun, BIOS, kapak).",
-        "de": "0.3.4: Der Fenstermodus wird gespeichert: Wer auf Vollbild wechselt und die App schließt, startet sie beim nächsten Mal im Vollbild (und im Fenster, wenn sie dort verlassen wurde). Datei-Öffnen-Dialoge zeigen nur noch die ladbaren Dateitypen (Spiele, BIOS, Cover).",
-        "es": "0.3.4: Se recuerda el modo de ventana: si pasas a pantalla completa y cierras la app, se abrirá en pantalla completa la próxima vez (y en ventana si la dejaste en ventana). Los diálogos de abrir archivo solo muestran los tipos que se pueden cargar (juegos, BIOS, carátulas).",
-        "fr": "0.3.4: Le mode de fenêtre est mémorisé : si vous passez en plein écran et fermez l'app, elle s'ouvre en plein écran la fois suivante (et en fenêtre si vous l'aviez laissée en fenêtre). Les boîtes d'ouverture de fichier n'affichent que les types chargeables (jeux, BIOS, jaquettes).",
-        "ja": "0.3.4: ウィンドウモードを記憶するようになりました。全画面に切り替えてアプリを閉じると、次回も全画面で開きます(ウィンドウのまま閉じた場合はウィンドウで開きます)。ファイルを開くダイアログには、読み込める種類(ゲーム、BIOS、カバー)のみ表示されます。",
-        "ko": "0.3.4: 창 모드를 기억합니다. 전체 화면으로 전환한 뒤 앱을 닫으면 다음에도 전체 화면으로 열리고, 창 상태로 닫으면 창으로 열립니다. 파일 열기 대화상자에는 불러올 수 있는 형식(게임, BIOS, 커버)만 표시됩니다.",
-        "zh": "0.3.4: 窗口模式会被记住:切换到全屏后关闭应用,下次会以全屏打开(若在窗口中关闭则以窗口打开)。打开文件对话框只显示可加载的文件类型(游戏、BIOS、封面)。"
+        "en": "0.3.5: Closing the app now stops and joins the PS2 VM cleanly (the GPU objects are freed on the right thread, and the close is logged) to fix the system crash at close. New touch controls with the full DualShock 2 set (both sticks, L1/R1/L2/R2, L3/R3, Start, Select); the switch is off by default and was reset to off. The menus are shorter: save-state slots now open in a picker dialog (new State menu).",
+        "tr": "0.3.5: Uygulamayı kapatmak artık PS2 VM'ini düzgünce durdurup bekliyor (GPU nesneleri doğru thread'de serbest bırakılıyor ve kapanış kayda geçiyor); kapanıştaki sistem çökmesini gidermek için. Tam DualShock 2 tuş takımıyla yeni dokunmatik kontroller (iki çubuk, L1/R1/L2/R2, L3/R3, Start, Select); anahtar varsayılan olarak kapalı ve kapalıya sıfırlandı. Menüler kısaldı: durum yuvaları artık bir seçici pencerede açılıyor (yeni Durum menüsü).",
+        "de": "0.3.5: Beim Schließen wird die PS2-VM jetzt sauber gestoppt und beendet (GPU-Objekte werden im richtigen Thread freigegeben, das Schließen wird protokolliert), um den Systemabsturz beim Schließen zu beheben. Neue Touch-Steuerung mit dem vollen DualShock-2-Satz (beide Sticks, L1/R1/L2/R2, L3/R3, Start, Select); der Schalter ist standardmäßig aus und wurde auf aus zurückgesetzt. Die Menüs sind kürzer: Speicherstand-Slots öffnen sich in einem Auswahldialog (neues Menü Zustand).",
+        "es": "0.3.5: Al cerrar, la app ahora detiene y une la VM de PS2 limpiamente (los objetos de GPU se liberan en el hilo correcto y el cierre queda registrado) para corregir el fallo del sistema al cerrar. Nuevos controles táctiles con el conjunto completo del DualShock 2 (ambos sticks, L1/R1/L2/R2, L3/R3, Start, Select); el interruptor está desactivado por defecto y se restableció a desactivado. Los menús son más cortos: las ranuras de estado se eligen en un cuadro de diálogo (nuevo menú Estado).",
+        "fr": "0.3.5: À la fermeture, l'app arrête et joint maintenant proprement la VM PS2 (les objets GPU sont libérés dans le bon thread et la fermeture est journalisée) pour corriger le plantage du système à la fermeture. Nouvelles commandes tactiles avec le jeu complet de la DualShock 2 (deux sticks, L1/R1/L2/R2, L3/R3, Start, Select) ; l'interrupteur est désactivé par défaut et a été remis à désactivé. Les menus sont plus courts : les emplacements d'état s'ouvrent dans une boîte de sélection (nouveau menu État).",
+        "ja": "0.3.5: アプリを閉じるとき、PS2 VMを正しく停止して終了を待つようになりました(GPUオブジェクトは正しいスレッドで解放され、終了もログに記録されます)。終了時のシステムクラッシュ対策です。DualShock 2の全ボタン(両スティック、L1/R1/L2/R2、L3/R3、Start、Select)を備えた新しいタッチ操作を追加しました。スイッチは初期状態でオフで、オフにリセットされました。 メニューを短くしました。ステートのスロットは選択ダイアログで開きます(新しい「ステート」メニュー)。",
+        "ko": "0.3.5: 앱을 닫을 때 PS2 VM을 올바르게 중지하고 종료를 기다립니다(GPU 객체는 올바른 스레드에서 해제되며 종료 과정이 기록됩니다). 종료 시 시스템이 멈추는 문제를 고치기 위한 것입니다. DualShock 2 전체 버튼(양쪽 스틱, L1/R1/L2/R2, L3/R3, Start, Select)을 갖춘 새 터치 컨트롤을 추가했습니다. 스위치는 기본 꺼짐이며 꺼짐으로 초기화되었습니다. 메뉴를 짧게 정리했습니다. 상태 슬롯은 선택 대화상자에서 고릅니다(새 '상태' 메뉴).",
+        "zh": "0.3.5: 关闭应用时现在会干净地停止并等待 PS2 虚拟机结束(GPU 对象在正确的线程中释放,关闭过程会写入日志),以修复关闭时的系统崩溃。新增完整 DualShock 2 按键的触屏控制(双摇杆、L1/R1/L2/R2、L3/R3、Start、Select);开关默认关闭,并已重置为关闭。 菜单更短:存档位现在在选择对话框中打开(新增“存档”菜单)。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -10034,6 +10125,10 @@
       "added": "2026-11-29",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "0.3.5",
+          "date": "2026-12-09"
+        },
         {
           "version": "0.3.4",
           "date": "2026-12-09"
@@ -10094,13 +10189,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.5.1 필요.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.5.1。"
       },
-      "version": "0.6.4",
+      "version": "0.6.5",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 38131801,
-      "sha256": "faa7a59f348b5983e59306b413bedc5af0607a564bed2e6e9af6c09c5e78263a",
+      "size": 38142261,
+      "sha256": "992f5c60042df051244f0c78be4014c73941faa9a474a54784c043fa1ed6a2aa",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -10130,14 +10225,14 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.6.4: The app now opens the way you left it: switch to full screen, close it, and it opens full screen again; switch back and it opens in a window. Every file picker lists only files PPSSPP can open (games .iso .cso .chd .pbp .elf .prx, save states, cheat databases, zip, images and so on), so you cannot pick a wrong file by accident.",
-        "tr": "0.6.4: Uygulama artık en son bıraktığınız gibi açılıyor: tam ekrana geçip kapatırsanız tam ekran, pencereye dönerseniz pencere olarak açılır. Tüm dosya seçiciler yalnızca PPSSPP'nin açabildiği dosyaları listeliyor (oyunlar .iso .cso .chd .pbp .elf .prx, kayıt durumları, hile veritabanları, zip, görseller vb.); yanlış dosya seçmek mümkün değil.",
-        "de": "0.6.4: Die App öffnet sich jetzt so, wie Sie sie verlassen haben: Wechseln Sie in den Vollbildmodus und schließen Sie sie, öffnet sie sich wieder im Vollbild; wechseln Sie zurück, öffnet sie sich im Fenster. Jede Dateiauswahl zeigt nur Dateien, die PPSSPP öffnen kann (Spiele .iso .cso .chd .pbp .elf .prx, Spielstände, Cheat-Datenbanken, ZIP, Bilder usw.).",
-        "es": "0.6.4: La aplicación se abre como la dejaste: pasa a pantalla completa, ciérrala y se abrirá en pantalla completa; vuelve a ventana y se abrirá en ventana. Cada selector de archivos muestra solo los archivos que PPSSPP puede abrir (juegos .iso .cso .chd .pbp .elf .prx, estados guardados, bases de trucos, zip, imágenes, etc.).",
-        "fr": "0.6.4 : l'application s'ouvre comme vous l'avez laissée : passez en plein écran, fermez-la, et elle se rouvre en plein écran ; revenez en fenêtre et elle s'ouvre en fenêtre. Chaque sélecteur de fichier n'affiche que les fichiers que PPSSPP peut ouvrir (jeux .iso .cso .chd .pbp .elf .prx, états, bases de cheats, zip, images, etc.).",
-        "ja": "0.6.4: アプリは最後に使った状態で開きます。全画面にして閉じると次回も全画面、ウィンドウに戻せば次回もウィンドウで開きます。ファイル選択画面には PPSSPP が開けるファイルだけが表示されます（ゲーム .iso .cso .chd .pbp .elf .prx、セーブステート、チートDB、zip、画像など）。",
-        "ko": "0.6.4: 앱이 마지막에 사용한 상태로 열립니다. 전체 화면으로 전환한 뒤 닫으면 다음에도 전체 화면, 창 모드로 되돌리면 창으로 열립니다. 모든 파일 선택 창에는 PPSSPP가 열 수 있는 파일만 표시됩니다(게임 .iso .cso .chd .pbp .elf .prx, 세이브 스테이트, 치트 DB, zip, 이미지 등).",
-        "zh": "0.6.4：应用会按你上次的方式打开：切换到全屏后关闭，下次仍以全屏打开；切回窗口则以窗口打开。所有文件选择器只显示 PPSSPP 能打开的文件（游戏 .iso .cso .chd .pbp .elf .prx、即时存档、金手指数据库、zip、图片等）。"
+        "en": "0.6.5: Fixes the crash that could follow closing PPSSPP: its helper threads are now stopped before the app exits, and far fewer threads are created. New Touch controls switch (off by default) shows an on-screen pad with the d-pad, the four PSP buttons, L, R, Start, Select and the analog stick. The menus are tidier: save states have their own State menu and the slot picker.",
+        "tr": "0.6.5: PPSSPP kapatıldıktan sonra olabilen çökme düzeltildi: yardımcı thread'ler uygulama çıkmadan önce durduruluyor ve çok daha az thread açılıyor. Yeni Dokunmatik tuşlar anahtarı (varsayılan kapalı) ekranda yön tuşları, dört PSP tuşu, L, R, Start, Select ve analog çubuk gösterir. Menüler toparlandı: kayıt durumlarının kendi Durum menüsü ve yuva seçici var.",
+        "de": "0.6.5: Behebt den Absturz, der nach dem Schließen von PPSSPP auftreten konnte: Die Hilfs-Threads werden vor dem Beenden gestoppt, und es werden weit weniger Threads erzeugt. Neuer Schalter Touch-Steuerung (standardmäßig aus) zeigt ein Bildschirm-Pad mit Steuerkreuz, den vier PSP-Tasten, L, R, Start, Select und Analogstick. Die Menüs sind aufgeräumter: Zustände haben ein eigenes Menü Zustand und die Slot-Auswahl.",
+        "es": "0.6.5: Corrige el fallo que podía ocurrir al cerrar PPSSPP: sus hilos auxiliares se detienen antes de salir y se crean muchos menos hilos. El nuevo interruptor Controles táctiles (desactivado por defecto) muestra un mando en pantalla con cruceta, los cuatro botones de PSP, L, R, Start, Select y el stick analógico. Los menús están más ordenados: los estados guardados tienen su propio menú Estado y el selector de ranuras.",
+        "fr": "0.6.5 : corrige le plantage qui pouvait suivre la fermeture de PPSSPP : ses threads auxiliaires sont arrêtés avant la sortie et bien moins de threads sont créés. Le nouvel interrupteur Commandes tactiles (désactivé par défaut) affiche une manette à l'écran avec croix directionnelle, les quatre boutons PSP, L, R, Start, Select et le stick analogique. Les menus sont plus clairs : les états ont leur propre menu État et le sélecteur d'emplacement.",
+        "ja": "0.6.5: PPSSPP を閉じた後に起こり得たクラッシュを修正しました。補助スレッドは終了前に停止し、作成されるスレッド数も大幅に減りました。新しい「タッチ操作」スイッチ（初期設定はオフ）で、十字キー、PSP の 4 ボタン、L、R、Start、Select、アナログスティックの画面上パッドを表示します。 メニューを整理し、ステートは専用の「ステート」メニューとスロット選択にまとめました。",
+        "ko": "0.6.5: PPSSPP를 닫은 뒤 발생할 수 있던 충돌을 수정했습니다. 보조 스레드는 종료 전에 멈추고 생성되는 스레드 수도 크게 줄었습니다. 새 터치 컨트롤 스위치(기본 꺼짐)는 방향키, PSP 버튼 4개, L, R, Start, Select, 아날로그 스틱이 있는 화면 패드를 보여 줍니다. 메뉴를 정리해 상태 저장은 전용 상태 메뉴와 슬롯 선택으로 옮겼습니다.",
+        "zh": "0.6.5：修复关闭 PPSSPP 后可能出现的崩溃：辅助线程会在退出前停止，创建的线程也大幅减少。新增“触摸控制”开关（默认关闭），可显示屏幕手柄：方向键、PSP 四个按键、L、R、Start、Select 和模拟摇杆。菜单更整洁：即时存档有了独立的“存档”菜单和存档位选择。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -10154,6 +10249,10 @@
       "added": "2026-11-23",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "0.6.5",
+          "date": "2026-12-09"
+        },
         {
           "version": "0.6.4",
           "date": "2026-12-09"
@@ -10306,13 +10405,13 @@
         "ko": "QEMU 11.1.4는 Nexvyn OS에 PC 시스템 에뮬레이션을 제공합니다. SeaBIOS와 TCG JIT를 사용하는 x86_64 softmmu 타깃(JIT 권한 필요). 게스트 화면, 키보드, 마우스, 터치, 컨트롤러가 앱 창이나 전체 화면에서 동작합니다.\n\n• 머신 목록: 디스크/CD 이미지로 머신 생성, qcow2 스냅숏\n• 실행 중 CD 교체/꺼내기, 플로피 교체\n• 원클릭 KolibriOS 0.7.7 데모 포함\n• SeaBIOS와 VGA 옵션 ROM 포함, 외부 BIOS 파일 불필요\n\nPC급 게스트는 데스크톱보다 느리게 실행됩니다. 이번 릴리스에서는 네트워크와 오디오가 꺼져 있습니다.",
         "zh": "QEMU 11.1.4 为 Nexvyn OS 带来 PC 系统模拟：x86_64 softmmu 目标，使用 SeaBIOS 和 TCG JIT（需要 JIT 权限）。客户机画面、键盘、鼠标、触摸和手柄可在应用窗口或全屏中使用。\n\n• 虚拟机库：用磁盘和光盘镜像创建虚拟机，qcow2 快照\n• 运行中更换/弹出光盘、更换软盘\n• 内置一键 KolibriOS 0.7.7 演示\n• 内置 SeaBIOS 和 VGA 选项 ROM，无需外部 BIOS 文件\n\nPC 级客户机比在台式机上慢。此版本中网络和音频关闭。"
       },
-      "version": "11.1.9",
+      "version": "11.1.10",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/pc/qemu/qemu.nxvapp",
-      "size": 10130610,
-      "sha256": "581c34495cc31f9681f28247d9b66fa1345b670a5b8680cc16275bd8a6dc4098",
+      "size": 10141481,
+      "sha256": "b423726c3a250089bdb70d1fb93f6d00104f06134043a5ddd46d46cbbdd6f053",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -10340,14 +10439,14 @@
         "zh": "QEMU 11.1.4 · x86_64 · sonerx7"
       },
       "changelog": {
-        "en": "11.1.9: Starting the KolibriOS demo no longer crashes the whole system on the console. Its disk is now copied to the app's data folder, because the package folder is read-only. When a machine cannot start (for example a broken or read-only disk), the app shows the reason instead of closing. The app remembers full screen or window between launches.",
-        "tr": "11.1.9: KolibriOS denemesini başlatmak artık konsolda tüm sistemi çökertmiyor. Paket klasörü salt okunur olduğu için disk artık uygulamanın veri klasörüne kopyalanıyor. Bir makine başlayamazsa (ör. bozuk ya da salt okunur disk) uygulama kapanmak yerine nedenini gösteriyor. Uygulama tam ekran ya da pencere seçimini sonraki açılışta hatırlıyor.",
-        "de": "11.1.9: Der Start der KolibriOS-Demo bringt auf der Konsole nicht mehr das ganze System zum Absturz. Ihre Disk wird jetzt in den Datenordner der App kopiert, weil der Paketordner schreibgeschützt ist. Kann eine Maschine nicht starten (z. B. defekte oder schreibgeschützte Disk), zeigt die App den Grund, statt sich zu schließen. Die App merkt sich Vollbild oder Fenster zwischen den Starts.",
-        "es": "11.1.9: Iniciar la demo de KolibriOS ya no bloquea todo el sistema en la consola. Su disco ahora se copia a la carpeta de datos de la app, porque la carpeta del paquete es de solo lectura. Si una máquina no puede arrancar (por ejemplo, un disco dañado o de solo lectura), la app muestra el motivo en lugar de cerrarse. La app recuerda pantalla completa o ventana entre aperturas.",
-        "fr": "11.1.9 : lancer la démo KolibriOS ne fait plus planter tout le système sur la console. Son disque est désormais copié dans le dossier de données de l'app, car le dossier du paquet est en lecture seule. Si une machine ne peut pas démarrer (par exemple un disque abîmé ou en lecture seule), l'app en affiche la raison au lieu de se fermer. L'app retient le plein écran ou la fenêtre d'un lancement à l'autre.",
-        "ja": "11.1.9: コンソールで KolibriOS デモを起動してもシステム全体がクラッシュしなくなりました。パッケージフォルダーは読み取り専用のため、ディスクはアプリのデータフォルダーにコピーされます。マシンを起動できない場合（壊れたディスクや読み取り専用のディスクなど）、アプリは終了せずに理由を表示します。全画面かウィンドウかの選択を次回の起動でも覚えています。",
-        "ko": "11.1.9: 콘솔에서 KolibriOS 데모를 시작해도 더 이상 시스템 전체가 멈추지 않습니다. 패키지 폴더는 읽기 전용이므로 디스크를 앱의 데이터 폴더로 복사합니다. 머신을 시작할 수 없으면(예: 손상되었거나 읽기 전용인 디스크) 앱이 닫히지 않고 이유를 보여 줍니다. 앱이 전체 화면 또는 창 모드를 다음 실행 때도 기억합니다.",
-        "zh": "11.1.9：在主机上启动 KolibriOS 演示不再导致整个系统崩溃。由于软件包文件夹是只读的，其磁盘现在会复制到应用的数据文件夹。虚拟机无法启动时（例如磁盘损坏或只读），应用会显示原因而不是直接关闭。应用会在下次启动时记住全屏或窗口模式。"
+        "en": "11.1.10: New on-screen touch controller (Settings > Controls > Touch controls, off by default): d-pad, A/B/X/Y, L/R/ZL/ZR, Minus and a stick that moves the pointer. Its buttons follow your controller mapping, and touches on it do not reach the guest. Also in this line: 11.1.9 fixed the KolibriOS crash on the console and remembers full screen or window. Fixes: the demo machine from an older version no longer says its disk is read-only (it now uses a writable copy), and when the console has less code memory the JIT cache shrinks instead of stopping the machine. The menu bar is tidier: discs and snapshots are in Media, RAM and CPU count in Hardware, so no menu runs off the screen.",
+        "tr": "11.1.10: Yeni ekran üstü dokunmatik kumanda (Ayarlar > Kontroller > Dokunmatik kontroller, varsayılan kapalı): yön tuşları, A/B/X/Y, L/R/ZL/ZR, Eksi ve işaretçiyi oynatan bir çubuk. Tuşları kumanda eşlemenize uyar; kumandaya dokunmak misafire gitmez. 11.1.9'da konsoldaki KolibriOS çökmesi düzelmişti ve tam ekran/pencere seçimi hatırlanıyor. Düzeltmeler: eski sürümden kalan demo makine artık diskinin salt okunur olduğunu söylemiyor (yazılabilir bir kopya kullanıyor); konsolda kod belleği azsa JIT önbelleği küçülüyor, makine durmuyor. Menü çubuğu sadeleşti: diskler ve anlık görüntüler Ortam'da, RAM ve işlemci sayısı Donanım'da; hiçbir menü ekrandan taşmıyor.",
+        "de": "11.1.10: Neuer Touch-Controller auf dem Bildschirm (Einstellungen > Steuerung > Touch-Steuerung, standardmäßig aus): Steuerkreuz, A/B/X/Y, L/R/ZL/ZR, Minus und ein Stick für den Zeiger. Seine Tasten folgen deiner Controller-Belegung; Berührungen darauf erreichen den Gast nicht. 11.1.9 behob den KolibriOS-Absturz auf der Konsole und merkt sich Vollbild oder Fenster. Korrekturen: Die Demo-Maschine aus einer älteren Version meldet ihre Disk nicht mehr als schreibgeschützt (sie nutzt jetzt eine beschreibbare Kopie), und bei wenig Codespeicher auf der Konsole wird der JIT-Cache kleiner, statt die Maschine anzuhalten. Die Menüleiste ist aufgeräumter: Datenträger und Snapshots unter Medien, RAM und CPU-Anzahl unter Hardware, kein Menü ragt mehr aus dem Bildschirm.",
+        "es": "11.1.10: Nuevo mando táctil en pantalla (Ajustes > Controles > Controles táctiles, desactivado por defecto): cruceta, A/B/X/Y, L/R/ZL/ZR, Menos y una palanca que mueve el puntero. Sus botones siguen tu asignación del mando y los toques sobre él no llegan al invitado. 11.1.9 corrigió el cierre de KolibriOS en la consola y recuerda pantalla completa o ventana. Correcciones: la máquina de demostración de una versión anterior ya no dice que su disco es de solo lectura (ahora usa una copia con escritura), y si la consola tiene poca memoria de código la caché JIT se reduce en lugar de detener la máquina. La barra de menús es más ordenada: discos e instantáneas en Medios, RAM y número de CPU en Hardware; ningún menú se sale de la pantalla.",
+        "fr": "11.1.10 : nouvelle manette tactile à l'écran (Réglages > Commandes > Commandes tactiles, désactivée par défaut) : croix, A/B/X/Y, L/R/ZL/ZR, Moins et un stick qui déplace le pointeur. Ses boutons suivent votre configuration de manette et les touches dessus n'atteignent pas l'invité. 11.1.9 a corrigé le plantage de KolibriOS sur la console et retient plein écran ou fenêtre. Corrections : la machine de démo d'une ancienne version ne signale plus son disque en lecture seule (elle utilise maintenant une copie modifiable), et si la console manque de mémoire de code, le cache JIT se réduit au lieu d'arrêter la machine. La barre de menus est plus claire : disques et instantanés dans Supports, RAM et nombre de processeurs dans Matériel ; aucun menu ne dépasse de l'écran.",
+        "ja": "11.1.10: 画面上のタッチコントローラーを追加しました（設定 > 操作 > タッチ操作、初期設定はオフ）。十字ボタン、A/B/X/Y、L/R/ZL/ZR、マイナス、ポインターを動かすスティックがあります。ボタンはコントローラーの割り当てに従い、コントローラー上のタッチはゲストに送られません。11.1.9 ではコンソールでの KolibriOS のクラッシュを修正し、全画面かウィンドウかを記憶します。 修正：以前のバージョンのデモマシンでディスクが読み取り専用と表示されなくなりました（書き込み可能なコピーを使います）。コンソールのコード用メモリが少ないときは、マシンを止めずに JIT キャッシュを小さくします。メニューバーを整理しました。ディスクとスナップショットは「メディア」、RAM と CPU 数は「ハードウェア」にあり、画面からはみ出すメニューはありません。",
+        "ko": "11.1.10: 새 화면 터치 컨트롤러(설정 > 컨트롤 > 터치 컨트롤, 기본값 끔): 방향 버튼, A/B/X/Y, L/R/ZL/ZR, 마이너스, 포인터를 움직이는 스틱. 버튼은 컨트롤러 배치를 따르며 컨트롤러 위의 터치는 게스트로 전달되지 않습니다. 11.1.9에서 콘솔의 KolibriOS 충돌을 고쳤고 전체 화면/창 모드를 기억합니다. 수정: 이전 버전의 데모 머신이 더 이상 디스크가 읽기 전용이라고 표시하지 않습니다(쓰기 가능한 복사본 사용). 콘솔의 코드 메모리가 부족하면 머신을 멈추지 않고 JIT 캐시를 줄입니다. 메뉴 막대를 정리했습니다. 디스크와 스냅샷은 '미디어', RAM과 CPU 수는 '하드웨어'에 있어 화면 밖으로 넘치는 메뉴가 없습니다.",
+        "zh": "11.1.10：新增屏幕触控手柄（设置 > 操作 > 触控操作，默认关闭）：方向键、A/B/X/Y、L/R/ZL/ZR、减号键，以及移动指针的摇杆。按键遵循你的手柄映射，触碰手柄不会传给客户机。11.1.9 修复了主机上 KolibriOS 的崩溃，并会记住全屏或窗口模式。 修复：旧版本留下的演示机器不再提示磁盘只读（现在使用可写副本）；主机代码内存不足时，JIT 缓存会缩小，而不会停止机器。菜单栏更整洁：光盘和快照在“介质”中，内存和 CPU 数量在“硬件”中，不再有菜单超出屏幕。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -10364,6 +10463,10 @@
       "added": "2026-12-03",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "11.1.10",
+          "date": "2026-12-09"
+        },
         {
           "version": "11.1.9",
           "date": "2026-12-09"
@@ -10850,7 +10953,7 @@
         "ko": "rpcs3 (Playstation 3 Emulator · Beta)는 RPCS3-Libretro, 듀얼 매핑 JIT 및 AArch64 PPU+SPU LLVM 리컴파일러를 탑재한 Switch(Nexvyn OS)용 실험적 PlayStation 3 에뮬레이터입니다. 이식: sonerx7 (https://github.com/sonerx7).\n\n• 0.6.1 안정성: 게임 시작 시 충돌(display-rate 초기화) 수정, PKG 자동 시작 1회 제한, Switch에서 PPU 컴파일 온디맨드, 디스크 이미지 중단 대신 명확한 펌웨어 안내 추가; SD 카드의 PS3UPDAT.PUP 자동 복사.\n• 새로운 `FPS 목표(VBlank)` 설정(60/120/180 Hz)과 `3x 터보` 프로필: 180 Hz VBlank, RSX 1/4 해상도, 프레임 제한 해제로 최대 3배의 프레임률. 호스트 페이싱이 목표를 따르고 오버레이에 실측/목표 FPS를 표시합니다.\n• PPU LLVM + SPU LLVM JIT 동시 지원(`.obj.gz` 모듈 캐시 및 인터프리터 전환 포함)\n• Nexvyn OS 1.4.4+ 기능 통합: RW/RX JIT, `nxn_power_perf_hint` 부스트, `NXN_DISPLAY_NO_VSYNC`, CPU/배터리 진단\n• 오픈소스 PS3 홈브류 데모 3종(Hexahedron3D, SpinPong2D, BasicWater3D)이 포함되며, 상용 게임·PS3 펌웨어(PUP)·저작권 시스템 파일은 포함하지 않습니다.\n• 0.6.6 (OS 1.4.7): 펌웨어 설치/PPU 컴파일 중 `nxn_app_busy`를 사용해 OS의 응답 없음 대화상자를 억제합니다. VBlank 목록(목록의 30 fps 타이틀은 120 Hz VBlank, 60 fps 출력), 프론트엔드 프레임 페이싱, 진행 오버레이, RSX 스킵 카운터, 편집 가능한 `vblank_unlock.txt` 추가. 3x FPS 목표 유지.\n• 0.6.7 (OS 1.4.73): 1.5GB RPCS3 힙용 `allocator: system`, `native.jitArena`(1.4.72+ 설정, 1.4.73 carved-buffer 수정), 수정된 1.4.73 테스트 환경. 3x FPS 목표 유지.\n• 0.6.8 (OS 1.4.74): 공유 JIT 아레나 폴백, near-JIT 독립 RX+guard 매핑, 아레나 반환/잠금. 번들 Hexahedron이 1.4.74 표준 테스트에서 RSX 16.0 FPS(1280x720) guest flip에 도달. 플레이 가능한 guest/Vulkan RSX는 남음. 3x 유지.",
         "zh": "rpcs3 (Playstation 3 Emulator · Beta) 将基于 RPCS3-Libretro、双映射 JIT 及 AArch64 PPU+SPU LLVM 重编译器的实验性 PlayStation 3 模拟器带到 Switch（Nexvyn OS）。移植作者：sonerx7 (https://github.com/sonerx7)。\n\n• 0.6.1 稳定性：修复游戏启动崩溃（display-rate 初始化）、PKG 自动启动仅一次、Switch 上按需编译 PPU，并以清晰的固件提示代替中断光盘镜像；SD 卡上的 PS3UPDAT.PUP 会自动复制。\n• 新增 `FPS 目标（VBlank）` 设置（60/120/180 Hz）与 `3x 加速` 配置：180 Hz VBlank、RSX 四分之一分辨率、无帧率上限，最高可达原始帧率的 3 倍；主机节奏跟随目标，叠加层显示实时/目标 FPS。\n• 同时启用 PPU LLVM JIT 与 SPU LLVM JIT（支持 `.obj.gz` 模块缓存与解释器回退）\n• 深度适配 Nexvyn OS 1.4.4+：RW/RX JIT、`nxn_power_perf_hint` 性能加速、`NXN_DISPLAY_NO_VSYNC`、CPU 与电池监控\n• 内置三款开源 PS3 自制演示（Hexahedron3D、SpinPong2D、BasicWater3D）；不包含商业游戏、PS3 固件（PUP）或受版权保护的系统文件。\n• 0.6.6（OS 1.4.7）：在固件安装/PPU 编译期间使用 `nxn_app_busy`，避免 OS 显示“无响应”对话框；新增 VBlank 列表（列表中 30 fps 作品使用 120 Hz VBlank、60 fps 输出）、前端帧节奏、进度叠加层、RSX 跳过计数及可编辑的 `vblank_unlock.txt`。保留 3x FPS 目标。\n• 0.6.7（OS 1.4.73）：1.5 GB RPCS3 堆使用 `allocator: system`，支持 `native.jitArena`（1.4.72+ 设置；1.4.73 carved-buffer 修复）及修正后的 1.4.73 测试环境；保留 3x FPS 目标。\n• 0.6.8（OS 1.4.74）：共享 JIT 区回退、near-JIT 独立 RX+guard 映射、区归还/并发锁；内置 Hexahedron 在 1.4.74 标准测试中以 RSX 16.0 FPS（1280x720）达到 guest flip。可玩 guest/Vulkan RSX 仍待完成；保留 3x。"
       },
-      "version": "0.7.5",
+      "version": "0.7.6",
       "author": "sonerx7",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/icon.png",
@@ -10871,8 +10974,8 @@
       "featured": false,
       "license": "GPL-2.0-only",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/rpcs3-ps3/rpcs3-ps3.nxvapp",
-      "size": 57303791,
-      "sha256": "0316cfe75a2713858459552e573197a53172254208d028375d3b941b661c8a16",
+      "size": 57313860,
+      "sha256": "f056a811e1cb0f88c6fe29c086ae808c46c76e6d034232ce26ab932193e4e0ef",
       "minSdk": "1.16",
       "targetSdk": "1.16",
       "subtitle": {
@@ -10886,14 +10989,14 @@
         "zh": "PS3 模拟器（Beta）"
       },
       "changelog": {
-        "en": "0.7.5 (Beta): Needs Nexvyn OS 1.5.1. Fixes the cause of the crash seen on real consoles every time a game started (\"instruction abort in thread rpcs3-display\"): the core read a CPU timer that Nexvyn OS does not let apps read; it now reads the allowed one. If the core cannot start, the app returns to the library with the reason instead of closing. The app now opens the way you left it: full screen stays full screen at the next start. Add game shows only files the emulator can start (.pkg, .iso, .elf, .self, .bin, PARAM.SFO, PS3_DISC.SFB); the firmware picker shows only .pup. Still beta: commercial games are not playable yet.",
-        "tr": "0.7.5 (Beta): Nexvyn OS 1.5.1 gerekir. Gerçek konsolda her oyun açılışında görülen çökmenin (\"instruction abort in thread rpcs3-display\") nedeni giderildi: çekirdek, Nexvyn OS'un uygulamalara okutmadığı bir CPU sayacını okuyordu; artık izin verilen sayacı okuyor. Çekirdek başlayamazsa uygulama kapanmıyor, nedeni gösterip kütüphaneye dönüyor. Uygulama artık bıraktığınız gibi açılıyor: tam ekranda kapatırsanız bir sonraki açılışta da tam ekran. Oyun Ekle yalnızca emülatörün açabildiği dosyaları gösteriyor (.pkg, .iso, .elf, .self, .bin, PARAM.SFO, PS3_DISC.SFB); firmware seçici yalnızca .pup gösteriyor. Hâlâ beta: ticari oyunlar henüz oynanamıyor.",
-        "de": "0.7.5 (Beta): Benötigt Nexvyn OS 1.5.1. Behebt die Ursache des Absturzes, der auf echten Konsolen bei jedem Spielstart auftrat (\"instruction abort in thread rpcs3-display\"): Der Kern las einen CPU-Zähler, den Nexvyn OS Apps nicht lesen lässt; jetzt liest er den erlaubten. Kann der Kern nicht starten, kehrt die App mit dem Grund zur Bibliothek zurück, statt sich zu schließen. Die App öffnet so, wie Sie sie verlassen haben: Vollbild bleibt beim nächsten Start Vollbild. Spiel hinzufügen zeigt nur Dateien, die der Emulator starten kann (.pkg, .iso, .elf, .self, .bin, PARAM.SFO, PS3_DISC.SFB); die Firmware-Auswahl zeigt nur .pup. Weiter Beta: kommerzielle Spiele sind noch nicht spielbar.",
-        "es": "0.7.5 (Beta): Requiere Nexvyn OS 1.5.1. Corrige la causa del cierre que se veía en consolas reales cada vez que se iniciaba un juego (\"instruction abort in thread rpcs3-display\"): el núcleo leía un contador de CPU que Nexvyn OS no deja leer a las apps; ahora lee el permitido. Si el núcleo no puede iniciarse, la app vuelve a la biblioteca con el motivo en lugar de cerrarse. La app se abre como la dejaste: si la cierras a pantalla completa, vuelve a abrirse a pantalla completa. Añadir juego muestra solo archivos que el emulador puede iniciar (.pkg, .iso, .elf, .self, .bin, PARAM.SFO, PS3_DISC.SFB); el selector de firmware muestra solo .pup. Sigue en beta: los juegos comerciales aún no son jugables.",
-        "fr": "0.7.5 (Beta) : nécessite Nexvyn OS 1.5.1. Corrige la cause du plantage observé sur de vraies consoles à chaque lancement de jeu (\"instruction abort in thread rpcs3-display\") : le cœur lisait un compteur CPU que Nexvyn OS ne laisse pas lire aux apps ; il lit maintenant celui qui est autorisé. Si le cœur ne peut pas démarrer, l'app revient à la bibliothèque avec la raison au lieu de se fermer. L'app s'ouvre comme vous l'avez laissée : le plein écran reste en plein écran au démarrage suivant. Ajouter un jeu n'affiche que les fichiers que l'émulateur peut lancer (.pkg, .iso, .elf, .self, .bin, PARAM.SFO, PS3_DISC.SFB) ; le sélecteur de firmware n'affiche que .pup. Toujours en bêta : les jeux commerciaux ne sont pas encore jouables.",
-        "ja": "0.7.5（Beta）：Nexvyn OS 1.5.1 が必要です。実機でゲームを起動するたびに起きていたクラッシュ（\"instruction abort in thread rpcs3-display\"）の原因を修正しました。コアが Nexvyn OS でアプリに許可されていない CPU タイマーを読んでいたため、許可されたタイマーを読むようにしました。コアが起動できない場合はアプリを閉じずに、理由を表示してライブラリに戻ります。アプリは前回の状態で開きます。全画面で終了すると次回も全画面で開きます。「ゲームを追加」はエミュレータが起動できるファイル（.pkg、.iso、.elf、.self、.bin、PARAM.SFO、PS3_DISC.SFB）だけを表示し、ファームウェアの選択は .pup だけを表示します。引き続きベータ版：市販ゲームはまだプレイできません。",
-        "ko": "0.7.5 (Beta): Nexvyn OS 1.5.1이 필요합니다. 실제 콘솔에서 게임을 시작할 때마다 발생하던 충돌(\"instruction abort in thread rpcs3-display\")의 원인을 고쳤습니다. 코어가 Nexvyn OS에서 앱에 허용되지 않은 CPU 타이머를 읽고 있었으며, 이제 허용된 타이머를 읽습니다. 코어를 시작할 수 없으면 앱이 닫히지 않고 이유를 표시한 뒤 라이브러리로 돌아갑니다. 앱은 마지막 상태로 열립니다. 전체 화면에서 종료하면 다음에도 전체 화면으로 열립니다. 게임 추가에는 에뮬레이터가 시작할 수 있는 파일(.pkg, .iso, .elf, .self, .bin, PARAM.SFO, PS3_DISC.SFB)만 표시되고, 펌웨어 선택에는 .pup만 표시됩니다. 아직 베타: 상용 게임은 아직 플레이할 수 없습니다.",
-        "zh": "0.7.5（Beta）：需要 Nexvyn OS 1.5.1。修复了真机上每次启动游戏都会崩溃的原因（\"instruction abort in thread rpcs3-display\"）：核心读取了 Nexvyn OS 不允许应用读取的 CPU 计时器，现在改为读取允许的计时器。核心无法启动时，应用不再关闭，而是显示原因并返回游戏库。应用会按上次离开时的方式打开：以全屏退出，下次启动仍为全屏。“添加游戏”只显示模拟器能启动的文件（.pkg、.iso、.elf、.self、.bin、PARAM.SFO、PS3_DISC.SFB）；固件选择只显示 .pup。仍为测试版：商业游戏暂时无法游玩。"
+        "en": "0.7.6 (Beta): Needs Nexvyn OS 1.5.1. Firmware: the PS3 update file (PUP) now installs at once with a progress bar; no restart is needed, and a failure shows its reason with Try again. A \"Firmware needed\" card sits at the top of the Library, System has a Firmware card (version, Install / Update, Remove), and the menu bar has Game > Install Firmware.... A PUP left waiting by 0.7.5 installs at the next start. Speed: the display thread no longer spins while it waits for the game, which could starve the emulated CPU threads on a console; the log names the CPU paths in use and their busy share every 5 s. Optional on-screen DualShock 3 touch controls (Controls tab, off by default). Tidier menus. Honest expectation: on this hardware PS3 games reach boot and menus at best, and a game's first start compiles its code for several minutes (later starts use the cache).",
+        "tr": "0.7.6 (Beta): Nexvyn OS 1.5.1 gerekir. Firmware: PS3 güncelleme dosyası (PUP) artık ilerleme çubuğuyla hemen kuruluyor; yeniden başlatma gerekmiyor, hata olursa nedeni ve Tekrar dene düğmesi gösteriliyor. Kütüphane'nin üstünde \"Firmware gerekli\" kartı, Sistem'de Firmware kartı (sürüm, Kur / Güncelle, Kaldır), menü çubuğunda Oyun > Firmware Kur... var. 0.7.5'in beklettiği PUP bir sonraki açılışta kuruluyor. Hız: ekran iş parçacığı oyunu beklerken artık boşa dönmüyor; bu, konsolda öykünülen CPU iş parçacıklarını aç bırakabiliyordu. Günlük, kullanılan CPU yollarını ve doluluklarını 5 sn'de bir yazıyor. İsteğe bağlı ekran üstü DualShock 3 dokunmatik kontroller (Kontroller sekmesi, varsayılan kapalı). Daha düzenli menüler. Dürüst beklenti: bu donanımda PS3 oyunları en iyi ihtimalle açılış ve menülere kadar gelir; bir oyunun ilk açılışı kodunu birkaç dakika derler (sonraki açılışlar önbelleği kullanır).",
+        "de": "0.7.6 (Beta): Benötigt Nexvyn OS 1.5.1. Firmware: Die PS3-Update-Datei (PUP) wird jetzt sofort mit Fortschrittsbalken installiert; kein Neustart nötig, ein Fehler zeigt seinen Grund mit Erneut versuchen. Oben in der Bibliothek steht die Karte „Firmware benötigt“, System hat eine Firmware-Karte (Version, Installieren / Aktualisieren, Entfernen), und die Menüleiste hat Spiel > Firmware installieren.... Eine von 0.7.5 wartende PUP wird beim nächsten Start installiert. Tempo: Der Anzeige-Thread dreht sich beim Warten auf das Spiel nicht mehr im Kreis, was auf der Konsole die emulierten CPU-Threads aushungern konnte; das Protokoll nennt alle 5 s die CPU-Pfade und ihre Auslastung. Optionale DualShock-3-Touch-Steuerung auf dem Bildschirm (Tab Steuerung, standardmäßig aus). Aufgeräumtere Menüs. Ehrliche Erwartung: Auf dieser Hardware kommen PS3-Spiele bestenfalls bis Start und Menüs, und der erste Start eines Spiels kompiliert einige Minuten lang (spätere Starts nutzen den Cache).",
+        "es": "0.7.6 (Beta): Requiere Nexvyn OS 1.5.1. Firmware: el archivo de actualización de PS3 (PUP) ahora se instala al momento con barra de progreso; no hace falta reiniciar y un fallo muestra su motivo con Reintentar. Arriba en la Biblioteca hay una tarjeta \"Se necesita el firmware\", Sistema tiene una tarjeta Firmware (versión, Instalar / Actualizar, Quitar) y la barra de menús tiene Juego > Instalar firmware.... Un PUP que 0.7.5 dejó pendiente se instala en el siguiente inicio. Velocidad: el hilo de pantalla ya no gira en vacío mientras espera al juego, lo que en la consola podía dejar sin tiempo a los hilos de CPU emulados; el registro indica cada 5 s las rutas de CPU en uso y su carga. Controles táctiles DualShock 3 opcionales en pantalla (pestaña Controles, desactivados por defecto). Menús más ordenados. Expectativa honesta: en este hardware los juegos de PS3 llegan como mucho al arranque y los menús, y el primer inicio de un juego compila su código durante varios minutos (los siguientes usan la caché).",
+        "fr": "0.7.6 (Beta) : nécessite Nexvyn OS 1.5.1. Firmware : le fichier de mise à jour PS3 (PUP) s'installe maintenant tout de suite avec une barre de progression ; aucun redémarrage n'est nécessaire, et un échec affiche sa raison avec Réessayer. Une carte « Firmware requis » est en haut de la Bibliothèque, Système a une carte Firmware (version, Installer / Mettre à jour, Supprimer) et la barre de menus a Jeu > Installer le firmware.... Un PUP laissé en attente par 0.7.5 s'installe au démarrage suivant. Vitesse : le thread d'affichage ne tourne plus à vide en attendant le jeu, ce qui pouvait affamer les threads CPU émulés sur console ; le journal indique toutes les 5 s les chemins CPU utilisés et leur charge. Commandes tactiles DualShock 3 optionnelles à l'écran (onglet Commandes, désactivées par défaut). Menus plus clairs. Attente honnête : sur ce matériel, les jeux PS3 vont au mieux jusqu'au démarrage et aux menus, et le premier lancement d'un jeu compile son code pendant plusieurs minutes (les suivants utilisent le cache).",
+        "ja": "0.7.6（Beta）：Nexvyn OS 1.5.1 が必要です。ファームウェア：PS3 アップデートファイル（PUP）は進行状況バー付きですぐにインストールされるようになり、再起動は不要です。失敗した場合は理由と「再試行」が表示されます。ライブラリの上部に「ファームウェアが必要です」カード、システムにファームウェアカード（バージョン、インストール / 更新、削除）、メニューバーにゲーム > ファームウェアをインストール... があります。0.7.5 が保留にした PUP は次回起動時にインストールされます。速度：表示スレッドがゲームを待つ間に空回りしなくなりました（実機でエミュレートされた CPU スレッドの実行時間を奪う可能性がありました）。ログには使用中の CPU パスと使用率が 5 秒ごとに記録されます。画面上の DualShock 3 タッチ操作（コントロールタブ、既定はオフ）を追加。メニューを整理しました。正直な見通し：このハードウェアでは PS3 ゲームは起動とメニューまでが限界で、ゲームの初回起動ではコードのコンパイルに数分かかります（2 回目以降はキャッシュを使用）。",
+        "ko": "0.7.6 (Beta): Nexvyn OS 1.5.1이 필요합니다. 펌웨어: PS3 업데이트 파일(PUP)이 이제 진행 막대와 함께 바로 설치되며 다시 시작할 필요가 없습니다. 실패하면 이유와 '다시 시도'가 표시됩니다. 라이브러리 위쪽에 '펌웨어가 필요합니다' 카드, 시스템에 펌웨어 카드(버전, 설치 / 업데이트, 제거), 메뉴 막대에 게임 > 펌웨어 설치...가 있습니다. 0.7.5가 대기시킨 PUP는 다음 시작 때 설치됩니다. 속도: 디스플레이 스레드가 게임을 기다리는 동안 더 이상 헛돌지 않습니다. 이 때문에 콘솔에서 에뮬레이션된 CPU 스레드가 실행 시간을 얻지 못할 수 있었습니다. 로그는 5초마다 사용 중인 CPU 경로와 부하를 기록합니다. 화면 DualShock 3 터치 컨트롤(컨트롤 탭, 기본값 꺼짐)을 추가했습니다. 메뉴를 정리했습니다. 솔직한 기대치: 이 하드웨어에서 PS3 게임은 기껏해야 부팅과 메뉴까지이며, 게임을 처음 시작할 때 코드를 몇 분 동안 컴파일합니다(이후에는 캐시 사용).",
+        "zh": "0.7.6（Beta）：需要 Nexvyn OS 1.5.1。固件：PS3 更新文件（PUP）现在会立即安装并显示进度条，无需重启；失败时会显示原因并提供“重试”。游戏库顶部有“需要固件”卡片，系统中有固件卡片（版本、安装 / 更新、移除），菜单栏有游戏 > 安装固件...。0.7.5 遗留待装的 PUP 会在下次启动时安装。速度：显示线程等待游戏时不再空转（在主机上这可能让模拟的 CPU 线程得不到运行时间）；日志每 5 秒记录正在使用的 CPU 路径及其负载。新增可选的屏幕 DualShock 3 触控（控制选项卡，默认关闭）。菜单更整洁。如实预期：在这台硬件上，PS3 游戏最多只能进入启动和菜单阶段；游戏首次启动需要编译代码数分钟（之后使用缓存）。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -10909,6 +11012,10 @@
       "added": "2026-11-30",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "0.7.6",
+          "date": "2026-12-09"
+        },
         {
           "version": "0.7.5",
           "date": "2026-12-09"
@@ -11005,13 +11112,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.8.7",
+      "version": "0.8.8",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 5162826,
-      "sha256": "71d4a76e727baf6bfeb0501f536c2d1962715cc73891f669e004e854c1f107d6",
+      "size": 5160152,
+      "sha256": "6f271281d6ce252eed90808f2d8bfc48dfd9f29c643bb3a448841cba3ac79fb7",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -11041,14 +11148,14 @@
         "zh": "PS4 模拟器 (Beta)"
       },
       "changelog": {
-        "en": "0.8.7 (Beta): Needs Nexvyn OS 1.5.1. Fixes a crash on the console: a PS4 game that reads the CPU timestamp counter (RDTSC) no longer stops the app.",
-        "tr": "0.8.7 (Beta): Nexvyn OS 1.5.1 gerekir. Konsolda çökmeye yol açan bir hata giderildi: CPU zaman sayacını (RDTSC) okuyan bir PS4 oyunu artık uygulamayı kapatmıyor.",
-        "de": "0.8.7 (Beta): Benötigt Nexvyn OS 1.5.1. Behebt einen Absturz auf der Konsole: Ein PS4-Spiel, das den CPU-Zeitstempelzähler (RDTSC) liest, beendet die App nicht mehr.",
-        "es": "0.8.7 (Beta): Requiere Nexvyn OS 1.5.1. Corrige un cierre en la consola: un juego de PS4 que lee el contador de tiempo de la CPU (RDTSC) ya no detiene la aplicación.",
-        "fr": "0.8.7 (Bêta) : Nécessite Nexvyn OS 1.5.1. Corrige un plantage sur la console : un jeu PS4 qui lit le compteur d'horodatage du CPU (RDTSC) n'arrête plus l'application.",
-        "ja": "0.8.7（ベータ）：Nexvyn OS 1.5.1 が必要です。本体でのクラッシュを修正しました。CPU のタイムスタンプカウンタ（RDTSC）を読む PS4 ゲームでアプリが停止しなくなります。",
-        "ko": "0.8.7 (베타): Nexvyn OS 1.5.1이 필요합니다. 본체에서 발생하던 강제 종료를 수정했습니다. CPU 타임스탬프 카운터(RDTSC)를 읽는 PS4 게임이 더 이상 앱을 중단시키지 않습니다.",
-        "zh": "0.8.7（测试版）：需要 Nexvyn OS 1.5.1。修复了主机上的崩溃：读取 CPU 时间戳计数器（RDTSC）的 PS4 游戏不再导致应用停止。"
+        "en": "0.8.8 (Beta): Needs Nexvyn OS 1.5.1. A PS4 package is unpacked once into its own folder and reused at the next start; the loading card shows MB done, speed and time left, and Cancel removes the half-unpacked files. New optional on-screen DualShock 4 controls (Settings > Controls, off by default). Missing-function calls are logged more clearly.",
+        "tr": "0.8.8 (Beta): Nexvyn OS 1.5.1 gerekir. PS4 paketi bir kez kendi klasörüne açılır ve sonraki açılışta yeniden kullanılır; yükleme kartı biten MB, hızı ve kalan süreyi gösterir, İptal yarım açılmış dosyaları siler. Yeni isteğe bağlı ekran DualShock 4 kontrolleri (Ayarlar > Kontroller, varsayılan kapalı). Eksik işlev çağrıları daha net kaydediliyor.",
+        "de": "0.8.8 (Beta): Benötigt Nexvyn OS 1.5.1. Ein PS4-Paket wird einmal in einen eigenen Ordner entpackt und beim nächsten Start wiederverwendet; die Ladekarte zeigt MB, Geschwindigkeit und Restzeit, Abbrechen löscht halb entpackte Dateien. Neue optionale DualShock-4-Touch-Steuerung (Einstellungen > Steuerung, standardmäßig aus). Aufrufe fehlender Funktionen werden klarer protokolliert.",
+        "es": "0.8.8 (Beta): Requiere Nexvyn OS 1.5.1. Un paquete de PS4 se descomprime una vez en su propia carpeta y se reutiliza en el siguiente inicio; la tarjeta de carga muestra MB, velocidad y tiempo restante, y Cancelar elimina los archivos a medio descomprimir. Nuevos controles opcionales de DualShock 4 en pantalla (Ajustes > Controles, desactivados por defecto). Las llamadas a funciones ausentes se registran con más claridad.",
+        "fr": "0.8.8 (Bêta) : Nécessite Nexvyn OS 1.5.1. Un paquet PS4 est décompressé une seule fois dans son propre dossier et réutilisé au démarrage suivant ; la carte de chargement affiche les Mo, la vitesse et le temps restant, et Annuler supprime les fichiers à moitié décompressés. Nouvelles commandes DualShock 4 à l'écran, facultatives (Réglages > Commandes, désactivées par défaut). Les appels de fonctions manquantes sont journalisés plus clairement.",
+        "ja": "0.8.8（ベータ）：Nexvyn OS 1.5.1 が必要です。PS4 パッケージは専用フォルダーに一度だけ展開され、次回起動時に再利用されます。読み込みカードに完了 MB・速度・残り時間が表示され、キャンセルすると展開途中のファイルが削除されます。画面上の DualShock 4 コントローラーを追加（設定 > コントローラー、初期値はオフ）。未対応関数の呼び出しの記録をわかりやすくしました。",
+        "ko": "0.8.8 (베타): Nexvyn OS 1.5.1이 필요합니다. PS4 패키지를 전용 폴더에 한 번만 풀고 다음 실행에서 다시 사용합니다. 로딩 카드에 완료 MB, 속도, 남은 시간이 표시되며 취소하면 풀다 만 파일이 삭제됩니다. 화면 속 DualShock 4 컨트롤 추가(설정 > 컨트롤, 기본 꺼짐). 없는 함수 호출 기록을 더 명확하게 했습니다.",
+        "zh": "0.8.8（测试版）：需要 Nexvyn OS 1.5.1。PS4 包只会解包一次到自己的文件夹，下次启动直接复用；加载卡片显示已完成 MB、速度和剩余时间，取消会删除解包到一半的文件。新增可选的屏幕 DualShock 4 控制（设置 > 控制，默认关闭）。对缺失函数调用的记录更清晰。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -11064,6 +11171,10 @@
       "added": "2026-12-01",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "0.8.8",
+          "date": "2026-12-09"
+        },
         {
           "version": "0.8.7",
           "date": "2026-12-09"
@@ -12053,22 +12164,22 @@
         "zh": "Xenia (Xbox 360 Emulator)"
       },
       "description": {
-        "en": "Xenia brings Xbox 360 emulation to Nexvyn OS on Switch: the Xenia Canary core with an AArch64 (A64) JIT, a built-in HLE kernel (xboxkrnl + xam) and a light CPU preview (the Vulkan GPU path is off: it shows no game picture on this port yet). Ported by sonerx7.\n\n• No BIOS files needed; two open-source demo games (Anarch360 and Neon Break) are included\n• Opens .xex, .iso, Games on Demand and XBLA/STFS packages straight from the SD card, with readable errors for broken or unsupported files\n• Library with cover art, search, sort, filters, favorites, last played and play time; per-game start mode\n• Runs in a window by default; full screen with the button, Alt + Enter or ZL + ZR + R3; HUD with FPS, CPU and GPU backend\n• Small homebrew titles run well; most commercial games are too heavy for this hardware.",
-        "tr": "Xenia, Xbox 360 emülasyonunu Switch üzerindeki Nexvyn OS'a getirir: AArch64 (A64) JIT'li Xenia Canary çekirdeği, yerleşik HLE çekirdek (xboxkrnl + xam) ve hafif CPU önizleme (Vulkan GPU yolu kapalı: bu portta henüz oyun görüntüsü vermiyor). Port: sonerx7.\n\n• BIOS dosyası gerekmez; iki açık kaynak demo oyun (Anarch360 ve Neon Break) birlikte gelir\n• .xex, .iso, Games on Demand ve XBLA/STFS paketlerini doğrudan SD karttan açar; bozuk ya da desteklenmeyen dosyalarda anlaşılır hata gösterir\n• Kapak resimli kütüphane, arama, sıralama, filtre, favoriler, son oynama ve oyun süresi; oyuna özel başlangıç modu\n• Varsayılan olarak pencerede çalışır; tam ekran için düğme, Alt + Enter ya da ZL + ZR + R3; FPS, CPU ve GPU arka ucunu gösteren HUD\n• Küçük homebrew oyunlar iyi çalışır; çoğu ticari oyun bu donanım için fazla ağırdır.",
-        "de": "Xenia bringt Xbox 360-Emulation auf Nexvyn OS für Switch: Xenia-Canary-Kern mit AArch64 (A64) JIT, eingebautem HLE-Kernel (xboxkrnl + xam) und leichter CPU-Vorschau (der Vulkan-GPU-Pfad ist aus: Er zeigt auf diesem Port noch kein Spielbild). Port von sonerx7.\n\n• Keine BIOS-Dateien nötig; zwei Open-Source-Demospiele (Anarch360 und Neon Break) sind dabei\n• Öffnet .xex, .iso, Games on Demand und XBLA/STFS-Pakete direkt von der SD-Karte, mit verständlichen Fehlern bei defekten oder nicht unterstützten Dateien\n• Bibliothek mit Covern, Suche, Sortierung, Filtern, Favoriten, zuletzt gespielt und Spielzeit; Startmodus pro Spiel\n• Läuft standardmäßig im Fenster; Vollbild per Taste, Alt + Enter oder ZL + ZR + R3; HUD mit FPS, CPU- und GPU-Backend\n• Kleine Homebrew-Titel laufen gut; die meisten kommerziellen Spiele sind für diese Hardware zu schwer.",
-        "es": "Xenia lleva la emulación de Xbox 360 a Nexvyn OS en Switch: el núcleo Xenia Canary con JIT AArch64 (A64), kernel HLE integrado (xboxkrnl + xam) y una vista previa ligera por CPU (la ruta GPU Vulkan está desactivada: aún no muestra imagen de juegos en este port). Port por sonerx7.\n\n• Sin archivos BIOS; incluye dos juegos de demostración de código abierto (Anarch360 y Neon Break)\n• Abre .xex, .iso, Games on Demand y paquetes XBLA/STFS directamente desde la tarjeta SD, con errores claros para archivos dañados o no compatibles\n• Biblioteca con portadas, búsqueda, orden, filtros, favoritos, última partida y tiempo de juego; modo de inicio por juego\n• Se abre en ventana por defecto; pantalla completa con el botón, Alt + Enter o ZL + ZR + R3; HUD con FPS y backend de CPU y GPU\n• Los juegos homebrew pequeños funcionan bien; la mayoría de los juegos comerciales son demasiado pesados para este hardware.",
-        "fr": "Xenia apporte l'émulation Xbox 360 sur Nexvyn OS (Switch) : le cœur Xenia Canary avec JIT AArch64 (A64), noyau HLE intégré (xboxkrnl + xam) et un aperçu CPU léger (le chemin GPU Vulkan est désactivé : il n'affiche encore aucune image de jeu sur ce portage). Port par sonerx7.\n\n• Aucun fichier BIOS requis ; deux jeux de démo libres (Anarch360 et Neon Break) sont inclus\n• Ouvre les .xex, .iso, Games on Demand et paquets XBLA/STFS directement depuis la carte SD, avec des erreurs claires pour les fichiers abîmés ou non pris en charge\n• Bibliothèque avec jaquettes, recherche, tri, filtres, favoris, dernière partie et temps de jeu ; mode de démarrage par jeu\n• S'ouvre en fenêtre par défaut ; plein écran par le bouton, Alt + Enter ou ZL + ZR + R3 ; HUD avec FPS et backends CPU et GPU\n• Les petits jeux homebrew tournent bien ; la plupart des jeux commerciaux sont trop lourds pour ce matériel.",
-        "ja": "Xenia は Xbox 360 エミュレーションを Switch 上の Nexvyn OS にもたらします。AArch64 (A64) JIT を備えた Xenia Canary コア、内蔵 HLE カーネル（xboxkrnl + xam）、軽量な CPU プレビューで動作します (Vulkan GPU パスはオフ: このポートではまだゲーム映像を表示できません)。Port by sonerx7。\n\n• BIOS ファイル不要。オープンソースのデモゲーム 2 本（Anarch360、Neon Break）を同梱\n• .xex、.iso、Games on Demand、XBLA/STFS パッケージを SD カードから直接開き、壊れたファイルや非対応ファイルには分かりやすいエラーを表示\n• カバー画像付きライブラリー、検索、並べ替え、フィルター、お気に入り、最終プレイ、プレイ時間。ゲームごとの起動モード\n• 標準はウィンドウ表示。ボタン、Alt + Enter、ZL + ZR + R3 で全画面。FPS、CPU と GPU バックエンドを示す HUD\n• 小さな homebrew はよく動きますが、多くの市販ゲームはこのハードウェアには重すぎます。",
-        "ko": "Xenia는 Switch용 Nexvyn OS에 Xbox 360 에뮬레이션을 제공합니다. AArch64 (A64) JIT를 갖춘 Xenia Canary 코어, 내장 HLE 커널(xboxkrnl + xam), 가벼운 CPU 미리보기를 사용합니다(Vulkan GPU 경로는 꺼져 있음: 이 포트에서는 아직 게임 화면을 표시하지 못함). Port by sonerx7.\n\n• BIOS 파일 불필요, 오픈 소스 데모 게임 2개(Anarch360, Neon Break) 포함\n• .xex, .iso, Games on Demand, XBLA/STFS 패키지를 SD 카드에서 바로 열고, 손상되었거나 지원하지 않는 파일은 알기 쉬운 오류로 알려 줍니다\n• 커버 이미지 라이브러리, 검색, 정렬, 필터, 즐겨찾기, 마지막 플레이, 플레이 시간, 게임별 시작 모드\n• 기본은 창 모드, 버튼·Alt + Enter·ZL + ZR + R3로 전체 화면, FPS와 CPU·GPU 백엔드를 보여 주는 HUD\n• 작은 홈브루 타이틀은 잘 실행되지만 대부분의 상용 게임은 이 하드웨어에 너무 무겁습니다.",
-        "zh": "Xenia 为 Switch 上的 Nexvyn OS 带来 Xbox 360 模拟：采用带 AArch64 (A64) JIT 的 Xenia Canary 核心、内置 HLE 内核（xboxkrnl + xam），以及轻量的 CPU 预览（Vulkan GPU 路径已关闭：在本移植版中尚不能显示游戏画面）。Port by sonerx7。\n\n• 无需 BIOS 文件；附带两款开源演示游戏（Anarch360 和 Neon Break）\n• 直接从 SD 卡打开 .xex、.iso、Games on Demand 和 XBLA/STFS 游戏包，损坏或不支持的文件会给出清楚的错误提示\n• 带封面的游戏库，支持搜索、排序、筛选、收藏、上次游玩和游玩时间；可按游戏设置启动方式\n• 默认以窗口运行；用按钮、Alt + Enter 或 ZL + ZR + R3 切换全屏；HUD 显示 FPS、CPU 与 GPU 后端\n• 小型自制游戏运行良好；大多数商业游戏对此硬件来说过于沉重。"
+        "en": "Xenia brings Xbox 360 emulation to Nexvyn OS on Switch: the Xenia Canary core with an AArch64 (A64) JIT, a built-in HLE kernel (xboxkrnl + xam) and a light CPU preview (Vulkan on the real GPU can be chosen in Settings > Video; it is experimental). Ported by sonerx7.\n\n• No BIOS files needed; two open-source demo games (Anarch360 and Neon Break) are included\n• Opens .xex, .iso, Games on Demand and XBLA/STFS packages straight from the SD card, with readable errors for broken or unsupported files\n• Library with cover art, search, sort, filters, favorites, last played and play time; per-game start mode\n• Runs in a window by default; full screen with the button, Alt + Enter or ZL + ZR + R3; HUD with FPS, CPU and GPU backend\n• Small homebrew titles run well; most commercial games are too heavy for this hardware.",
+        "tr": "Xenia, Xbox 360 emülasyonunu Switch üzerindeki Nexvyn OS'a getirir: AArch64 (A64) JIT'li Xenia Canary çekirdeği, yerleşik HLE çekirdek (xboxkrnl + xam) ve hafif CPU önizleme (gerçek GPU üzerinde Vulkan, Ayarlar > Görüntü altından seçilebilir; deneysel). Port: sonerx7.\n\n• BIOS dosyası gerekmez; iki açık kaynak demo oyun (Anarch360 ve Neon Break) birlikte gelir\n• .xex, .iso, Games on Demand ve XBLA/STFS paketlerini doğrudan SD karttan açar; bozuk ya da desteklenmeyen dosyalarda anlaşılır hata gösterir\n• Kapak resimli kütüphane, arama, sıralama, filtre, favoriler, son oynama ve oyun süresi; oyuna özel başlangıç modu\n• Varsayılan olarak pencerede çalışır; tam ekran için düğme, Alt + Enter ya da ZL + ZR + R3; FPS, CPU ve GPU arka ucunu gösteren HUD\n• Küçük homebrew oyunlar iyi çalışır; çoğu ticari oyun bu donanım için fazla ağırdır.",
+        "de": "Xenia bringt Xbox 360-Emulation auf Nexvyn OS für Switch: Xenia-Canary-Kern mit AArch64 (A64) JIT, eingebautem HLE-Kernel (xboxkrnl + xam) und leichter CPU-Vorschau (Vulkan auf der echten GPU ist unter Einstellungen > Video wählbar; experimentell). Port von sonerx7.\n\n• Keine BIOS-Dateien nötig; zwei Open-Source-Demospiele (Anarch360 und Neon Break) sind dabei\n• Öffnet .xex, .iso, Games on Demand und XBLA/STFS-Pakete direkt von der SD-Karte, mit verständlichen Fehlern bei defekten oder nicht unterstützten Dateien\n• Bibliothek mit Covern, Suche, Sortierung, Filtern, Favoriten, zuletzt gespielt und Spielzeit; Startmodus pro Spiel\n• Läuft standardmäßig im Fenster; Vollbild per Taste, Alt + Enter oder ZL + ZR + R3; HUD mit FPS, CPU- und GPU-Backend\n• Kleine Homebrew-Titel laufen gut; die meisten kommerziellen Spiele sind für diese Hardware zu schwer.",
+        "es": "Xenia lleva la emulación de Xbox 360 a Nexvyn OS en Switch: el núcleo Xenia Canary con JIT AArch64 (A64), kernel HLE integrado (xboxkrnl + xam) y una vista previa ligera por CPU (Vulkan en la GPU real se puede elegir en Ajustes > Vídeo; es experimental). Port por sonerx7.\n\n• Sin archivos BIOS; incluye dos juegos de demostración de código abierto (Anarch360 y Neon Break)\n• Abre .xex, .iso, Games on Demand y paquetes XBLA/STFS directamente desde la tarjeta SD, con errores claros para archivos dañados o no compatibles\n• Biblioteca con portadas, búsqueda, orden, filtros, favoritos, última partida y tiempo de juego; modo de inicio por juego\n• Se abre en ventana por defecto; pantalla completa con el botón, Alt + Enter o ZL + ZR + R3; HUD con FPS y backend de CPU y GPU\n• Los juegos homebrew pequeños funcionan bien; la mayoría de los juegos comerciales son demasiado pesados para este hardware.",
+        "fr": "Xenia apporte l'émulation Xbox 360 sur Nexvyn OS (Switch) : le cœur Xenia Canary avec JIT AArch64 (A64), noyau HLE intégré (xboxkrnl + xam) et un aperçu CPU léger (Vulkan sur le vrai GPU peut être choisi dans Paramètres > Vidéo ; expérimental). Port par sonerx7.\n\n• Aucun fichier BIOS requis ; deux jeux de démo libres (Anarch360 et Neon Break) sont inclus\n• Ouvre les .xex, .iso, Games on Demand et paquets XBLA/STFS directement depuis la carte SD, avec des erreurs claires pour les fichiers abîmés ou non pris en charge\n• Bibliothèque avec jaquettes, recherche, tri, filtres, favoris, dernière partie et temps de jeu ; mode de démarrage par jeu\n• S'ouvre en fenêtre par défaut ; plein écran par le bouton, Alt + Enter ou ZL + ZR + R3 ; HUD avec FPS et backends CPU et GPU\n• Les petits jeux homebrew tournent bien ; la plupart des jeux commerciaux sont trop lourds pour ce matériel.",
+        "ja": "Xenia は Xbox 360 エミュレーションを Switch 上の Nexvyn OS にもたらします。AArch64 (A64) JIT を備えた Xenia Canary コア、内蔵 HLE カーネル（xboxkrnl + xam）、軽量な CPU プレビューで動作します (実 GPU を使う Vulkan は 設定 > ビデオ で選べます。実験的機能です)。Port by sonerx7。\n\n• BIOS ファイル不要。オープンソースのデモゲーム 2 本（Anarch360、Neon Break）を同梱\n• .xex、.iso、Games on Demand、XBLA/STFS パッケージを SD カードから直接開き、壊れたファイルや非対応ファイルには分かりやすいエラーを表示\n• カバー画像付きライブラリー、検索、並べ替え、フィルター、お気に入り、最終プレイ、プレイ時間。ゲームごとの起動モード\n• 標準はウィンドウ表示。ボタン、Alt + Enter、ZL + ZR + R3 で全画面。FPS、CPU と GPU バックエンドを示す HUD\n• 小さな homebrew はよく動きますが、多くの市販ゲームはこのハードウェアには重すぎます。",
+        "ko": "Xenia는 Switch용 Nexvyn OS에 Xbox 360 에뮬레이션을 제공합니다. AArch64 (A64) JIT를 갖춘 Xenia Canary 코어, 내장 HLE 커널(xboxkrnl + xam), 가벼운 CPU 미리보기를 사용합니다(실제 GPU를 쓰는 Vulkan은 설정 > 비디오에서 선택 가능, 실험 기능). Port by sonerx7.\n\n• BIOS 파일 불필요, 오픈 소스 데모 게임 2개(Anarch360, Neon Break) 포함\n• .xex, .iso, Games on Demand, XBLA/STFS 패키지를 SD 카드에서 바로 열고, 손상되었거나 지원하지 않는 파일은 알기 쉬운 오류로 알려 줍니다\n• 커버 이미지 라이브러리, 검색, 정렬, 필터, 즐겨찾기, 마지막 플레이, 플레이 시간, 게임별 시작 모드\n• 기본은 창 모드, 버튼·Alt + Enter·ZL + ZR + R3로 전체 화면, FPS와 CPU·GPU 백엔드를 보여 주는 HUD\n• 작은 홈브루 타이틀은 잘 실행되지만 대부분의 상용 게임은 이 하드웨어에 너무 무겁습니다.",
+        "zh": "Xenia 为 Switch 上的 Nexvyn OS 带来 Xbox 360 模拟：采用带 AArch64 (A64) JIT 的 Xenia Canary 核心、内置 HLE 内核（xboxkrnl + xam），以及轻量的 CPU 预览（可在 设置 > 视频 中选择使用真实 GPU 的 Vulkan，属实验功能）。Port by sonerx7。\n\n• 无需 BIOS 文件；附带两款开源演示游戏（Anarch360 和 Neon Break）\n• 直接从 SD 卡打开 .xex、.iso、Games on Demand 和 XBLA/STFS 游戏包，损坏或不支持的文件会给出清楚的错误提示\n• 带封面的游戏库，支持搜索、排序、筛选、收藏、上次游玩和游玩时间；可按游戏设置启动方式\n• 默认以窗口运行；用按钮、Alt + Enter 或 ZL + ZR + R3 切换全屏；HUD 显示 FPS、CPU 与 GPU 后端\n• 小型自制游戏运行良好；大多数商业游戏对此硬件来说过于沉重。"
       },
-      "version": "0.6.4",
+      "version": "0.6.6",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/xenia-xbox360/xenia-xbox360.nxvapp",
-      "size": 12688730,
-      "sha256": "4fc0f149ca17ac38ef5833838a9c61af4ef98e6eb5a85ae67d7382517e075652",
+      "size": 12696980,
+      "sha256": "fb82099c9a05942500ab8ea7440d6bb401940413347ccb3d9afd77a117ad2593",
       "minSdk": "1.16",
       "permissions": [],
       "screenshots": [
@@ -12097,14 +12208,14 @@
         "zh": "Xbox 360 模拟器 · Switch · sonerx7"
       },
       "changelog": {
-        "en": "0.6.4: Stop no longer crashes while a game is starting or shows no picture (the GPU frame limiter wrote to the already freed GPU command processor). A game that reads memory it does not own, like Quake III Arena 4 s after start, no longer closes Xenia: the game stops and a dialog says why. The CPU preview is now the only GPU choice: the Vulkan path has never shown a game picture on this port and crashed on Stop on the console; saved Auto or Vulkan settings move to the CPU preview once. The memory notice now compares the right numbers, appears only when the compact memory mode is the cause, and says that the size is the game's working memory, not its file size. Xenia opens full screen if you left it full screen. The open dialog lists only .xex, .iso, .zar and .xcp; Game > Open any file... opens XBLA and Games on Demand packages.",
-        "tr": "0.6.4: Oyun açılırken ya da görüntü yokken Durdur artık çökmüyor (GPU kare sınırlayıcısı serbest bırakılmış GPU komut işlemcisine yazıyordu). Kendisine ait olmayan belleği okuyan bir oyun (açılıştan 4 sn sonra Quake III Arena gibi) artık Xenia'yı kapatmıyor: oyun duruyor ve bir pencere nedenini söylüyor. Tek GPU seçeneği artık CPU önizleme: Vulkan yolu bu portta hiç oyun görüntüsü vermedi ve konsolda Durdur'da çöktü; kayıtlı Otomatik ya da Vulkan ayarı bir kez CPU önizlemeye geçiyor. Bellek uyarısı artık doğru sayıları karşılaştırıyor, yalnızca neden sıkıştırılmış bellek modu olduğunda çıkıyor ve sayının oyun dosyasının boyutu değil, oyunun çalışma belleği olduğunu söylüyor. Xenia tam ekranda bıraktıysanız tam ekranda açılıyor. Aç penceresi yalnızca .xex, .iso, .zar ve .xcp gösteriyor; XBLA ve Games on Demand paketleri için Oyun > Herhangi bir dosya aç... var.",
-        "de": "0.6.4: Stopp stürzt nicht mehr ab, während ein Spiel startet oder kein Bild zeigt (der GPU-Bildbegrenzer schrieb in den bereits freigegebenen GPU-Befehlsprozessor). Ein Spiel, das Speicher liest, der ihm nicht gehört, wie Quake III Arena 4 s nach dem Start, schließt Xenia nicht mehr: Das Spiel wird angehalten und ein Dialog nennt den Grund. Die CPU-Vorschau ist jetzt die einzige GPU-Wahl: Der Vulkan-Pfad hat auf diesem Port nie ein Spielbild gezeigt und stürzte auf der Konsole beim Stoppen ab; gespeichertes Automatisch oder Vulkan wechselt einmalig zur CPU-Vorschau. Der Speicherhinweis vergleicht jetzt die richtigen Zahlen, erscheint nur, wenn der kompakte Speichermodus die Ursache ist, und sagt, dass die Größe der Arbeitsspeicher des Spiels ist, nicht seine Dateigröße. Xenia öffnet im Vollbild, wenn du es im Vollbild verlassen hast. Der Öffnen-Dialog zeigt nur .xex, .iso, .zar und .xcp; Spiel > Beliebige Datei öffnen... öffnet XBLA- und Games-on-Demand-Pakete.",
-        "es": "0.6.4: Detener ya no provoca un cierre mientras un juego arranca o no muestra imagen (el limitador de fotogramas de la GPU escribía en el procesador de comandos ya liberado). Un juego que lee memoria que no le pertenece, como Quake III Arena 4 s después de arrancar, ya no cierra Xenia: el juego se detiene y un diálogo explica el motivo. La vista previa por CPU es ahora la única opción de GPU: la ruta Vulkan nunca ha mostrado imagen de un juego en este port y se cerraba al detener en la consola; los ajustes guardados Automático o Vulkan pasan una vez a la vista previa por CPU. El aviso de memoria ahora compara los números correctos, solo aparece cuando la causa es el modo de memoria compacto y explica que el tamaño es la memoria de trabajo del juego, no el tamaño de su archivo. Xenia se abre a pantalla completa si lo dejaste así. El diálogo Abrir solo muestra .xex, .iso, .zar y .xcp; Juego > Abrir cualquier archivo... abre paquetes XBLA y Games on Demand.",
-        "fr": "0.6.4 : Arrêter ne plante plus pendant le démarrage d'un jeu ou quand il n'affiche pas d'image (le limiteur d'images du GPU écrivait dans le processeur de commandes GPU déjà libéré). Un jeu qui lit une mémoire qui ne lui appartient pas, comme Quake III Arena 4 s après le démarrage, ne ferme plus Xenia : le jeu s'arrête et une boîte de dialogue en donne la raison. L'aperçu CPU est désormais le seul choix de GPU : le chemin Vulkan n'a jamais affiché d'image de jeu sur ce portage et plantait à l'arrêt sur la console ; un réglage enregistré Auto ou Vulkan passe une fois à l'aperçu CPU. L'avis mémoire compare maintenant les bons nombres, n'apparaît que lorsque le mode mémoire compact en est la cause et précise que la taille est la mémoire de travail du jeu, pas la taille de son fichier. Xenia s'ouvre en plein écran si vous l'avez quitté ainsi. La boîte Ouvrir ne liste que .xex, .iso, .zar et .xcp ; Jeu > Ouvrir n'importe quel fichier... ouvre les paquets XBLA et Games on Demand.",
-        "ja": "0.6.4: ゲームの起動中や映像が出ていないときに「停止」を押してもクラッシュしなくなりました (GPU のフレームリミッターが解放済みの GPU コマンドプロセッサーに書き込んでいました)。起動 4 秒後の Quake III Arena のように、自分のものではないメモリを読むゲームで Xenia が終了しなくなりました。ゲームが停止し、ダイアログで理由を表示します。GPU の選択肢は CPU プレビューのみになりました。このポートの Vulkan パスはゲーム映像を一度も表示できず、本体では停止時にクラッシュしていました。保存済みの「自動」または Vulkan は一度だけ CPU プレビューに切り替わります。メモリの注意表示は正しい数値を比べ、コンパクトメモリモードが原因の場合だけ表示され、その値がゲームファイルのサイズではなくゲームの作業メモリであることを説明します。フルスクリーンのまま終了した場合、Xenia はフルスクリーンで開きます。「開く」ダイアログには .xex、.iso、.zar、.xcp だけが表示され、XBLA と Games on Demand のパッケージは「ゲーム > 任意のファイルを開く...」で開けます。",
-        "ko": "0.6.4: 게임이 시작되는 중이거나 화면이 없을 때 중지를 눌러도 더 이상 충돌하지 않습니다(GPU 프레임 제한기가 이미 해제된 GPU 명령 처리기에 쓰고 있었습니다). 시작 4초 후의 Quake III Arena처럼 자신의 것이 아닌 메모리를 읽는 게임이 더 이상 Xenia를 종료시키지 않습니다. 게임이 중지되고 대화상자가 이유를 알려 줍니다. 이제 GPU 선택지는 CPU 미리보기뿐입니다. 이 포트의 Vulkan 경로는 게임 화면을 한 번도 표시하지 못했고 콘솔에서 중지 시 충돌했습니다. 저장된 자동 또는 Vulkan 설정은 한 번 CPU 미리보기로 바뀝니다. 메모리 알림은 이제 올바른 수치를 비교하고, 컴팩트 메모리 모드가 원인일 때만 나타나며, 그 크기가 게임 파일 크기가 아니라 게임의 작업 메모리라고 설명합니다. 전체 화면으로 종료했다면 Xenia가 전체 화면으로 열립니다. 열기 대화상자에는 .xex, .iso, .zar, .xcp만 표시되며, XBLA와 Games on Demand 패키지는 게임 > 아무 파일 열기...로 엽니다.",
-        "zh": "0.6.4：游戏启动中或没有画面时按“停止”不再崩溃（GPU 帧率限制线程会写入已释放的 GPU 命令处理器）。读取不属于自己的内存的游戏（如启动 4 秒后的 Quake III Arena）不再导致 Xenia 关闭：游戏会停止，并由对话框说明原因。GPU 选项现在只有 CPU 预览：本移植版的 Vulkan 路径从未显示过游戏画面，并且在主机上停止时会崩溃；已保存的“自动”或 Vulkan 设置会一次性改为 CPU 预览。内存提示现在比较正确的数值，只在紧凑内存模式是原因时出现，并说明该大小是游戏运行时使用的内存，而不是游戏文件大小。如果退出时是全屏，Xenia 会以全屏打开。“打开”对话框只列出 .xex、.iso、.zar 和 .xcp；XBLA 和 Games on Demand 包可通过“游戏 > 打开任意文件...”打开。"
+        "en": "0.6.6: Vulkan can be chosen again: Settings > Video > GPU Backend offers CPU preview and Vulkan, the choice is saved, and each game can override it in its details. Vulkan uses the real GPU through the Nexvyn OS driver and is experimental: it could not be tested yet, so the CPU preview stays the default. Menus stay short and the in-game toolbar keeps one row; in a narrow window or with the touch pad it shows Menu, Full screen and Stop. The log now shows the load hints, the code memory in use and the thread count at Stop.",
+        "tr": "0.6.6: Vulkan yeniden seçilebiliyor: Ayarlar > Görüntü > GPU Arka Ucu, CPU önizleme ve Vulkan seçeneklerini sunuyor, seçim kaydediliyor ve her oyun kendi ayrıntılarında bunu değiştirebiliyor. Vulkan, Nexvyn OS sürücüsü üzerinden gerçek GPU’yu kullanıyor ve deneysel: henüz test edilemedi, bu yüzden varsayılan CPU önizleme olarak kalıyor. Menüler kısa kalıyor ve oyun içi araç çubuğu tek satır; dar pencerede ya da dokunmatik kol açıkken Menü, Tam ekran ve Durdur düğmelerini gösteriyor. Günlük artık yükleme ipuçlarını, kullanılan kod belleğini ve Durdur anındaki iş parçacığı sayısını gösteriyor.",
+        "de": "0.6.6: Vulkan ist wieder wählbar: Einstellungen > Video > GPU-Backend bietet CPU-Vorschau und Vulkan, die Wahl wird gespeichert, und jedes Spiel kann sie in seinen Details überschreiben. Vulkan nutzt die echte GPU über den Nexvyn-OS-Treiber und ist experimentell: Es konnte noch nicht getestet werden, daher bleibt die CPU-Vorschau Standard. Die Menüs bleiben kurz, und die Spielleiste bleibt einzeilig; in einem schmalen Fenster oder mit Touch-Pad zeigt sie Menü, Vollbild und Stopp. Das Protokoll zeigt jetzt die Lade-Hinweise, den belegten Code-Speicher und die Thread-Zahl beim Stoppen.",
+        "es": "0.6.6: Vulkan vuelve a poder elegirse: Ajustes > Vídeo > Motor gráfico (GPU) ofrece vista previa por CPU y Vulkan, la elección se guarda y cada juego puede cambiarla en sus detalles. Vulkan usa la GPU real mediante el controlador de Nexvyn OS y es experimental: aún no se pudo probar, así que la vista previa por CPU sigue como predeterminada. Los menús siguen siendo cortos y la barra del juego ocupa una sola fila; en una ventana estrecha o con el mando táctil muestra Menú, Pantalla completa y Detener. El registro muestra ahora los avisos de carga, la memoria de código en uso y el número de hilos al detener.",
+        "fr": "0.6.6 : Vulkan peut de nouveau être choisi : Paramètres > Vidéo > Moteur GPU propose l'aperçu CPU et Vulkan, le choix est enregistré, et chaque jeu peut le remplacer dans ses détails. Vulkan utilise le vrai GPU via le pilote de Nexvyn OS et reste expérimental : il n'a pas encore pu être testé, l'aperçu CPU reste donc le choix par défaut. Les menus restent courts et la barre en jeu tient sur une ligne ; dans une fenêtre étroite ou avec la manette tactile, elle affiche Menu, Plein écran et Arrêter. Le journal indique désormais les signaux de chargement, la mémoire de code utilisée et le nombre de threads à l'arrêt.",
+        "ja": "0.6.6: Vulkan を再び選べるようになりました。設定 > ビデオ > GPUバックエンド で CPU プレビューと Vulkan を選べ、選択は保存され、ゲームごとに詳細画面で変更できます。Vulkan は Nexvyn OS のドライバーを通じて実際の GPU を使う実験的な機能です。まだテストできていないため、既定は CPU プレビューのままです。メニューは短く保たれ、ゲーム中のツールバーは 1 行です。狭いウィンドウやタッチパッド使用時は メニュー、全画面、停止 を表示します。ログに読み込みヒント、使用中のコードメモリ、停止時のスレッド数が出るようになりました。",
+        "ko": "0.6.6: Vulkan을 다시 선택할 수 있습니다. 설정 > 비디오 > GPU 백엔드에서 CPU 미리보기와 Vulkan 중 고를 수 있고, 선택은 저장되며, 게임마다 상세 정보에서 바꿀 수 있습니다. Vulkan은 Nexvyn OS 드라이버를 통해 실제 GPU를 쓰는 실험 기능입니다. 아직 테스트하지 못해 기본값은 CPU 미리보기로 유지됩니다. 메뉴는 짧게 유지되고 게임 중 도구 모음은 한 줄입니다. 좁은 창이나 터치 패드 사용 시 메뉴, 전체 화면, 중지만 표시합니다. 이제 로그에 로딩 힌트, 사용 중인 코드 메모리, 중지 시 스레드 수가 기록됩니다.",
+        "zh": "0.6.6：可以再次选择 Vulkan：设置 > 视频 > GPU 后端 提供 CPU 预览和 Vulkan，选择会被保存，每个游戏还可在详情中单独设置。Vulkan 通过 Nexvyn OS 驱动使用真实 GPU，属于实验功能：目前尚未能测试，因此默认仍为 CPU 预览。菜单保持简短，游戏内工具栏只占一行；在窄窗口或开启触控手柄时显示 菜单、全屏 和 停止。日志现在会记录加载提示、使用中的代码内存以及停止时的线程数。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -12120,6 +12231,10 @@
       "added": "2026-12-02",
       "updated": "2026-12-09",
       "history": [
+        {
+          "version": "0.6.6",
+          "date": "2026-12-09"
+        },
         {
           "version": "0.6.4",
           "date": "2026-12-09"

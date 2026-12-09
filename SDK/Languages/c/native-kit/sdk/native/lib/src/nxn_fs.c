@@ -101,7 +101,7 @@ nxn_result nxn_fs_read(nxn_dir dir, const char* rel, void* buf, size_t cap, size
         mutexUnlock(&s_fileMu);
         return NXN_ERR_TOO_SMALL;
     }
-    size_t got = fread(buf, 1, (size_t)size, f);
+    size_t got = nxn__fd_read(f, buf, (size_t)size);  /* big requests on the descriptor, not 1 KiB stdio refills */
     fclose(f);
     mutexUnlock(&s_fileMu);
     if (got != (size_t)size) return NXN_ERR_IO;

@@ -268,6 +268,16 @@ FILE* __wrap_fopen(const char* path, const char* mode) {
     if (path && !p) return NULL;
     FILE* f = __real_fopen(p, mode);
     if (f && p && mode && (strchr(mode, 'w') || strchr(mode, 'a') || strchr(mode, '+'))) wo_add(fileno(f), p);
+#if !NXC_WINDOWED
+    /* newlib gives every FILE a 1 KiB buffer (libnx's fstat leaves st_blksize 0): one file-system request per KiB. A
+     * regular file gets a bigger one (a window already gets this from Nexvyn OS's fopen import, nxwin_file.cpp). */
+    if (f && mode) {
+        struct stat st;
+        int rd = strchr(mode, 'r') != NULL || strchr(mode, '+') != NULL;
+        if ((rd || strchr(mode, 'w') || strchr(mode, 'a')) && fstat(fileno(f), &st) == 0 && S_ISREG(st.st_mode))
+            setvbuf(f, NULL, _IOFBF, rd ? 64 * 1024 : 32 * 1024);
+    }
+#endif
     return f;
 }
 

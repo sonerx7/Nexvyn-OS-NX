@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 6,
+  "count": 5,
   "apps": [
     {
       "id": "com.nexvyn.emu.bochs",
@@ -106,87 +106,6 @@
       "players": "1",
       "beta": true,
       "updated": "2026-12-04"
-    },
-    {
-      "id": "com.nexvyn.dosboxx",
-      "name": {
-        "en": "DOSBox-X",
-        "tr": "DOSBox-X",
-        "de": "DOSBox-X",
-        "es": "DOSBox-X",
-        "fr": "DOSBox-X",
-        "ja": "DOSBox-X",
-        "ko": "DOSBox-X",
-        "zh": "DOSBox-X"
-      },
-      "description": {
-        "en": "DOSBox-X 2026.12.01 for Nexvyn OS 1.5.1 (beta). Launcher with a game library, Digger (1983) and SkyRoads (1993), SDL2 audio, keyboard, mouse and Switch controller. Games run in a window or full screen. Beta only: not yet tested on a console; no commercial games or BIOS.",
-        "tr": "Nexvyn OS 1.5.1 için DOSBox-X 2026.12.01 (beta). Oyun kütüphaneli başlatıcı, Digger (1983) ve SkyRoads (1993), SDL2 ses, klavye, fare ve Switch kumandası. Oyunlar pencerede veya tam ekranda çalışır. Yalnız beta: konsolda henüz test edilmedi; ticari oyun/BIOS yok.",
-        "de": "DOSBox-X 2026.12.01 für Nexvyn OS 1.5.1 (Beta). Launcher mit Spielebibliothek, Digger (1983) und SkyRoads (1993), SDL2-Audio, Tastatur, Maus und Switch-Controller. Spiele laufen im Fenster oder im Vollbild. Nur Beta: noch nicht auf einer Konsole getestet; keine kommerziellen Spiele/BIOS.",
-        "es": "DOSBox-X 2026.12.01 para Nexvyn OS 1.5.1 (beta). Lanzador con biblioteca de juegos, Digger (1983) y SkyRoads (1993), audio SDL2, teclado, ratón y mando Switch. Los juegos se ejecutan en ventana o a pantalla completa. Solo beta: aún no probado en consola; sin juegos comerciales/BIOS.",
-        "fr": "DOSBox-X 2026.12.01 pour Nexvyn OS 1.5.1 (bêta). Lanceur avec bibliothèque de jeux, Digger (1983) et SkyRoads (1993), audio SDL2, clavier, souris et manette Switch. Les jeux tournent en fenêtre ou en plein écran. Bêta uniquement : pas encore testé sur console ; aucun jeu commercial/BIOS.",
-        "ja": "Nexvyn OS 1.5.1 向け DOSBox-X 2026.12.01（ベータ）。ゲームライブラリ付きランチャー、Digger (1983)、SkyRoads (1993)、SDL2 オーディオ、キーボード、マウス、Switch コントローラー。ゲームはウィンドウまたは全画面で動作します。ベータのみ：実機では未テスト。商用ゲーム/BIOS なし。",
-        "ko": "Nexvyn OS 1.5.1용 DOSBox-X 2026.12.01(베타). 게임 라이브러리가 있는 런처, Digger(1983), SkyRoads(1993), SDL2 오디오, 키보드, 마우스, Switch 컨트롤러. 게임은 창 또는 전체 화면에서 실행됩니다. 베타 전용: 아직 콘솔에서 테스트하지 않았습니다. 상용 게임/BIOS 없음.",
-        "zh": "适用于 Nexvyn OS 1.5.1 的 DOSBox-X 2026.12.01（测试版）。带游戏库的启动器，Digger (1983) 和 SkyRoads (1993)，SDL2 音频、键盘、鼠标和 Switch 手柄。游戏可在窗口或全屏中运行。仅测试版：尚未在主机上测试；不含商业游戏/BIOS。"
-      },
-      "version": "1.1.4",
-      "author": "",
-      "category": "games",
-      "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/icon.png",
-      "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/dosbox-x.nxvapp",
-      "size": 14635036,
-      "sha256": "2b18363d02a371634202c36f2af3fb1bf579bc944910127978c9b412382c5879",
-      "minSdk": "1.16",
-      "permissions": [
-        "files"
-      ],
-      "screenshots": [
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/1.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/2.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/3.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/4.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/5.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/6.png",
-        "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Beta/Emulators/pc/dosbox-x/screenshots/7.png"
-      ],
-      "featured": false,
-      "license": "GPL-2.0-or-later",
-      "source": "https://github.com/sonerx7/Nexvyn-OS-NX/tree/main/Store/Beta/Emulators/pc/dosbox-x",
-      "targetSdk": "1.16",
-      "subtitle": {
-        "en": "MS-DOS emulator (Beta)",
-        "tr": "MS-DOS emülatörü (Beta)",
-        "de": "MS-DOS-Emulator (Beta)",
-        "es": "Emulador MS-DOS (Beta)",
-        "fr": "Émulateur MS-DOS (bêta)",
-        "ja": "MS-DOS エミュレーター（ベータ）",
-        "ko": "MS-DOS 에뮬레이터(베타)",
-        "zh": "MS-DOS 模拟器（测试版）"
-      },
-      "changelog": {
-        "en": "1.1.4 (Beta): DOSBox-X now opens the way you left it: switch to full screen, close the app, and it opens in full screen next time (switch back and it opens in a window). File pickers show only files DOSBox-X can open: games and disk images, CD images and floppy images.",
-        "tr": "1.1.4 (Beta): DOSBox-X artık bıraktığınız gibi açılır: tam ekrana geçip uygulamayı kapatırsanız bir sonraki sefer tam ekranda açılır (pencereye dönerseniz pencerede açılır). Dosya seçiciler yalnızca DOSBox-X'in açabildiği dosyaları gösterir: oyunlar ve disk görüntüleri, CD görüntüleri ve disket görüntüleri.",
-        "de": "1.1.4 (Beta): DOSBox-X öffnet jetzt so, wie du es verlassen hast: In den Vollbild wechseln, die App schließen, und sie öffnet beim nächsten Mal im Vollbild (zurück ins Fenster, und sie öffnet im Fenster). Dateiauswahlen zeigen nur Dateien, die DOSBox-X öffnen kann: Spiele und Disk-Images, CD-Images und Disketten-Images.",
-        "es": "1.1.4 (Beta): DOSBox-X ahora se abre como lo dejaste: pasa a pantalla completa, cierra la app y la próxima vez se abre en pantalla completa (vuelve a ventana y se abre en ventana). Los selectores de archivos muestran solo los archivos que DOSBox-X puede abrir: juegos e imágenes de disco, imágenes de CD e imágenes de disquete.",
-        "fr": "1.1.4 (bêta) : DOSBox-X s'ouvre maintenant comme vous l'avez laissé : passez en plein écran, fermez l'app, et elle s'ouvre en plein écran la fois suivante (revenez en fenêtre et elle s'ouvre en fenêtre). Les sélecteurs de fichiers n'affichent que les fichiers que DOSBox-X peut ouvrir : jeux et images de disque, images de CD et images de disquette.",
-        "ja": "1.1.4（ベータ）: DOSBox-X は最後に使った状態で開きます。全画面にしてアプリを閉じると、次回は全画面で開きます（ウインドウに戻せばウインドウで開きます）。ファイル選択には DOSBox-X が開けるファイルだけが表示されます: ゲームとディスクイメージ、CD イメージ、フロッピーイメージ。",
-        "ko": "1.1.4(베타): DOSBox-X가 마지막으로 사용한 상태로 열립니다. 전체 화면으로 바꾸고 앱을 닫으면 다음에도 전체 화면으로 열립니다(창으로 되돌리면 창으로 열립니다). 파일 선택기는 DOSBox-X가 열 수 있는 파일만 보여 줍니다: 게임과 디스크 이미지, CD 이미지, 플로피 이미지.",
-        "zh": "1.1.4（测试版）：DOSBox-X 现在按你上次的方式打开：切换到全屏后关闭应用，下次会以全屏打开（切回窗口则以窗口打开）。文件选择器只显示 DOSBox-X 能打开的文件：游戏和磁盘映像、CD 映像和软盘映像。"
-      },
-      "minOs": "1.5.1",
-      "minNative": "1.5",
-      "kind": "emulator",
-      "emuCategory": "pc",
-      "tech": "native",
-      "features": [
-        "offline",
-        "touch",
-        "controller",
-        "keyboard"
-      ],
-      "players": "1",
-      "beta": true,
-      "updated": "2026-12-09"
     },
     {
       "id": "com.sonerx7.portmarket",

@@ -6,7 +6,7 @@
   "author": "sonerx7",
   "tech": "native",
   "players": "1",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "features": [
     "offline",
     "controller",
@@ -43,13 +43,13 @@
     "zh": "Play! PS2 (Beta) 将基于 Play! HLE 核心（AArch64 JIT + OpenGL GS）的 PlayStation 2 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持 PS2 .iso / .cue / .chd / .cso / .isz 及自制 .elf 文件\n• 无需 Sony BIOS — 内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 4MB BIOS\n• 支持 Speed/Balanced/Quality 预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持 Joy-Con、Pro Controller、触控覆盖层及记忆卡备份\n• 内含两个开源自制程序演示（cubes / console），不含商业游戏\n• 0.2.3 修复了启动时和开始游戏时的崩溃。"
   },
   "changelog": {
-    "en": "0.3.4: The window mode is remembered: if you switch to full screen and close the app, it opens in full screen next time (and in a window if you left it in a window). Open-file dialogs show only the file types each one can load (games, BIOS, covers).",
-    "tr": "0.3.4: Pencere modu hatırlanıyor: tam ekrana geçip uygulamayı kapatırsanız bir sonraki açılışta tam ekran açılır (pencerede bıraktıysanız pencerede açılır). Dosya açma pencereleri yalnızca ilgili türleri gösterir (oyun, BIOS, kapak).",
-    "de": "0.3.4: Der Fenstermodus wird gespeichert: Wer auf Vollbild wechselt und die App schließt, startet sie beim nächsten Mal im Vollbild (und im Fenster, wenn sie dort verlassen wurde). Datei-Öffnen-Dialoge zeigen nur noch die ladbaren Dateitypen (Spiele, BIOS, Cover).",
-    "es": "0.3.4: Se recuerda el modo de ventana: si pasas a pantalla completa y cierras la app, se abrirá en pantalla completa la próxima vez (y en ventana si la dejaste en ventana). Los diálogos de abrir archivo solo muestran los tipos que se pueden cargar (juegos, BIOS, carátulas).",
-    "fr": "0.3.4: Le mode de fenêtre est mémorisé : si vous passez en plein écran et fermez l'app, elle s'ouvre en plein écran la fois suivante (et en fenêtre si vous l'aviez laissée en fenêtre). Les boîtes d'ouverture de fichier n'affichent que les types chargeables (jeux, BIOS, jaquettes).",
-    "ja": "0.3.4: ウィンドウモードを記憶するようになりました。全画面に切り替えてアプリを閉じると、次回も全画面で開きます(ウィンドウのまま閉じた場合はウィンドウで開きます)。ファイルを開くダイアログには、読み込める種類(ゲーム、BIOS、カバー)のみ表示されます。",
-    "ko": "0.3.4: 창 모드를 기억합니다. 전체 화면으로 전환한 뒤 앱을 닫으면 다음에도 전체 화면으로 열리고, 창 상태로 닫으면 창으로 열립니다. 파일 열기 대화상자에는 불러올 수 있는 형식(게임, BIOS, 커버)만 표시됩니다.",
-    "zh": "0.3.4: 窗口模式会被记住:切换到全屏后关闭应用,下次会以全屏打开(若在窗口中关闭则以窗口打开)。打开文件对话框只显示可加载的文件类型(游戏、BIOS、封面)。"
+    "en": "0.3.5: Closing the app now stops and joins the PS2 VM cleanly (the GPU objects are freed on the right thread, and the close is logged) to fix the system crash at close. New touch controls with the full DualShock 2 set (both sticks, L1/R1/L2/R2, L3/R3, Start, Select); the switch is off by default and was reset to off. The menus are shorter: save-state slots now open in a picker dialog (new State menu).",
+    "tr": "0.3.5: Uygulamayı kapatmak artık PS2 VM'ini düzgünce durdurup bekliyor (GPU nesneleri doğru thread'de serbest bırakılıyor ve kapanış kayda geçiyor); kapanıştaki sistem çökmesini gidermek için. Tam DualShock 2 tuş takımıyla yeni dokunmatik kontroller (iki çubuk, L1/R1/L2/R2, L3/R3, Start, Select); anahtar varsayılan olarak kapalı ve kapalıya sıfırlandı. Menüler kısaldı: durum yuvaları artık bir seçici pencerede açılıyor (yeni Durum menüsü).",
+    "de": "0.3.5: Beim Schließen wird die PS2-VM jetzt sauber gestoppt und beendet (GPU-Objekte werden im richtigen Thread freigegeben, das Schließen wird protokolliert), um den Systemabsturz beim Schließen zu beheben. Neue Touch-Steuerung mit dem vollen DualShock-2-Satz (beide Sticks, L1/R1/L2/R2, L3/R3, Start, Select); der Schalter ist standardmäßig aus und wurde auf aus zurückgesetzt. Die Menüs sind kürzer: Speicherstand-Slots öffnen sich in einem Auswahldialog (neues Menü Zustand).",
+    "es": "0.3.5: Al cerrar, la app ahora detiene y une la VM de PS2 limpiamente (los objetos de GPU se liberan en el hilo correcto y el cierre queda registrado) para corregir el fallo del sistema al cerrar. Nuevos controles táctiles con el conjunto completo del DualShock 2 (ambos sticks, L1/R1/L2/R2, L3/R3, Start, Select); el interruptor está desactivado por defecto y se restableció a desactivado. Los menús son más cortos: las ranuras de estado se eligen en un cuadro de diálogo (nuevo menú Estado).",
+    "fr": "0.3.5: À la fermeture, l'app arrête et joint maintenant proprement la VM PS2 (les objets GPU sont libérés dans le bon thread et la fermeture est journalisée) pour corriger le plantage du système à la fermeture. Nouvelles commandes tactiles avec le jeu complet de la DualShock 2 (deux sticks, L1/R1/L2/R2, L3/R3, Start, Select) ; l'interrupteur est désactivé par défaut et a été remis à désactivé. Les menus sont plus courts : les emplacements d'état s'ouvrent dans une boîte de sélection (nouveau menu État).",
+    "ja": "0.3.5: アプリを閉じるとき、PS2 VMを正しく停止して終了を待つようになりました(GPUオブジェクトは正しいスレッドで解放され、終了もログに記録されます)。終了時のシステムクラッシュ対策です。DualShock 2の全ボタン(両スティック、L1/R1/L2/R2、L3/R3、Start、Select)を備えた新しいタッチ操作を追加しました。スイッチは初期状態でオフで、オフにリセットされました。 メニューを短くしました。ステートのスロットは選択ダイアログで開きます(新しい「ステート」メニュー)。",
+    "ko": "0.3.5: 앱을 닫을 때 PS2 VM을 올바르게 중지하고 종료를 기다립니다(GPU 객체는 올바른 스레드에서 해제되며 종료 과정이 기록됩니다). 종료 시 시스템이 멈추는 문제를 고치기 위한 것입니다. DualShock 2 전체 버튼(양쪽 스틱, L1/R1/L2/R2, L3/R3, Start, Select)을 갖춘 새 터치 컨트롤을 추가했습니다. 스위치는 기본 꺼짐이며 꺼짐으로 초기화되었습니다. 메뉴를 짧게 정리했습니다. 상태 슬롯은 선택 대화상자에서 고릅니다(새 '상태' 메뉴).",
+    "zh": "0.3.5: 关闭应用时现在会干净地停止并等待 PS2 虚拟机结束(GPU 对象在正确的线程中释放,关闭过程会写入日志),以修复关闭时的系统崩溃。新增完整 DualShock 2 按键的触屏控制(双摇杆、L1/R1/L2/R2、L3/R3、Start、Select);开关默认关闭,并已重置为关闭。 菜单更短:存档位现在在选择对话框中打开(新增“存档”菜单)。"
   }
 }

@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.8.7` (Beta) |
+| **Version** | `0.8.8` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
@@ -34,7 +34,8 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.5.1+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
-- **Known limits (0.8.7 Beta):**
+- **Known limits (0.8.8 Beta):**
+  - 0.8.8: a PS4 package is unpacked once per game and reused; optional on-screen DualShock 4 controls (off by default). Games that call a missing system function still stop or misbehave; commercial PS4 games are not expected to run.
   - 0.8.7: fixes a console crash when a PS4 game reads the CPU timestamp counter (RDTSC).
   - 0.8.6: the app remembers full screen or window between launches; the file picker shows only .pkg, .elf, .self and .bin files.
   - 0.8.5: games open in a window by default; a loading card shows real boot steps with Cancel; Balanced defaults (75% resolution, 60 FPS) and "Reset all settings"; button remapping with press-to-assign, also in game.

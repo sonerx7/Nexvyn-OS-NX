@@ -20,7 +20,7 @@
     "ko": "Switch용 Nexvyn OS PlayStation 2 에뮬레이터(Play! HLE 코어, AArch64 JIT, OpenGL GS). Sony BIOS 불필요: 오픈소스 OpenPS2BIOS rom0 이미지를 포함하며 사용자 BIOS도 가져올 수 있습니다. 오픈소스 홈브루 데모 2종 포함. Port by sonerx7.",
     "zh": "适用于 Switch 上 Nexvyn OS 的 PlayStation 2 模拟器（Play! HLE 核心、AArch64 JIT、OpenGL GS）。无需 Sony BIOS：内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 BIOS。内含两个开源自制程序演示。Port by sonerx7。"
   },
-  "version": "0.3.4",
+  "version": "0.3.5",
   "author": "sonerx7",
   "category": "games",
   "runtime": "native",

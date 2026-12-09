@@ -113,6 +113,26 @@ If the capability or lookup is absent, library load fails with
 path before acquiring the host Vulkan lookup, which reserves its content
 producer. See the [SDL2 probe build](NATIVE_KIT.md#vulkan-in-the-native-kit).
 
+## Vulkan present path and caches (since 1.5.3)
+
+The OS does this for every Vulkan app; the app needs no code change. Each item has a setting in the OS settings file
+(`settings.json`, `native` section, for example `{"native":{"vkAsyncPresent":false}}`) for troubleshooting; all are on by default.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `native.vkAsyncPresent` | `true` | A present is one GPU submission. The app goes on to the next frame without waiting for the GPU; up to two frames wait beyond the shown one, frames stay in order and none are dropped. `false` restores the blocking present. |
+| `native.vkZeroCopyPresent` | `true` | The compositor samples the presented frame in GPU memory, without a CPU read-back and texture upload. When the frame cannot be shared this way, the read-back path below runs. |
+| `native.vkCachedReadback` | `true` | The read-back path uses cached CPU memory with an explicit invalidate. `false` restores the coherent (uncached) memory type. |
+| `native.vkShaderCacheMB` | `128` | The driver's compiled shaders persist per app in `<app data>/.vk-shaders`, so the second launch does not compile them again. Values are clamped to 16..1024 MiB; over the cap, the folder is emptied at the next launch; `0` turns the cache off. |
+
+What this means for an app:
+
+- Present once per frame and do not call `vkDeviceWaitIdle` or `vkQueueWaitIdle` in the frame loop; the present no longer blocks, so a wait in the app becomes the bottleneck.
+- Create pipelines at load time and pass a `VkPipelineCache`; with the per-app shader cache the second launch takes pipeline creation down from hundreds of milliseconds to a few.
+- Read the `vulkan:` line of the close summary in the app log: present copy average/p95/max, the wait for rendering, pipeline creates (total and worst ms), pipeline cache hits/misses and the shader cache size. The same numbers appear once after 1800 frames.
+
+The driver is NVK (Mesa 26.3.1 in 1.5.3). Emulator measurements are relative; frame rates on the console can differ.
+
 ## Performance rules
 
 - **Frame budget and pacing.** Keep frame work under 16.6 ms for 60 Hz output and let `nxn_display_swap` pace your loop; do not busy-wait. Minimize redundant GL calls because non-compile GL calls contend on the host GPU lock (`native.gpuLazyLock` and `native.gpuUnlockedCompile` help, but chatty call streams still add wait time).

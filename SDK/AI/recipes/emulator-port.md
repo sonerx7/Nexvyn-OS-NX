@@ -137,8 +137,16 @@ release guest memory.
 
 - `native.threadStats` (owner setting, default off, read at app start): every 5 s the app's log gets
   `threads: N tracked, M running, K ended and dropped; busiest ...` and up to 8 lines with name, priority, preferred
-  core (`-1` none), allowed core mask and CPU % of one core. At the normal end of the app: frames, GPU lock wait total
-  and per-thread CPU seconds (top 8).
+  core (`-1` none), allowed core mask and CPU % of one core.
+- `native.closeSummary` (owner setting, default on, OS 1.5.3): at the normal end of the app: frames, longest frame gap,
+  GPU lock wait total, audio underruns, per-thread CPU seconds with priority, core and mask (top 8) and the final
+  clocks. `clocks now:` lines (CPU / GPU / MEM MHz and the clock kind) appear while the app draws and when they
+  change; read them to see which clock a console run really had (the `start:` clocks are launch-time values). Set
+  `false` to turn this off.
+- Vulkan ports (OS 1.5.3): the close summary adds a `vulkan:` line (present copy ms avg/p95, wait for rendering,
+  pipeline creates with total and worst ms, pipeline cache seed hits) and one `vulkan after 1800 frames:` line. A
+  large `pipelines ... worst call` value is a shader compile stall; the driver keeps compiled shaders per app in
+  `<app data>/.vk-shaders` (`native.vkShaderCacheMB`, default 128, 0 = off), so a second run should show less.
 - Name threads with `pthread_setname_np(thread, name)` (new host import; names over 39 characters are cut; `ESRCH`
   for a thread the app does not track). The name shows in the thread table, crash and hang reports and the stats
   above. Before, every pthread was named `worker`.

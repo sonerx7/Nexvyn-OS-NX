@@ -13,8 +13,11 @@ Nexvyn OS is distributed under the **GPL-3.0-or-later** license (see [LICENSE](L
 | SDL3 (devkitPro Switch fork `switch-sdl-3.4` with Nexvyn OS window & Vulkan GPU drivers) | zlib (altered source: `sdk/native/sysroot/patches/sdl3-nexvyn.patch`) | Native kit: SDL3 & GPU API in windows |
 | FFmpeg (devkitPro `switch-ffmpeg`) | GPL | Video / audio decoding |
 | dav1d | BSD-2-Clause | AV1 decoding |
-| libcurl | curl (MIT style) | HTTP(S), FTP |
-| mbed TLS | Apache-2.0 | Encryption |
+| libcurl 8.23.0 (`lib/tls13/curl`) | curl (MIT style, `lib/tls13/curl/COPYING`) | HTTP(S) transport; patched HTTP/2 settings and pseudo-header order (marked "Nexvyn" in `http2.c`, `http.c`) |
+| mbed TLS 3.6.8 (`lib/tls13/mbedtls`) | Apache-2.0 or GPL-2.0-or-later (used under Apache-2.0, `lib/tls13/mbedtls/LICENSE`) | TLS 1.3 / 1.2 for libcurl (private copy; entropy and clock hooks in `lib/tls13/nx_tls_glue.c`) |
+| nghttp2 1.71.0 (`lib/tls13/nghttp2`) | MIT (`lib/tls13/nghttp2/COPYING`) | HTTP/2 for libcurl |
+| Brotli (`lib/brotli`) | MIT (`lib/brotli/LICENSE`) | Brotli decoding (web pages, libcurl) |
+| mbed TLS 2.28 (devkitPro `switch-mbedtls`) | Apache-2.0 | Package signature checks, WebRTC DTLS, WebCrypto, WebSocket |
 | minizip / zlib | zlib | Zip archives |
 | Lua 5.4 | MIT | Application language |
 | QuickJS-ng | MIT | JavaScript engine (single patch: `JS_ReadRegExp` registers to the object reference table, `lib/quickjs/quickjs.c`) |

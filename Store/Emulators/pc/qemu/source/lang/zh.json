@@ -155,6 +155,8 @@
     "audio_unavailable": "此版本不支持声音：客户系统在没有声卡输出的情况下运行。",
     "pointer": "指针",
     "pointer_speed": "摇杆指针速度：{0}",
+    "touch_pad": "触控操作",
+    "touch_pad_hint": "虚拟机运行时在屏幕上显示手柄。其按键与手柄按键中的 Switch 按键作用相同，摇杆移动指针。触碰手柄不会传给客户机。",
     "mapping": "手柄按键",
     "mapping_fixed": "十字键：方向键。左摇杆：指针。右摇杆：滚轮。+：菜单。这些是固定的。",
     "reset_mapping": "重置按键",
@@ -285,6 +287,8 @@
   },
   "mb": {
     "machine": "机器",
+    "media": "介质",
+    "hardware": "硬件",
     "view": "视图",
     "settings": "设置",
     "help": "帮助",

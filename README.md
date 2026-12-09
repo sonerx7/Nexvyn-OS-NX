@@ -9,11 +9,35 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 <p align="center"><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4"><img src=".github/assets/video/hero_30s.gif" width="70%" alt="30-second Nexvyn OS tour: click to play the video"></a><br><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/whatsnew_1.4.mp4">What's new in 1.4 (30 s tour)</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4">Watch the 30-second tour</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/overview.mp4">2-minute overview</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/blockcraft_trailer.mp4">BlockCraft trailer</a></p>
 <p align="center"><b>On YouTube:</b> <a href="https://www.youtube.com/@NexvynOSNX">channel</a> · <a href="https://www.youtube.com/watch?v=_DQouwS2TYQ">full showcase</a> · <a href="https://www.youtube.com/watch?v=3aze4gmaLnI">themes and the Doom port</a> · <a href="https://www.youtube.com/watch?v=5R1F_wDSVAM">BlockCraft</a> · <a href="https://www.youtube.com/watch?v=Wvk8iQVjDMw">WebGL in the browser</a></p>
-<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.5.0">Nexvyn OS 1.5.0 (v1.5.0)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
+<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.5.3">Nexvyn OS 1.5.3 (v1.5.3)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
 
 - One `.nro`, opened from the Homebrew Menu. No reboot, no partitioning.
 - A windowed desktop (Dock or taskbar layout), 70+ built-in apps and an App Market where every item is reviewed.
 - **Nexvyn OS SDK (SDK 1.16 & Native SDK 1.5):** 4 official primary language tracks (**Lua 5.4.7** with Generational GC, **JavaScript ES2023** on QuickJS-ng 0.17.0, **Python 3.12** on CPython 3.12.16, and **Native C/C++** with Frozen ABI v1), the **NXUI Retained & Semantic UI Engine (`nxui.*` & `nxn_nxui_*`)**, the **NexGFX PBR 3D renderer**, and an AI-ready SDK (`SDK/AI/llms.txt`).
+
+### What's new in 1.5.3
+
+- **Vulkan for emulators and 3D games:**
+  - A present no longer stops the app until the GPU is done: one submission per frame, and the app goes on to the next frame.
+  - Zero-copy present: the desktop shows the frame straight from GPU memory, without a CPU read-back.
+  - Fullscreen direct present: when nothing is drawn over a fullscreen Vulkan app, its frames go straight to the screen, in handheld and docked mode.
+  - Compiled shaders stay per app between runs, so the second start skips most shader compiling.
+  - The driver moves to NVK from Mesa 26.3.1. See the [graphics guide](SDK/Guides/NATIVE_GRAPHICS.md) for the settings.
+- **Automatic performance:** games and emulators get the full stock clocks when docked or on power, and the official handheld game profile on battery. A speed icon in the menu bar shows it; Settings can turn it off.
+- **Network:** the browser speaks TLS 1.3 and HTTP/2, so many Cloudflare-protected sites now open; archive.org downloads work; FTPS and secure WebSockets work again.
+- **AI Chat** is redesigned with Local AI and Online AI modes. On-device AI no longer freezes the system, and secure connections no longer fail on a wrong clock.
+- **Faster installs and file I/O:** App Market installs are about 2-3x faster in the emulator measurement; Files copies and downloads write in large blocks and check files while they download.
+- Native SDK 1.5, script SDK 1.16 and ABI v1 are unchanged. Emulator-tested; console measurements are open.
+
+### What's new in 1.5.2
+
+- AI Chat comes installed, starts with a free AI, and can run small models on the console offline.
+- App Market opens on Discover, with Top 10 lists and new shelves.
+
+### What's new in 1.5.1
+
+- Ports that detach threads keep running, up to 256 threads at the same time, and memory comes back after an app closes or crashes.
+- New `app.json` field `"threadStackKiB"` and the `nxn_power_thermal_get` call.
 
 ### What's new in 1.5.0
 

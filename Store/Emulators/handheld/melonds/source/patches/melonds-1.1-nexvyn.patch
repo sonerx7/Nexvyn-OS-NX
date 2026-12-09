@@ -1,4 +1,4 @@
-Nexvyn OS changes to melonDS, made with 'git diff' in external/melonDS (2026-12-08).
+Nexvyn OS changes to melonDS, made with 'git diff' in external/melonDS (2026-12-09, 0.2.7: JIT LDM writeback fix NDS-03, JIT no-abort fallback NDS-04).
 Base commit: b86390e4428bf38ce4c1ce0e9ca446d6d25955e8
 Apply: git -C external/melonDS checkout b86390e4428bf38ce4c1ce0e9ca446d6d25955e8 && git -C external/melonDS apply ../../patches/melonds-1.1-nexvyn.patch
 
@@ -39,7 +39,7 @@ index a9489ca..f301b66 100644
          if (__builtin_available(macOS 11.0, *))
              pthread_jit_write_protect_np(false);
 diff --git a/src/ARMJIT_A64/ARMJIT_Compiler.cpp b/src/ARMJIT_A64/ARMJIT_Compiler.cpp
-index e5355f2..b96572d 100644
+index e5355f2..42256f4 100644
 --- a/src/ARMJIT_A64/ARMJIT_Compiler.cpp
 +++ b/src/ARMJIT_A64/ARMJIT_Compiler.cpp
 @@ -30,6 +30,13 @@ using namespace Arm64Gen;
@@ -56,7 +56,7 @@ index e5355f2..b96572d 100644
  namespace melonDS
  {
  
-@@ -208,7 +215,45 @@ void Compiler::PopRegs(bool saveHiRegs, bool saveRegsToBeChanged)
+@@ -208,7 +215,56 @@ void Compiler::PopRegs(bool saveHiRegs, bool saveRegsToBeChanged)
  
  Compiler::Compiler(melonDS::NDS& nds) : Arm64Gen::ARM64XEmitter(), NDS(nds)
  {
@@ -87,10 +87,21 @@ index e5355f2..b96572d 100644
 +
 +    if (!JitRXStart)
 +    {
-+        // NDS-04: without code memory there is no JIT; stop with a message instead of writing through NULL.
-+        Platform::Log(LogLevel::Error, "JIT: no code memory (create %d, get %d); turn JIT off in the settings\n",
++        // NDS-04: without code memory (the system's code-memory budget, or JIT off in the OS settings) there is no
++        // JIT. Emit nothing; the NDS constructor sees HasCodeMemory() false and runs the interpreter.
++        Platform::Log(LogLevel::Error, "JIT: no code memory (create %d, get %d); the interpreter runs instead\n",
 +                      (int)jitResult, (int)getResult);
-+        abort();
++        if (JitHandle)
++        {
++            nxn_jit_destroy(JitHandle);
++            JitHandle = nullptr;
++        }
++        JitMemMainSize = 0;
++        JitMemSecondarySize = 0;
++        OtherCodeRegion = 0;
++        CodeMemBase = nullptr;
++        ReadBanked = WriteBanked = nullptr;
++        return;
 +    }
 +    Platform::Log(LogLevel::Info, "JIT: SetCodeBase\n");
 +    SetCodeBase((u8*)JitRWStart, (u8*)JitRXStart);
@@ -103,7 +114,7 @@ index e5355f2..b96572d 100644
      JitRWBase = aligned_alloc(0x1000, JitMemSize);
  
      JitRXStart = (u8*)&__start__ - JitMemSize - 0x1000;
-@@ -242,6 +287,7 @@ Compiler::Compiler(melonDS::NDS& nds) : Arm64Gen::ARM64XEmitter(), NDS(nds)
+@@ -242,6 +298,7 @@ Compiler::Compiler(melonDS::NDS& nds) : Arm64Gen::ARM64XEmitter(), NDS(nds)
  
      virtmemUnlock();
  
@@ -111,7 +122,7 @@ index e5355f2..b96572d 100644
      SetCodeBase((u8*)JitRWStart, (u8*)JitRXStart);
      JitMemMainSize = JitMemSize;
  #else
-@@ -452,7 +498,14 @@ Compiler::Compiler(melonDS::NDS& nds) : Arm64Gen::ARM64XEmitter(), NDS(nds)
+@@ -452,7 +509,14 @@ Compiler::Compiler(melonDS::NDS& nds) : Arm64Gen::ARM64XEmitter(), NDS(nds)
  
  Compiler::~Compiler()
  {
@@ -127,7 +138,7 @@ index e5355f2..b96572d 100644
      if (JitRWStart != NULL)
      {
          bool succeded = R_SUCCEEDED(svcUnmapProcessMemory(JitRWStart, envGetOwnProcessHandle(), (u64)JitRXStart, JitMemSize));
-@@ -463,8 +516,10 @@ Compiler::~Compiler()
+@@ -463,8 +527,10 @@ Compiler::~Compiler()
      }
  #endif
  
@@ -138,7 +149,7 @@ index e5355f2..b96572d 100644
  }
  
  void Compiler::LoadCycles()
-@@ -839,6 +894,10 @@ void Compiler::Reset()
+@@ -839,6 +905,10 @@ void Compiler::Reset()
  
      for (int i = 0; i < (JitMemMainSize + JitMemSecondarySize) / 4; i++)
          *(((u32*)GetRWPtr()) + i) = brk_0;
@@ -150,7 +161,7 @@ index e5355f2..b96572d 100644
  
  void Compiler::Comp_AddCycles_C(bool forceNonConstant)
 diff --git a/src/ARMJIT_A64/ARMJIT_Compiler.h b/src/ARMJIT_A64/ARMJIT_Compiler.h
-index 35e1e1b..71e62db 100644
+index 35e1e1b..c8e4e24 100644
 --- a/src/ARMJIT_A64/ARMJIT_Compiler.h
 +++ b/src/ARMJIT_A64/ARMJIT_Compiler.h
 @@ -28,6 +28,10 @@
@@ -164,20 +175,65 @@ index 35e1e1b..71e62db 100644
  #include <unordered_map>
  
  namespace melonDS
-@@ -270,7 +274,12 @@ public:
+@@ -270,7 +274,18 @@ public:
  
      bool IrregularCycles = false;
  
 -#ifdef __SWITCH__
++    // NDS-03: A_Comp_LDM_STM asks Comp_MemAccessBlock to write the base back before an LDM's jump to pc
++    bool WritebackBeforePcLoad = false;
++    bool WritebackDone = false;
++
 +#if defined(NEXVYN_OS)
 +    nxn_jit* JitHandle;
 +    void* JitRWBase;
 +    void* JitRWStart;
 +    void* JitRXStart;
++    // false when nxn_jit_create failed: nothing was emitted and the JIT must not run
++    bool HasCodeMemory() const { return JitRXStart != nullptr; }
 +#elif defined(__SWITCH__)
      void* JitRWBase;
      void* JitRWStart;
      void* JitRXStart;
+diff --git a/src/ARMJIT_A64/ARMJIT_LoadStore.cpp b/src/ARMJIT_A64/ARMJIT_LoadStore.cpp
+index 68afab3..c8ba406 100644
+--- a/src/ARMJIT_A64/ARMJIT_LoadStore.cpp
++++ b/src/ARMJIT_A64/ARMJIT_LoadStore.cpp
+@@ -780,6 +780,20 @@ s32 Compiler::Comp_MemAccessBlock(int rn, BitSet16 regs, bool store, bool preinc
+ 
+     if (!store && regs[15])
+     {
++        // NDS-03: LDM with pc and writeback (ldmfd sp!, {..., pc}^ returns from an exception): the base must be
++        // written back before the jump. With ^ the jump restores CPSR and swaps the banked r8-r14, so a writeback
++        // emitted after it lands on the new mode's register (calico's IRQ return corrupted the thread's sp/lr).
++        if (WritebackBeforePcLoad)
++        {
++            ARM64Reg rnMapped = MapReg(rn);
++            const s32 wbOffset = regsCount * 4 * (decrement ? -1 : 1);
++            if (wbOffset > 0)
++                ADD(rnMapped, rnMapped, wbOffset);
++            else if (wbOffset < 0)
++                SUB(rnMapped, rnMapped, -wbOffset);
++            WritebackBeforePcLoad = false;
++            WritebackDone = true;
++        }
+         ARM64Reg mapped = MapReg(15);
+         Comp_JumpTo(mapped, Num == 0, usermode);
+     }
+@@ -803,9 +817,12 @@ void Compiler::A_Comp_LDM_STM()
+         writeback = Num == 0
+             && (!(regs & ~BitSet16(1 << CurInstr.A_Reg(16)))) || (regs & ~BitSet16((2 << CurInstr.A_Reg(16)) - 1));
+ 
++    WritebackBeforePcLoad = load && writeback && regs[15];
++    WritebackDone = false;
+     s32 offset = Comp_MemAccessBlock(CurInstr.A_Reg(16), regs, !load, pre, !add, usermode, load && writeback);
++    WritebackBeforePcLoad = false;
+ 
+-    if (writeback && offset)
++    if (writeback && offset && !WritebackDone)
+     {
+         if (offset > 0)
+             ADD(rn, rn, offset);
 diff --git a/src/ARMJIT_Memory.cpp b/src/ARMJIT_Memory.cpp
 index 09bad07..3dde953 100644
 --- a/src/ARMJIT_Memory.cpp
@@ -455,18 +511,163 @@ index 8db1cca..edba454 100644
      if (cpu == 0)
          CountMask = 0x001FFFFF;
      else
+diff --git a/src/GPU.cpp b/src/GPU.cpp
+index e1c7ddc..60d5b62 100644
+--- a/src/GPU.cpp
++++ b/src/GPU.cpp
+@@ -19,6 +19,7 @@
+ #include <string.h>
+ #include "NDS.h"
+ #include "GPU.h"
++#include "NxPerf.h"
+ 
+ #include "ARMJIT.h"
+ 
+@@ -882,6 +883,7 @@ void GPU::StartHBlank(u32 line) noexcept
+ 
+     if (VCount < 192)
+     {
++        NxPerf::Scope ps(NxPerf::GPU2D);
+         // draw
+         // note: this should start 48 cycles after the scanline start
+         if (line < 192)
+@@ -901,6 +903,7 @@ void GPU::StartHBlank(u32 line) noexcept
+     }
+     else if (VCount == 215)
+     {
++        NxPerf::Scope ps(NxPerf::GPU3D);
+         GPU3D.VCount215(*this);
+     }
+     else if (VCount == 262)
+@@ -1020,7 +1023,10 @@ void GPU::StartScanline(u32 line) noexcept
+             // texture memory anyway and only update it before the start
+             //of the next frame.
+             // So we can give the rasteriser a bit more headroom
+-            GPU3D.VCount144(*this);
++            {
++                NxPerf::Scope ps(NxPerf::GPU3D);
++                GPU3D.VCount144(*this);
++            }
+ 
+             // VBlank
+             DispStat[0] |= (1<<0);
+@@ -1040,7 +1046,10 @@ void GPU::StartScanline(u32 line) noexcept
+ 
+             // Need a better way to identify the openGL renderer in particular
+             if (GPU3D.IsRendererAccelerated())
++            {
++                NxPerf::Scope ps(NxPerf::GPU3D);
+                 GPU3D.Blit(*this);
++            }
+         }
+     }
+ 
+diff --git a/src/GPU3D_Soft.cpp b/src/GPU3D_Soft.cpp
+index 9f6e2d7..cc4e7cb 100644
+--- a/src/GPU3D_Soft.cpp
++++ b/src/GPU3D_Soft.cpp
+@@ -17,6 +17,7 @@
+ */
+ 
+ #include "GPU3D_Soft.h"
++#include "NxPerf.h"
+ 
+ #include <algorithm>
+ #include <stdio.h>
+@@ -1783,6 +1784,7 @@ void SoftRenderer::RenderThreadFunc(GPU& gpu)
+         // the ensuing race conditions may cause a crash
+         // (since some of the GPU state includes pointers).
+         RenderThreadRendering = true;
++        NxPerf::Scope ps(NxPerf::RTHREAD);
+         if (FrameIdentical)
+         { // If no rendering is needed, just say we're done.
+             Platform::Semaphore_Post(Sema_ScanlineCount, 192);
+@@ -1806,10 +1808,13 @@ u32* SoftRenderer::GetLine(int line)
+     if (RenderThreadRunning.load(std::memory_order_relaxed))
+     {
+         if (line < 192)
++        {
+             // We need a scanline, so let's wait for the render thread to finish it.
+             // (both threads process scanlines from top-to-bottom,
+             // so we don't need to wait for a specific row)
++            NxPerf::Scope ps(NxPerf::GPU3DWAIT);
+             Platform::Semaphore_Wait(Sema_ScanlineCount);
++        }
+     }
+ 
+     return &ColorBuffer[(line * ScanlineWidth) + FirstPixelOffset];
 diff --git a/src/NDS.cpp b/src/NDS.cpp
-index f45051e..ed3c67b 100644
+index f45051e..508330a 100644
 --- a/src/NDS.cpp
 +++ b/src/NDS.cpp
-@@ -123,6 +123,7 @@ NDS::NDS(NDSArgs&& args, int type, void* userdata) noexcept :
+@@ -21,6 +21,7 @@
+ #include <string.h>
+ #include <inttypes.h>
+ #include "NDS.h"
++#include "NxPerf.h"
+ #include "ARM.h"
+ #include "NDSCart.h"
+ #include "GBACart.h"
+@@ -75,6 +76,7 @@ const s32 kIterationCycleMargin = 8;
+ // timings for GBA slot and wifi are set up at runtime
+ 
+ thread_local NDS* NDS::Current = nullptr;
++uint64_t NxPerf::Ticks[NxPerf::PART_COUNT] = {};
+ 
+ NDS::NDS() noexcept :
+     NDS(
+@@ -123,6 +125,15 @@ NDS::NDS(NDSArgs&& args, int type, void* userdata) noexcept :
          DMA(1, 3, *this),
      }
  {
 +    Platform::Log(LogLevel::Info, "JIT: NDS ctor body\n");
++#if defined(NEXVYN_OS) && defined(JIT_ENABLED)
++    if (EnableJIT && !JIT.JITCompiler.HasCodeMemory())
++    {
++        // NDS-04: no code buffer: the interpreter runs; the frontend reads IsJITEnabled() and tells the user
++        Platform::Log(LogLevel::Error, "JIT: unavailable, running the interpreter\n");
++        EnableJIT = false;
++    }
++#endif
      RegisterEventFuncs(Event_Div, this, {MakeEventThunk(NDS, DivDone)});
      RegisterEventFuncs(Event_Sqrt, this, {MakeEventThunk(NDS, SqrtDone)});
  
+@@ -1001,11 +1012,15 @@ u32 NDS::RunFrame()
+                 }
+                 else
+                 {
++                    NxPerf::Scope ps(NxPerf::ARM9);
+                     ARM9.Execute<cpuMode>();
+                 }
+ 
+                 RunTimers(0);
+-                GPU.GPU3D.Run();
++                {
++                    NxPerf::Scope ps(NxPerf::GEOM);
++                    GPU.GPU3D.Run();
++                }
+ 
+                 target = ARM9Timestamp >> ARM9ClockShift;
+                 CurCPU = 1;
+@@ -1028,13 +1043,17 @@ u32 NDS::RunFrame()
+                     }
+                     else
+                     {
++                        NxPerf::Scope ps(NxPerf::ARM7);
+                         ARM7.Execute<cpuMode>();
+                     }
+ 
+                     RunTimers(1);
+                 }
+ 
+-                RunSystem(target);
++                {
++                    NxPerf::Scope ps(NxPerf::SYS);
++                    RunSystem(target);
++                }
+ 
+                 if (CPUStop & CPUStop_Sleep)
+                 {
 diff --git a/src/PlatformOGL.h b/src/PlatformOGL.h
 index 120e869..89e4d6e 100644
 --- a/src/PlatformOGL.h
@@ -545,3 +746,54 @@ index c15a609..101368e 100644
      (_GNU_SOURCE || (_POSIX_C_SOURCE < 200112L && _XOPEN_SOURCE < 600))
    const char* str = strerror_r(errno, error_message, BUFFER_SIZE);
    return std::string(str);
+diff --git a/src/NxPerf.h b/src/NxPerf.h
+new file mode 100644
+index 0000000..373430a
+--- /dev/null
++++ b/src/NxPerf.h
+@@ -0,0 +1,45 @@
++// Nexvyn OS port: per-part time counters of the emulation thread, read by the port's 5 s perf log line.
++// The counter is cntpct_el0 (the only counter user code may read on the console; cntvct_el0 traps). One tick is
++// 1/19.2 MHz = 52 ns. The counters only add up; the port reads and clears them.
++#pragma once
++
++#include <cstdint>
++
++namespace melonDS::NxPerf
++{
++enum Part
++{
++    ARM9,      // ARM9.Execute (JIT or interpreter)
++    ARM7,      // ARM7.Execute
++    GEOM,      // GPU3D.Run: the geometry engine
++    SYS,       // RunSystem: scheduled events (2D/3D below are inside it), timers, DMA, SPU mixing
++    GPU2D,     // 2D scanlines and sprites of both engines
++    GPU3D,     // 3D rasteriser on the emulation thread outside the 2D lines (software unthreaded: the whole frame)
++    GPU3DWAIT, // inside GPU2D: the 2D engine waiting for 3D lines (threaded software renderer)
++    RTHREAD,   // busy time of the software 3D render thread (written by that thread only)
++    PART_COUNT
++};
++
++extern uint64_t Ticks[PART_COUNT];
++
++inline uint64_t Now()
++{
++#if defined(__aarch64__)
++    uint64_t v;
++    asm volatile("mrs %0, cntpct_el0" : "=r"(v));
++    return v;
++#else
++    return 0;
++#endif
++}
++
++constexpr uint64_t kTicksPerSec = 19200000ull;
++
++struct Scope
++{
++    Part p;
++    uint64_t t0;
++    explicit Scope(Part part) : p(part), t0(Now()) {}
++    ~Scope() { Ticks[p] += Now() - t0; }
++};
++}

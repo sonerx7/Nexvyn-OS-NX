@@ -155,6 +155,8 @@
     "audio_unavailable": "Le son n'est pas disponible dans cette version : l'invité tourne sans sortie de carte son.",
     "pointer": "Pointeur",
     "pointer_speed": "Vitesse du pointeur au stick : {0}",
+    "touch_pad": "Commandes tactiles",
+    "touch_pad_hint": "Affiche une manette à l'écran pendant qu'une machine tourne. Ses boutons agissent comme les boutons Switch de Boutons de la manette ; son stick déplace le pointeur. Les touches sur la manette n'atteignent pas l'invité.",
     "mapping": "Boutons de la manette",
     "mapping_fixed": "Croix directionnelle : flèches. Stick gauche : pointeur. Stick droit : molette. + ouvre le menu. Ces commandes sont fixes.",
     "reset_mapping": "Réinitialiser les boutons",
@@ -285,6 +287,8 @@
   },
   "mb": {
     "machine": "Machine",
+    "media": "Supports",
+    "hardware": "Matériel",
     "view": "Affichage",
     "settings": "Réglages",
     "help": "Aide",

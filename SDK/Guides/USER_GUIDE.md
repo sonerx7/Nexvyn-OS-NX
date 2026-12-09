@@ -610,13 +610,21 @@ downloads, forms and cookies.
 
 ### AI Chat
 
-A chat app that works with several AI providers: Anthropic, Gemini, OpenAI, NVIDIA and OpenAI-compatible custom
-servers. Answers stream in; chats are saved; Markdown is rendered.
+A chat app with two modes, switched at the top right of the toolbar (Ctrl+L); each mode has its own settings
+(the gear, Ctrl+,).
 
-- Add your own API key: choose the provider in the settings, **Add API key**. The key is stored encrypted on the
-  device and removed with **Delete**. On a custom server the key is optional.
-- Requests go directly to the provider; usage is billed to your account with the provider.
-- An internet connection is required.
+- **Local AI** runs a small model on the console, with no network after the download. The model page lists each
+  model's size, memory need (fits or not), an estimated speed and an answer quality note; one tap downloads it.
+  Settings: models (download, cancel, delete, default), storage used, free memory, Performance (Balanced keeps the
+  system smooth, Fast uses one more core), context length, reply length and temperature. Replies show tokens/s.
+- **Online AI** sends the chat to a provider. Each provider is labelled honestly: **No key (free)**, **Free key
+  (sign-up, limits)** or **Paid key**. The keyless service allows about one reply every 45 seconds. Keys are stored
+  encrypted on the device; **Test** checks a key. Settings: provider, key, model list (fetched from the provider),
+  reply length, temperature and system prompt.
+- The first time AI Chat opens, a short guide helps you pick a mode and a model or provider; reopen it from the
+  Chat menu (**Setup Guide**). The system setup's AI step uses the same choices.
+- If a secure connection fails because the console's clock is wrong, AI Chat says so and offers **Date & Time**.
+- Chats are saved; each reply shows where it came from (mode, provider, model) and can be copied or regenerated.
 
 ### Media
 

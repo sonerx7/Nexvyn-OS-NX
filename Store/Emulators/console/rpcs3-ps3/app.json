@@ -11,16 +11,16 @@
     "zh": "rpcs3 (Playstation 3 Emulator)"
   },
   "description": {
-    "en": "Experimental PlayStation 3 emulator (Beta) for Nintendo Switch (Nexvyn OS) with PPU+SPU LLVM JIT (-O2), 3x FPS target (180 Hz VBlank), sparse VM, bundled non-PUP system files & 2D/3D homebrew demos. Ported by sonerx7.",
-    "tr": "PPU+SPU LLVM JIT (-O2), 3x FPS hedefi (180 Hz VBlank), sparse VM, dahili sistem dosyaları (PUP hariç) ve 2D/3D homebrew demoları içeren Nintendo Switch (Nexvyn OS) PlayStation 3 emülatörü (Beta). Portlayan: sonerx7.",
-    "de": "Experimenteller PlayStation-3-Emulator (Beta) für Nintendo Switch (Nexvyn OS) mit PPU+SPU-LLVM-JIT (-O2), Sparse-VM, Systemdateien (ohne PUP) & 2D/3D-Homebrew-Demos. Port von sonerx7.",
-    "es": "Emulador experimental de PlayStation 3 (Beta) para Nintendo Switch (Nexvyn OS) con JIT PPU+SPU LLVM (-O2), VM dispersa, archivos de sistema (sin PUP) y demos homebrew 2D/3D. Port por sonerx7.",
-    "fr": "Émulateur expérimental PlayStation 3 (Beta) pour Nintendo Switch (Nexvyn OS) avec JIT PPU+SPU LLVM (-O2), VM creuse, fichiers système (hors PUP) et démos homebrew 2D/3D. Port par sonerx7.",
-    "ja": "PPU+SPU LLVM JIT (-O2)・3x FPSターゲット（180 Hz VBlank）、スパースVM・基本システムファイル（PUP除く）・2D/3D自作デモ内蔵の Nintendo Switch（Nexvyn OS）用 PS3 エミュレータ（Beta）。Port by sonerx7。",
-    "ko": "PPU+SPU LLVM JIT (-O2), 3x FPS 목표(180 Hz VBlank), 스파스 VM, 기본 시스템 파일(PUP 제외) 및 2D/3D 홈브류 데모가 포함된 Nintendo Switch(Nexvyn OS)용 PS3 에뮬레이터(Beta). Port by sonerx7.",
-    "zh": "支持 PPU+SPU LLVM JIT (-O2)、3x FPS 目标（180 Hz VBlank）、稀疏虚拟内存、内置系统文件（不含 PUP）与 2D/3D 自制示例的 Nintendo Switch（Nexvyn OS）PS3 模拟器（Beta）。Port by sonerx7."
+    "en": "Experimental PlayStation 3 emulator (Beta) for Nexvyn OS with PPU+SPU LLVM JIT (-O2), 3x FPS target (180 Hz VBlank), sparse VM, bundled non-PUP system files & 2D/3D homebrew demos. Ported by sonerx7.",
+    "tr": "PPU+SPU LLVM JIT (-O2), 3x FPS hedefi (180 Hz VBlank), sparse VM, dahili sistem dosyaları (PUP hariç) ve 2D/3D homebrew demoları içeren Nexvyn OS PlayStation 3 emülatörü (Beta). Portlayan: sonerx7.",
+    "de": "Experimenteller PlayStation-3-Emulator (Beta) für Nexvyn OS mit PPU+SPU-LLVM-JIT (-O2), Sparse-VM, Systemdateien (ohne PUP) & 2D/3D-Homebrew-Demos. Port von sonerx7.",
+    "es": "Emulador experimental de PlayStation 3 (Beta) para Nexvyn OS con JIT PPU+SPU LLVM (-O2), VM dispersa, archivos de sistema (sin PUP) y demos homebrew 2D/3D. Port por sonerx7.",
+    "fr": "Émulateur expérimental PlayStation 3 (Beta) pour Nexvyn OS avec JIT PPU+SPU LLVM (-O2), VM creuse, fichiers système (hors PUP) et démos homebrew 2D/3D. Port par sonerx7.",
+    "ja": "PPU+SPU LLVM JIT (-O2)・3x FPSターゲット（180 Hz VBlank）、スパースVM・基本システムファイル（PUP除く）・2D/3D自作デモ内蔵の Nexvyn OS用 PS3 エミュレータ（Beta）。Port by sonerx7。",
+    "ko": "PPU+SPU LLVM JIT (-O2), 3x FPS 목표(180 Hz VBlank), 스파스 VM, 기본 시스템 파일(PUP 제외) 및 2D/3D 홈브류 데모가 포함된 Nexvyn OS용 PS3 에뮬레이터(Beta). Port by sonerx7.",
+    "zh": "支持 PPU+SPU LLVM JIT (-O2)、3x FPS 目标（180 Hz VBlank）、稀疏虚拟内存、内置系统文件（不含 PUP）与 2D/3D 自制示例的 Nexvyn OSPS3 模拟器（Beta）。Port by sonerx7."
   },
-  "version": "0.7.5",
+  "version": "0.7.6",
   "author": "sonerx7",
   "category": "games",
   "runtime": "native",
