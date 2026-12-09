@@ -338,7 +338,29 @@ def install_into(slot, cfg, nro):
             print("installed %s (id %s)" % (dest, ident))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    if getattr(slot, "flavor", "standard") == "vulkan":
+        seed_vulkan_settings(slot.sd)
     return ids, os.path.join(sdroot, "switch", "NexvynOS.nro")
+
+
+# Emulator-only Vulkan switches, the same ones the OS team's own Vulkan runs use. Ryujinx cannot run the OS
+# Vulkan probe's fill/copy submit (the probe dies at step=fence/submit), so the probe uses an empty submit; the
+# OS ignores both flags on real hardware. "vulkan" must be the number 1: the OS ignores true.
+VULKAN_EMULATOR_SETTINGS = {"vulkan": 1, "vkProbeEmptySubmit": True, "vkVaSplitAssist": True}
+
+
+def seed_vulkan_settings(sd):
+    """Write the emulator-only Vulkan settings into the fresh card's settings.json (native section)."""
+    path = os.path.join(sd, "System", "Config", "settings.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    settings = {}
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            settings = json.load(f)
+    settings.setdefault("native", {}).update(VULKAN_EMULATOR_SETTINGS)
+    with open(path, "w", newline="\n", encoding="utf-8") as f:
+        json.dump(settings, f, indent=2)
+        f.write("\n")
 
 
 def cmd_setup(a):

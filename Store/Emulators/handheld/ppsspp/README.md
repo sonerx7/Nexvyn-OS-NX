@@ -2,7 +2,7 @@
 
 PlayStation Portable emulator for Nexvyn OS on Switch, ported from [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) by **sonerx7**.
 
-- **Version:** `0.6.5`
+- **Version:** `0.6.6` (rebuilt for Nexvyn OS 1.5.3; large files read in bigger blocks; brand-free texts)
 - **Category:** Emulators / Handheld
 - **Core:** PPSSPP (ARM64 JIT + Vertex JIT + OpenGL/GLES3 + FFmpeg)
 - **Built-in System & Games:** Embedded HLE PSP BIOS + `flash0` system fonts + 2 removable open-source PSP homebrew games (**Apotris PSP 4.1.0** 2D & **Phlipple 0.8.5** 3D)

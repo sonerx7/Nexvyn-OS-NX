@@ -1,4 +1,4 @@
-# DOSBox-X 1.1.5 (Nexvyn OS 1.5.1)
+# DOSBox-X 1.1.6 (Nexvyn OS 1.5.3)
 
 DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
 `grants: ["jit","fault"]`, `allocator: "system"`, `threadStackKiB: 1024`.
@@ -18,6 +18,7 @@ DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
   sort, grid or list and favorites; Settings with tabs and Reset all; Help; a page per game); sharp text in full
   screen (the surface uses the screen's real pixels); on-screen touch controls (Settings > Controls, off by
   default); shorter menus with a save-state slot picker.
+- 1.1.6: rebuilt for Nexvyn OS 1.5.3; large files (disk images, game files) read in bigger blocks.
 - The test environment ignores page permissions, so these results are not console proof.
 
 ## Included

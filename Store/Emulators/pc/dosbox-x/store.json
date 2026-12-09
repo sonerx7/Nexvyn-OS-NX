@@ -6,7 +6,7 @@
   "source": "https://github.com/joncampbell123/dosbox-x",
   "sourceUrl": "https://github.com/joncampbell123/dosbox-x",
   "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "players": "1",
   "age": "everyone",
   "minSdk": "1.16",
@@ -56,13 +56,13 @@
   ],
   "minOs": "1.5.1",
   "changelog": {
-    "en": "1.1.5: New launcher in the same layout as the other Nexvyn emulators: a game library with a detail card, search, sort, grid or list and favorites; Settings with tabs and Reset all; Help and a page per game. Text is sharp in full screen. On-screen touch controls (Settings > Controls, off by default). Shorter menus: save states are chosen in a slot picker. DOSBox-X leaves Beta.",
-    "tr": "1.1.5: Diğer Nexvyn emülatörleriyle aynı düzende yeni başlatıcı: ayrıntı kartlı oyun kütüphanesi, arama, sıralama, ızgara veya liste ve favoriler; sekmeli Ayarlar ve Tümünü sıfırla; Yardım ve her oyun için bir sayfa. Tam ekranda yazılar net. Ekran üstü dokunmatik kontroller (Ayarlar > Kontroller, varsayılan kapalı). Menüler kısaldı: durum kayıtları bir yuva seçicide seçiliyor. DOSBox-X Beta'dan çıktı.",
-    "de": "1.1.5: Neuer Launcher im selben Aufbau wie die anderen Nexvyn-Emulatoren: Spielebibliothek mit Detailkarte, Suche, Sortierung, Raster oder Liste und Favoriten; Einstellungen mit Tabs und Alles zurücksetzen; Hilfe und eine Seite pro Spiel. Text ist im Vollbild scharf. Touch-Steuerung auf dem Bildschirm (Einstellungen > Steuerung, standardmäßig aus). Kürzere Menüs: Spielstände werden in einer Slot-Auswahl gewählt. DOSBox-X verlässt die Beta.",
-    "es": "1.1.5: Nuevo lanzador con el mismo diseño que los demás emuladores de Nexvyn: biblioteca de juegos con ficha de detalles, búsqueda, orden, cuadrícula o lista y favoritos; Ajustes con pestañas y Restablecer todo; Ayuda y una página por juego. El texto se ve nítido a pantalla completa. Controles táctiles en pantalla (Ajustes > Controles, desactivados por defecto). Menús más cortos: los estados guardados se eligen en un selector de ranuras. DOSBox-X sale de la beta.",
-    "fr": "1.1.5 : nouveau lanceur avec la même disposition que les autres émulateurs Nexvyn : bibliothèque de jeux avec fiche détaillée, recherche, tri, grille ou liste et favoris ; Réglages à onglets et Tout réinitialiser ; Aide et une page par jeu. Le texte est net en plein écran. Commandes tactiles à l'écran (Réglages > Commandes, désactivées par défaut). Menus plus courts : les sauvegardes d'état se choisissent dans un sélecteur d'emplacements. DOSBox-X sort de la bêta.",
-    "ja": "1.1.5: ほかの Nexvyn エミュレーターと同じレイアウトの新しいランチャー。詳細カード付きのゲームライブラリ、検索、並べ替え、グリッドまたはリスト、お気に入り。タブ付きの設定と「すべてリセット」、ヘルプ、ゲームごとのページ。全画面で文字がくっきり表示されます。画面上のタッチ操作（設定 > 操作、初期設定はオフ）。メニューを短くし、ステートセーブはスロット選択画面で選びます。DOSBox-X はベータを卒業しました。",
-    "ko": "1.1.5: 다른 Nexvyn 에뮬레이터와 같은 배치의 새 런처: 상세 카드가 있는 게임 라이브러리, 검색, 정렬, 그리드 또는 목록, 즐겨찾기; 탭이 있는 설정과 모두 초기화; 도움말과 게임별 페이지. 전체 화면에서 글자가 선명합니다. 화면 터치 컨트롤(설정 > 컨트롤, 기본값 끔). 메뉴가 짧아졌고 상태 저장은 슬롯 선택기에서 고릅니다. DOSBox-X가 베타를 벗어났습니다.",
-    "zh": "1.1.5：新的启动器与其他 Nexvyn 模拟器布局一致：带详情卡片的游戏库，支持搜索、排序、网格或列表和收藏；带标签页的设置和“全部重置”；帮助以及每个游戏的页面。全屏时文字清晰。屏幕触控操作（设置 > 操作，默认关闭）。菜单更短：即时存档在存档位选择器中选择。DOSBox-X 结束测试版。"
+    "en": "1.1.6: Rebuilt for Nexvyn OS 1.5.3. Large files (ROMs, disk images) now read faster. Texts no longer use brand names.",
+    "tr": "1.1.6: Nexvyn OS 1.5.3 için yeniden derlendi. Büyük dosyalar (ROM, disk imajı) artık daha hızlı okunuyor. Metinlerde artık marka adı geçmiyor.",
+    "de": "1.1.6: Für Nexvyn OS 1.5.3 neu erstellt. Große Dateien (ROMs, Disk-Images) werden jetzt schneller gelesen. Die Texte enthalten keine Markennamen mehr.",
+    "es": "1.1.6: Recompilado para Nexvyn OS 1.5.3. Los archivos grandes (ROM, imágenes de disco) se leen más rápido. Los textos ya no usan nombres de marca.",
+    "fr": "1.1.6 : Recompilé pour Nexvyn OS 1.5.3. Les gros fichiers (ROM, images disque) se lisent plus vite. Les textes n'utilisent plus de noms de marque.",
+    "ja": "1.1.6: Nexvyn OS 1.5.3 向けに再ビルドしました。大きなファイル (ROM、ディスクイメージ) の読み込みが速くなりました。テキストからブランド名をなくしました。",
+    "ko": "1.1.6: Nexvyn OS 1.5.3용으로 다시 빌드했습니다. 큰 파일(ROM, 디스크 이미지) 읽기가 더 빨라졌습니다. 문구에서 브랜드명을 없앴습니다.",
+    "zh": "1.1.6：已针对 Nexvyn OS 1.5.3 重新构建。大文件（ROM、磁盘映像）读取更快。文字中不再使用品牌名称。"
   }
 }

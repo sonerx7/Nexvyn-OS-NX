@@ -6,7 +6,7 @@
   "author": "sonerx7",
   "tech": "native",
   "players": "1",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "features": [
     "offline",
     "controller",
@@ -43,13 +43,13 @@
     "zh": "Play! PS2 (Beta) 将基于 Play! HLE 核心（AArch64 JIT + OpenGL GS）的 PlayStation 2 模拟器移植到 Switch 的 Nexvyn OS。Port by sonerx7。\n\n• 支持 PS2 .iso / .cue / .chd / .cso / .isz 及自制 .elf 文件\n• 无需 Sony BIOS — 内置开源 OpenPS2BIOS rom0 镜像，也可导入你自己的 4MB BIOS\n• 支持 Speed/Balanced/Quality 预设、分辨率缩放与实时 FPS/EE HUD 的 AArch64 JIT\n• 完整支持 Joy-Con、Pro Controller、触控覆盖层及记忆卡备份\n• 内含两个开源自制程序演示（cubes / console），不含商业游戏\n• 0.2.3 修复了启动时和开始游戏时的崩溃。"
   },
   "changelog": {
-    "en": "0.3.5: Closing the app now stops and joins the PS2 VM cleanly (the GPU objects are freed on the right thread, and the close is logged) to fix the system crash at close. New touch controls with the full DualShock 2 set (both sticks, L1/R1/L2/R2, L3/R3, Start, Select); the switch is off by default and was reset to off. The menus are shorter: save-state slots now open in a picker dialog (new State menu).",
-    "tr": "0.3.5: Uygulamayı kapatmak artık PS2 VM'ini düzgünce durdurup bekliyor (GPU nesneleri doğru thread'de serbest bırakılıyor ve kapanış kayda geçiyor); kapanıştaki sistem çökmesini gidermek için. Tam DualShock 2 tuş takımıyla yeni dokunmatik kontroller (iki çubuk, L1/R1/L2/R2, L3/R3, Start, Select); anahtar varsayılan olarak kapalı ve kapalıya sıfırlandı. Menüler kısaldı: durum yuvaları artık bir seçici pencerede açılıyor (yeni Durum menüsü).",
-    "de": "0.3.5: Beim Schließen wird die PS2-VM jetzt sauber gestoppt und beendet (GPU-Objekte werden im richtigen Thread freigegeben, das Schließen wird protokolliert), um den Systemabsturz beim Schließen zu beheben. Neue Touch-Steuerung mit dem vollen DualShock-2-Satz (beide Sticks, L1/R1/L2/R2, L3/R3, Start, Select); der Schalter ist standardmäßig aus und wurde auf aus zurückgesetzt. Die Menüs sind kürzer: Speicherstand-Slots öffnen sich in einem Auswahldialog (neues Menü Zustand).",
-    "es": "0.3.5: Al cerrar, la app ahora detiene y une la VM de PS2 limpiamente (los objetos de GPU se liberan en el hilo correcto y el cierre queda registrado) para corregir el fallo del sistema al cerrar. Nuevos controles táctiles con el conjunto completo del DualShock 2 (ambos sticks, L1/R1/L2/R2, L3/R3, Start, Select); el interruptor está desactivado por defecto y se restableció a desactivado. Los menús son más cortos: las ranuras de estado se eligen en un cuadro de diálogo (nuevo menú Estado).",
-    "fr": "0.3.5: À la fermeture, l'app arrête et joint maintenant proprement la VM PS2 (les objets GPU sont libérés dans le bon thread et la fermeture est journalisée) pour corriger le plantage du système à la fermeture. Nouvelles commandes tactiles avec le jeu complet de la DualShock 2 (deux sticks, L1/R1/L2/R2, L3/R3, Start, Select) ; l'interrupteur est désactivé par défaut et a été remis à désactivé. Les menus sont plus courts : les emplacements d'état s'ouvrent dans une boîte de sélection (nouveau menu État).",
-    "ja": "0.3.5: アプリを閉じるとき、PS2 VMを正しく停止して終了を待つようになりました(GPUオブジェクトは正しいスレッドで解放され、終了もログに記録されます)。終了時のシステムクラッシュ対策です。DualShock 2の全ボタン(両スティック、L1/R1/L2/R2、L3/R3、Start、Select)を備えた新しいタッチ操作を追加しました。スイッチは初期状態でオフで、オフにリセットされました。 メニューを短くしました。ステートのスロットは選択ダイアログで開きます(新しい「ステート」メニュー)。",
-    "ko": "0.3.5: 앱을 닫을 때 PS2 VM을 올바르게 중지하고 종료를 기다립니다(GPU 객체는 올바른 스레드에서 해제되며 종료 과정이 기록됩니다). 종료 시 시스템이 멈추는 문제를 고치기 위한 것입니다. DualShock 2 전체 버튼(양쪽 스틱, L1/R1/L2/R2, L3/R3, Start, Select)을 갖춘 새 터치 컨트롤을 추가했습니다. 스위치는 기본 꺼짐이며 꺼짐으로 초기화되었습니다. 메뉴를 짧게 정리했습니다. 상태 슬롯은 선택 대화상자에서 고릅니다(새 '상태' 메뉴).",
-    "zh": "0.3.5: 关闭应用时现在会干净地停止并等待 PS2 虚拟机结束(GPU 对象在正确的线程中释放,关闭过程会写入日志),以修复关闭时的系统崩溃。新增完整 DualShock 2 按键的触屏控制(双摇杆、L1/R1/L2/R2、L3/R3、Start、Select);开关默认关闭,并已重置为关闭。 菜单更短:存档位现在在选择对话框中打开(新增“存档”菜单)。"
+    "en": "0.3.6: Homebrew that waits for the GS to finish drawing no longer freezes after the first frame: both bundled demos (cubes and console) ran at under 0.1 FPS in 0.3.5 and now run at about 58 FPS (measured in the test emulator, not on a console). Built with the Nexvyn OS 1.5.3 native kit.",
+    "tr": "0.3.6: GS'nin çizimi bitirmesini bekleyen homebrew'lar artık ilk karede donmuyor: paketteki iki demo (cubes ve console) 0.3.5'te 0.1 FPS'in altındaydı, şimdi yaklaşık 58 FPS ile çalışıyor (test emülatöründe ölçüldü, konsolda değil). Nexvyn OS 1.5.3 native kit ile derlendi.",
+    "de": "0.3.6: Homebrew, das auf das Zeichenende des GS wartet, friert nicht mehr nach dem ersten Bild ein: Beide mitgelieferten Demos (cubes und console) liefen in 0.3.5 mit unter 0,1 FPS und laufen jetzt mit etwa 58 FPS (im Test-Emulator gemessen, nicht auf einer Konsole). Mit dem nativen Kit von Nexvyn OS 1.5.3 gebaut.",
+    "es": "0.3.6: El homebrew que espera a que el GS termine de dibujar ya no se congela tras el primer fotograma: las dos demos incluidas (cubes y console) iban a menos de 0,1 FPS en 0.3.5 y ahora van a unos 58 FPS (medido en el emulador de pruebas, no en una consola). Compilado con el kit nativo de Nexvyn OS 1.5.3.",
+    "fr": "0.3.6 : Les homebrews qui attendent que le GS ait fini de dessiner ne se figent plus après la première image : les deux démos fournies (cubes et console) tournaient à moins de 0,1 FPS en 0.3.5 et tournent maintenant à environ 58 FPS (mesuré dans l'émulateur de test, pas sur une console). Compilé avec le kit natif de Nexvyn OS 1.5.3.",
+    "ja": "0.3.6: GSの描画完了を待つホームブリューが最初のフレームで止まらなくなりました。同梱の2本のデモ(cubesとconsole)は0.3.5では0.1 FPS未満でしたが、現在は約58 FPSで動作します(テスト用エミュレータで計測、実機では未計測)。Nexvyn OS 1.5.3のネイティブキットでビルドしました。",
+    "ko": "0.3.6: GS가 그리기를 마칠 때까지 기다리는 홈브루가 더 이상 첫 프레임에서 멈추지 않습니다. 포함된 데모 2종(cubes, console)은 0.3.5에서 0.1 FPS 미만이었으나 이제 약 58 FPS로 실행됩니다(테스트 에뮬레이터에서 측정, 실기에서는 미측정). Nexvyn OS 1.5.3 네이티브 키트로 빌드했습니다.",
+    "zh": "0.3.6:等待 GS 完成绘制的自制程序不再在第一帧后卡住:内置的两个演示(cubes 和 console)在 0.3.5 中低于 0.1 FPS,现在约以 58 FPS 运行(在测试模拟器中测得,未在实机上测量)。使用 Nexvyn OS 1.5.3 原生套件构建。"
   }
 }

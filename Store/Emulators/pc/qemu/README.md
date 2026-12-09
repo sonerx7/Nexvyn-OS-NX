@@ -5,6 +5,9 @@ QEMU source with the Nexvyn platform patches. The app uses the x86_64 softmmu
 target, SeaBIOS and the TCG JIT (`grants: ["jit"]`). Its own window shows the
 guest; there is no SDL2 frontend.
 
+Release 11.1.11: rebuilt for Nexvyn OS 1.5.3 with faster reads of big files
+(disk and CD images); texts no longer mention other brands.
+
 ## What is included
 
 - `qemu.nxvmod`: QEMU 11.1.4 (x86_64, TCG JIT) with the VM library UI
