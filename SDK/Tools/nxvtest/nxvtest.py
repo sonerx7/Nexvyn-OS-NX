@@ -351,13 +351,22 @@ VULKAN_EMULATOR_SETTINGS = {"vulkan": 1, "vkProbeEmptySubmit": True, "vkVaSplitA
 
 def seed_vulkan_settings(sd):
     """Write the emulator-only Vulkan settings into the fresh card's settings.json (native section)."""
+    merge_os_settings(sd, {"native": VULKAN_EMULATOR_SETTINGS})
+
+
+def merge_os_settings(sd, extra):
+    """Merge sections (for example {"native": {"vkAsyncPresent": false}}) into the card's OS settings.json."""
     path = os.path.join(sd, "System", "Config", "settings.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     settings = {}
     if os.path.isfile(path):
         with open(path, encoding="utf-8") as f:
             settings = json.load(f)
-    settings.setdefault("native", {}).update(VULKAN_EMULATOR_SETTINGS)
+    for section, values in extra.items():
+        if isinstance(values, dict):
+            settings.setdefault(section, {}).update(values)
+        else:
+            settings[section] = values
     with open(path, "w", newline="\n", encoding="utf-8") as f:
         json.dump(settings, f, indent=2)
         f.write("\n")
@@ -642,6 +651,9 @@ def run_in_slot(a, cfg, sc, state, slot, nro_src):
     if not os.path.isfile(exe):
         raise Fail("emulator not found in the slot: %s (run `python testenv.py setup`)" % exe)
     state["apps"], card_nro = install_into(slot, cfg, nro_src)
+    if isinstance(sc.get("os_settings"), dict):
+        # Scenario key "os_settings": OS settings merged into the fresh card, e.g. {"native": {"vkAsyncPresent": false}}.
+        merge_os_settings(slot.sd, sc["os_settings"])
     token = "%x" % (int(time.time() * 1000) & 0xffffffff)
     script = build_script(sc, state["apps"], token)
     name = safe(sc.get("name") or os.path.splitext(os.path.basename(a.scenario))[0])

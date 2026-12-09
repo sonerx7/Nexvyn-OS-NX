@@ -2,7 +2,7 @@
 
 PlayStation 2 emulator for Nexvyn OS on Switch, ported from [jpd002/Play-](https://github.com/jpd002/Play-) by **sonerx7**.
 
-- **Status:** Beta (`0.3.6`) — homebrew that waits for the GS to finish drawing no longer freezes; both bundled demos run at about 58 FPS in the test emulator (under 0.1 FPS in 0.3.5)
+- **Status:** Beta (`0.3.7`) — the loading screen stays until the game's first picture (no black screen after it), and closing stops the emulator thread without blocking calls (aimed at the system crash at close, not yet confirmed on a console)
 - **Category:** Emulators / Console
 - **Core:** Play! HLE (AArch64 JIT + OpenGL GS)
 - **Formats:** `.iso`, `.cue/.bin`, `.chd`, `.cso`, `.isz`, `.elf`
