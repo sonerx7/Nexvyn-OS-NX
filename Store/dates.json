@@ -721,7 +721,7 @@
   "com.nexvyn.xenia": {
     "added": "2026-12-02",
     "updated": "2026-12-10",
-    "version": "0.6.7",
+    "version": "0.6.8",
     "history": [
       {
         "version": "0.1.0",
@@ -805,6 +805,10 @@
       },
       {
         "version": "0.6.7",
+        "date": "2026-12-10"
+      },
+      {
+        "version": "0.6.8",
         "date": "2026-12-10"
       }
     ]

@@ -1,11 +1,11 @@
 # Xenia (Xbox 360 Emulator)
 
-**Port by sonerx7** — Xbox 360 emulator (`A64 JIT`, CPU preview output, experimental Vulkan) ported for **Nexvyn OS** on **Switch**.
+**Port by sonerx7** — Xbox 360 emulator (`A64 JIT`, experimental Vulkan output by default, CPU preview fallback) ported for **Nexvyn OS** on **Switch**.
 
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.xenia` |
-| **Version** | `0.6.7` |
+| **Version** | `0.6.8` |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minOs`: `1.5.1`, `minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: Xenia Canary) |
@@ -18,6 +18,12 @@ Xenia runs Xbox 360 `.xex` and `.iso` titles inside Nexvyn OS on Switch. It uses
 - **Library and launcher:** scans `sdmc:/xenia/roms` with cover art, per-title details, favorites and play time. Status badges show `A64 JIT`, the guest memory mode (`VM`), `CPU preview` and `Docked`.
 - **Graphics:** two GPU choices in **Settings > Video > GPU Backend**: the CPU preview (default) and Vulkan, which draws with the real GPU through the Nexvyn OS Vulkan driver. Each game can override the choice in its details. Vulkan is offered only when the OS Vulkan probe passes, and it is experimental (see below).
 - **Native 1.5 integration:** uses `grants: ["jit", "fault"]`, `nxn_app_busy` and `nxn_power_perf_hint` while a title loads and runs.
+
+## What changed in 0.6.8
+
+- Vulkan is now the default GPU backend. It is experimental: if games stay black or Xenia closes, choose CPU preview in Settings > Video.
+- Settings saved with the CPU preview move to Vulkan once; a CPU preview picked after that is kept, and per-game choices stay.
+- The 0.6.7 safety net stays: without Vulkan the game runs with the CPU preview; if Vulkan fails after it started, Xenia closes cleanly and the next game start uses the CPU preview. If Vulkan fails in two sessions in a row, the saved backend goes back to the CPU preview and Xenia says so once.
 
 ## What changed in 0.6.7
 
@@ -65,7 +71,7 @@ Nexvyn OS may not grant the full 4.5 GiB Xbox 360 memory map. Xenia then runs in
 
 - Requires **Nexvyn OS 1.5.1+** (`Native SDK 1.5`).
 - **Speed:** Xenia gets 2 worker cores and no physical 4.5 GiB guest map on the console, so it uses the compact memory mode. Small homebrew titles run; retail Xbox 360 games are not expected to reach full speed, also not with Vulkan (estimate, not measured).
-- **Known limits (0.6.7):** many retail titles show no picture in the CPU preview. Vulkan is experimental: in the test environment it starts but shows no game picture. After a Vulkan game, restart Xenia before playing with the CPU preview. Xenia starts new threads for every game, and the OS allows 64 per app lifetime: after many game starts in one session, restart Xenia. The compact memory mode and the guest-fault dialog are not yet confirmed on a physical console.
+- **Known limits (0.6.8):** Vulkan is the default but experimental: in the test environment it starts but shows no game picture; if games stay black or Xenia closes, choose CPU preview in Settings > Video. Many retail titles show no picture in the CPU preview. After a Vulkan game, restart Xenia before playing with the CPU preview. Xenia starts new threads for every game, and the OS allows 64 per app lifetime: after many game starts in one session, restart Xenia. The compact memory mode and the guest-fault dialog are not yet confirmed on a physical console.
 
 ## Licenses and credits
 
