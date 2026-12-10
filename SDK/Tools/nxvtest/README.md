@@ -107,7 +107,11 @@ focused window), `finger` (`[n, "down|move|up", x, y]`), `key` (`"enter"`, `"ctr
 
 Top-level options: `time_limit` (hard limit in seconds, default 90), `boot` (replace the start lines), `fail_on_app_error`
 (default true: lines with `error`, `traceback`, `attempt to`, `exception` in the app log fail the run),
-`app_error_patterns`, `app_error_ignore` (regexes), `implicit_crash_check`.
+`app_error_patterns`, `app_error_ignore` (regexes), `implicit_crash_check`, `os_settings` (merged into the OS settings of
+the fresh card), `sd_files` (`{"<path on the card>": "<file on this PC>"}`: copied onto the fresh card before the boot,
+for test images a file picker must find; card paths are relative to the card root, PC paths may be relative to the
+scenario). Stick tilts: the OS autorun has no stick command; an app can read a test file written with `{"raw":
+"rtdata <appId> <name> <text>"}` (the QEMU port plays `test_input.txt` steps this way).
 
 ## Results
 

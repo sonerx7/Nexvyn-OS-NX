@@ -20,7 +20,7 @@
         "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 내장 OS Market에서 무료 시스템과 게임을 받거나 단계별 마법사로 내 디스크와 CD 이미지에서 머신을 만듭니다. 데스크톱/게임 컨트롤러 모드, qcow2 디스크 스냅숏, 포함된 KolibriOS 데모를 제공합니다.",
         "zh": "QEMU 11.1.4 x86_64 PC 模拟器。从内置 OS Market 获取免费系统和游戏，或用分步向导从自己的磁盘和光盘镜像创建虚拟机。桌面与游戏手柄模式、qcow2 磁盘快照和内置的 KolibriOS 演示。"
     },
-    "version": "11.2.0",
+    "version": "11.2.1",
     "category": "games",
     "runtime": "native",
     "mode": "window",

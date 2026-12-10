@@ -354,6 +354,19 @@ def seed_vulkan_settings(sd):
     merge_os_settings(sd, {"native": VULKAN_EMULATOR_SETTINGS})
 
 
+def stage_sd_files(sdroot, files, base):
+    for dest, src in files.items():
+        src = src if os.path.isabs(src) else os.path.join(base, src)
+        if not os.path.isfile(src):
+            raise Fail("sd_files: no such file: %s" % src)
+        d = os.path.join(sdroot, dest)
+        if not inside(sdroot, d) or os.path.normcase(os.path.realpath(d)) == os.path.normcase(os.path.realpath(sdroot)):
+            raise Fail("sd_files: destination leaves the SD card: %s" % dest)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        shutil.copyfile(src, d)
+        print("staged %s" % dest)
+
+
 def merge_os_settings(sd, extra):
     """Merge sections (for example {"native": {"vkAsyncPresent": false}}) into the card's OS settings.json."""
     path = os.path.join(sd, "System", "Config", "settings.json")
@@ -654,6 +667,11 @@ def run_in_slot(a, cfg, sc, state, slot, nro_src):
     if isinstance(sc.get("os_settings"), dict):
         # Scenario key "os_settings": OS settings merged into the fresh card, e.g. {"native": {"vkAsyncPresent": false}}.
         merge_os_settings(slot.sd, sc["os_settings"])
+    if isinstance(sc.get("sd_files"), dict):
+        # Scenario key "sd_files": {"<path on the card>": "<file on this PC>"}, copied onto the fresh card before the
+        # boot (test images a file picker must find). Card paths are relative to the card root; PC paths may be
+        # relative to the scenario file.
+        stage_sd_files(slot.sdroot, sc["sd_files"], os.path.dirname(os.path.abspath(a.scenario)))
     token = "%x" % (int(time.time() * 1000) & 0xffffffff)
     script = build_script(sc, state["apps"], token)
     name = safe(sc.get("name") or os.path.splitext(os.path.basename(a.scenario))[0])

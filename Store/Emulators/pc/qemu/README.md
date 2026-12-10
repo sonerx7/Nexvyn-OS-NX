@@ -5,6 +5,17 @@ QEMU source with the Nexvyn platform patches. The app uses the x86_64 softmmu
 target, SeaBIOS and the TCG JIT (`grants: ["jit"]`). Its own window shows the
 guest; there is no SDL2 frontend.
 
+Release 11.2.1: stick fixes found by the 11.2.0 test gaps. Desktop mode: a radial
+dead zone (0.15) and full deflection from 0.92, speed from 4 % (small tilt, a
+pixel at a time) to 100 % of the pointer speed on a squared curve, only a full
+tilt accelerates (to 2x), and a stalled frame moves no further than 50 ms.
+Game mode: the round stick gate is stretched to the square gameport range
+(diagonals reach both ends, release centres). An 11.1 settings file keeps its
+click buttons, About shows the packaged version, an older demo machine whose
+path points into another package folder uses this package's demo disk, and
+the wizard never overwrites an old disk.img. Tests can tilt sticks through `test_input.txt` in
+the app data folder (see `src/main.cpp`, test input).
+
 Release 11.2.0: OS Market, New machine wizard and two controller modes.
 The OS Market (`data/market.json`) lists free systems and games that boot in
 the test environment: KolibriOS, MikeOS, bootOS, bootBASIC, Floppy Bird and
