@@ -277,7 +277,7 @@
   "com.nexvyn.play-ps2": {
     "added": "2026-11-29",
     "updated": "2026-12-10",
-    "version": "0.3.7",
+    "version": "0.3.8",
     "history": [
       {
         "version": "0.1.0",
@@ -325,6 +325,10 @@
       },
       {
         "version": "0.3.7",
+        "date": "2026-12-10"
+      },
+      {
+        "version": "0.3.8",
         "date": "2026-12-10"
       }
     ]
