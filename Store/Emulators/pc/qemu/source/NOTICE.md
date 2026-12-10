@@ -51,6 +51,32 @@ Source: <https://git.kolibrios.org/KolibriOS/kolibrios>, commit `275c7e28`.
 written source offer. The image is a removable sample: delete `data/disk.img`
 or place your own bootable raw image at the app's data folder as `disk.img`.
 
+## OS Market (11.2.0)
+
+`data/market.json` is the OS Market catalog. Each entry names the system, its
+licence, the official download address and the SHA-256 the app checks after a
+download. The small images of the entries below are also packed unmodified in
+`data/market-cache/`, so they install without a network; their full licence
+texts are in `data/market-cache/LICENSES.txt`.
+
+* KolibriOS 0.7.7.0-9272 - GPL-2.0, <https://kolibrios.org>
+* MikeOS 4.7.0 - BSD-3-Clause (MikeOS License), <https://mikeos.sourceforge.net>, offline copy `data/market-cache/mikeos-4.7.0.zip`
+* bootOS e54fffe - BSD-2-Clause, <https://github.com/nanochess/bootOS>, offline copy `data/market-cache/osall.img`
+* bootBASIC b2eba2b - BSD-2-Clause, <https://github.com/nanochess/bootBASIC>, offline copy `data/market-cache/basic.img`
+* Floppy Bird 511ffa5 - MIT, <https://github.com/icebreaker/floppybird>, offline copy `data/market-cache/floppybird.img`
+* TetrOS 924f0d7 - MIT, <https://github.com/daniel-e/tetros>, offline copy `data/market-cache/tetros.img`
+
+## libcurl, mbedTLS, CA certificates
+
+* libcurl 7.69.1 - curl license (MIT-style), Copyright (c) 1996-2026 Daniel
+  Stenberg and contributors. Used for the OS Market downloads.
+* Mbed TLS (devkitPro portlib) - Apache-2.0, Copyright The Mbed TLS
+  Contributors. TLS for the downloads. Apache-2.0 code combined with
+  GPL-2.0-or-later QEMU is distributed under GPL-3.0 terms for the combined work.
+* `data/cacert.pem` - the Mozilla CA certificate bundle as extracted by the curl
+  project (<https://curl.se/docs/caextract.html>), MPL-2.0. Used to verify the
+  download servers.
+
 ## QEMU logo
 
 `icon.png` is QEMU's 256x256 application icon from `ui/icons/qemu_256x256.png`,

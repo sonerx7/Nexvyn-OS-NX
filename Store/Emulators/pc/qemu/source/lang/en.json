@@ -29,7 +29,9 @@
     "remove": "Remove",
     "save": "Save",
     "delete": "Delete",
-    "try_demo": "Try it: KolibriOS"
+    "try_demo": "Try it: KolibriOS",
+    "favorite_short": "Favourite",
+    "unfavorite_short": "Unfavourite"
   },
   "library": {
     "title": "Virtual machines",
@@ -92,7 +94,11 @@
     "boot": "Boot from",
     "pointer": "Pointer device",
     "pointer_hint": "Tablet follows your finger exactly but needs USB support in the guest. PS/2 mouse works everywhere, including DOS.",
-    "delete_hint": "Deleting removes the machine from the list. The image files stay on the SD card."
+    "delete_hint": "Deleting removes the machine from the list. The image files stay on the SD card.",
+    "profile": "Ready profile",
+    "input": "Controller mode",
+    "move_keys": "Movement keys",
+    "input_hint": "Desktop: sticks move the pointer and send arrow keys, ZR and ZL click. Game: the sticks and A, B, X, Y act as a PC joystick for DOS games. ZL + Minus switches the mode while the machine runs."
   },
   "os": {
     "generic": "PC",
@@ -187,7 +193,14 @@
     "shift": "Shift",
     "left_click": "Left click",
     "right_click": "Right click",
-    "middle_click": "Middle click"
+    "middle_click": "Middle click",
+    "alt": "Alt",
+    "joy1": "Joystick button 1",
+    "joy2": "Joystick button 2",
+    "joy3": "Joystick button 3",
+    "joy4": "Joystick button 4",
+    "page_up": "Page Up",
+    "page_down": "Page Down"
   },
   "help": {
     "title": "Help",
@@ -219,7 +232,13 @@
     "about": "About QEMU",
     "known_issues": "Known limits",
     "known_issues_body": "No network and no sound card in the guest. Snapshots need a qcow2 disk image. QEMU runs one machine per session: stopping a machine closes the app; open QEMU again to start another one. The processor is emulated, so large modern systems run slowly.",
-    "controls_body": "Keyboard: every key goes to the guest. Alt+Enter: full screen. F12: machine menu.\nMouse: moves the guest pointer.\nController: D-pad = arrow keys, left stick = pointer, right stick = wheel, + = menu, ZL + + = full screen.\nTouch: tap = click, drag = move the pointer, two fingers = right click."
+    "controls_body": "Keyboard: every key goes to the guest. Alt+Enter: full screen. F12: machine menu.\nMouse: moves the guest pointer.\nController: D-pad = arrow keys, left stick = pointer, right stick = wheel, + = menu, ZL + + = full screen.\nTouch: tap = click, drag = move the pointer, two fingers = right click.",
+    "dpad_lstick": "D-pad / left stick",
+    "r3_rstick": "R3 + right stick",
+    "osk": "On-screen keyboard",
+    "joy_a": "Joystick A (game mode)",
+    "joy_b": "Joystick B (game mode)",
+    "switch_mode": "Switch between desktop and game mode"
   },
   "loading": {
     "title": "Starting {0}",
@@ -307,7 +326,9 @@
     "all_settings": "All settings...",
     "controls": "Controls...",
     "controls_help": "Controls help",
-    "reset_defaults": "Reset to defaults..."
+    "reset_defaults": "Reset to defaults...",
+    "market": "OS Market...",
+    "game_mode": "Controller in game mode"
   },
   "btn": {
     "up": "Up",
@@ -331,9 +352,103 @@
     "timeout": "No button pressed: the mapping did not change.",
     "fixed_button": "Plus, Minus and the D-pad cannot be assigned.",
     "reset_done": "Buttons reset to the defaults",
-    "shared_warning": "Two actions share a button: open Change buttons to fix it."
+    "shared_warning": "Two actions share a button: open Change buttons to fix it.",
+    "kind_joy": "Joystick button"
   },
   "notice": {
-    "disk_read_only": "The disk is read-only for this session: changes are not saved."
+    "disk_read_only": "The disk is read-only for this session: changes are not saved.",
+    "mode_desktop": "Controller: desktop mode (keyboard and mouse)",
+    "mode_game": "Controller: game mode (joystick)"
+  },
+  "header": {
+    "library": "Library",
+    "market": "OS Market"
+  },
+  "input": {
+    "desktop": "Desktop (keyboard and mouse)",
+    "game": "Game (joystick)"
+  },
+  "market": {
+    "title": "OS Market",
+    "all": "All",
+    "intro": "Free systems that run well here. Downloads and machines are saved in {0}, so you can see them in Files.",
+    "fallback": "Saved in the app data folder instead: {0}",
+    "no_catalog": "The catalog could not be read. Reinstall the app to repair it.",
+    "download": "Download",
+    "included": "Included, no download",
+    "licence": "Licence",
+    "boot": "Start-up time",
+    "boot_value": "about {0} s",
+    "boot_unknown": "not measured",
+    "expect": "Runs as an emulated PC: no 3D acceleration, older-PC speed.",
+    "get": "Get",
+    "add": "Add to library",
+    "show": "Show in library",
+    "retry": "Try again",
+    "dismiss": "Close",
+    "busy": "Another download is running. Wait for it to finish.",
+    "installed": "{0} is ready. Press Start.",
+    "phase_idle": "Waiting",
+    "phase_space": "Checking free space...",
+    "phase_download": "Downloading...",
+    "phase_verify": "Checking the file...",
+    "phase_unpack": "Unpacking...",
+    "phase_done": "Ready",
+    "phase_cancelled": "Cancelled",
+    "phase_failed": "Failed",
+    "err_permission": "Network access was not allowed. Allow it for this app in Settings.",
+    "err_network": "The server could not be reached. Check the connection and try again.",
+    "err_http": "The server answered with error {0}.",
+    "err_space": "Not enough free space on the memory card.",
+    "err_checksum": "The downloaded file is damaged (checksum mismatch). It was deleted; try again.",
+    "err_unpack": "The archive could not be unpacked.",
+    "err_io": "A file could not be written to the memory card."
+  },
+  "move": {
+    "arrows": "Arrow keys",
+    "wasd": "W A S D"
+  },
+  "profile": {
+    "custom": "Custom",
+    "custom_hint": "Your own settings",
+    "dos": "DOS and retro",
+    "dos_hint": "Pentium, 32 MB, one CPU, game mode",
+    "win9x": "Windows 9x-class",
+    "win9x_hint": "Pentium III, 128 MB, Cirrus video, mouse",
+    "linux": "Light Linux",
+    "linux_hint": "64-bit CPU, 256 MB, two CPUs, tablet pointer",
+    "hobby": "Hobby OS",
+    "hobby_hint": "64-bit CPU, 128 MB, one CPU, tablet pointer",
+    "game": "Boot game",
+    "game_hint": "Pentium, 32 MB, game mode, starts from a floppy"
+  },
+  "wizard": {
+    "title": "New machine",
+    "step_of": "Step {0} of {1}: {2}",
+    "step_source": "System",
+    "step_profile": "Profile",
+    "step_hardware": "Hardware",
+    "step_disk": "Disk",
+    "step_name": "Name",
+    "source_body": "Where does the system come from?",
+    "from_market": "From the OS Market",
+    "from_market_hint": "Free systems, downloaded and set up for you.",
+    "from_file": "My own image file...",
+    "from_file_hint": "A disk image (.img, .qcow2, .flp) or a CD image (.iso) on the memory card.",
+    "profile_body": "Choose the kind of system. The profile sets the CPU, memory, video card and controls.",
+    "chosen": "Chosen",
+    "ram": "Memory",
+    "cpus": "Processors",
+    "cpus_hint": "One processor is fastest for most old systems. Two help only systems that use them.",
+    "disk_body": "A CD system often needs an empty hard disk to install to.",
+    "disk": "Empty hard disk",
+    "disk_none": "None",
+    "disk_where": "The disk is created in {0}.",
+    "disk_own": "The machine starts from this image:",
+    "disk_failed": "The empty disk could not be created. Check the free space.",
+    "back": "Back",
+    "next": "Next",
+    "create": "Create",
+    "created": "{0} was created"
   }
 }

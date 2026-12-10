@@ -29,7 +29,9 @@
     "remove": "Quitar",
     "save": "Guardar",
     "delete": "Eliminar",
-    "try_demo": "Pruébalo: KolibriOS"
+    "try_demo": "Pruébalo: KolibriOS",
+    "favorite_short": "Favorito",
+    "unfavorite_short": "Quitar"
   },
   "library": {
     "title": "Máquinas virtuales",
@@ -92,7 +94,11 @@
     "boot": "Arrancar desde",
     "pointer": "Dispositivo apuntador",
     "pointer_hint": "La tableta sigue tu dedo con exactitud, pero necesita soporte USB en el sistema invitado. El ratón PS/2 funciona en todas partes, también en DOS.",
-    "delete_hint": "Eliminar quita la máquina de la lista. Los archivos de imagen se quedan en la tarjeta SD."
+    "delete_hint": "Eliminar quita la máquina de la lista. Los archivos de imagen se quedan en la tarjeta SD.",
+    "profile": "Perfil listo",
+    "input": "Modo del mando",
+    "move_keys": "Teclas de movimiento",
+    "input_hint": "Escritorio: los sticks mueven el puntero y envían flechas, ZR y ZL hacen clic. Juego: los sticks y A, B, X, Y actúan como joystick de PC para juegos de DOS. ZL + Menos cambia el modo mientras la máquina funciona."
   },
   "os": {
     "generic": "PC",
@@ -187,7 +193,14 @@
     "shift": "Mayús",
     "left_click": "Clic izquierdo",
     "right_click": "Clic derecho",
-    "middle_click": "Clic central"
+    "middle_click": "Clic central",
+    "alt": "Alt",
+    "joy1": "Botón 1 del joystick",
+    "joy2": "Botón 2 del joystick",
+    "joy3": "Botón 3 del joystick",
+    "joy4": "Botón 4 del joystick",
+    "page_up": "Re Pág",
+    "page_down": "Av Pág"
   },
   "help": {
     "title": "Ayuda",
@@ -219,7 +232,13 @@
     "about": "Acerca de QEMU",
     "known_issues": "Límites conocidos",
     "known_issues_body": "Sin red ni tarjeta de sonido en el invitado. Las instantáneas necesitan una imagen de disco qcow2. QEMU ejecuta una máquina por sesión: detener una máquina cierra la app; abre QEMU de nuevo para iniciar otra. El procesador se emula, así que los sistemas modernos grandes van lentos.",
-    "controls_body": "Teclado: todas las teclas van al invitado. Alt+Enter: pantalla completa. F12: menú de la máquina.\nRatón: mueve el puntero del invitado.\nMando: cruceta = flechas, stick izquierdo = puntero, stick derecho = rueda, + = menú, ZL + + = pantalla completa.\nTáctil: tocar = clic, arrastrar = mover el puntero, dos dedos = clic derecho."
+    "controls_body": "Teclado: todas las teclas van al invitado. Alt+Enter: pantalla completa. F12: menú de la máquina.\nRatón: mueve el puntero del invitado.\nMando: cruceta = flechas, stick izquierdo = puntero, stick derecho = rueda, + = menú, ZL + + = pantalla completa.\nTáctil: tocar = clic, arrastrar = mover el puntero, dos dedos = clic derecho.",
+    "dpad_lstick": "D-pad / stick izquierdo",
+    "r3_rstick": "R3 + stick derecho",
+    "osk": "Teclado en pantalla",
+    "joy_a": "Joystick A (modo juego)",
+    "joy_b": "Joystick B (modo juego)",
+    "switch_mode": "Cambiar entre modo escritorio y juego"
   },
   "loading": {
     "title": "Iniciando {0}",
@@ -307,7 +326,9 @@
     "all_settings": "Todos los ajustes...",
     "controls": "Controles...",
     "controls_help": "Ayuda de controles",
-    "reset_defaults": "Restablecer valores predeterminados..."
+    "reset_defaults": "Restablecer valores predeterminados...",
+    "market": "Mercado de SO...",
+    "game_mode": "Mando en modo juego"
   },
   "btn": {
     "up": "Arriba",
@@ -331,9 +352,103 @@
     "timeout": "No se pulsó ningún botón: la asignación no cambió.",
     "fixed_button": "Más, Menos y la cruceta no se pueden asignar.",
     "reset_done": "Botones restablecidos",
-    "shared_warning": "Dos acciones comparten un botón: corrígelo en Cambiar botones."
+    "shared_warning": "Dos acciones comparten un botón: corrígelo en Cambiar botones.",
+    "kind_joy": "Botón de joystick"
   },
   "notice": {
-    "disk_read_only": "El disco es de solo lectura en esta sesión: los cambios no se guardan."
+    "disk_read_only": "El disco es de solo lectura en esta sesión: los cambios no se guardan.",
+    "mode_desktop": "Mando: modo escritorio (teclado y ratón)",
+    "mode_game": "Mando: modo juego (joystick)"
+  },
+  "header": {
+    "library": "Biblioteca",
+    "market": "Mercado de SO"
+  },
+  "input": {
+    "desktop": "Escritorio (teclado y ratón)",
+    "game": "Juego (joystick)"
+  },
+  "market": {
+    "title": "Mercado de SO",
+    "all": "Todos",
+    "intro": "Sistemas gratuitos que funcionan bien aquí. Las descargas y máquinas se guardan en {0} y puedes verlas en Archivos.",
+    "fallback": "Guardado en la carpeta de datos de la app: {0}",
+    "no_catalog": "No se pudo leer el catálogo. Reinstala la app para repararlo.",
+    "download": "Descargar",
+    "included": "Incluido, sin descarga",
+    "licence": "Licencia",
+    "boot": "Tiempo de arranque",
+    "boot_value": "unos {0} s",
+    "boot_unknown": "sin medir",
+    "expect": "Funciona como PC emulado: sin aceleración 3D, velocidad de PC antiguo.",
+    "get": "Obtener",
+    "add": "Añadir a la biblioteca",
+    "show": "Mostrar en la biblioteca",
+    "retry": "Reintentar",
+    "dismiss": "Cerrar",
+    "busy": "Hay otra descarga en curso. Espera a que termine.",
+    "installed": "{0} está listo. Pulsa Iniciar.",
+    "phase_idle": "En espera",
+    "phase_space": "Comprobando espacio libre...",
+    "phase_download": "Descargando...",
+    "phase_verify": "Comprobando el archivo...",
+    "phase_unpack": "Descomprimiendo...",
+    "phase_done": "Listo",
+    "phase_cancelled": "Cancelado",
+    "phase_failed": "Error",
+    "err_permission": "No se permitió el acceso a la red. Permítelo para esta app en Ajustes.",
+    "err_network": "No se pudo contactar con el servidor. Revisa la conexión e inténtalo de nuevo.",
+    "err_http": "El servidor respondió con el error {0}.",
+    "err_space": "No hay espacio suficiente en la tarjeta de memoria.",
+    "err_checksum": "El archivo descargado está dañado (la suma de comprobación no coincide). Se eliminó; inténtalo de nuevo.",
+    "err_unpack": "No se pudo descomprimir el archivo.",
+    "err_io": "No se pudo escribir un archivo en la tarjeta de memoria."
+  },
+  "move": {
+    "arrows": "Teclas de flecha",
+    "wasd": "W A S D"
+  },
+  "profile": {
+    "custom": "Personalizado",
+    "custom_hint": "Tus propios ajustes",
+    "dos": "DOS y retro",
+    "dos_hint": "Pentium, 32 MB, una CPU, modo juego",
+    "win9x": "Clase Windows 9x",
+    "win9x_hint": "Pentium III, 128 MB, vídeo Cirrus, ratón",
+    "linux": "Linux ligero",
+    "linux_hint": "CPU de 64 bits, 256 MB, dos CPU, puntero tableta",
+    "hobby": "SO aficionado",
+    "hobby_hint": "CPU de 64 bits, 128 MB, una CPU, puntero tableta",
+    "game": "Iniciar juego",
+    "game_hint": "Pentium, 32 MB, modo juego, arranca desde disquete"
+  },
+  "wizard": {
+    "title": "Nueva máquina",
+    "step_of": "Paso {0} de {1}: {2}",
+    "step_source": "Sistema",
+    "step_profile": "Perfil",
+    "step_hardware": "Hardware",
+    "step_disk": "Disco",
+    "step_name": "Nombre",
+    "source_body": "¿De dónde viene el sistema?",
+    "from_market": "Del mercado de SO",
+    "from_market_hint": "Sistemas gratuitos, descargados y configurados por ti.",
+    "from_file": "Mi propio archivo de imagen...",
+    "from_file_hint": "Una imagen de disco (.img, .qcow2, .flp) o de CD (.iso) en la tarjeta de memoria.",
+    "profile_body": "Elige el tipo de sistema. El perfil define CPU, memoria, tarjeta de vídeo y controles.",
+    "chosen": "Elegido",
+    "ram": "Memoria",
+    "cpus": "Procesadores",
+    "cpus_hint": "Para la mayoría de sistemas antiguos, un procesador es lo más rápido. Dos solo ayudan a sistemas que los usan.",
+    "disk_body": "Un sistema en CD suele necesitar un disco duro vacío donde instalarse.",
+    "disk": "Disco duro vacío",
+    "disk_none": "Ninguno",
+    "disk_where": "El disco se crea en {0}.",
+    "disk_own": "La máquina arranca desde esta imagen:",
+    "disk_failed": "No se pudo crear el disco vacío. Revisa el espacio libre.",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "create": "Crear",
+    "created": "Se creó {0}"
   }
 }

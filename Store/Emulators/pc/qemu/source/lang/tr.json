@@ -29,7 +29,9 @@
     "remove": "Kaldır",
     "save": "Kaydet",
     "delete": "Sil",
-    "try_demo": "Dene: KolibriOS"
+    "try_demo": "Dene: KolibriOS",
+    "favorite_short": "Favori",
+    "unfavorite_short": "Favoriden çıkar"
   },
   "library": {
     "title": "Sanal makineler",
@@ -92,7 +94,11 @@
     "boot": "Önyükleme",
     "pointer": "İşaretçi aygıtı",
     "pointer_hint": "Tablet parmağınızı tam olarak izler ama konuk sistemde USB desteği ister. PS/2 fare DOS dahil her yerde çalışır.",
-    "delete_hint": "Silmek makineyi listeden kaldırır. İmaj dosyaları SD kartta kalır."
+    "delete_hint": "Silmek makineyi listeden kaldırır. İmaj dosyaları SD kartta kalır.",
+    "profile": "Hazır profil",
+    "input": "Kumanda modu",
+    "move_keys": "Hareket tuşları",
+    "input_hint": "Masaüstü: çubuklar imleci oynatır ve ok tuşları gönderir, ZR ve ZL tıklar. Oyun: çubuklar ile A, B, X, Y DOS oyunları için PC joystick'i olur. ZL + Eksi, makine çalışırken modu değiştirir."
   },
   "os": {
     "generic": "PC",
@@ -187,7 +193,14 @@
     "shift": "Shift",
     "left_click": "Sol tık",
     "right_click": "Sağ tık",
-    "middle_click": "Orta tık"
+    "middle_click": "Orta tık",
+    "alt": "Alt",
+    "joy1": "Joystick düğmesi 1",
+    "joy2": "Joystick düğmesi 2",
+    "joy3": "Joystick düğmesi 3",
+    "joy4": "Joystick düğmesi 4",
+    "page_up": "Page Up",
+    "page_down": "Page Down"
   },
   "help": {
     "title": "Yardım",
@@ -219,7 +232,13 @@
     "about": "QEMU hakkında",
     "known_issues": "Bilinen sınırlar",
     "known_issues_body": "Konukta ağ ve ses kartı yok. Anlık görüntü için qcow2 disk imajı gerekir. QEMU her oturumda tek makine çalıştırır: makineyi durdurmak uygulamayı kapatır; başka bir makine için QEMU'yu yeniden açın. İşlemci öykünüldüğü için büyük, modern sistemler yavaş çalışır.",
-    "controls_body": "Klavye: her tuş konuğa gider. Alt+Enter: tam ekran. F12: makine menüsü.\nFare: konuk imlecini hareket ettirir.\nKumanda: yön tuşları = ok tuşları, sol çubuk = imleç, sağ çubuk = tekerlek, + = menü, ZL + + = tam ekran.\nDokunma: dokun = tıkla, sürükle = imleci taşı, iki parmak = sağ tık."
+    "controls_body": "Klavye: her tuş konuğa gider. Alt+Enter: tam ekran. F12: makine menüsü.\nFare: konuk imlecini hareket ettirir.\nKumanda: yön tuşları = ok tuşları, sol çubuk = imleç, sağ çubuk = tekerlek, + = menü, ZL + + = tam ekran.\nDokunma: dokun = tıkla, sürükle = imleci taşı, iki parmak = sağ tık.",
+    "dpad_lstick": "D-pad / sol çubuk",
+    "r3_rstick": "R3 + sağ çubuk",
+    "osk": "Ekran klavyesi",
+    "joy_a": "Joystick A (oyun modu)",
+    "joy_b": "Joystick B (oyun modu)",
+    "switch_mode": "Masaüstü ve oyun modu arasında geç"
   },
   "loading": {
     "title": "{0} başlatılıyor",
@@ -307,7 +326,9 @@
     "all_settings": "Tüm ayarlar...",
     "controls": "Kontroller...",
     "controls_help": "Kontrol yardımı",
-    "reset_defaults": "Varsayılana dön..."
+    "reset_defaults": "Varsayılana dön...",
+    "market": "OS Pazarı...",
+    "game_mode": "Kumanda oyun modunda"
   },
   "btn": {
     "up": "Yukarı",
@@ -331,9 +352,103 @@
     "timeout": "Tuşa basılmadı: atama değişmedi.",
     "fixed_button": "Artı, Eksi ve yön tuşları atanamaz.",
     "reset_done": "Tuşlar varsayılana döndü",
-    "shared_warning": "İki eylem aynı tuşu kullanıyor: Tuşları değiştir'den düzeltin."
+    "shared_warning": "İki eylem aynı tuşu kullanıyor: Tuşları değiştir'den düzeltin.",
+    "kind_joy": "Joystick düğmesi"
   },
   "notice": {
-    "disk_read_only": "Disk bu oturumda salt okunur: değişiklikler kaydedilmez."
+    "disk_read_only": "Disk bu oturumda salt okunur: değişiklikler kaydedilmez.",
+    "mode_desktop": "Kumanda: masaüstü modu (klavye ve fare)",
+    "mode_game": "Kumanda: oyun modu (joystick)"
+  },
+  "header": {
+    "library": "Kitaplık",
+    "market": "OS Pazarı"
+  },
+  "input": {
+    "desktop": "Masaüstü (klavye ve fare)",
+    "game": "Oyun (joystick)"
+  },
+  "market": {
+    "title": "OS Pazarı",
+    "all": "Tümü",
+    "intro": "Burada iyi çalışan ücretsiz sistemler. İndirmeler ve makineler {0} içine kaydedilir, Dosyalar'da görebilirsiniz.",
+    "fallback": "Bunun yerine uygulama veri klasörüne kaydedildi: {0}",
+    "no_catalog": "Katalog okunamadı. Onarmak için uygulamayı yeniden yükleyin.",
+    "download": "İndir",
+    "included": "Dahil, indirme yok",
+    "licence": "Lisans",
+    "boot": "Açılış süresi",
+    "boot_value": "yaklaşık {0} sn",
+    "boot_unknown": "ölçülmedi",
+    "expect": "Emüle edilen PC olarak çalışır: 3D hızlandırma yok, eski PC hızı.",
+    "get": "Edin",
+    "add": "Kitaplığa ekle",
+    "show": "Kitaplıkta göster",
+    "retry": "Tekrar dene",
+    "dismiss": "Kapat",
+    "busy": "Başka bir indirme sürüyor. Bitmesini bekleyin.",
+    "installed": "{0} hazır. Başlat'a basın.",
+    "phase_idle": "Bekleniyor",
+    "phase_space": "Boş alan denetleniyor...",
+    "phase_download": "İndiriliyor...",
+    "phase_verify": "Dosya denetleniyor...",
+    "phase_unpack": "Açılıyor...",
+    "phase_done": "Hazır",
+    "phase_cancelled": "İptal edildi",
+    "phase_failed": "Başarısız",
+    "err_permission": "Ağ erişimine izin verilmedi. Ayarlar'dan bu uygulama için izin verin.",
+    "err_network": "Sunucuya ulaşılamadı. Bağlantıyı denetleyip tekrar deneyin.",
+    "err_http": "Sunucu {0} hatası verdi.",
+    "err_space": "Hafıza kartında yeterli boş alan yok.",
+    "err_checksum": "İndirilen dosya bozuk (sağlama toplamı uyuşmuyor). Silindi; tekrar deneyin.",
+    "err_unpack": "Arşiv açılamadı.",
+    "err_io": "Hafıza kartına bir dosya yazılamadı."
+  },
+  "move": {
+    "arrows": "Ok tuşları",
+    "wasd": "W A S D"
+  },
+  "profile": {
+    "custom": "Özel",
+    "custom_hint": "Kendi ayarlarınız",
+    "dos": "DOS ve retro",
+    "dos_hint": "Pentium, 32 MB, tek CPU, oyun modu",
+    "win9x": "Windows 9x sınıfı",
+    "win9x_hint": "Pentium III, 128 MB, Cirrus ekran kartı, fare",
+    "linux": "Hafif Linux",
+    "linux_hint": "64 bit CPU, 256 MB, iki CPU, tablet imleci",
+    "hobby": "Hobi OS",
+    "hobby_hint": "64 bit CPU, 128 MB, tek CPU, tablet imleci",
+    "game": "Oyun başlat",
+    "game_hint": "Pentium, 32 MB, oyun modu, disketten başlar"
+  },
+  "wizard": {
+    "title": "Yeni makine",
+    "step_of": "Adım {0} / {1}: {2}",
+    "step_source": "Sistem",
+    "step_profile": "Profil",
+    "step_hardware": "Donanım",
+    "step_disk": "Disk",
+    "step_name": "Ad",
+    "source_body": "Sistem nereden gelecek?",
+    "from_market": "OS Pazarından",
+    "from_market_hint": "Ücretsiz sistemler, indirilir ve sizin için kurulur.",
+    "from_file": "Kendi imaj dosyam...",
+    "from_file_hint": "Hafıza kartındaki bir disk imajı (.img, .qcow2, .flp) veya CD imajı (.iso).",
+    "profile_body": "Sistem türünü seçin. Profil CPU, bellek, ekran kartı ve kontrolleri ayarlar.",
+    "chosen": "Seçildi",
+    "ram": "Bellek",
+    "cpus": "İşlemciler",
+    "cpus_hint": "Eski sistemlerin çoğunda tek işlemci en hızlısıdır. İki işlemci yalnızca onları kullanan sistemlere yarar.",
+    "disk_body": "CD sistemi genelde kurulum için boş bir sabit disk ister.",
+    "disk": "Boş sabit disk",
+    "disk_none": "Yok",
+    "disk_where": "Disk {0} içinde oluşturulur.",
+    "disk_own": "Makine bu imajdan başlar:",
+    "disk_failed": "Boş disk oluşturulamadı. Boş alanı denetleyin.",
+    "back": "Geri",
+    "next": "İleri",
+    "create": "Oluştur",
+    "created": "{0} oluşturuldu"
   }
 }

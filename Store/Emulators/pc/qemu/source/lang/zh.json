@@ -29,7 +29,9 @@
     "remove": "移除",
     "save": "保存",
     "delete": "删除",
-    "try_demo": "试用：KolibriOS"
+    "try_demo": "试用：KolibriOS",
+    "favorite_short": "收藏",
+    "unfavorite_short": "取消收藏"
   },
   "library": {
     "title": "虚拟机",
@@ -92,7 +94,11 @@
     "boot": "启动设备",
     "pointer": "指针设备",
     "pointer_hint": "数位板能精确跟随手指，但客户系统需要支持 USB。PS/2 鼠标在任何系统中都能用，包括 DOS。",
-    "delete_hint": "删除只会把虚拟机从列表中移除，镜像文件仍保留在 SD 卡上。"
+    "delete_hint": "删除只会把虚拟机从列表中移除，镜像文件仍保留在 SD 卡上。",
+    "profile": "预设配置",
+    "input": "手柄模式",
+    "move_keys": "移动按键",
+    "input_hint": "桌面：摇杆移动指针并发送方向键，ZR 和 ZL 为点击。游戏：摇杆和 A、B、X、Y 作为 DOS 游戏的 PC 摇杆。机器运行时按 ZL + 减号切换模式。"
   },
   "os": {
     "generic": "PC",
@@ -187,7 +193,14 @@
     "shift": "Shift",
     "left_click": "左键单击",
     "right_click": "右键单击",
-    "middle_click": "中键单击"
+    "middle_click": "中键单击",
+    "alt": "Alt",
+    "joy1": "摇杆按钮 1",
+    "joy2": "摇杆按钮 2",
+    "joy3": "摇杆按钮 3",
+    "joy4": "摇杆按钮 4",
+    "page_up": "Page Up",
+    "page_down": "Page Down"
   },
   "help": {
     "title": "帮助",
@@ -219,7 +232,13 @@
     "about": "关于 QEMU",
     "known_issues": "已知限制",
     "known_issues_body": "客户机没有网络和声卡。快照需要 qcow2 磁盘镜像。QEMU 每次会话只运行一台机器：停止机器会关闭应用；要启动另一台机器，请重新打开 QEMU。处理器是模拟的，所以大型现代系统运行较慢。",
-    "controls_body": "键盘：所有按键都发送给客户机。Alt+Enter：全屏。F12：机器菜单。\n鼠标：移动客户机指针。\n手柄：方向键 = 箭头键，左摇杆 = 指针，右摇杆 = 滚轮，+ = 菜单，ZL + + = 全屏。\n触摸：轻点 = 单击，拖动 = 移动指针，双指 = 右键。"
+    "controls_body": "键盘：所有按键都发送给客户机。Alt+Enter：全屏。F12：机器菜单。\n鼠标：移动客户机指针。\n手柄：方向键 = 箭头键，左摇杆 = 指针，右摇杆 = 滚轮，+ = 菜单，ZL + + = 全屏。\n触摸：轻点 = 单击，拖动 = 移动指针，双指 = 右键。",
+    "dpad_lstick": "D-pad / 左摇杆",
+    "r3_rstick": "R3 + 右摇杆",
+    "osk": "屏幕键盘",
+    "joy_a": "摇杆 A（游戏模式）",
+    "joy_b": "摇杆 B（游戏模式）",
+    "switch_mode": "在桌面与游戏模式间切换"
   },
   "loading": {
     "title": "正在启动 {0}",
@@ -307,7 +326,9 @@
     "all_settings": "全部设置...",
     "controls": "控制...",
     "controls_help": "控制帮助",
-    "reset_defaults": "恢复默认设置..."
+    "reset_defaults": "恢复默认设置...",
+    "market": "系统市场...",
+    "game_mode": "手柄使用游戏模式"
   },
   "btn": {
     "up": "上",
@@ -331,9 +352,103 @@
     "timeout": "未按下按键：映射未更改。",
     "fixed_button": "＋、－和十字键无法分配。",
     "reset_done": "按键已恢复默认",
-    "shared_warning": "两个操作共用一个按键：请在“更改按键”中修改。"
+    "shared_warning": "两个操作共用一个按键：请在“更改按键”中修改。",
+    "kind_joy": "摇杆按钮"
   },
   "notice": {
-    "disk_read_only": "本次会话中磁盘为只读：更改不会保存。"
+    "disk_read_only": "本次会话中磁盘为只读：更改不会保存。",
+    "mode_desktop": "手柄：桌面模式（键盘和鼠标）",
+    "mode_game": "手柄：游戏模式（摇杆）"
+  },
+  "header": {
+    "library": "库",
+    "market": "系统市场"
+  },
+  "input": {
+    "desktop": "桌面（键盘和鼠标）",
+    "game": "游戏（摇杆）"
+  },
+  "market": {
+    "title": "系统市场",
+    "all": "全部",
+    "intro": "在此运行良好的免费系统。下载内容和机器保存在 {0}，可在“文件”中查看。",
+    "fallback": "已改为保存到应用数据文件夹：{0}",
+    "no_catalog": "无法读取目录。请重新安装应用以修复。",
+    "download": "下载",
+    "included": "已内置，无需下载",
+    "licence": "许可证",
+    "boot": "启动时间",
+    "boot_value": "约 {0} 秒",
+    "boot_unknown": "未测量",
+    "expect": "作为模拟 PC 运行：无 3D 加速，速度相当于旧电脑。",
+    "get": "获取",
+    "add": "添加到库",
+    "show": "在库中显示",
+    "retry": "重试",
+    "dismiss": "关闭",
+    "busy": "另一项下载正在进行。请等待完成。",
+    "installed": "{0} 已就绪。请按“开始”。",
+    "phase_idle": "等待中",
+    "phase_space": "正在检查可用空间...",
+    "phase_download": "正在下载...",
+    "phase_verify": "正在校验文件...",
+    "phase_unpack": "正在解压...",
+    "phase_done": "就绪",
+    "phase_cancelled": "已取消",
+    "phase_failed": "失败",
+    "err_permission": "未允许网络访问。请在设置中为此应用允许。",
+    "err_network": "无法连接服务器。请检查网络后重试。",
+    "err_http": "服务器返回错误 {0}。",
+    "err_space": "存储卡可用空间不足。",
+    "err_checksum": "下载的文件已损坏（校验和不符），已删除，请重试。",
+    "err_unpack": "无法解压压缩包。",
+    "err_io": "无法向存储卡写入文件。"
+  },
+  "move": {
+    "arrows": "方向键",
+    "wasd": "W A S D"
+  },
+  "profile": {
+    "custom": "自定义",
+    "custom_hint": "自己的设置",
+    "dos": "DOS 与复古",
+    "dos_hint": "Pentium，32 MB，单 CPU，游戏模式",
+    "win9x": "Windows 9x 级",
+    "win9x_hint": "Pentium III，128 MB，Cirrus 显卡，鼠标",
+    "linux": "轻量 Linux",
+    "linux_hint": "64 位 CPU，256 MB，双 CPU，平板指针",
+    "hobby": "业余系统",
+    "hobby_hint": "64 位 CPU，128 MB，单 CPU，平板指针",
+    "game": "启动游戏",
+    "game_hint": "Pentium，32 MB，游戏模式，从软盘启动"
+  },
+  "wizard": {
+    "title": "新建机器",
+    "step_of": "第 {0}/{1} 步：{2}",
+    "step_source": "系统",
+    "step_profile": "配置",
+    "step_hardware": "硬件",
+    "step_disk": "磁盘",
+    "step_name": "名称",
+    "source_body": "系统从哪里来？",
+    "from_market": "来自系统市场",
+    "from_market_hint": "免费系统，自动下载并为你设置好。",
+    "from_file": "我自己的镜像文件...",
+    "from_file_hint": "存储卡上的磁盘镜像（.img、.qcow2、.flp）或光盘镜像（.iso）。",
+    "profile_body": "选择系统类型。配置会设定 CPU、内存、显卡和操作方式。",
+    "chosen": "已选择",
+    "ram": "内存",
+    "cpus": "处理器",
+    "cpus_hint": "对大多数旧系统，单处理器最快。双处理器只对支持的系统有帮助。",
+    "disk_body": "光盘系统通常需要一块空硬盘来安装。",
+    "disk": "空硬盘",
+    "disk_none": "无",
+    "disk_where": "磁盘将创建在 {0}。",
+    "disk_own": "机器将从此镜像启动：",
+    "disk_failed": "无法创建空磁盘。请检查可用空间。",
+    "back": "返回",
+    "next": "下一步",
+    "create": "创建",
+    "created": "已创建 {0}"
   }
 }

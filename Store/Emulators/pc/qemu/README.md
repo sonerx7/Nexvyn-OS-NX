@@ -5,6 +5,17 @@ QEMU source with the Nexvyn platform patches. The app uses the x86_64 softmmu
 target, SeaBIOS and the TCG JIT (`grants: ["jit"]`). Its own window shows the
 guest; there is no SDL2 frontend.
 
+Release 11.2.0: OS Market, New machine wizard and two controller modes.
+The OS Market (`data/market.json`) lists free systems and games that boot in
+the test environment: KolibriOS, MikeOS, bootOS, bootBASIC, Floppy Bird and
+TetrOS. Get downloads over HTTPS (libcurl + Mbed TLS, `data/cacert.pem`),
+checks the SHA-256, unpacks zip/gz and creates a ready machine; the small images
+are packed in `data/market-cache/` and install offline. Machines and downloads
+go to `Documents/QEMU` in the user's folder. New machine is a step-by-step
+wizard with ready profiles. Each machine has a desktop controller mode
+(keyboard and mouse) and a game mode (a PC gameport joystick for DOS games);
+ZL + Minus switches. The header is smaller and the main buttons larger.
+
 Release 11.1.12: fixes "Could not open ... I/O error" when a machine starts on
 the console. QEMU opened the disk image twice (read-only, then read/write); the
 console's SD card file system refuses a second open of a file that is open for
@@ -21,13 +32,17 @@ Release 11.1.11: rebuilt for Nexvyn OS 1.5.3 with faster reads of big files
 - `qemu.nxvmod`: QEMU 11.1.4 (x86_64, TCG JIT) with the VM library UI
 - `data/bios/`: SeaBIOS, SeaVGABIOS and the x86 option ROMs
 - `data/disk.img`: the KolibriOS 0.7.7 floppy demo (GPL-2.0)
+- `data/market.json`: the OS Market catalog; `data/market-cache/`: the small catalog images and their
+  licences; `data/cacert.pem`: CA certificates for the downloads (MPL-2.0)
 - `NOTICE.md`: third-party licenses and the KolibriOS checksum
 
 ## Using your own OS
 
 - **Try it: KolibriOS** starts the bundled demo. Its disk is copied to the
   app's data folder on first start, because the package folder is read-only.
-- **New machine** creates a machine from a disk image and/or a CD image.
+- **OS Market** installs a free system or game with one button; it is ready to start.
+- **New machine** is a wizard: system (OS Market or your own disk / CD image), profile, memory and
+  processors, controller mode, an empty disk for CD systems, name.
 - Starting a machine shows a loading screen with its steps; machines open in a
   window (View > Full screen, the in-game button or Alt+Enter switch). The app
   remembers full screen or window for the next launch.
@@ -37,14 +52,18 @@ Release 11.1.11: rebuilt for Nexvyn OS 1.5.3 with faster reads of big files
 - While a machine runs, the menu bar changes or ejects the CD and changes the
   floppy.
 
-No external BIOS is required. Networking and audio are off in this release. A
+No external BIOS is required. Guest networking and audio are off in this release
+(the app itself uses the network only for OS Market downloads). A
 large PC OS boots slower than on a desktop.
 
 ## Controls
 
 - **Keyboard / mouse**: USB keyboard and mouse, or the Nexvyn pointer
-- **Controller**: moves the pointer and sends keys; change the buttons on the
-  controller mapping screen (Settings > Controls, or the machine menu)
+- **Controller**, desktop mode: left stick / d-pad = arrow keys (or W A S D), right stick = pointer,
+  R3 + right stick = wheel, ZR / ZL = left / right click, A Enter, B Esc, X Space, Y Tab,
+  Minus = on-screen keyboard. Game mode: sticks and A/B/X/Y = PC joystick (gameport), d-pad = arrow
+  keys, Minus = Esc. ZL + Minus or Settings > Controller in game mode switches; both tables are
+  remappable in Settings > Controls
 - **Touch**: acts as a mouse pointer
 - **Touch controls** (Settings > Controls, off by default): an on-screen controller with d-pad, A/B/X/Y,
   L/R/ZL/ZR, Minus and a pointer stick; its buttons follow the controller mapping

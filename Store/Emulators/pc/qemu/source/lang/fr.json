@@ -29,7 +29,9 @@
     "remove": "Retirer",
     "save": "Enregistrer",
     "delete": "Supprimer",
-    "try_demo": "Essayer : KolibriOS"
+    "try_demo": "Essayer : KolibriOS",
+    "favorite_short": "Favori",
+    "unfavorite_short": "Retirer"
   },
   "library": {
     "title": "Machines virtuelles",
@@ -92,7 +94,11 @@
     "boot": "Démarrer depuis",
     "pointer": "Dispositif de pointage",
     "pointer_hint": "La tablette suit votre doigt avec précision mais demande la prise en charge USB dans le système invité. La souris PS/2 fonctionne partout, même sous DOS.",
-    "delete_hint": "Supprimer retire la machine de la liste. Les fichiers image restent sur la carte SD."
+    "delete_hint": "Supprimer retire la machine de la liste. Les fichiers image restent sur la carte SD.",
+    "profile": "Profil prêt",
+    "input": "Mode manette",
+    "move_keys": "Touches de déplacement",
+    "input_hint": "Bureau : les sticks déplacent le pointeur et envoient les flèches, ZR et ZL cliquent. Jeu : les sticks et A, B, X, Y servent de joystick PC pour les jeux DOS. ZL + Moins change de mode pendant l'exécution."
   },
   "os": {
     "generic": "PC",
@@ -187,7 +193,14 @@
     "shift": "Maj",
     "left_click": "Clic gauche",
     "right_click": "Clic droit",
-    "middle_click": "Clic du milieu"
+    "middle_click": "Clic du milieu",
+    "alt": "Alt",
+    "joy1": "Bouton 1 du joystick",
+    "joy2": "Bouton 2 du joystick",
+    "joy3": "Bouton 3 du joystick",
+    "joy4": "Bouton 4 du joystick",
+    "page_up": "Page Up",
+    "page_down": "Page Down"
   },
   "help": {
     "title": "Aide",
@@ -219,7 +232,13 @@
     "about": "À propos de QEMU",
     "known_issues": "Limites connues",
     "known_issues_body": "Pas de réseau ni de carte son dans l'invité. Les instantanés exigent une image disque qcow2. QEMU exécute une machine par session : arrêter une machine ferme l'app ; rouvrez QEMU pour en démarrer une autre. Le processeur est émulé, les grands systèmes modernes sont donc lents.",
-    "controls_body": "Clavier : chaque touche va à l'invité. Alt+Entrée : plein écran. F12 : menu de la machine.\nSouris : déplace le pointeur de l'invité.\nManette : croix = flèches, stick gauche = pointeur, stick droit = molette, + = menu, ZL + + = plein écran.\nTactile : toucher = clic, glisser = déplacer le pointeur, deux doigts = clic droit."
+    "controls_body": "Clavier : chaque touche va à l'invité. Alt+Entrée : plein écran. F12 : menu de la machine.\nSouris : déplace le pointeur de l'invité.\nManette : croix = flèches, stick gauche = pointeur, stick droit = molette, + = menu, ZL + + = plein écran.\nTactile : toucher = clic, glisser = déplacer le pointeur, deux doigts = clic droit.",
+    "dpad_lstick": "D-pad / stick gauche",
+    "r3_rstick": "R3 + stick droit",
+    "osk": "Clavier à l'écran",
+    "joy_a": "Joystick A (mode jeu)",
+    "joy_b": "Joystick B (mode jeu)",
+    "switch_mode": "Basculer entre mode bureau et jeu"
   },
   "loading": {
     "title": "Démarrage de {0}",
@@ -307,7 +326,9 @@
     "all_settings": "Tous les réglages...",
     "controls": "Commandes...",
     "controls_help": "Aide des commandes",
-    "reset_defaults": "Rétablir les valeurs par défaut..."
+    "reset_defaults": "Rétablir les valeurs par défaut...",
+    "market": "Marché des OS...",
+    "game_mode": "Manette en mode jeu"
   },
   "btn": {
     "up": "Haut",
@@ -331,9 +352,103 @@
     "timeout": "Aucun bouton pressé : la configuration n'a pas changé.",
     "fixed_button": "Plus, Moins et la croix ne peuvent pas être attribués.",
     "reset_done": "Boutons réinitialisés",
-    "shared_warning": "Deux actions partagent un bouton : corrigez-le dans Changer les boutons."
+    "shared_warning": "Deux actions partagent un bouton : corrigez-le dans Changer les boutons.",
+    "kind_joy": "Bouton de joystick"
   },
   "notice": {
-    "disk_read_only": "Le disque est en lecture seule pour cette session : les modifications ne sont pas enregistrées."
+    "disk_read_only": "Le disque est en lecture seule pour cette session : les modifications ne sont pas enregistrées.",
+    "mode_desktop": "Manette : mode bureau (clavier et souris)",
+    "mode_game": "Manette : mode jeu (joystick)"
+  },
+  "header": {
+    "library": "Bibliothèque",
+    "market": "Marché des OS"
+  },
+  "input": {
+    "desktop": "Bureau (clavier et souris)",
+    "game": "Jeu (joystick)"
+  },
+  "market": {
+    "title": "Marché des OS",
+    "all": "Tous",
+    "intro": "Systèmes gratuits qui fonctionnent bien ici. Les téléchargements et machines sont enregistrés dans {0}, visibles dans Fichiers.",
+    "fallback": "Enregistré dans le dossier de données de l'app : {0}",
+    "no_catalog": "Le catalogue est illisible. Réinstallez l'app pour le réparer.",
+    "download": "Télécharger",
+    "included": "Inclus, sans téléchargement",
+    "licence": "Licence",
+    "boot": "Temps de démarrage",
+    "boot_value": "environ {0} s",
+    "boot_unknown": "non mesuré",
+    "expect": "Tourne comme un PC émulé : pas d'accélération 3D, vitesse d'un ancien PC.",
+    "get": "Obtenir",
+    "add": "Ajouter à la bibliothèque",
+    "show": "Afficher dans la bibliothèque",
+    "retry": "Réessayer",
+    "dismiss": "Fermer",
+    "busy": "Un autre téléchargement est en cours. Attendez sa fin.",
+    "installed": "{0} est prêt. Appuyez sur Démarrer.",
+    "phase_idle": "En attente",
+    "phase_space": "Vérification de l'espace libre...",
+    "phase_download": "Téléchargement...",
+    "phase_verify": "Vérification du fichier...",
+    "phase_unpack": "Décompression...",
+    "phase_done": "Prêt",
+    "phase_cancelled": "Annulé",
+    "phase_failed": "Échec",
+    "err_permission": "L'accès réseau n'a pas été autorisé. Autorisez-le pour cette app dans Paramètres.",
+    "err_network": "Le serveur est injoignable. Vérifiez la connexion et réessayez.",
+    "err_http": "Le serveur a répondu avec l'erreur {0}.",
+    "err_space": "Espace libre insuffisant sur la carte mémoire.",
+    "err_checksum": "Le fichier téléchargé est corrompu (somme de contrôle incorrecte). Il a été supprimé ; réessayez.",
+    "err_unpack": "L'archive n'a pas pu être décompressée.",
+    "err_io": "Un fichier n'a pas pu être écrit sur la carte mémoire."
+  },
+  "move": {
+    "arrows": "Touches fléchées",
+    "wasd": "W A S D"
+  },
+  "profile": {
+    "custom": "Personnalisé",
+    "custom_hint": "Vos propres réglages",
+    "dos": "DOS et rétro",
+    "dos_hint": "Pentium, 32 Mo, un CPU, mode jeu",
+    "win9x": "Classe Windows 9x",
+    "win9x_hint": "Pentium III, 128 Mo, vidéo Cirrus, souris",
+    "linux": "Linux léger",
+    "linux_hint": "CPU 64 bits, 256 Mo, deux CPU, pointeur tablette",
+    "hobby": "OS amateur",
+    "hobby_hint": "CPU 64 bits, 128 Mo, un CPU, pointeur tablette",
+    "game": "Lancer un jeu",
+    "game_hint": "Pentium, 32 Mo, mode jeu, démarre depuis une disquette"
+  },
+  "wizard": {
+    "title": "Nouvelle machine",
+    "step_of": "Étape {0} sur {1} : {2}",
+    "step_source": "Système",
+    "step_profile": "Profil",
+    "step_hardware": "Matériel",
+    "step_disk": "Disque",
+    "step_name": "Nom",
+    "source_body": "D'où vient le système ?",
+    "from_market": "Depuis le marché des OS",
+    "from_market_hint": "Systèmes gratuits, téléchargés et configurés pour vous.",
+    "from_file": "Mon propre fichier image...",
+    "from_file_hint": "Une image disque (.img, .qcow2, .flp) ou CD (.iso) sur la carte mémoire.",
+    "profile_body": "Choisissez le type de système. Le profil règle CPU, mémoire, carte vidéo et commandes.",
+    "chosen": "Choisi",
+    "ram": "Mémoire",
+    "cpus": "Processeurs",
+    "cpus_hint": "Pour la plupart des vieux systèmes, un processeur est le plus rapide. Deux n'aident que les systèmes qui les utilisent.",
+    "disk_body": "Un système sur CD a souvent besoin d'un disque dur vide pour s'installer.",
+    "disk": "Disque dur vide",
+    "disk_none": "Aucun",
+    "disk_where": "Le disque est créé dans {0}.",
+    "disk_own": "La machine démarre depuis cette image :",
+    "disk_failed": "Le disque vide n'a pas pu être créé. Vérifiez l'espace libre.",
+    "back": "Retour",
+    "next": "Suivant",
+    "create": "Créer",
+    "created": "{0} a été créé"
   }
 }

@@ -11,16 +11,16 @@
         "zh": "QEMU（PC 模拟器）"
     },
     "description": {
-        "en": "QEMU 11.1.4 x86_64 PC emulator. Create virtual machines from disk and CD images, with a VM library, snapshots for qcow2 disks and the included KolibriOS demo.",
-        "tr": "QEMU 11.1.4 x86_64 PC emülatörü. Disk ve CD imajlarından sanal makine oluşturun; makine kitaplığı, qcow2 disklerde anlık görüntü ve paketteki KolibriOS demosu.",
-        "de": "QEMU 11.1.4 x86_64 PC-Emulator. Erstellt virtuelle Maschinen aus Disk- und CD-Images, mit Maschinenbibliothek, Snapshots für qcow2-Disks und der enthaltenen KolibriOS-Demo.",
-        "es": "Emulador de PC QEMU 11.1.4 x86_64. Crea máquinas virtuales desde imágenes de disco y CD, con biblioteca de máquinas, instantáneas en discos qcow2 y la demo KolibriOS incluida.",
-        "fr": "Émulateur PC QEMU 11.1.4 x86_64. Crée des machines virtuelles à partir d'images de disque et de CD, avec bibliothèque de machines, instantanés pour disques qcow2 et la démo KolibriOS incluse.",
-        "ja": "QEMU 11.1.4 x86_64 PC エミュレーター。ディスクや CD のイメージから仮想マシンを作成できます。マシン一覧、qcow2 ディスクのスナップショット、同梱の KolibriOS デモ付き。",
-        "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 디스크와 CD 이미지로 가상 머신을 만듭니다. 머신 목록, qcow2 디스크 스냅숏, 포함된 KolibriOS 데모를 제공합니다.",
-        "zh": "QEMU 11.1.4 x86_64 PC 模拟器。用磁盘和光盘镜像创建虚拟机，提供虚拟机库、qcow2 磁盘快照和内置的 KolibriOS 演示。"
+        "en": "QEMU 11.1.4 x86_64 PC emulator. Get free systems and games from the built-in OS Market or create machines from your own disk and CD images with a step-by-step wizard. Desktop and game controller modes, snapshots for qcow2 disks and the included KolibriOS demo.",
+        "tr": "QEMU 11.1.4 x86_64 PC emülatörü. Yerleşik OS Market'ten ücretsiz sistem ve oyunlar edinin ya da adım adım sihirbazla kendi disk ve CD imajlarınızdan makine oluşturun. Masaüstü ve oyun kumanda modları, qcow2 disklerde anlık görüntü ve paketteki KolibriOS demosu.",
+        "de": "QEMU 11.1.4 x86_64 PC-Emulator. Freie Systeme und Spiele aus dem eingebauten OS Market holen oder Maschinen mit einem Schritt-für-Schritt-Assistenten aus eigenen Disk- und CD-Images erstellen. Desktop- und Spiel-Controllermodus, Snapshots für qcow2-Disks und die enthaltene KolibriOS-Demo.",
+        "es": "Emulador de PC QEMU 11.1.4 x86_64. Consigue sistemas y juegos libres en el OS Market integrado o crea máquinas desde tus propias imágenes de disco y CD con un asistente paso a paso. Modos de mando escritorio y juego, instantáneas en discos qcow2 y la demo KolibriOS incluida.",
+        "fr": "Émulateur PC QEMU 11.1.4 x86_64. Obtenez des systèmes et jeux libres dans l'OS Market intégré ou créez des machines depuis vos images de disque et de CD avec un assistant pas à pas. Modes manette bureau et jeu, instantanés pour disques qcow2 et la démo KolibriOS incluse.",
+        "ja": "QEMU 11.1.4 x86_64 PC エミュレーター。内蔵の OS Market から無料のシステムやゲームを入手するか、ステップ形式のウィザードで手持ちのディスクや CD イメージからマシンを作成できます。デスクトップ／ゲームのコントローラーモード、qcow2 ディスクのスナップショット、同梱の KolibriOS デモ付き。",
+        "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 내장 OS Market에서 무료 시스템과 게임을 받거나 단계별 마법사로 내 디스크와 CD 이미지에서 머신을 만듭니다. 데스크톱/게임 컨트롤러 모드, qcow2 디스크 스냅숏, 포함된 KolibriOS 데모를 제공합니다.",
+        "zh": "QEMU 11.1.4 x86_64 PC 模拟器。从内置 OS Market 获取免费系统和游戏，或用分步向导从自己的磁盘和光盘镜像创建虚拟机。桌面与游戏手柄模式、qcow2 磁盘快照和内置的 KolibriOS 演示。"
     },
-    "version": "11.1.12",
+    "version": "11.2.0",
     "category": "games",
     "runtime": "native",
     "mode": "window",
@@ -41,7 +41,9 @@
     "grants": [
         "jit"
     ],
-    "permissions": [],
+    "permissions": [
+        "network"
+    ],
     "memory": 1536,
     "mainStackKiB": 4096,
     "threadStackKiB": 1024,

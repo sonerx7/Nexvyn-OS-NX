@@ -29,7 +29,9 @@
     "remove": "Entfernen",
     "save": "Speichern",
     "delete": "Löschen",
-    "try_demo": "Ausprobieren: KolibriOS"
+    "try_demo": "Ausprobieren: KolibriOS",
+    "favorite_short": "Favorit",
+    "unfavorite_short": "Entfernen"
   },
   "library": {
     "title": "Virtuelle Maschinen",
@@ -92,7 +94,11 @@
     "boot": "Starten von",
     "pointer": "Zeigegerät",
     "pointer_hint": "Das Tablet folgt dem Finger genau, braucht aber USB-Unterstützung im Gastsystem. Die PS/2-Maus funktioniert überall, auch unter DOS.",
-    "delete_hint": "Löschen entfernt die Maschine aus der Liste. Die Image-Dateien bleiben auf der SD-Karte."
+    "delete_hint": "Löschen entfernt die Maschine aus der Liste. Die Image-Dateien bleiben auf der SD-Karte.",
+    "profile": "Fertiges Profil",
+    "input": "Controller-Modus",
+    "move_keys": "Bewegungstasten",
+    "input_hint": "Desktop: Die Sticks bewegen den Zeiger und senden Pfeiltasten, ZR und ZL klicken. Spiel: Die Sticks und A, B, X, Y wirken als PC-Joystick für DOS-Spiele. ZL + Minus wechselt den Modus, während die Maschine läuft."
   },
   "os": {
     "generic": "PC",
@@ -187,7 +193,14 @@
     "shift": "Umschalt",
     "left_click": "Linksklick",
     "right_click": "Rechtsklick",
-    "middle_click": "Mittelklick"
+    "middle_click": "Mittelklick",
+    "alt": "Alt",
+    "joy1": "Joystick-Taste 1",
+    "joy2": "Joystick-Taste 2",
+    "joy3": "Joystick-Taste 3",
+    "joy4": "Joystick-Taste 4",
+    "page_up": "Bild auf",
+    "page_down": "Bild ab"
   },
   "help": {
     "title": "Hilfe",
@@ -219,7 +232,13 @@
     "about": "Über QEMU",
     "known_issues": "Bekannte Grenzen",
     "known_issues_body": "Kein Netzwerk und keine Soundkarte im Gast. Snapshots brauchen ein qcow2-Disk-Image. QEMU führt eine Maschine pro Sitzung aus: Das Stoppen einer Maschine schließt die App; öffne QEMU erneut, um eine andere zu starten. Der Prozessor wird emuliert, große moderne Systeme laufen daher langsam.",
-    "controls_body": "Tastatur: Jede Taste geht an den Gast. Alt+Enter: Vollbild. F12: Maschinenmenü.\nMaus: bewegt den Gast-Zeiger.\nController: Steuerkreuz = Pfeiltasten, linker Stick = Zeiger, rechter Stick = Mausrad, + = Menü, ZL + + = Vollbild.\nTouch: Tippen = Klick, Ziehen = Zeiger bewegen, zwei Finger = Rechtsklick."
+    "controls_body": "Tastatur: Jede Taste geht an den Gast. Alt+Enter: Vollbild. F12: Maschinenmenü.\nMaus: bewegt den Gast-Zeiger.\nController: Steuerkreuz = Pfeiltasten, linker Stick = Zeiger, rechter Stick = Mausrad, + = Menü, ZL + + = Vollbild.\nTouch: Tippen = Klick, Ziehen = Zeiger bewegen, zwei Finger = Rechtsklick.",
+    "dpad_lstick": "D-pad / linker Stick",
+    "r3_rstick": "R3 + rechter Stick",
+    "osk": "Bildschirmtastatur",
+    "joy_a": "Joystick A (Spielmodus)",
+    "joy_b": "Joystick B (Spielmodus)",
+    "switch_mode": "Zwischen Desktop- und Spielmodus wechseln"
   },
   "loading": {
     "title": "{0} wird gestartet",
@@ -307,7 +326,9 @@
     "all_settings": "Alle Einstellungen...",
     "controls": "Steuerung...",
     "controls_help": "Hilfe zur Steuerung",
-    "reset_defaults": "Auf Standard zurücksetzen..."
+    "reset_defaults": "Auf Standard zurücksetzen...",
+    "market": "OS-Markt...",
+    "game_mode": "Controller im Spielmodus"
   },
   "btn": {
     "up": "Oben",
@@ -331,9 +352,103 @@
     "timeout": "Keine Taste gedrückt: Die Belegung bleibt gleich.",
     "fixed_button": "Plus, Minus und das Steuerkreuz sind nicht belegbar.",
     "reset_done": "Tasten auf Standard zurückgesetzt",
-    "shared_warning": "Zwei Aktionen teilen sich eine Taste: Unter „Tasten ändern“ beheben."
+    "shared_warning": "Zwei Aktionen teilen sich eine Taste: Unter „Tasten ändern“ beheben.",
+    "kind_joy": "Joystick-Taste"
   },
   "notice": {
-    "disk_read_only": "Die Disk ist in dieser Sitzung schreibgeschützt: Änderungen werden nicht gespeichert."
+    "disk_read_only": "Die Disk ist in dieser Sitzung schreibgeschützt: Änderungen werden nicht gespeichert.",
+    "mode_desktop": "Controller: Desktop-Modus (Tastatur und Maus)",
+    "mode_game": "Controller: Spielmodus (Joystick)"
+  },
+  "header": {
+    "library": "Bibliothek",
+    "market": "OS-Markt"
+  },
+  "input": {
+    "desktop": "Desktop (Tastatur und Maus)",
+    "game": "Spiel (Joystick)"
+  },
+  "market": {
+    "title": "OS-Markt",
+    "all": "Alle",
+    "intro": "Kostenlose Systeme, die hier gut laufen. Downloads und Maschinen werden in {0} gespeichert und sind in Dateien sichtbar.",
+    "fallback": "Stattdessen im App-Datenordner gespeichert: {0}",
+    "no_catalog": "Der Katalog konnte nicht gelesen werden. Installiere die App neu, um ihn zu reparieren.",
+    "download": "Herunterladen",
+    "included": "Enthalten, kein Download",
+    "licence": "Lizenz",
+    "boot": "Startzeit",
+    "boot_value": "etwa {0} s",
+    "boot_unknown": "nicht gemessen",
+    "expect": "Läuft als emulierter PC: keine 3D-Beschleunigung, Tempo eines älteren PCs.",
+    "get": "Holen",
+    "add": "Zur Bibliothek",
+    "show": "In Bibliothek zeigen",
+    "retry": "Erneut versuchen",
+    "dismiss": "Schließen",
+    "busy": "Ein anderer Download läuft. Warte, bis er fertig ist.",
+    "installed": "{0} ist bereit. Drücke Start.",
+    "phase_idle": "Wartet",
+    "phase_space": "Freier Platz wird geprüft...",
+    "phase_download": "Wird heruntergeladen...",
+    "phase_verify": "Datei wird geprüft...",
+    "phase_unpack": "Wird entpackt...",
+    "phase_done": "Fertig",
+    "phase_cancelled": "Abgebrochen",
+    "phase_failed": "Fehlgeschlagen",
+    "err_permission": "Netzwerkzugriff wurde nicht erlaubt. Erlaube ihn für diese App in den Einstellungen.",
+    "err_network": "Der Server ist nicht erreichbar. Prüfe die Verbindung und versuche es erneut.",
+    "err_http": "Der Server antwortete mit Fehler {0}.",
+    "err_space": "Nicht genug freier Platz auf der Speicherkarte.",
+    "err_checksum": "Die heruntergeladene Datei ist beschädigt (Prüfsumme stimmt nicht). Sie wurde gelöscht; versuche es erneut.",
+    "err_unpack": "Das Archiv konnte nicht entpackt werden.",
+    "err_io": "Eine Datei konnte nicht auf die Speicherkarte geschrieben werden."
+  },
+  "move": {
+    "arrows": "Pfeiltasten",
+    "wasd": "W A S D"
+  },
+  "profile": {
+    "custom": "Benutzerdefiniert",
+    "custom_hint": "Eigene Einstellungen",
+    "dos": "DOS und Retro",
+    "dos_hint": "Pentium, 32 MB, eine CPU, Spielmodus",
+    "win9x": "Windows-9x-Klasse",
+    "win9x_hint": "Pentium III, 128 MB, Cirrus-Grafik, Maus",
+    "linux": "Leichtes Linux",
+    "linux_hint": "64-Bit-CPU, 256 MB, zwei CPUs, Tablet-Zeiger",
+    "hobby": "Hobby-OS",
+    "hobby_hint": "64-Bit-CPU, 128 MB, eine CPU, Tablet-Zeiger",
+    "game": "Spiel starten",
+    "game_hint": "Pentium, 32 MB, Spielmodus, startet von Diskette"
+  },
+  "wizard": {
+    "title": "Neue Maschine",
+    "step_of": "Schritt {0} von {1}: {2}",
+    "step_source": "System",
+    "step_profile": "Profil",
+    "step_hardware": "Hardware",
+    "step_disk": "Datenträger",
+    "step_name": "Name",
+    "source_body": "Woher kommt das System?",
+    "from_market": "Aus dem OS-Markt",
+    "from_market_hint": "Kostenlose Systeme, heruntergeladen und für dich eingerichtet.",
+    "from_file": "Eigene Image-Datei...",
+    "from_file_hint": "Ein Disk-Image (.img, .qcow2, .flp) oder CD-Image (.iso) auf der Speicherkarte.",
+    "profile_body": "Wähle die Art des Systems. Das Profil legt CPU, Speicher, Grafikkarte und Steuerung fest.",
+    "chosen": "Gewählt",
+    "ram": "Speicher",
+    "cpus": "Prozessoren",
+    "cpus_hint": "Für die meisten alten Systeme ist ein Prozessor am schnellsten. Zwei helfen nur Systemen, die sie nutzen.",
+    "disk_body": "Ein CD-System braucht oft eine leere Festplatte für die Installation.",
+    "disk": "Leere Festplatte",
+    "disk_none": "Keine",
+    "disk_where": "Die Disk wird in {0} erstellt.",
+    "disk_own": "Die Maschine startet von diesem Image:",
+    "disk_failed": "Die leere Disk konnte nicht erstellt werden. Prüfe den freien Platz.",
+    "back": "Zurück",
+    "next": "Weiter",
+    "create": "Erstellen",
+    "created": "{0} wurde erstellt"
   }
 }
