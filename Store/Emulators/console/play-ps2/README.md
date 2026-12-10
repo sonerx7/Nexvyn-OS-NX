@@ -2,7 +2,7 @@
 
 PlayStation 2 emulator for Nexvyn OS on Switch, ported from [jpd002/Play-](https://github.com/jpd002/Play-) by **sonerx7**.
 
-- **Status:** Beta (`0.3.8`) — PS2 drawing starts every batch from a clean graphics state and keeps the current screen offset (aimed at the flickering surfaces reported on a console, not yet confirmed there), queued drawing gets up to 30 ms per interface frame, and the app log shows a 5 s profile of where the time goes
+- **Status:** Beta (`0.3.9`) — new Frame Skip setting (Off, Auto, 1, 2: skipped PS2 frames run but are not drawn; Auto only when drawing falls behind), the Speed profile uses Auto with the frame limiter on, and VSync off now really removes the wait for the screen refresh (from the next start)
 - **Category:** Emulators / Console
 - **Core:** Play! HLE (AArch64 JIT + OpenGL GS)
 - **Formats:** `.iso`, `.cue/.bin`, `.chd`, `.cso`, `.isz`, `.elf`
