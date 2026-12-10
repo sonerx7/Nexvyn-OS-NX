@@ -283,7 +283,8 @@
     "disk_readonly": "Das Disk-Image kann nicht zum Schreiben geöffnet werden. Es liegt vielleicht in einem schreibgeschützten Ordner: Kopiere es in einen eigenen Ordner und wähle es erneut.",
     "disk_copy": "Die Demo-Diskette konnte nicht in den Datenordner der App kopiert werden. Schaffe Platz auf der SD-Karte und versuche es erneut.",
     "start_failed": "QEMU konnte diese Maschine nicht starten. Der Grund, den QEMU meldet, steht unten.",
-    "restart_needed": "QEMU kann pro App-Sitzung eine Maschine starten. Schließe QEMU und öffne es erneut, um eine Maschine zu starten."
+    "restart_needed": "QEMU kann pro App-Sitzung eine Maschine starten. Schließe QEMU und öffne es erneut, um eine Maschine zu starten.",
+    "disk_open_failed": "QEMU konnte das Disk-Image nicht zum Schreiben öffnen (Grund unten). Öffne QEMU erneut: Diese Maschine startet dann mit schreibgeschützter Disk, und Änderungen in der Maschine werden nicht gespeichert."
   },
   "mb": {
     "machine": "Maschine",
@@ -331,5 +332,8 @@
     "fixed_button": "Plus, Minus und das Steuerkreuz sind nicht belegbar.",
     "reset_done": "Tasten auf Standard zurückgesetzt",
     "shared_warning": "Zwei Aktionen teilen sich eine Taste: Unter „Tasten ändern“ beheben."
+  },
+  "notice": {
+    "disk_read_only": "Die Disk ist in dieser Sitzung schreibgeschützt: Änderungen werden nicht gespeichert."
   }
 }

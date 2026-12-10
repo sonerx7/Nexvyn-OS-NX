@@ -283,7 +283,8 @@
     "disk_readonly": "The disk image cannot be opened for writing. It may be in a read-only folder: copy it to your own folder and choose it again.",
     "disk_copy": "The demo disk could not be copied to the app's data folder. Free some space on the SD card and try again.",
     "start_failed": "QEMU could not start this machine. The reason QEMU gave is shown below.",
-    "restart_needed": "QEMU can start one machine per app session. Close QEMU and open it again to start a machine."
+    "restart_needed": "QEMU can start one machine per app session. Close QEMU and open it again to start a machine.",
+    "disk_open_failed": "QEMU could not open the disk image for writing (the reason is below). Open QEMU again: this machine will then start with its disk read-only, and changes made in the machine are not saved."
   },
   "mb": {
     "machine": "Machine",
@@ -331,5 +332,8 @@
     "fixed_button": "Plus, Minus and the D-pad cannot be assigned.",
     "reset_done": "Buttons reset to the defaults",
     "shared_warning": "Two actions share a button: open Change buttons to fix it."
+  },
+  "notice": {
+    "disk_read_only": "The disk is read-only for this session: changes are not saved."
   }
 }

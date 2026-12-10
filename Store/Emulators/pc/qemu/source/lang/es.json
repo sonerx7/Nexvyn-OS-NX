@@ -283,7 +283,8 @@
     "disk_readonly": "La imagen de disco no se puede abrir para escritura. Puede estar en una carpeta de solo lectura: cópiala a tu propia carpeta y vuelve a elegirla.",
     "disk_copy": "No se pudo copiar el disco de demostración a la carpeta de datos de la app. Libera espacio en la tarjeta SD e inténtalo de nuevo.",
     "start_failed": "QEMU no pudo iniciar esta máquina. El motivo que da QEMU aparece abajo.",
-    "restart_needed": "QEMU puede iniciar una máquina por sesión de la app. Cierra QEMU y ábrelo de nuevo para iniciar una máquina."
+    "restart_needed": "QEMU puede iniciar una máquina por sesión de la app. Cierra QEMU y ábrelo de nuevo para iniciar una máquina.",
+    "disk_open_failed": "QEMU no pudo abrir la imagen de disco para escritura (el motivo está abajo). Abre QEMU de nuevo: esta máquina arrancará con el disco en solo lectura y los cambios hechos en ella no se guardarán."
   },
   "mb": {
     "machine": "Máquina",
@@ -331,5 +332,8 @@
     "fixed_button": "Más, Menos y la cruceta no se pueden asignar.",
     "reset_done": "Botones restablecidos",
     "shared_warning": "Dos acciones comparten un botón: corrígelo en Cambiar botones."
+  },
+  "notice": {
+    "disk_read_only": "El disco es de solo lectura en esta sesión: los cambios no se guardan."
   }
 }

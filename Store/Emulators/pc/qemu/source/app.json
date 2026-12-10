@@ -20,7 +20,7 @@
         "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 디스크와 CD 이미지로 가상 머신을 만듭니다. 머신 목록, qcow2 디스크 스냅숏, 포함된 KolibriOS 데모를 제공합니다.",
         "zh": "QEMU 11.1.4 x86_64 PC 模拟器。用磁盘和光盘镜像创建虚拟机，提供虚拟机库、qcow2 磁盘快照和内置的 KolibriOS 演示。"
     },
-    "version": "11.1.11",
+    "version": "11.1.12",
     "category": "games",
     "runtime": "native",
     "mode": "window",

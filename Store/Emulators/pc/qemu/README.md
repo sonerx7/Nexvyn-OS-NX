@@ -5,6 +5,14 @@ QEMU source with the Nexvyn platform patches. The app uses the x86_64 softmmu
 target, SeaBIOS and the TCG JIT (`grants: ["jit"]`). Its own window shows the
 guest; there is no SDL2 frontend.
 
+Release 11.1.12: fixes "Could not open ... I/O error" when a machine starts on
+the console. QEMU opened the disk image twice (read-only, then read/write); the
+console's SD card file system refuses a second open of a file that is open for
+writing. Disks are now opened once, read/write (`auto-read-only=off`,
+`file.locking=off`, commas in paths doubled), the demo copy is checked by size
+and CRC-32, a disk that cannot be written starts read-only with `snapshot=on`,
+and every image open is logged with its flags and errno.
+
 Release 11.1.11: rebuilt for Nexvyn OS 1.5.3 with faster reads of big files
 (disk and CD images); texts no longer mention other brands.
 
@@ -24,7 +32,8 @@ Release 11.1.11: rebuilt for Nexvyn OS 1.5.3 with faster reads of big files
   window (View > Full screen, the in-game button or Alt+Enter switch). The app
   remembers full screen or window for the next launch.
 - If a machine cannot start (for example a broken or read-only disk), the app
-  shows the reason and stays open.
+  shows the reason and stays open. A disk that cannot be opened for writing
+  starts read-only; the guest's changes are then not saved.
 - While a machine runs, the menu bar changes or ejects the CD and changes the
   floppy.
 

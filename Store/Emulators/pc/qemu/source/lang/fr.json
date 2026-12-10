@@ -283,7 +283,8 @@
     "disk_readonly": "L'image disque ne peut pas être ouverte en écriture. Elle est peut-être dans un dossier en lecture seule : copiez-la dans votre propre dossier et choisissez-la de nouveau.",
     "disk_copy": "Le disque de démonstration n'a pas pu être copié dans le dossier de données de l'app. Libérez de l'espace sur la carte SD et réessayez.",
     "start_failed": "QEMU n'a pas pu démarrer cette machine. La raison donnée par QEMU s'affiche ci-dessous.",
-    "restart_needed": "QEMU peut démarrer une machine par session de l'app. Fermez QEMU et rouvrez-le pour démarrer une machine."
+    "restart_needed": "QEMU peut démarrer une machine par session de l'app. Fermez QEMU et rouvrez-le pour démarrer une machine.",
+    "disk_open_failed": "QEMU n'a pas pu ouvrir l'image disque en écriture (raison ci-dessous). Rouvrez QEMU : cette machine démarrera alors avec son disque en lecture seule, et les modifications faites dans la machine ne seront pas enregistrées."
   },
   "mb": {
     "machine": "Machine",
@@ -331,5 +332,8 @@
     "fixed_button": "Plus, Moins et la croix ne peuvent pas être attribués.",
     "reset_done": "Boutons réinitialisés",
     "shared_warning": "Deux actions partagent un bouton : corrigez-le dans Changer les boutons."
+  },
+  "notice": {
+    "disk_read_only": "Le disque est en lecture seule pour cette session : les modifications ne sont pas enregistrées."
   }
 }

@@ -283,7 +283,8 @@
     "disk_readonly": "Disk kalıbı yazmak için açılamıyor. Salt okunur bir klasörde olabilir: kendi klasörünüze kopyalayıp yeniden seçin.",
     "disk_copy": "Demo diski uygulamanın veri klasörüne kopyalanamadı. SD kartta yer açıp yeniden deneyin.",
     "start_failed": "QEMU bu makineyi başlatamadı. QEMU'nun verdiği neden aşağıda.",
-    "restart_needed": "QEMU uygulama her açıldığında bir makine başlatabilir. Bir makine başlatmak için QEMU'yu kapatıp yeniden açın."
+    "restart_needed": "QEMU uygulama her açıldığında bir makine başlatabilir. Bir makine başlatmak için QEMU'yu kapatıp yeniden açın.",
+    "disk_open_failed": "QEMU disk imajını yazmak için açamadı (neden aşağıda). QEMU'yu yeniden açın: bu makine diski salt okunur olarak başlar ve makinede yapılan değişiklikler kaydedilmez."
   },
   "mb": {
     "machine": "Makine",
@@ -331,5 +332,8 @@
     "fixed_button": "Artı, Eksi ve yön tuşları atanamaz.",
     "reset_done": "Tuşlar varsayılana döndü",
     "shared_warning": "İki eylem aynı tuşu kullanıyor: Tuşları değiştir'den düzeltin."
+  },
+  "notice": {
+    "disk_read_only": "Disk bu oturumda salt okunur: değişiklikler kaydedilmez."
   }
 }
