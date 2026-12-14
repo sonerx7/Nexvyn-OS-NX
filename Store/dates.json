@@ -666,10 +666,14 @@
       {
         "version": "0.7.7",
         "date": "2026-12-10"
+      },
+      {
+        "version": "0.8.0",
+        "date": "2026-12-14"
       }
     ],
-    "updated": "2026-12-10",
-    "version": "0.7.7"
+    "updated": "2026-12-14",
+    "version": "0.8.0"
   },
   "com.nexvyn.shadps4": {
     "added": "2026-12-01",
