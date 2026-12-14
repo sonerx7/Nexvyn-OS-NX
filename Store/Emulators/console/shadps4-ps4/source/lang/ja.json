@@ -260,5 +260,8 @@
   "map.sw.right": "右",
   "map.sw.plus": "+（プラス）",
   "map.sw.minus": "-（マイナス）",
-  "det.unfav_short": "お気に入り解除"
+  "det.unfav_short": "お気に入り解除",
+  "ui.btn.open_folder": "ゲームフォルダーを開く",
+  "ui.err.no_eboot": "このフォルダーには eboot.bin がありません。eboot.bin があるゲームフォルダーを選んでください。",
+  "ui.err.open_unsupported": "このファイルは開けません。shadPS4-NX が開けるのは .pkg パッケージ、eboot.bin・.elf・.self プログラム、ゲームフォルダーです。"
 }

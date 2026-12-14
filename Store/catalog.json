@@ -11166,13 +11166,13 @@
         "ko": "x86_64-ARM64 Blink JIT, Orbis HLE 및 GLES-OpenGL 4.3 브리지를 사용해 Switch용 Nexvyn OS에 실험적 PlayStation 4 에뮬레이션을 제공하는 shadPS4-NX 초기 베타 버전입니다. Port by sonerx7.\n\n• 베타 안내: 활발히 개발 중이며 현재는 PS4 홈브류(.pkg / eboot.bin) 테스트용입니다. 상용 PS4 게임은 아직 실행되지 않습니다.\n• SD 카드의 PS4 홈브류 PKG / eboot.bin 탐색 및 실행\n• 컨트롤러 및 터치 UI 지원(L + R + Minus로 메뉴 복귀)\n• 게임이나 펌웨어는 포함되어 있지 않습니다.",
         "zh": "shadPS4-NX 早期测试版，基于 Blink x86_64→ARM64 JIT、Orbis HLE 与 GLES→OpenGL 4.3 桥接，为 Switch 上的 Nexvyn OS 带来实验性 PlayStation 4 模拟。Port by sonerx7。\n\n• 测试版提示：仍在积极开发中，目前面向 PS4 自制程序（.pkg / eboot.bin）测试，暂不支持商业 PS4 游戏。\n• 从 SD 卡浏览并启动你自己的 PS4 自制 PKG / eboot.bin\n• 支持手柄与触控界面（L + R + Minus 返回菜单）\n• 不包含任何游戏或固件。"
       },
-      "version": "0.8.9",
+      "version": "0.9.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/console/shadps4-ps4/shadps4-ps4.nxvapp",
-      "size": 5159959,
-      "sha256": "a70d23c94962ed2b2f93e6071e9551e72935839a9c3f01ee322c4224ac1af523",
+      "size": 5186356,
+      "sha256": "0ab4a8a37074b1ae320b4f21a0c8f124e79719e3eb4b2dcc3f29c7652ab3ea92",
       "minSdk": "1.16",
       "permissions": [
         "files",
@@ -11202,14 +11202,14 @@
         "zh": "PS4 模拟器 (Beta)"
       },
       "changelog": {
-        "en": "0.8.9 (Beta): Rebuilt for Nexvyn OS 1.5.3 with faster reads of big files (packages). Texts no longer mention other brands. 0.8.8 (Beta): Needs Nexvyn OS 1.5.1. A PS4 package is unpacked once into its own folder and reused at the next start; the loading card shows MB done, speed and time left, and Cancel removes the half-unpacked files. New optional on-screen DualShock 4 controls (Settings > Controls, off by default). Missing-function calls are logged more clearly.",
-        "tr": "0.8.9 (Beta): Nexvyn OS 1.5.3 için yeniden derlendi; büyük dosyalar (paketler) daha hızlı okunur. Metinlerde artık başka marka adı geçmez. 0.8.8 (Beta): Nexvyn OS 1.5.1 gerekir. PS4 paketi bir kez kendi klasörüne açılır ve sonraki açılışta yeniden kullanılır; yükleme kartı biten MB, hızı ve kalan süreyi gösterir, İptal yarım açılmış dosyaları siler. Yeni isteğe bağlı ekran DualShock 4 kontrolleri (Ayarlar > Kontroller, varsayılan kapalı). Eksik işlev çağrıları daha net kaydediliyor.",
-        "de": "0.8.9 (Beta): Für Nexvyn OS 1.5.3 neu gebaut, große Dateien (Pakete) werden schneller gelesen. Die Texte nennen keine anderen Marken mehr. 0.8.8 (Beta): Benötigt Nexvyn OS 1.5.1. Ein PS4-Paket wird einmal in einen eigenen Ordner entpackt und beim nächsten Start wiederverwendet; die Ladekarte zeigt MB, Geschwindigkeit und Restzeit, Abbrechen löscht halb entpackte Dateien. Neue optionale DualShock-4-Touch-Steuerung (Einstellungen > Steuerung, standardmäßig aus). Aufrufe fehlender Funktionen werden klarer protokolliert.",
-        "es": "0.8.9 (Beta): Recompilado para Nexvyn OS 1.5.3: lectura más rápida de archivos grandes (paquetes). Los textos ya no mencionan otras marcas. 0.8.8 (Beta): Requiere Nexvyn OS 1.5.1. Un paquete de PS4 se descomprime una vez en su propia carpeta y se reutiliza en el siguiente inicio; la tarjeta de carga muestra MB, velocidad y tiempo restante, y Cancelar elimina los archivos a medio descomprimir. Nuevos controles opcionales de DualShock 4 en pantalla (Ajustes > Controles, desactivados por defecto). Las llamadas a funciones ausentes se registran con más claridad.",
-        "fr": "0.8.9 (Beta): Recompilé pour Nexvyn OS 1.5.3 : lecture plus rapide des gros fichiers (paquets). Les textes ne citent plus d'autres marques. 0.8.8 (Bêta) : Nécessite Nexvyn OS 1.5.1. Un paquet PS4 est décompressé une seule fois dans son propre dossier et réutilisé au démarrage suivant ; la carte de chargement affiche les Mo, la vitesse et le temps restant, et Annuler supprime les fichiers à moitié décompressés. Nouvelles commandes DualShock 4 à l'écran, facultatives (Réglages > Commandes, désactivées par défaut). Les appels de fonctions manquantes sont journalisés plus clairement.",
-        "ja": "0.8.9 (Beta): Nexvyn OS 1.5.3 向けに再ビルドし、大きなファイル（パッケージ）の読み込みを高速化しました。文言から他社ブランド名を除きました。 0.8.8（ベータ）：Nexvyn OS 1.5.1 が必要です。PS4 パッケージは専用フォルダーに一度だけ展開され、次回起動時に再利用されます。読み込みカードに完了 MB・速度・残り時間が表示され、キャンセルすると展開途中のファイルが削除されます。画面上の DualShock 4 コントローラーを追加（設定 > コントローラー、初期値はオフ）。未対応関数の呼び出しの記録をわかりやすくしました。",
-        "ko": "0.8.9 (Beta): Nexvyn OS 1.5.3용으로 다시 빌드했으며 큰 파일(패키지) 읽기가 더 빨라졌습니다. 문구에서 다른 브랜드 이름을 뺐습니다. 0.8.8 (베타): Nexvyn OS 1.5.1이 필요합니다. PS4 패키지를 전용 폴더에 한 번만 풀고 다음 실행에서 다시 사용합니다. 로딩 카드에 완료 MB, 속도, 남은 시간이 표시되며 취소하면 풀다 만 파일이 삭제됩니다. 화면 속 DualShock 4 컨트롤 추가(설정 > 컨트롤, 기본 꺼짐). 없는 함수 호출 기록을 더 명확하게 했습니다.",
-        "zh": "0.8.9 (Beta): 已针对 Nexvyn OS 1.5.3 重新构建，大文件（安装包）读取更快。文案不再出现其他品牌名称。 0.8.8（测试版）：需要 Nexvyn OS 1.5.1。PS4 包只会解包一次到自己的文件夹，下次启动直接复用；加载卡片显示已完成 MB、速度和剩余时间，取消会删除解包到一半的文件。新增可选的屏幕 DualShock 4 控制（设置 > 控制，默认关闭）。对缺失函数调用的记录更清晰。"
+        "en": "0.9.0 (Beta): PS4 packages unpack 7 to 17 times faster in our tests (CPU AES instructions, read-ahead, parallel unpacking and big writes), and game files load faster. Open a .pkg, eboot.bin, .elf or .self straight from Files (Open With): a package is unpacked with progress and Cancel, then started. New Game > Open Game Folder. Built for Nexvyn OS 1.5.4. 0.8.9 (Beta): Rebuilt for Nexvyn OS 1.5.3 with faster reads of big files (packages). Texts no longer mention other brands. 0.8.8 (Beta): Needs Nexvyn OS 1.5.1. A PS4 package is unpacked once into its own folder and reused at the next start; the loading card shows MB done, speed and time left, and Cancel removes the half-unpacked files. New optional on-screen DualShock 4 controls (Settings > Controls, off by default). Missing-function calls are logged more clearly.",
+        "tr": "0.9.0 (Beta): PS4 paketleri testlerimizde 7 ila 17 kat daha hızlı açılıyor (CPU AES komutları, önden okuma, paralel açma ve büyük yazmalar); oyun dosyaları da daha hızlı yükleniyor. .pkg, eboot.bin, .elf veya .self dosyasını doğrudan Dosyalar'dan açın (Birlikte Aç): paket ilerleme ve İptal ile açılır, sonra başlar. Yeni Oyun > Oyun Klasörü Aç. Nexvyn OS 1.5.4 için derlendi. 0.8.9 (Beta): Nexvyn OS 1.5.3 için yeniden derlendi; büyük dosyalar (paketler) daha hızlı okunur. Metinlerde artık başka marka adı geçmez. 0.8.8 (Beta): Nexvyn OS 1.5.1 gerekir. PS4 paketi bir kez kendi klasörüne açılır ve sonraki açılışta yeniden kullanılır; yükleme kartı biten MB, hızı ve kalan süreyi gösterir, İptal yarım açılmış dosyaları siler. Yeni isteğe bağlı ekran DualShock 4 kontrolleri (Ayarlar > Kontroller, varsayılan kapalı). Eksik işlev çağrıları daha net kaydediliyor.",
+        "de": "0.9.0 (Beta): PS4-Pakete werden in unseren Tests 7- bis 17-mal schneller entpackt (AES-Befehle der CPU, Vorauslesen, paralleles Entpacken und große Schreibblöcke), Spieldateien laden schneller. .pkg, eboot.bin, .elf oder .self direkt aus Dateien öffnen (Öffnen mit): ein Paket wird mit Fortschritt und Abbrechen entpackt und dann gestartet. Neu: Spiel > Spielordner öffnen. Für Nexvyn OS 1.5.4 gebaut. 0.8.9 (Beta): Für Nexvyn OS 1.5.3 neu gebaut, große Dateien (Pakete) werden schneller gelesen. Die Texte nennen keine anderen Marken mehr. 0.8.8 (Beta): Benötigt Nexvyn OS 1.5.1. Ein PS4-Paket wird einmal in einen eigenen Ordner entpackt und beim nächsten Start wiederverwendet; die Ladekarte zeigt MB, Geschwindigkeit und Restzeit, Abbrechen löscht halb entpackte Dateien. Neue optionale DualShock-4-Touch-Steuerung (Einstellungen > Steuerung, standardmäßig aus). Aufrufe fehlender Funktionen werden klarer protokolliert.",
+        "es": "0.9.0 (Beta): Los paquetes de PS4 se descomprimen entre 7 y 17 veces más rápido en nuestras pruebas (instrucciones AES de la CPU, lectura anticipada, descompresión en paralelo y escrituras grandes) y los archivos del juego cargan más rápido. Abre un .pkg, eboot.bin, .elf o .self directamente desde Archivos (Abrir con): el paquete se descomprime con progreso y Cancelar, y luego se inicia. Nuevo Juego > Abrir carpeta de juego. Compilado para Nexvyn OS 1.5.4. 0.8.9 (Beta): Recompilado para Nexvyn OS 1.5.3: lectura más rápida de archivos grandes (paquetes). Los textos ya no mencionan otras marcas. 0.8.8 (Beta): Requiere Nexvyn OS 1.5.1. Un paquete de PS4 se descomprime una vez en su propia carpeta y se reutiliza en el siguiente inicio; la tarjeta de carga muestra MB, velocidad y tiempo restante, y Cancelar elimina los archivos a medio descomprimir. Nuevos controles opcionales de DualShock 4 en pantalla (Ajustes > Controles, desactivados por defecto). Las llamadas a funciones ausentes se registran con más claridad.",
+        "fr": "0.9.0 (Bêta) : les paquets PS4 se décompressent de 7 à 17 fois plus vite dans nos tests (instructions AES du processeur, lecture anticipée, décompression parallèle et grosses écritures) et les fichiers des jeux se chargent plus vite. Ouvrez un .pkg, eboot.bin, .elf ou .self directement depuis Fichiers (Ouvrir avec) : le paquet est décompressé avec progression et Annuler, puis lancé. Nouveau : Jeu > Ouvrir un dossier de jeu. Compilé pour Nexvyn OS 1.5.4. 0.8.9 (Beta): Recompilé pour Nexvyn OS 1.5.3 : lecture plus rapide des gros fichiers (paquets). Les textes ne citent plus d'autres marques. 0.8.8 (Bêta) : Nécessite Nexvyn OS 1.5.1. Un paquet PS4 est décompressé une seule fois dans son propre dossier et réutilisé au démarrage suivant ; la carte de chargement affiche les Mo, la vitesse et le temps restant, et Annuler supprime les fichiers à moitié décompressés. Nouvelles commandes DualShock 4 à l'écran, facultatives (Réglages > Commandes, désactivées par défaut). Les appels de fonctions manquantes sont journalisés plus clairement.",
+        "ja": "0.9.0（ベータ）：テストでは PS4 パッケージの展開が 7～17 倍速くなりました（CPU の AES 命令、先読み、並列展開、大きな書き込み）。ゲームファイルの読み込みも速くなりました。ファイルから .pkg・eboot.bin・.elf・.self を直接開けます（このアプリで開く）。パッケージは進行状況とキャンセル付きで展開され、そのまま起動します。新しい「ゲーム > ゲームフォルダーを開く」。Nexvyn OS 1.5.4 向けにビルド。 0.8.9 (Beta): Nexvyn OS 1.5.3 向けに再ビルドし、大きなファイル（パッケージ）の読み込みを高速化しました。文言から他社ブランド名を除きました。 0.8.8（ベータ）：Nexvyn OS 1.5.1 が必要です。PS4 パッケージは専用フォルダーに一度だけ展開され、次回起動時に再利用されます。読み込みカードに完了 MB・速度・残り時間が表示され、キャンセルすると展開途中のファイルが削除されます。画面上の DualShock 4 コントローラーを追加（設定 > コントローラー、初期値はオフ）。未対応関数の呼び出しの記録をわかりやすくしました。",
+        "ko": "0.9.0 (베타): 테스트에서 PS4 패키지 풀기가 7~17배 빨라졌습니다(CPU AES 명령, 미리 읽기, 병렬 풀기, 큰 쓰기). 게임 파일도 더 빨리 읽습니다. 파일 앱에서 .pkg, eboot.bin, .elf, .self를 바로 엽니다(다음으로 열기): 패키지는 진행률과 취소와 함께 풀린 뒤 시작됩니다. 새 메뉴 게임 > 게임 폴더 열기. Nexvyn OS 1.5.4용으로 빌드했습니다. 0.8.9 (Beta): Nexvyn OS 1.5.3용으로 다시 빌드했으며 큰 파일(패키지) 읽기가 더 빨라졌습니다. 문구에서 다른 브랜드 이름을 뺐습니다. 0.8.8 (베타): Nexvyn OS 1.5.1이 필요합니다. PS4 패키지를 전용 폴더에 한 번만 풀고 다음 실행에서 다시 사용합니다. 로딩 카드에 완료 MB, 속도, 남은 시간이 표시되며 취소하면 풀다 만 파일이 삭제됩니다. 화면 속 DualShock 4 컨트롤 추가(설정 > 컨트롤, 기본 꺼짐). 없는 함수 호출 기록을 더 명확하게 했습니다.",
+        "zh": "0.9.0（测试版）：在我们的测试中 PS4 安装包解包速度提升 7 至 17 倍（CPU AES 指令、预读、并行解包和大块写入），游戏文件加载也更快。可在“文件”中直接打开 .pkg、eboot.bin、.elf 或 .self（打开方式）：安装包会显示进度并可取消，解包后直接启动。新增“游戏 > 打开游戏文件夹”。已针对 Nexvyn OS 1.5.4 构建。 0.8.9 (Beta): 已针对 Nexvyn OS 1.5.3 重新构建，大文件（安装包）读取更快。文案不再出现其他品牌名称。 0.8.8（测试版）：需要 Nexvyn OS 1.5.1。PS4 包只会解包一次到自己的文件夹，下次启动直接复用；加载卡片显示已完成 MB、速度和剩余时间，取消会删除解包到一半的文件。新增可选的屏幕 DualShock 4 控制（设置 > 控制，默认关闭）。对缺失函数调用的记录更清晰。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -11223,8 +11223,12 @@
       ],
       "players": "1",
       "added": "2026-12-01",
-      "updated": "2026-12-10",
+      "updated": "2026-12-14",
       "history": [
+        {
+          "version": "0.9.0",
+          "date": "2026-12-14"
+        },
         {
           "version": "0.8.9",
           "date": "2026-12-10"
@@ -11299,10 +11303,6 @@
         },
         {
           "version": "0.1.1",
-          "date": "2026-12-01"
-        },
-        {
-          "version": "0.1.0",
           "date": "2026-12-01"
         }
       ]

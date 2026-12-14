@@ -260,5 +260,8 @@
   "map.sw.right": "Droite",
   "map.sw.plus": "+ (Plus)",
   "map.sw.minus": "- (Moins)",
-  "det.unfav_short": "Retirer favori"
+  "det.unfav_short": "Retirer favori",
+  "ui.btn.open_folder": "Ouvrir un dossier de jeu",
+  "ui.err.no_eboot": "Ce dossier ne contient pas d'eboot.bin. Choisissez le dossier du jeu qui contient eboot.bin.",
+  "ui.err.open_unsupported": "Ce fichier ne peut pas être ouvert. shadPS4-NX ouvre les paquets .pkg, les programmes eboot.bin, .elf et .self et les dossiers de jeu."
 }

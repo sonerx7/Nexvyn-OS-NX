@@ -260,5 +260,8 @@
   "map.sw.right": "右",
   "map.sw.plus": "+（加号）",
   "map.sw.minus": "-（减号）",
-  "det.unfav_short": "取消收藏"
+  "det.unfav_short": "取消收藏",
+  "ui.btn.open_folder": "打开游戏文件夹",
+  "ui.err.no_eboot": "此文件夹中没有 eboot.bin。请选择包含 eboot.bin 的游戏文件夹。",
+  "ui.err.open_unsupported": "无法打开此文件。shadPS4-NX 可打开 .pkg 安装包、eboot.bin、.elf 和 .self 程序以及游戏文件夹。"
 }

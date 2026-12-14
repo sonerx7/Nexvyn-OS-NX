@@ -7,7 +7,7 @@
 | Property | Value |
 | :--- | :--- |
 | **ID** | `com.nexvyn.shadps4` |
-| **Version** | `0.8.9` (Beta) |
+| **Version** | `0.9.0` (Beta) |
 | **Category** | `Emulators / console` |
 | **Runtime** | `native` (`minNative` / `targetNative`: `1.5`, `minSdk`: `1.16`) |
 | **Author** | `sonerx7` (upstream: shadPS4 / Blink) |
@@ -34,8 +34,10 @@ shadPS4-NX runs PlayStation 4 x86_64 homebrew executables (`eboot.bin` / `.pkg`)
 ## Version, requirements and known issues
 
 - Requires **Nexvyn OS 1.5.1+** (`Native SDK 1.5`) with JIT and fault-handler support enabled.
+- **0.9.0:** packages unpack 7 to 17 times faster in the test environment (CPU AES instructions, 1 MiB read-ahead, two-thread inflate, a writer thread with 1 MiB writes; 35.2 s -> 2.0-5.1 s for a 445 MiB test package, three runs); game files are read with an adaptive read-ahead; .pkg / eboot.bin / .elf / .self open straight from Files (Open With) and Game > Open Game Folder starts a game folder. Built for Nexvyn OS 1.5.4.
 - **0.8.9:** rebuilt for Nexvyn OS 1.5.3 with faster reads of big files (packages); texts no longer mention other brands.
-- **Known limits (0.8.9 Beta):**
+- **Known limits (0.9.0 Beta):**
+  - 0.9.0: speed numbers come from the test environment only (not yet measured on a console); games made of many small files load at about the same speed as in 0.8.9.
   - 0.8.8: a PS4 package is unpacked once per game and reused; optional on-screen DualShock 4 controls (off by default). Games that call a missing system function still stop or misbehave; commercial PS4 games are not expected to run.
   - 0.8.7: fixes a console crash when a PS4 game reads the CPU timestamp counter (RDTSC).
   - 0.8.6: the app remembers full screen or window between launches; the file picker shows only .pkg, .elf, .self and .bin files.

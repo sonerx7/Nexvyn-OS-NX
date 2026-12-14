@@ -260,5 +260,8 @@
   "map.sw.right": "Sağ",
   "map.sw.plus": "+ (Artı)",
   "map.sw.minus": "- (Eksi)",
-  "det.unfav_short": "Favoriden çıkar"
+  "det.unfav_short": "Favoriden çıkar",
+  "ui.btn.open_folder": "Oyun Klasörü Aç",
+  "ui.err.no_eboot": "Bu klasörde eboot.bin yok. eboot.bin bulunan oyun klasörünü seçin.",
+  "ui.err.open_unsupported": "Bu dosya açılamıyor. shadPS4-NX .pkg paketlerini, eboot.bin, .elf ve .self programlarını ve oyun klasörlerini açar."
 }
