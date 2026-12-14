@@ -34,7 +34,7 @@
   "lib.filter_disc": "Disk (ISO/CHD/CUE)",
   "lib.filter_elf": "Homebrew (ELF)",
   "lib.empty_title": "PS2 oyunu bulunamadı",
-  "lib.empty_desc": ".iso, .chd, .cso, .isz, .cue/.bin veya .elf dosyalarını sdmc:/ps2/roms/ ya da sdmc:/roms/ps2/ klasörüne kopyalayıp Yenile butonuna basın veya ROM Aç ile seçin.",
+  "lib.empty_desc": ".iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin veya .elf dosyalarını sdmc:/ps2/roms/ ya da sdmc:/roms/ps2/ klasörüne kopyalayıp Yenile butonuna basın veya ROM Aç ile seçin.",
   "lib.select_title": "Bir Oyun Seçin",
   "lib.select_desc": "Ayrıntıları görmek ve oynamak için kütüphaneden bir PlayStation 2 oyunu seçin.",
   "prof.speed": "Hız (Maks FPS)",
@@ -112,7 +112,7 @@
   "sys.reset_defaults": "Tüm Ayarları Sıfırla...",
   "sys.reset_done": "Tüm ayarlar varsayılana sıfırlandı.",
   "help.where_title": "1. Oyunlar ve BIOS Nereye Atılır?",
-  "help.where_body": ".iso, .chd, .cso, .isz, .cue/.bin veya .elf dosyalarınızı sdmc:/ps2/roms/ (veya sdmc:/roms/ps2/) klasörüne kopyalayın ve Yenile butonuna basın. .cue/.bin kalıplarında her zaman .cue dosyasını seçin. İsteğe bağlı PS2 BIOS dosyalarını (.bin) sdmc:/ps2/bios/ klasörüne koyup Ayarlar -> BIOS ve PS2 Konsolu altından seçebilirsiniz.",
+  "help.where_body": ".iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin veya .elf dosyalarınızı sdmc:/ps2/roms/ (veya sdmc:/roms/ps2/) klasörüne kopyalayın ve Yenile butonuna basın. .cue/.bin kalıplarında her zaman .cue dosyasını seçin. İsteğe bağlı PS2 BIOS dosyalarını (.bin) sdmc:/ps2/bios/ klasörüne koyup Ayarlar -> BIOS ve PS2 Konsolu altından seçebilirsiniz.",
   "help.controls_title": "2. Nasıl Oynanır ve Hızlı Menü",
   "help.controls_body": "Kütüphaneden bir oyun seçip Başlat butonuna basın (veya çift tıklayın). Oyun içindeyken ZL + ZR + L3 tuşlarına basarak (veya üst-ortadaki Menü butonuna dokunarak) Kayıt/Yükleme, anlık performans profili, tam ekran geçişi ve başlatıcıya dönüş için Hızlı Menü açabilirsiniz.",
   "help.notes_title": "3. Performans İpuçları ve Notlar",
@@ -309,5 +309,13 @@
   "error.bin_needs_cue": "Bir .bin disk kalıbı için .cue dosyası gerekir. .cue, .iso, .chd, .cso veya .elf dosyasını seçin.",
   "error.vm_busy": "Emülatör durmadı. Uygulamayı yeniden başlatın.",
   "error.game_stopped": "Oyun durdu:",
-  "error.graphics": "Grafik hatası:"
+  "error.graphics": "Grafik hatası:",
+  "set.hacks": "Hız hileleri",
+  "set.vmsync": "EE/IOP Eşitleme",
+  "set.vmsync_1": "Doğru",
+  "set.vmsync_2": "Hızlı",
+  "set.vmsync_3": "Daha hızlı",
+  "set.fastdisc": "Hızlı Disk Okuma",
+  "set.hacks_hint": "Hızlı ve Daha hızlı, PS2 işlemcilerini daha seyrek eşitler; Hızlı Disk Okuma yüklemeyi kısaltır. İkisi de bazı oyunları bozabilir: bir oyun takılırsa veya bozuk görünürse geri alın.",
+  "open.unsupported": "Bu dosya türü Play! PS2 tarafından desteklenmiyor."
 }

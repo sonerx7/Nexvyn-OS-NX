@@ -34,7 +34,7 @@
   "lib.filter_disc": "디스크 (ISO/CHD/CUE)",
   "lib.filter_elf": "홈브류 (ELF)",
   "lib.empty_title": "PS2 게임을 찾을 수 없습니다",
-  "lib.empty_desc": ".iso, .chd, .cso, .isz, .cue/.bin 또는 .elf 파일을 sdmc:/ps2/roms/에 복사하고 새로고침을 누르세요.",
+  "lib.empty_desc": ".iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin 또는 .elf 파일을 sdmc:/ps2/roms/에 복사하고 새로고침을 누르세요.",
   "lib.select_title": "게임 선택",
   "lib.select_desc": "라이브러리에서 PlayStation 2 타이틀을 선택하세요.",
   "prof.speed": "속도 (최대 FPS)",
@@ -112,7 +112,7 @@
   "sys.reset_defaults": "모든 설정 초기화...",
   "sys.reset_done": "모든 설정이 기본값으로 초기화되었습니다.",
   "help.where_title": "1. 게임 및 BIOS 경로",
-  "help.where_body": ".iso, .chd, .cso, .isz, .cue/.bin 또는 .elf 파일을 sdmc:/ps2/roms/에 넣고 새로고침하세요. .cue/.bin에서는 .cue를 선택하세요. 선택 BIOS(.bin)는 sdmc:/ps2/bios/에 넣을 수 있습니다.",
+  "help.where_body": ".iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin 또는 .elf 파일을 sdmc:/ps2/roms/에 넣고 새로고침하세요. .cue/.bin에서는 .cue를 선택하세요. 선택 BIOS(.bin)는 sdmc:/ps2/bios/에 넣을 수 있습니다.",
   "help.controls_title": "2. 플레이 및 빠른 메뉴",
   "help.controls_body": "게임을 선택하고 실행을 누르세요. 플레이 중 ZL + ZR + L3(또는 상단 메뉴 버튼)로 저장/불러오기 및 런처 복귀가 가능합니다.",
   "help.notes_title": "3. 성능 팁 및 참고",
@@ -309,5 +309,13 @@
   "error.bin_needs_cue": ".bin 디스크 이미지는 .cue 파일이 필요합니다. .cue, .iso, .chd, .cso 또는 .elf 파일을 선택하세요.",
   "error.vm_busy": "에뮬레이터가 멈추지 않았습니다. 앱을 다시 시작하세요.",
   "error.game_stopped": "게임이 중지되었습니다:",
-  "error.graphics": "그래픽 오류:"
+  "error.graphics": "그래픽 오류:",
+  "set.hacks": "속도 핵",
+  "set.vmsync": "EE/IOP 동기화",
+  "set.vmsync_1": "정확",
+  "set.vmsync_2": "빠름",
+  "set.vmsync_3": "더 빠름",
+  "set.fastdisc": "빠른 디스크 읽기",
+  "set.hacks_hint": "빠름과 더 빠름은 PS2 프로세서를 덜 자주 동기화하고, 빠른 디스크 읽기는 로딩을 줄입니다. 둘 다 일부 게임을 망가뜨릴 수 있으니, 게임이 멈추거나 깨지면 되돌리세요.",
+  "open.unsupported": "Play! PS2에서 지원하지 않는 파일 형식입니다."
 }

@@ -34,7 +34,7 @@
   "lib.filter_disc": "光盘 (ISO/CHD/CUE)",
   "lib.filter_elf": "自制程序 (ELF)",
   "lib.empty_title": "未找到 PS2 游戏",
-  "lib.empty_desc": "请将 .iso、.chd、.cso、.isz、.cue/.bin 或 .elf 文件放入 sdmc:/ps2/roms/ 并点击刷新。",
+  "lib.empty_desc": "请将 .iso、.chd、.cso、.zso、.isz、.mds、.cue/.bin 或 .elf 文件放入 sdmc:/ps2/roms/ 并点击刷新。",
   "lib.select_title": "选择游戏",
   "lib.select_desc": "从游戏库中选择一款 PlayStation 2 游戏以查看详情并启动。",
   "prof.speed": "速度优先 (最高帧率)",
@@ -112,7 +112,7 @@
   "sys.reset_defaults": "重置所有设置...",
   "sys.reset_done": "所有设置已重置为默认值。",
   "help.where_title": "1. 游戏与 BIOS 存放路径",
-  "help.where_body": "请将 .iso、.chd、.cso、.isz、.cue/.bin 或 .elf 放入 sdmc:/ps2/roms/ 并点击刷新。.cue/.bin 请选择 .cue 文件。可选 BIOS (.bin) 可放入 sdmc:/ps2/bios/。",
+  "help.where_body": "请将 .iso、.chd、.cso、.zso、.isz、.mds、.cue/.bin 或 .elf 放入 sdmc:/ps2/roms/ 并点击刷新。.cue/.bin 请选择 .cue 文件。可选 BIOS (.bin) 可放入 sdmc:/ps2/bios/。",
   "help.controls_title": "2. 游玩与快捷菜单",
   "help.controls_body": "选择游戏后点击启动（或双击）。游戏中按 ZL + ZR + L3（或点击顶部菜单）可即时存档/读档、切换性能预设或返回启动器。",
   "help.notes_title": "3. 性能提示与说明",
@@ -309,5 +309,13 @@
   "error.bin_needs_cue": ".bin 光盘镜像需要对应的 .cue 文件。请选择 .cue、.iso、.chd、.cso 或 .elf 文件。",
   "error.vm_busy": "模拟器未能停止。请重启应用。",
   "error.game_stopped": "游戏已停止:",
-  "error.graphics": "图形错误:"
+  "error.graphics": "图形错误:",
+  "set.hacks": "加速选项",
+  "set.vmsync": "EE/IOP 同步",
+  "set.vmsync_1": "精确",
+  "set.vmsync_2": "快速",
+  "set.vmsync_3": "更快",
+  "set.fastdisc": "快速读盘",
+  "set.hacks_hint": "快速和更快会降低 PS2 处理器的同步频率；快速读盘可缩短读取时间。两者都可能导致部分游戏出错：如果游戏卡住或画面异常，请改回原设置。",
+  "open.unsupported": "Play! PS2 不支持此文件类型。"
 }

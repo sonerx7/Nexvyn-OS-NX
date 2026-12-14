@@ -34,7 +34,7 @@
   "lib.filter_disc": "Disc (ISO/CHD/CUE)",
   "lib.filter_elf": "Homebrew (ELF)",
   "lib.empty_title": "Keine PS2-Spiele gefunden",
-  "lib.empty_desc": "Kopiere .iso, .chd, .cso, .isz, .cue/.bin oder .elf nach sdmc:/ps2/roms/ oder sdmc:/roms/ps2/ und klicke auf Aktualisieren.",
+  "lib.empty_desc": "Kopiere .iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin oder .elf nach sdmc:/ps2/roms/ oder sdmc:/roms/ps2/ und klicke auf Aktualisieren.",
   "lib.select_title": "Spiel auswählen",
   "lib.select_desc": "Wähle einen PlayStation 2-Titel aus der Bibliothek aus.",
   "prof.speed": "Tempo (Max FPS)",
@@ -112,7 +112,7 @@
   "sys.reset_defaults": "Alle Einstellungen zurücksetzen...",
   "sys.reset_done": "Alle Einstellungen wurden zurückgesetzt.",
   "help.where_title": "1. Speicherort für Spiele & BIOS",
-  "help.where_body": "Lege .iso, .chd, .cso, .isz, .cue/.bin oder .elf in sdmc:/ps2/roms/ ab und klicke auf Aktualisieren. Bei .cue/.bin immer die .cue-Datei wählen. Optionale PS2-BIOS-Dateien (.bin) gehören nach sdmc:/ps2/bios/.",
+  "help.where_body": "Lege .iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin oder .elf in sdmc:/ps2/roms/ ab und klicke auf Aktualisieren. Bei .cue/.bin immer die .cue-Datei wählen. Optionale PS2-BIOS-Dateien (.bin) gehören nach sdmc:/ps2/bios/.",
   "help.controls_title": "2. Spielen & Schnellmenü",
   "help.controls_body": "Wähle ein Spiel und klicke auf Starten. Im Spiel öffnet ZL + ZR + L3 (oder der Menü-Button oben) das Schnellmenü für Spielstände, Profile und Rückkehr zum Launcher.",
   "help.notes_title": "3. Leistungstipps & Hinweise",
@@ -309,5 +309,13 @@
   "error.bin_needs_cue": "Ein .bin-Abbild braucht seine .cue-Datei. Wähle die .cue-, .iso-, .chd-, .cso- oder .elf-Datei.",
   "error.vm_busy": "Der Emulator wurde nicht beendet. App neu starten.",
   "error.game_stopped": "Das Spiel wurde beendet:",
-  "error.graphics": "Grafikfehler:"
+  "error.graphics": "Grafikfehler:",
+  "set.hacks": "Geschwindigkeits-Hacks",
+  "set.vmsync": "EE/IOP-Synchronisierung",
+  "set.vmsync_1": "Genau",
+  "set.vmsync_2": "Schnell",
+  "set.vmsync_3": "Schneller",
+  "set.fastdisc": "Schnelles Lesen der Disc",
+  "set.hacks_hint": "Schnell und Schneller gleichen die PS2-Prozessoren seltener ab; Schnelles Lesen der Disc verkürzt Ladezeiten. Beides kann einzelne Spiele stören: zurückstellen, wenn ein Spiel hängt oder Fehler zeigt.",
+  "open.unsupported": "Dieser Dateityp wird von Play! PS2 nicht unterstützt."
 }

@@ -34,7 +34,7 @@
   "lib.filter_disc": "Disc (ISO/CHD/CUE)",
   "lib.filter_elf": "Homebrew (ELF)",
   "lib.empty_title": "No PS2 games found",
-  "lib.empty_desc": "Copy .iso, .chd, .cso, .isz, .cue/.bin or .elf files into sdmc:/ps2/roms/ or sdmc:/roms/ps2/ and click Refresh, or use Open ROM.",
+  "lib.empty_desc": "Copy .iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin or .elf files into sdmc:/ps2/roms/ or sdmc:/roms/ps2/ and click Refresh, or use Open ROM.",
   "lib.select_title": "Select a Game",
   "lib.select_desc": "Choose a PlayStation 2 title from the library to view details and launch.",
   "prof.speed": "Speed (Max FPS)",
@@ -112,7 +112,7 @@
   "sys.reset_defaults": "Reset All Settings...",
   "sys.reset_done": "All settings reset to defaults.",
   "help.where_title": "1. Where to Put Games & BIOS",
-  "help.where_body": "Place .iso, .chd, .cso, .isz, .cue/.bin or .elf files in sdmc:/ps2/roms/ (or sdmc:/roms/ps2/) and press Refresh. For .cue/.bin dumps, always select the .cue file. Optional PS2 BIOS dumps (.bin) can be placed in sdmc:/ps2/bios/ and selected under Settings -> BIOS & PS2 Console.",
+  "help.where_body": "Place .iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin or .elf files in sdmc:/ps2/roms/ (or sdmc:/roms/ps2/) and press Refresh. For .cue/.bin dumps, always select the .cue file. Optional PS2 BIOS dumps (.bin) can be placed in sdmc:/ps2/bios/ and selected under Settings -> BIOS & PS2 Console.",
   "help.controls_title": "2. Playing & Quick Menu",
   "help.controls_body": "Select a title in Library and click Launch (or double-click). While playing, press ZL + ZR + L3 (or tap the top-center Menu button) to open the Quick Menu for Save/Load States, instant performance profiles, fullscreen toggle, or returning to the launcher.",
   "help.notes_title": "3. Performance Tips & Notes",
@@ -309,5 +309,13 @@
   "error.bin_needs_cue": "A .bin disc image needs its .cue file. Pick the .cue, .iso, .chd, .cso or .elf file.",
   "error.vm_busy": "The emulator did not stop. Restart the app.",
   "error.game_stopped": "The game stopped:",
-  "error.graphics": "Graphics error:"
+  "error.graphics": "Graphics error:",
+  "set.hacks": "Speed hacks",
+  "set.vmsync": "EE/IOP Sync",
+  "set.vmsync_1": "Accurate",
+  "set.vmsync_2": "Fast",
+  "set.vmsync_3": "Faster",
+  "set.fastdisc": "Fast Disc Reads",
+  "set.hacks_hint": "Fast and Faster sync the PS2 processors less often; Fast Disc Reads shortens loading. Both can break some games: set them back if a game hangs or glitches.",
+  "open.unsupported": "This file type is not supported by Play! PS2."
 }

@@ -34,7 +34,7 @@
   "lib.filter_disc": "Disque (ISO/CHD/CUE)",
   "lib.filter_elf": "Homebrew (ELF)",
   "lib.empty_title": "Aucun jeu PS2 trouvé",
-  "lib.empty_desc": "Copiez des fichiers .iso, .chd, .cso, .isz, .cue/.bin ou .elf dans sdmc:/ps2/roms/ puis cliquez sur Actualiser.",
+  "lib.empty_desc": "Copiez des fichiers .iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin ou .elf dans sdmc:/ps2/roms/ puis cliquez sur Actualiser.",
   "lib.select_title": "Sélectionner un jeu",
   "lib.select_desc": "Choisissez un titre PlayStation 2 dans la bibliothèque pour voir les détails et jouer.",
   "prof.speed": "Vitesse (Max FPS)",
@@ -112,7 +112,7 @@
   "sys.reset_defaults": "Réinitialiser tous les réglages...",
   "sys.reset_done": "Tous les paramètres ont été réinitialisés.",
   "help.where_title": "1. Où placer les jeux et le BIOS",
-  "help.where_body": "Placez vos .iso, .chd, .cso, .isz, .cue/.bin ou .elf dans sdmc:/ps2/roms/ puis cliquez sur Actualiser. Pour .cue/.bin, choisissez le .cue. Le BIOS optionnel (.bin) va dans sdmc:/ps2/bios/.",
+  "help.where_body": "Placez vos .iso, .chd, .cso, .zso, .isz, .mds, .cue/.bin ou .elf dans sdmc:/ps2/roms/ puis cliquez sur Actualiser. Pour .cue/.bin, choisissez le .cue. Le BIOS optionnel (.bin) va dans sdmc:/ps2/bios/.",
   "help.controls_title": "2. Jouer et Menu rapide",
   "help.controls_body": "Sélectionnez un jeu et cliquez sur Lancer. En jeu, appuyez sur ZL + ZR + L3 (ou touchez Menu en haut) pour sauvegarder/charger ou revenir au lanceur.",
   "help.notes_title": "3. Conseils de performance",
@@ -309,5 +309,13 @@
   "error.bin_needs_cue": "Une image disque .bin nécessite son fichier .cue. Choisissez le fichier .cue, .iso, .chd, .cso ou .elf.",
   "error.vm_busy": "L'émulateur ne s'est pas arrêté. Relancez l'app.",
   "error.game_stopped": "Le jeu s'est arrêté :",
-  "error.graphics": "Erreur graphique :"
+  "error.graphics": "Erreur graphique :",
+  "set.hacks": "Astuces de vitesse",
+  "set.vmsync": "Synchronisation EE/IOP",
+  "set.vmsync_1": "Précise",
+  "set.vmsync_2": "Rapide",
+  "set.vmsync_3": "Plus rapide",
+  "set.fastdisc": "Lecture rapide du disque",
+  "set.hacks_hint": "Rapide et Plus rapide synchronisent moins souvent les processeurs de la PS2 ; Lecture rapide du disque raccourcit les chargements. Les deux peuvent gêner certains jeux : rétablissez-les si un jeu se bloque ou s'affiche mal.",
+  "open.unsupported": "Ce type de fichier n'est pas pris en charge par Play! PS2."
 }
