@@ -3,6 +3,10 @@
  *   NXN_DIR_DATA    read-write, kept (the app's folder in the user's Library/Application Support)
  *   NXN_DIR_CACHE   read-write, may be cleared by the system to free space
  *   NXN_DIR_BUNDLE  read-only: the installed package (the .nro, assets shipped with it)
+ *   NXN_DIR_DOCUMENTS  read-write, kept (OS 1.5.4, NXN_CAP2_DOCUMENTS): the app's own folder in the user's Documents,
+ *                   where the user finds files the app makes for them (exports, screenshots, projects). Created on
+ *                   first use; never cleared by "clear data" or uninstall. An older system answers NXN_ERR_INVALID
+ *                   for it: check nxn_capability_query(NXN_QUERY_DOCUMENTS) once and use NXN_DIR_DATA otherwise.
  *
  * `rel` is a relative path inside that folder: no "..", no leading "/", no drive ("sdmc:"). Native code is not
  * sandboxed by the kernel; these helpers keep a well-behaved app inside its folders, and Store review checks that
@@ -24,7 +28,8 @@ NXN_EXTERN_C_BEGIN
 typedef enum nxn_dir {
     NXN_DIR_DATA = 0,
     NXN_DIR_CACHE = 1,
-    NXN_DIR_BUNDLE = 2
+    NXN_DIR_BUNDLE = 2,
+    NXN_DIR_DOCUMENTS = 3 /* OS 1.5.4 (capability bit 67) */
 } nxn_dir;
 
 /* Errors: NXN_ERR_DENIED for a rel outside the folders ("..", leading "/", a drive), for writing NXN_DIR_BUNDLE and for

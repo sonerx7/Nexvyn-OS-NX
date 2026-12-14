@@ -14,35 +14,70 @@ typedef enum nxn_capability {
     NXN_QUERY_GLES = 6,
     NXN_QUERY_NEXGFX = 7,
     NXN_QUERY_VULKAN = 8,
-    NXN_QUERY_VM_AUTO_COMMIT = 9
+    NXN_QUERY_VM_AUTO_COMMIT = 9,
+    /* Capability space v2 (Nexvyn OS 1.5.4): NXN_QUERY_BIT_BASE + n names bit n of the 128-bit capability space
+     * (n 0-63: nxn_caps.features, NXN_CAP_*; n 64-127: nxn_caps.features2, NXN_CAP2_*). Every new capability gets a
+     * named constant here (NXN_QUERY_BIT_BASE + 64 + its NXN_CAP2_* bit), so apps test it by name. */
+    NXN_QUERY_BIT_BASE = 0x100,
+    NXN_QUERY_CAPS_V2 = 0x100 + 64, /* NXN_CAP2_CAPS_V2: the system fills nxn_caps.features2 */
+    NXN_QUERY_APP_OPEN = 0x100 + 65, /* NXN_CAP2_APP_OPEN: nxn_app_launch, nxn_os_open, nxn_launch_arg_get, NXN_EVENT_OPEN */
+    NXN_QUERY_TRACE = 0x100 + 66,   /* NXN_CAP2_TRACE: nxn_trace_begin / nxn_trace_end / nxn_counter_set (nxn_sys.h) */
+    NXN_QUERY_DOCUMENTS = 0x100 + 67, /* NXN_CAP2_DOCUMENTS: NXN_DIR_DOCUMENTS (nxn_fs.h) */
+    NXN_QUERY_BIT_END = 0x100 + 128 /* first value past the capability space (not a capability) */
 } nxn_capability;
+
+/* Query value of a raw capability bit (0-127); prefer the named NXN_QUERY_* constants. */
+#define NXN_QUERY_CAP_BIT(n) ((nxn_capability)(NXN_QUERY_BIT_BASE + (n)))
+
+/* Bit index (0-127) of a query in the capability space, or -1 for an unknown selector. */
+static inline int nxn__capability_bit(nxn_capability capability) {
+    switch (capability) {
+        case NXN_QUERY_JIT: return 28;           /* NXN_CAP_JIT */
+        case NXN_QUERY_GUARD_PAGES: return 30;   /* NXN_CAP_GUARD_PAGES */
+        case NXN_QUERY_FAULT_HANDLER: return 29; /* NXN_CAP_FAULT_HANDLER */
+        case NXN_QUERY_THREAD_TLS: return 26;    /* NXN_CAP_TLS */
+        case NXN_QUERY_GL_CORE: return 3;        /* NXN_CAP_GL_CORE */
+        case NXN_QUERY_GLES: return 4;           /* NXN_CAP_GLES */
+        case NXN_QUERY_NEXGFX: return 23;        /* NXN_CAP_NEXGFX */
+        case NXN_QUERY_VULKAN: return 41;        /* NXN_CAP_VULKAN */
+        case NXN_QUERY_VM_AUTO_COMMIT: return 43; /* NXN_CAP_VM_AUTO_COMMIT */
+        default: break;
+    }
+    if ((int)capability >= (int)NXN_QUERY_BIT_BASE && (int)capability < (int)NXN_QUERY_BIT_END)
+        return (int)capability - (int)NXN_QUERY_BIT_BASE;
+    return -1;
+}
+
+/* Tests one capability in a filled nxn_caps snapshot by name. Returns 1 when advertised, 0 when absent, for an
+ * unknown selector, for NULL, or when the word that holds the bit lies beyond caps->size (an app built before the
+ * word existed). An OS before 1.5.4 never writes features2, so its bits read 0 there (use NXN_STRUCT_INIT).
+ * Header-only; no host import. Thread: any. */
+static inline int nxn_caps_has(const nxn_caps* caps, nxn_capability capability) {
+    const int bit = nxn__capability_bit(capability);
+    if (!caps || bit < 0) return 0;
+    if (bit < 64) {
+        if (caps->size < offsetof(nxn_caps, features) + sizeof(caps->features)) return 0;
+        return (int)((caps->features >> bit) & 1u);
+    }
+    if (caps->size < offsetof(nxn_caps, features2) + sizeof(caps->features2)) return 0;
+    return (int)((caps->features2 >> (bit - 64)) & 1u);
+}
 
 /* Runtime advertisement only. No hardware probe, allocation, context creation,
  * driver startup, or thread start. TLS describes module/library TLS, not worker admission.
- * Returns only NXN_OK (advertised), NXN_ERR_UNSUPPORTED (absent),
+ * Accepts the named NXN_QUERY_* constants and NXN_QUERY_CAP_BIT(n) for any bit of the 128-bit capability space.
+ * Returns only NXN_OK (advertised), NXN_ERR_UNSUPPORTED (absent, or a features2 bit on an OS before 1.5.4),
  * NXN_ERR_INVALID (unknown selector), NXN_ERR_NOT_READY (runtime unavailable),
  * or NXN_ERR_SYSTEM (other snapshot failure).
  * Thread: same as nxn_caps_get. No new host import. */
 static inline nxn_result nxn_capability_query(nxn_capability capability) {
-    uint64_t flag;
-    switch (capability) {
-        case NXN_QUERY_JIT: flag = NXN_CAP_JIT; break;
-        case NXN_QUERY_GUARD_PAGES: flag = NXN_CAP_GUARD_PAGES; break;
-        case NXN_QUERY_FAULT_HANDLER: flag = NXN_CAP_FAULT_HANDLER; break;
-        case NXN_QUERY_THREAD_TLS: flag = NXN_CAP_TLS; break;
-        case NXN_QUERY_GL_CORE: flag = NXN_CAP_GL_CORE; break;
-        case NXN_QUERY_GLES: flag = NXN_CAP_GLES; break;
-        case NXN_QUERY_NEXGFX: flag = NXN_CAP_NEXGFX; break;
-        case NXN_QUERY_VULKAN: flag = NXN_CAP_VULKAN; break;
-        case NXN_QUERY_VM_AUTO_COMMIT: flag = NXN_CAP_VM_AUTO_COMMIT; break;
-        default: return NXN_ERR_INVALID;
-    }
+    if (nxn__capability_bit(capability) < 0) return NXN_ERR_INVALID;
 
     nxn_caps caps = NXN_STRUCT_INIT(nxn_caps);
     nxn_result result = nxn_caps_get(&caps);
     if (result == NXN_ERR_NOT_READY || result == NXN_ERR_UNSUPPORTED) return result;
     if (result != NXN_OK) return NXN_ERR_SYSTEM;
-    return (caps.features & flag) ? NXN_OK : NXN_ERR_UNSUPPORTED;
+    return nxn_caps_has(&caps, capability) ? NXN_OK : NXN_ERR_UNSUPPORTED;
 }
 
 /* Reports whether a single NXN_GFX_API_* bit is advertised in a filled nxn_caps snapshot.

@@ -264,6 +264,7 @@ nxn_result nxn_caps_get(nxn_caps* out) {
     c.version_minor = NXN_VERSION_MINOR;
     c.features = NXN_CAP_GL_CORE | NXN_CAP_GLES | NXN_CAP_AUDIO | NXN_CAP_TOUCH | NXN_CAP_KEYBOARD | NXN_CAP_EVENTS |
                  NXN_CAP_AUDIO_CLEAR;
+    c.features |= NXN_CAP_THREAD_AFFINITY | NXN_CAP_THREAD_CLASS;  /* nxn_sys.c: the app owns its threads here */
     if (g_nxn.hosted) c.features |= NXN_CAP_HOSTED;
     if (g_nxn.returns) c.features |= NXN_CAP_RETURN;
     if (g_nxn.crash_guard) c.features |= NXN_CAP_CRASH_GUARD;
@@ -278,6 +279,7 @@ nxn_result nxn_caps_get(nxn_caps* out) {
     c.gfx_apis = NXN_GFX_API_GL_CORE | NXN_GFX_API_GLES;
     c.vk_max_major = 0;
     c.vk_max_minor = 0;
+    c.features2 = NXN_CAP2_CAPS_V2; /* capability space v2: this library fills features2 (bits 64-127) */
     size_t n = out->size < sizeof c ? out->size : sizeof c;
     memcpy(out, &c, n);
     return NXN_OK;

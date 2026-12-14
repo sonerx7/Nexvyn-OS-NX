@@ -348,6 +348,8 @@ struct NxnOsFrameState {
     /* inner right edge of the open cards (rows and fills stop at the card padding) */
     int card_depth;
     float card_right[16];
+    /* draw list of the window each card was opened in: a popup/modal is another window and must not inherit the edge */
+    const void* card_dl[16];
 };
 
 inline NxnOsFrameState& nxn_os_frame_state() {
@@ -434,7 +436,8 @@ static inline bool nxn_os__push_role_if_kit(nxn_os_text_role role) {
 static inline float nxn_os__content_right() {
     float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
     NxnOsFrameState& f = nxn_os_frame_state();
-    if (f.ever && f.card_depth > 0 && f.card_depth <= 16 && f.card_right[f.card_depth - 1] < right)
+    if (f.ever && f.card_depth > 0 && f.card_depth <= 16 && f.card_right[f.card_depth - 1] < right &&
+        f.card_dl[f.card_depth - 1] == (const void*)ImGui::GetWindowDrawList())
         right = f.card_right[f.card_depth - 1];
     return right;
 }
@@ -717,7 +720,10 @@ static inline void nxn_os_card_begin_ex(const char* id, float width, float pad_x
     st.splitter.Split(st.dl, 2);
     st.splitter.SetCurrentChannel(st.dl, 1);
     NxnOsFrameState& fs = nxn_os_frame_state();
-    if (fs.card_depth < 16) fs.card_right[fs.card_depth] = p.x + card_w - pad_x;
+    if (fs.card_depth < 16) {
+        fs.card_right[fs.card_depth] = p.x + card_w - pad_x;
+        fs.card_dl[fs.card_depth] = (const void*)st.dl;
+    }
     fs.card_depth++;
 
     ImGui::PushID(id ? id : "card");

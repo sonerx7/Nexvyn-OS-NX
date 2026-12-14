@@ -33,10 +33,18 @@ NXN_API nxn_result nxn_power_get(nxn_power* out);
 
 typedef enum nxn_perf_hint {
     NXN_PERF_NORMAL = 0,
-    NXN_PERF_LOADING = 1
+    NXN_PERF_LOADING = 1,
+    NXN_PERF_CPU_HEAVY = 2  /* Nexvyn OS 1.5.4 (NXN_CAP_PERF_CPU_HEAVY): the official CPU-heavy configuration */
 } nxn_perf_hint;
 
-/* Request the official CPU loading boost for at most the existing 20-second load window.
+/* NXN_PERF_LOADING requests the official CPU loading boost for at most the existing 20-second load window.
+ * NXN_PERF_CPU_HEAVY (1.5.4) asks, while the app has the focus, for the console maker's official CPU-heavy
+ * configuration instead of the default one: CPU 1224 MHz instead of 1020 (20 % more), GPU 691.2 MHz docked /
+ * 230.4 MHz handheld instead of 768 / 460.8. No overclock, no user consent; for CPU-bound apps with a light GPU load
+ * (interpreters, emulators, progress screens of long compiles). It lasts until NXN_PERF_NORMAL or until the app loses
+ * the focus. NXN_ERR_UNSUPPORTED where NXN_CAP_PERF_CPU_HEAVY is not set (an emulator, a stand-alone .nro).
+ * perf.official remains the master switch (off: the request changes nothing) and the user's overclock
+ * (Settings > Performance) still wins upward. NXN_PERF_NORMAL releases both requests.
  * perf.loadBoost and perf.official remain authoritative. Thread: any app thread. */
 NXN_API nxn_result nxn_power_perf_hint(nxn_perf_hint hint);
 

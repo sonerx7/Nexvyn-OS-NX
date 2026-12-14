@@ -18,6 +18,56 @@ nxn_result nxn_power_thermal_get(nxn_power_thermal* out) {
     return NXN_ERR_UNSUPPORTED; /* a stand-alone .nro has no clock service of Nexvyn OS */
 }
 
+/* ---------------------------------------------------------------- trace markers and counters (stand-alone) */
+/* There is no overlay or thread table in a stand-alone .nro: the calls say so (NXN_CAP2_TRACE is not set). */
+nxn_result nxn_trace_begin(const char* name) {
+    (void)name;
+    return NXN_ERR_UNSUPPORTED;
+}
+
+nxn_result nxn_trace_end(void) { return NXN_ERR_UNSUPPORTED; }
+
+nxn_result nxn_counter_set(const char* name, int64_t value) {
+    (void)name;
+    (void)value;
+    return NXN_ERR_UNSUPPORTED;
+}
+
+/* ---------------------------------------------------------------- thread placement and class (stand-alone) */
+/* The app owns the process here: its main thread runs at 0x2C, so the classes sit at and below it. */
+static int nxn__class_priority(uint32_t cls) {
+    return cls == NXN_THREAD_CLASS_WORKER ? 0x3B : cls == NXN_THREAD_CLASS_APP ? 0x2D : cls == NXN_THREAD_CLASS_AUDIO ? 0x2C : 0;
+}
+
+uint32_t nxn_cpu_worker_mask(void) {
+    u64 mask = 0;
+    if (R_FAILED(svcGetInfo(&mask, InfoType_CoreMask, CUR_PROCESS_HANDLE, 0))) return 0;
+    return (uint32_t)(mask & 0x7u);
+}
+
+/* an nxn_thread (and a libnx pthread record) starts with its libnx Thread */
+static Handle nxn__thread_handle(nxn_thread* thread) {
+    return thread ? ((const Thread*)thread)->handle : CUR_THREAD_HANDLE;
+}
+
+nxn_result nxn_thread_set_affinity(nxn_thread* thread, uint32_t core_mask) {
+    const uint32_t workers = nxn_cpu_worker_mask();
+    if (!core_mask || !workers || (core_mask & ~workers)) return NXN_ERR_DENIED;
+    int ideal = 0;
+    while (!(core_mask & (1u << ideal))) ideal++;
+    Handle h = nxn__thread_handle(thread);
+    if (!h) return NXN_ERR_INVALID;
+    return R_SUCCEEDED(svcSetThreadCoreMask(h, ideal, core_mask)) ? NXN_OK : NXN_ERR_INVALID;
+}
+
+nxn_result nxn_thread_set_priority(nxn_thread* thread, nxn_thread_class cls) {
+    const int prio = nxn__class_priority((uint32_t)cls);
+    if (!prio) return NXN_ERR_INVALID;
+    Handle h = nxn__thread_handle(thread);
+    if (!h) return NXN_ERR_INVALID;
+    return R_SUCCEEDED(svcSetThreadPriority(h, (u32)prio)) ? NXN_OK : NXN_ERR_INVALID;
+}
+
 nxn_result nxn_memory_budget_request(uint64_t working_set_bytes) {
     (void)working_set_bytes;
     return NXN_ERR_UNSUPPORTED;
@@ -89,7 +139,16 @@ nxn_result nxn_thread_start(const nxn_thread_params* p, nxn_thread** out) {
     size_t stack = has_stack && p->stack_size ? p->stack_size : 256 * 1024;
     int core = has_core ? p->core : -2;
     if (core == 3 || core < -2 || core > 3) core = -2;
-    Result rc = threadCreate(&t->t, trampoline, t, NULL, (stack + 0xFFF) & ~(size_t)0xFFF, 0x2C, core);
+    int prio = 0x2C;
+    if (p->size >= offsetof(nxn_thread_params, thread_class) + sizeof(uint32_t) && p->class_given) {
+        int cls = nxn__class_priority(p->thread_class);
+        if (!cls) {
+            free(t);
+            return NXN_ERR_INVALID;
+        }
+        prio = cls;
+    }
+    Result rc = threadCreate(&t->t, trampoline, t, NULL, (stack + 0xFFF) & ~(size_t)0xFFF, prio, core);
     if (R_FAILED(rc)) {
         free(t);
         nxn__set_error("threadCreate failed (0x%x)", rc);

@@ -6,7 +6,7 @@ Covers app-scoped file paths (`nxn_fs_*`, `fs.*`), large read-only asset streami
 ## Keys
 | symbol/function | header or module | one-line meaning |
 |---|---|---|
-| `nxn_dir` (`NXN_DIR_DATA`/`CACHE`/`BUNDLE`) | `nxn_fs.h` | App-scoped folders: persistent data, clearable cache, read-only bundle |
+| `nxn_dir` (`NXN_DIR_DATA`/`CACHE`/`BUNDLE`/`DOCUMENTS`) | `nxn_fs.h` | App-scoped folders: persistent data, clearable cache, read-only bundle, visible `Documents/<app name>` (OS 1.5.4, `NXN_QUERY_DOCUMENTS`) |
 | `nxn_fs_path` / `nxn_fs_mkdirs` | `nxn_fs.h` | Resolves full path for stdio/POSIX or creates subdirectories in writable dir |
 | `nxn_fs_read` / `nxn_fs_write` | `nxn_fs.h` | Serialized whole-file read and recoverable replacement write (denied on bundle) |
 | `nxn_stream_open` / `nxn_stream_close` | `nxn_stream.h` | Opens/closes read-only stream using shared system block cache (`NXN_CAP_STREAM`) |

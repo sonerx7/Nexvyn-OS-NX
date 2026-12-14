@@ -65,9 +65,10 @@ def build_window(llvm, out):
         o = "%s/win/%s.o" % (out, f)
         compile_one(llvm, "%s/lib/win/%s.c" % (KIT, f), o)
         objs.append(o)
-    hint = out + "/win/nxn_thread_hint.o"
-    compile_one(llvm, KIT + "/lib/src/nxn_thread_hint.c", hint)
-    objs.append(hint)
+    for f in ("nxn_thread_hint", "nxn_open"):  # kit functions over weak host imports
+        o = "%s/win/%s.o" % (out, f)
+        compile_one(llvm, "%s/lib/src/%s.c" % (KIT, f), o)
+        objs.append(o)
     lib = out + "/libnexvyn_window.a"
     if os.path.exists(lib):
         os.remove(lib)

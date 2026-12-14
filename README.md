@@ -9,11 +9,19 @@ Official Discord Community: https://discord.gg/gHfSaBJfFt</h1>
 
 <p align="center"><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4"><img src=".github/assets/video/hero_30s.gif" width="70%" alt="30-second Nexvyn OS tour: click to play the video"></a><br><a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/whatsnew_1.4.mp4">What's new in 1.4 (30 s tour)</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/hero_30s.mp4">Watch the 30-second tour</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/overview.mp4">2-minute overview</a> · <a href="https://github.com/sonerx7/Nexvyn-OS-NX/blob/main/.github/assets/video/blockcraft_trailer.mp4">BlockCraft trailer</a></p>
 <p align="center"><b>On YouTube:</b> <a href="https://www.youtube.com/@NexvynOSNX">channel</a> · <a href="https://www.youtube.com/watch?v=_DQouwS2TYQ">full showcase</a> · <a href="https://www.youtube.com/watch?v=3aze4gmaLnI">themes and the Doom port</a> · <a href="https://www.youtube.com/watch?v=5R1F_wDSVAM">BlockCraft</a> · <a href="https://www.youtube.com/watch?v=Wvk8iQVjDMw">WebGL in the browser</a></p>
-<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.5.3">Nexvyn OS 1.5.3 (v1.5.3)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
+<p align="center"><b>Latest release:</b> <a href="https://github.com/sonerx7/Nexvyn-OS-NX/releases/tag/v1.5.4">Nexvyn OS 1.5.4 (v1.5.4)</a> · <a href="#building-heavy-native-apps-and-emulator-ports">Native SDK for ports</a></p>
 
 - One `.nro`, opened from the Homebrew Menu. No reboot, no partitioning.
 - A windowed desktop (Dock or taskbar layout), 70+ built-in apps and an App Market where every item is reviewed.
 - **Nexvyn OS SDK (SDK 1.16 & Native SDK 1.5):** 4 official primary language tracks (**Lua 5.4.7** with Generational GC, **JavaScript ES2023** on QuickJS-ng 0.17.0, **Python 3.12** on CPython 3.12.16, and **Native C/C++** with Frozen ABI v1), the **NXUI Retained & Semantic UI Engine (`nxui.*` & `nxn_nxui_*`)**, the **NexGFX PBR 3D renderer**, and an AI-ready SDK (`SDK/AI/llms.txt`).
+
+### What's new in 1.5.4
+
+- **Smoother GL games and emulators:** an app that needs a little more than one display frame per picture no longer falls to 30 or 20 fps while it waits for the desktop; it runs one frame ahead on its own (`native.framePacingAuto`).
+- **Safer Vulkan:** the fast zero-copy picture path is checked against a read-back copy before it is used; a picture that would come out wrong stays on the safe path instead of going black. An app can open a GL view after its Vulkan device is gone.
+- **For emulator and port makers (Native SDK 1.5, add-only on ABI v1):** thread placement (`nxn_thread_set_affinity`, also `pthread_setaffinity_np`), thread priority classes, an official CPU-heavy clock profile, `nxn_window_get_mode`, a correct `sysconf` core count, crash reports with library and JIT ranges and the exception class, and a strict JIT test mode for the test emulator. See the [SDK changelog](SDK/CHANGELOG.md).
+- **Controller and desktop:** hold ZL + ZR in a full screen app to open the menu bar with the controller; opening an app that is still installing waits for the install; the system widget shows the busiest CPU core.
+- Emulator-tested; console measurements are open.
 
 ### What's new in 1.5.3
 

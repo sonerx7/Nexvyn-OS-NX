@@ -111,7 +111,9 @@ is destroyed. Relaunching the app creates a fresh host window.
 If the capability or lookup is absent, library load fails with
 `Vulkan is not available on this system`. An app must select its graphics
 path before acquiring the host Vulkan lookup, which reserves its content
-producer. See the [SDL2 probe build](NATIVE_KIT.md#vulkan-in-the-native-kit).
+producer. Since 1.5.4 a GL display may still open later once no Vulkan surface
+is bound (`native.vkGlAfterVulkan`); while it is open, no Vulkan surface can be
+created. See the [SDL2 probe build](NATIVE_KIT.md#vulkan-in-the-native-kit).
 
 ## Vulkan present path and caches (since 1.5.3)
 
@@ -122,6 +124,8 @@ The OS does this for every Vulkan app; the app needs no code change. Each item h
 |---|---|---|
 | `native.vkAsyncPresent` | `true` | A present is one GPU submission. The app goes on to the next frame without waiting for the GPU; up to two frames wait beyond the shown one, frames stay in order and none are dropped. `false` restores the blocking present. |
 | `native.vkZeroCopyPresent` | `true` | The compositor samples the presented frame in GPU memory, without a CPU read-back and texture upload. When the frame cannot be shared this way, the read-back path below runs. |
+| `native.vkZeroCopyVerify` | `true` | Since 1.5.4. The GPU image is shown only after the compositor has read it back once through GL and found it equal to the read-back copy of the same frame (two frames with content; an empty read-back beside an image with content also passes). Until then each present copies into both and the read-back copy is shown; a mismatch turns zero-copy off for that swapchain and the system log says where. Fullscreen direct present also waits for this check. `false` trusts the image from the first frame (1.5.3). |
+| `native.vkGlAfterVulkan` | `true` | Since 1.5.4. An app that made a Vulkan device may open a GL display afterwards (for example a launcher that falls back to GL) once no Vulkan surface is bound; the window shows the GL display until it closes. `false` refuses the GL display as in 1.5.3. |
 | `native.vkCachedReadback` | `true` | The read-back path uses cached CPU memory with an explicit invalidate. `false` restores the coherent (uncached) memory type. |
 | `native.vkShaderCacheMB` | `128` | The driver's compiled shaders persist per app in `<app data>/.vk-shaders`, so the second launch does not compile them again. Values are clamped to 16..1024 MiB; over the cap, the folder is emptied at the next launch; `0` turns the cache off. |
 
@@ -130,6 +134,8 @@ What this means for an app:
 - Present once per frame and do not call `vkDeviceWaitIdle` or `vkQueueWaitIdle` in the frame loop; the present no longer blocks, so a wait in the app becomes the bottleneck.
 - Create pipelines at load time and pass a `VkPipelineCache`; with the per-app shader cache the second launch takes pipeline creation down from hundreds of milliseconds to a few.
 - Read the `vulkan:` line of the close summary in the app log: present copy average/p95/max, the wait for rendering, pipeline creates (total and worst ms), pipeline cache hits/misses and the shader cache size. The same numbers appear once after 1800 frames.
+
+The system log names the path of an app's first three Vulkan frames (`vulkan frame N shown (zero-copy | read-back ...)` with the read-back center pixel) and the result of the zero-copy check, so a black picture can be traced to the app or to the present path.
 
 The driver is NVK (Mesa 26.3.1 in 1.5.3). Emulator measurements are relative; frame rates on the console can differ.
 

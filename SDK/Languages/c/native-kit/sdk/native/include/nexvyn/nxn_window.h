@@ -40,6 +40,22 @@ NXN_API nxn_result nxn_window_set_mode(nxn_window_mode mode);
  * the app saves (or asks) then. 0 clears the mark. */
 NXN_API nxn_result nxn_window_set_modified(int modified);
 
+/* The window's current mode and content size (Nexvyn OS 1.5.4, NXN_CAP_WINDOW_MODE_GET). Nexvyn OS keeps each app's
+ * last mode (normal, maximized or full screen) and opens the window in it again, so an app does not need its own file
+ * for that: read the mode here instead (for a menu check mark, or before nxn_window_set_mode). */
+typedef struct nxn_window_state {
+    uint32_t size;    /* in: sizeof the caller's struct (NXN_STRUCT_INIT); out: bytes filled */
+    uint32_t mode;    /* nxn_window_mode */
+    uint32_t width;   /* window content in pixels (the size the app's surface has), 0 before the first frame */
+    uint32_t height;
+} nxn_window_state;
+
+/* Fills min(out->size, sizeof) bytes and sets out->size to that. The values are a snapshot the OS main thread updates
+ * every frame: a mode change asked with nxn_window_set_mode shows up within a frame or two. NXN_ERR_INVALID when out is
+ * null or out->size < 8; NXN_ERR_UNSUPPORTED in a stand-alone .nro. Check NXN_CAP_WINDOW_MODE_GET first: an older
+ * system does not have this function. Thread: any app thread. Memory: written into the caller's struct. */
+NXN_API nxn_result nxn_window_get_mode(nxn_window_state* out);
+
 NXN_EXTERN_C_END
 
 #endif /* NEXVYN_NXN_WINDOW_H */

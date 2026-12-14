@@ -115,10 +115,25 @@ release guest memory.
   mixer). The first clamp is logged once per app as a warning. The clamp at creation (never above `0x2D`) is unchanged.
 - The worker hint and `native.workerCore` reach only `nxn_thread_start` threads (and threads made with the default
   core). They do not place pthreads. The owner setting `native.workerAffinity` does: `free` (default for now: any core of
-  the process mask), `app` (cores 1 and 2 only, the kernel balances), `pinned` (one core each). Core 0 and core 3 are
-  never given. The OS default will be chosen after a console measurement.
-- `sysconf(_SC_NPROCESSORS_ONLN)` is the core count of the process mask (3 for apps). `sigaltstack` returns success
-  without installing an alternate stack.
+  the process mask; console logs show the mask `0xf`, so core 0 with the desktop and core 3 with the system are
+  included), `app` (cores 1 and 2 only, the kernel balances), `pinned` (one core each, 1 or 2). `app` and `pinned`
+  never give core 0 or core 3. The OS default will be chosen after a console measurement.
+- `sysconf(_SC_NPROCESSORS_ONLN)` follows that rule (OS 1.5.4, rebuild against the 1.5.4 compat layer): 3 for `free`,
+  2 for `app` and `pinned`. Size worker pools from it, not from a fixed 4. `sigaltstack` returns success without
+  installing an alternate stack: handlers run on the faulting thread's own stack.
+- OS 1.5.4 (check `NXN_CAP_THREAD_AFFINITY` / `NXN_CAP_THREAD_CLASS`): a thread places itself with
+  `nxn_thread_set_affinity(NULL, mask)` (mask inside `nxn_cpu_worker_mask()`, `0x6`; core 0 or 3 is `NXN_ERR_DENIED`)
+  and picks a class with `nxn_thread_set_priority(NULL, NXN_THREAD_CLASS_WORKER)`; pthreads too. Upstream
+  `pthread_setaffinity_np` / `sched_setaffinity` calls work through the compat layer (rebuild it). Start an emulation
+  thread with `nxn_thread_start` and `tp.class_given = 1; tp.thread_class = NXN_THREAD_CLASS_WORKER;` so it time-slices
+  instead of holding its core at `0x2D`.
+- CPU-bound with a light GPU load: `nxn_power_perf_hint(NXN_PERF_CPU_HEAVY)` (`NXN_CAP_PERF_CPU_HEAVY`, console only)
+  asks for the official 1224 MHz CPU configuration while focused (GPU 691.2 docked / 230.4 handheld). Measure the frame
+  rate on a console before you keep it.
+- Window mode: `nxn_window_get_mode` (`NXN_CAP_WINDOW_MODE_GET`) reads the mode the OS restored; no own file needed.
+- ROM from Files: `"fileTypes"` in `app.json`, then `argv[1]` / `nxn_launch_arg_get` and `NXN_EVENT_OPEN` (section 11).
+- Time: `armGetSystemTick()` / `mrs cntpct_el0` only. `mrs cntvct_el0` traps on the console (ESR EC 0x18, the crash
+  report says "trapped system register access: CNTVCT_EL0") and the emulator does not show it.
 
 ### 3.2 Detached threads and stacks
 
@@ -136,6 +151,7 @@ release guest memory.
 ### 3.3 Measuring threads
 
 - `native.threadStats` (owner setting, default off, read at app start): every 5 s the app's log gets
+  Trace rows (OS 1.5.4): when `nxn_capability_query(NXN_QUERY_TRACE)` is `NXN_OK`, wrap hot stages in `nxn_trace_begin("jit_compile")` / `nxn_trace_end()` (one constant name per stage, at most 23 characters, 32 names; never user data such as game titles) and publish queue depths or fps with `nxn_counter_set("shader_queue", n)`. The overlay shows `t name /s avg max` and `c name value` rows for the focused app, the app log the same per 5 s with `native.threadStats`. Measure before and after a change with the same names. Calls are cheap (roughly 150 ns per pair plus two clock reads on a host; not measured on a console) but not free: do not wrap a single instruction.
   `threads: N tracked, M running, K ended and dropped; busiest ...` and up to 8 lines with name, priority, preferred
   core (`-1` none), allowed core mask and CPU % of one core.
 - `native.closeSummary` (owner setting, default on, OS 1.5.3): at the normal end of the app: frames, longest frame gap,
@@ -226,6 +242,9 @@ Rules:
 - Pass the real written range to `nxn_jit_end_write(h, offset, len)`: cache maintenance covers only that range. `len` 0
   means from `offset` to the end of the buffer (the whole buffer when `offset` is 0), so avoid it for small writes in a
   large buffer.
+- Test the JIT path in the emulator with the owner setting `native.jitStrictTest` (OS 1.5.4, emulator only): the `rw`
+  view becomes a copy and only `nxn_jit_end_write` ranges reach the code, so a missing or short `end_write` (or a
+  write through `rx`) shows up there as stale code and a `jitStrictTest` line in `system.log` instead of a console crash.
 - Keep x17 out of JIT instructions that may fault: the resume path clobbers it.
 - Always keep the interpreter. Choose the engine once at start from `nxn_capability_query`, and fall back when
   `emit` returns `nullptr` or `create` failed. Console verification of JIT is `NOT_RUN`; do not claim it.
@@ -495,13 +514,24 @@ Resume, and send no input to the game while the overlay has focus. Pixel sizes u
 - Games: the user picks them with `nxn_pick` (`NXN_CAP_PICKER`; blocks the calling thread, so call it from a worker;
   `NXN_ERR_CANCELLED` is not an error). `NXN_PICK_FOLDER | NXN_PICK_REMEMBER` keeps access to a folder across runs
   (`nxn_grant_get`, `nxn_grant_check`, `nxn_grant_revoke`).
+- Games opened from Files (OS 1.5.4, `NXN_QUERY_APP_OPEN`): list the ROM extensions in `app.json`
+  `"fileTypes": [".nes", ".sfc"]`. The OS then opens the port with the ROM's full path (`"sdmc:/..."`) as its launch
+  argument: `argv[1]` of `main(argc, argv)` (an upstream frontend that takes the ROM on its command line works as is),
+  or `nxn_launch_arg_get(buf, cap)` (length, 0 = none; `NXN_LAUNCH_ARG_MAX + 1` bytes always fit). A ROM opened while
+  the port runs arrives as `NXN_EVENT_OPEN` (one window per app; `minNative` 1.1 or later): read it with
+  `nxn_launch_arg_get`, then save and load the new game at a frame boundary. Keep `nxn_pick` for the user who starts
+  the port without a ROM. On an older OS the calls return `NXN_ERR_UNSUPPORTED` and `argc` is 1.
 - Large images: stream them. With `NXN_CAP_STREAM`, `nxn_stream_open(dir, rel, &s, &size)` and
   `nxn_stream_read(s, offset, buf, len, NXN_STREAM_NOWAIT, &got)` on the emulation thread; `NXN_ERR_BUSY` means "not in
   memory yet, retry on a later frame, never spin"; `nxn_stream_prefetch(s, offset, len)` is advisory. Close the stream
   only after all reads returned. Without the capability read the file directly. Do not load a whole large asset as a
   workaround for Busy.
-- Battery saves: the user's save folder is `nxn_save_path(path, cap)` (`NXN_CAP_SAVEDATA`); `nxn_save_backup(slot)` makes
-  a named backup. Use a worker thread for these calls.
+- Battery saves: the user's save folder is `nxn_save_path(path, cap)` (`NXN_CAP_SAVEDATA`); on OS 1.5.4 a new app gets
+  `Saved Games/<app name>`, which the user sees in Files, an older app keeps its data folder. Ask for the path, never
+  build it. `nxn_save_backup(slot)` makes a named backup. Use a worker thread for these calls.
+- User-visible files (screenshots, exported states, dumped media): `NXN_DIR_DOCUMENTS` (`Documents/<app name>`) when
+  `nxn_capability_query(NXN_QUERY_DOCUMENTS)` is set, else `NXN_DIR_DATA`. Config, key maps and caches stay in
+  `NXN_DIR_DATA` / `NXN_DIR_CACHE`. Clear data and uninstall keep Saved Games and Documents.
 - Save states: serialize at a frame boundary on the emulation thread, write on a worker.
 
 ```cpp

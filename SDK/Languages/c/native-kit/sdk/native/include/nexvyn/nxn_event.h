@@ -52,8 +52,12 @@ typedef enum nxn_event_type {
     NXN_EVENT_POWER = 9,  /* Native 1.2 (NXN_CAP_POWER_STATE): battery (by 1 percent or more), charger, dock or network state changed;
                              read it with nxn_power_get (nxn_power.h). At most one per second, unread ones merge. Only apps with
                              "minNative" 1.2 or later get it */
-    NXN_EVENT_LANGUAGE = 10 /* Native 1.2 add-on: the system language changed while the app runs. Read nxn_app_language() again and
+    NXN_EVENT_LANGUAGE = 10,/* Native 1.2 add-on: the system language changed while the app runs. Read nxn_app_language() again and
                              reload your own text. Unread ones merge into one. Only apps with "minNative" 1.1 or later get it */
+    NXN_EVENT_OPEN = 11     /* Nexvyn OS 1.5.4 (NXN_QUERY_APP_OPEN): the running app was asked to open something else (a
+                             file opened from Files, nxn_app_launch from another app). Read it with nxn_launch_arg_get
+                             (nxn_sys.h). Unread ones merge: the newest argument wins. Only apps with "minNative" 1.1 or
+                             later get it */
 } nxn_event_type;
 
 typedef struct nxn_event {

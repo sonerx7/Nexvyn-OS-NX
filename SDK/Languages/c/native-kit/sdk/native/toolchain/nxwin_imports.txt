@@ -189,6 +189,10 @@ nxn_input_pad_sticks
 nxn_rumble_pad
 nxn_stream_cancel
 nxn_thread_cpu_ns
+nxn_cpu_worker_mask
+nxn_thread_set_affinity
+nxn_thread_set_priority
+nxn_window_get_mode
 
 ## host
 eglGetProcAddress
@@ -1828,3 +1832,9 @@ nxn_vm_watch
 nxn_vm_watch_collect
 nxn_vm_write
 nxn_vm_query
+nxn_app_launch_host
+nxn_launch_arg_get_host
+nxn_os_open_host
+nxn_counter_set
+nxn_trace_begin
+nxn_trace_end

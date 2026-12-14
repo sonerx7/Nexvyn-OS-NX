@@ -9,6 +9,6 @@ nxn_result nxn_power_get(nxn_power* out) {
 }
 
 nxn_result nxn_power_perf_hint(nxn_perf_hint hint) {
-    if (hint != NXN_PERF_NORMAL && hint != NXN_PERF_LOADING) return NXN_ERR_INVALID;
+    if (hint != NXN_PERF_NORMAL && hint != NXN_PERF_LOADING && hint != NXN_PERF_CPU_HEAVY) return NXN_ERR_INVALID;
     return NXN_ERR_UNSUPPORTED;
 }

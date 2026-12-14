@@ -144,6 +144,27 @@ NXN_API void nxn_request_return(nxn_return_reason reason, int32_t code, const ch
 #define NXN_CAP_APP_BUSY (UINT64_C(1) << 44)
 /* nxn_power_thermal_get answers (Nexvyn OS 1.5.1 on real hardware; an emulator has no clock or thermal service) */
 #define NXN_CAP_POWER_THERMAL (UINT64_C(1) << 45)
+/* Nexvyn OS 1.5.4: nxn_cpu_worker_mask and nxn_thread_set_affinity (nxn_sys.h) */
+#define NXN_CAP_THREAD_AFFINITY (UINT64_C(1) << 46)
+/* Nexvyn OS 1.5.4: nxn_thread_set_priority and nxn_thread_params.thread_class (nxn_sys.h) */
+#define NXN_CAP_THREAD_CLASS (UINT64_C(1) << 47)
+/* Nexvyn OS 1.5.4: nxn_power_perf_hint(NXN_PERF_CPU_HEAVY) can select the official CPU-heavy configuration (real
+ * hardware only; an emulator has no clock service) */
+#define NXN_CAP_PERF_CPU_HEAVY (UINT64_C(1) << 48)
+/* Nexvyn OS 1.5.4: nxn_window_get_mode (nxn_window.h) */
+#define NXN_CAP_WINDOW_MODE_GET (UINT64_C(1) << 49)
+
+/* Capability space v2 (Nexvyn OS 1.5.4): bits 64-127 live in nxn_caps.features2 as NXN_CAP2_* (bit 0 of features2 is
+ * capability 64). Old systems never write features2, so it stays 0 there when the app used NXN_STRUCT_INIT. Test a
+ * capability by name with nxn_capability_query / nxn_caps_has (nxn_caps.h) instead of reading the words by hand. */
+/* this system fills nxn_caps.features2 (an OS before 1.5.4 leaves the whole word 0) */
+#define NXN_CAP2_CAPS_V2 (UINT64_C(1) << 0)
+/* Nexvyn OS 1.5.4: nxn_app_launch, nxn_os_open, nxn_launch_arg_get (nxn_sys.h), NXN_EVENT_OPEN, argv[1] (capability 65) */
+#define NXN_CAP2_APP_OPEN (UINT64_C(1) << 1)
+/* Nexvyn OS 1.5.4: nxn_trace_begin / nxn_trace_end / nxn_counter_set (nxn_sys.h); capability bit 66 */
+#define NXN_CAP2_TRACE (UINT64_C(1) << 2)
+/* Nexvyn OS 1.5.4: NXN_DIR_DOCUMENTS in nxn_fs.h and saves in the user's Saved Games folder (nxn_save_path); capability bit 67 */
+#define NXN_CAP2_DOCUMENTS (UINT64_C(1) << 3)
 
 /* Build-time graphics API availability bits of nxn_caps.gfx_apis (never starts a driver). */
 enum {
@@ -162,6 +183,7 @@ typedef struct nxn_caps {
     uint16_t gles_max_major, gles_max_minor;
     uint32_t gfx_apis;         /* NXN_GFX_API_* build-time availability (0 when filled by an older OS) */
     uint16_t vk_max_major, vk_max_minor; /* Vulkan max API version (0, 0 when unavailable) */
+    uint64_t features2;        /* NXN_CAP2_* (capability bits 64-127; Nexvyn OS 1.5.4, 0 when filled by an older OS) */
 } nxn_caps;
 
 /* Fills min(out->size, sizeof(nxn_caps)) bytes. out->size must be set (NXN_STRUCT_INIT).

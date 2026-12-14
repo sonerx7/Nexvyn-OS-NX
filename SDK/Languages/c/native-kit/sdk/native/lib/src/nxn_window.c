@@ -18,3 +18,8 @@ nxn_result nxn_window_set_modified(int modified) {
     (void)modified;
     return NXN_ERR_UNSUPPORTED;
 }
+
+nxn_result nxn_window_get_mode(nxn_window_state* out) {
+    if (!out || out->size < 8) return NXN_ERR_INVALID;
+    return NXN_ERR_UNSUPPORTED;
+}

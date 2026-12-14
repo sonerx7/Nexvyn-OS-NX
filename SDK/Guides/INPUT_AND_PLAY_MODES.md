@@ -74,7 +74,7 @@ What to do:
 ## 5. Performance
 
 - Keep frame time under 16.6 ms and let the system pace the frame: do not busy-wait or sleep-loop for timing.
-- `native.frameAhead` stays 0 for games unless you measured a gain (it costs up to a frame of latency).
+- `native.frameAhead` stays 0 for games unless you measured a gain (it costs up to a frame of latency). With 0, `native.framePacingAuto` (default on) switches only a slow app (work per frame above about 75 % of the 60 Hz slot) to frame-ahead 1, which costs it no latency.
   `gfx.dynamicRes` (`auto`, `on`, `off`) lowers the render size towards 60 fps; `auto` is on only for apps that target
   an SDK newer than 1.12. Do not fight it with your own resolution scaler.
 - Benchmarks run uncapped (no vsync wait, no frame limiter) and report the average and the worst frame; leave the cap

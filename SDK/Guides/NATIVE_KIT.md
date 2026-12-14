@@ -44,6 +44,7 @@ Set `"minNative": "1.5"` when using the Native 1.5 imports (`nxn_app_busy`, `nxn
 
 - **Manifest `"grants"` (`app.json`):** Native manifests may declare `"grants": ["jit", "fault"]` to gate `NXN_CAP_JIT` (`nxn_jit_*`) and `NXN_CAP_FAULT_HANDLER` (`nxn_fault_handler_set` / `NXN_VM_AUTO_COMMIT`). Global OS settings (`native.windowedJit` and `native.windowedFaultHandler`) remain the master switches. Manifests without a `"grants"` key retain the previous behavior (the global setting alone decides); unknown grant names are logged once and ignored without stopping startup.
 - **Busy watchdog extension (`nxn_app.h`):** `nxn_app_busy(uint32_t seconds)` (capability `NXN_CAP_APP_BUSY`, bit 44) marks the app as doing heavy work (such as shader compilation or loading) and suppresses the not-responding dialog until the deadline. `seconds` is clamped to `1..600`; repeated calls extend the deadline, never beyond 600 s from now. Callable from any app thread; a stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
+- **CPU-heavy official profile (`nxn_power.h`, OS 1.5.4):** `nxn_power_perf_hint(NXN_PERF_CPU_HEAVY)` (`2`) asks, while the app has the focus, for the console maker's official CPU-heavy configuration: CPU 1224 MHz instead of 1020 (20 % more), with the GPU at 691.2 MHz docked / 230.4 MHz handheld instead of 768 / 460.8. No overclock and no user consent; meant for CPU-bound apps with a light GPU load (interpreters, emulators, the progress screen of a long compile). `NXN_PERF_NORMAL` or losing the focus ends it. `perf.official` stays the master switch and the user's overclock (Settings > Performance) still wins upward. Check `NXN_CAP_PERF_CPU_HEAVY` (bit 48, real hardware only): an emulator and a stand-alone `.nro` return `NXN_ERR_UNSUPPORTED`. Measure on a console that the lower GPU clock still holds the frame rate.
 - **Loading CPU boost hint (`nxn_power.h`):** `nxn_power_perf_hint(nxn_perf_hint hint)` takes `NXN_PERF_NORMAL` (`0`) or `NXN_PERF_LOADING` (`1`). `NXN_PERF_LOADING` requests only the existing official CPU loading boost for at most the 20-second load window (with a 60-second cooldown after a hint-only boost ends so apps cannot chain 20 s windows). User settings `perf.loadBoost` and `perf.official` remain the master switches (no effect when off, when unfocused, or when overclock is active; returns `NXN_OK`). Invalid values return `NXN_ERR_INVALID`; a stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED`.
 - **Once-per-app GL extension log:** Opening a windowed GL context (`nxn_display_open`) logs the GL extension string once per app ID, including `GL_ARB_get_program_binary=yes|no`. Any shader disk cache belongs in the port (writing to the app's data folder); `GL_ARB_gl_spirv` depends on the console GL driver (use the Vulkan path for SPIR-V).
 - **All-thread hang report:** On a not-responding episode, the watchdog writes one hang report listing every registered app thread (`PC`, `SP`, and up to 24 frame-pointer stack frames, up to 64 threads, plus module build ID), skipped if a crash report is already in progress.
@@ -422,6 +423,42 @@ Build with the updated kit and use the same `minNative` required by the app's ot
 import lets an older OS run the app with a grant of zero cores and normal priority. Standalone apps return the same
 values. Check the grant before sizing parallel work.
 
+### Thread placement and classes (OS 1.5.4)
+
+`nxn_cpu_worker_mask()` returns the cores an app thread may be placed on: cores 1 and 2 of the process (`0x6`) inside
+Nexvyn OS. Core 0 (Nexvyn OS's main thread and the audio mixer) and core 3 (the system) are never given; a stand-alone
+`.nro` owns cores 0 to 2. `nxn_thread_set_affinity(thread, core_mask)` restricts a thread to those cores (the lowest
+core of the mask becomes its preferred core). `thread == NULL` is the calling thread, so a `pthread_create` or
+`std::thread` thread can place itself; the compat layer maps `pthread_setaffinity_np` and `sched_setaffinity` (with
+`cpu_set_t` and the `CPU_*` macros) to it. A mask that is empty or holds a core outside the worker mask returns
+`NXN_ERR_DENIED` (`EINVAL` through the compat layer); a pointer that is not a running thread of the app returns
+`NXN_ERR_INVALID`. The placement stays until the next call (`native.workerAffinity` applies only when a thread starts).
+
+`nxn_thread_set_priority(thread, cls)` moves a thread to a class, defined by behaviour: `NXN_THREAD_CLASS_WORKER`
+(0x3B, time-sliced with the other workers: any CPU-bound loop, an emulator's CPU thread), `NXN_THREAD_CLASS_APP`
+(0x2E, runs before workers and must block every frame or it starves them) and `NXN_THREAD_CLASS_AUDIO` (0x2D, short
+bursts that block between two periods). Every class stays below Nexvyn OS's main thread (0x2C) and the mixer (0x2B).
+`nxn_thread_start` can start a thread in a class: set `params.class_given = 1` and `params.thread_class`; without it
+the thread starts at 0x2D as before (an `APP`-like level that does not time-slice, so a busy loop there holds its core).
+
+Check `NXN_CAP_THREAD_AFFINITY` (bit 46) and `NXN_CAP_THREAD_CLASS` (bit 47) first: these functions are new imports,
+so a module that calls them directly does not load on Nexvyn OS 1.5.3 or older. The compat layer's affinity calls use
+weak imports and answer `ENOSYS` there instead.
+
+```c
+nxn_caps caps = NXN_STRUCT_INIT(nxn_caps);
+nxn_caps_get(&caps);
+if (caps.features & NXN_CAP_THREAD_AFFINITY) {
+    uint32_t cores = nxn_cpu_worker_mask();                  // 0x6 inside Nexvyn OS
+    nxn_thread_set_affinity(NULL, cores & 0x4);              // this thread on core 2 only
+}
+if (caps.features & NXN_CAP_THREAD_CLASS) nxn_thread_set_priority(NULL, NXN_THREAD_CLASS_WORKER);
+```
+
+Time on the CPU: read the counter with `armGetSystemTick()` (`mrs cntpct_el0`) or `nxn_time_ns`. Never read
+`cntvct_el0`: the console traps it (ESR EC 0x18) and the app crashes; the emulator does not trap it, so the bug only
+shows on a console. The crash report names it ("trapped system register access: CNTVCT_EL0").
+
 The SDL2 source is zlib licensed; the added drivers are marked as altered source (`sdk/native/sdl2/overlay`).
 
 Signature (`<nexvyn/nxn_sys.h>`): `uint32_t nxn_thread_hint_request(uint32_t worker_cores, nxn_thread_hint_priority priority,
@@ -471,7 +508,7 @@ allocate 1–2 large JIT buffers and sub-allocate inside the port, or use the sh
 
 - **RW/RX model.** `nxn_jit_create(bytes, &j)` returns a buffer with two views at different addresses: write through `rw`
   (never executed) and run from `rx` (never written). `nxn_jit_get` reads both pointers; call `nxn_jit_begin_write(j)` before
-  writing; `nxn_jit_end_write(j, offset, len)` after writing and before running (cleans caches for that range. A zero length means from the offset to the end); `nxn_jit_destroy(j)` when done. Code with pc-relative data must be written for the `rx` address.
+  writing; `nxn_jit_end_write(j, offset, len)` after writing and before running (cleans caches for that range. A zero length means from the offset to the end); `nxn_jit_destroy(j)` when done. Code with pc-relative data must be written for the `rx` address. In the emulator, the owner setting `native.jitStrictTest` (OS 1.5.4, never on a console) makes `rw` a separate copy that only `nxn_jit_end_write` ranges reach, and logs a buffer whose code differs from that copy when it is destroyed, so a missing `end_write` or a write through `rx` fails there too.
 - **Limits.** Ordinary buffers and arena backing objects share a 64-object budget and a 512 MiB byte budget per app
   (OS 1.5.0; 256 MiB before; owner setting `native.jitMaxMB`, clamped 64..1024).
   The opt-in path can track up to 256 live carved buffers within that budget. Kernel capacity and free
@@ -698,7 +735,7 @@ its own input owner and never calls `nxn_input_poll` itself.
   `nxn_pick` (`NXN_CAP_PICKER`: Nexvyn OS's open / save / folder dialog; `NXN_ERR_CANCELLED` when dismissed) with
   `nxn_grant_get` / `nxn_grant_check` / `nxn_grant_revoke` (a folder picked with `NXN_PICK_REMEMBER` stays granted across runs, the
   user can take it back), `nxn_save_path` / `nxn_save_backup` / `nxn_save_restore` / `nxn_save_backup_get` /
-  `nxn_save_backup_delete` (`NXN_CAP_SAVEDATA`: the user's own save folder `<data>/save` and named backups in
+  `nxn_save_backup_delete` (`NXN_CAP_SAVEDATA`: the user's own save folder (OS 1.5.4: `Saved Games/<app>` for a new app, `<data>/save` for an app that had data) and named backups in
   `Library/Backups/<app id>`, restore keeps the current save until the copy is in place) and `nxn_perm_query` /
   `nxn_perm_request` (`NXN_CAP_PERMISSIONS`, for `"network"` and `"notifications"`; a question is asked at most once per
   permission and session). Calls that need Nexvyn OS's interface run on its main thread while the app thread waits (and
@@ -721,6 +758,8 @@ documented in `nxn_stream.h`; do not infer asynchronous behavior without the win
 - **Per-pad HD rumble (`nxn_input.h`):** `nxn_rumble_pad(pad, &p)` drives low/high bands (`low_amp`/`high_amp` 0..1 capped at 0.8 by the OS, `low_freq_hz`/`high_freq_hz` clamped to 40..1250 Hz, `duration_ms` 1..2000) on one controller while leaving `nxn_rumble` skipping active per-pad slots. Background windows never rumble; vibrations end at deadline, focus change or window close.
 - **Audio stream stats (`nxn_audio.h`):** `nxn_audio_stats_get(a, &out)` reports `underruns`, `mixer_reads`, `queued_frames` (in the stream's rate) and `latency_ns` (estimated queued time plus one mixer period; downstream hardware buffering is not included or measured on console).
 - **Thread CPU time (`nxn_sys.h`):** `nxn_thread_cpu_ns()` returns the calling thread's kernel tick count converted at 19.2 MHz (~52 ns resolution, excluding sleep/wait), or `0` when the kernel/emulator does not report it (unverified on console). See `examples/io_demo`.
+- **User-visible folders (`NXN_DIR_DOCUMENTS`, `nxn_save_path`, `NXN_CAP2_DOCUMENTS` = capability bit 67, `NXN_QUERY_DOCUMENTS`, OS 1.5.4):** like Windows, what an app makes for the user lands in folders the user can find in Files: saves in `Saved Games/<app folder>` (`nxn_save_path`), user files (exports, screenshots, projects) in `Documents/<app folder>` (`NXN_DIR_DOCUMENTS` with the usual `nxn_fs_*` calls; `rel` rules unchanged), settings and caches stay in the hidden app data (`NXN_DIR_DATA`, `NXN_DIR_CACHE`; Files shows that area as "App Data"). The `<app folder>` is the app's default (not localized) manifest name with `\ / : * ? " < > |` and control characters replaced, no space or dot at the ends, plain letters on the SD card, at most 64 bytes; when another app (or a folder the user made) has the name, it is `<name> (<app id>)`. It is chosen on first use, listed in `.nexvyn-folders.json` of the parent folder and never changes afterwards, also not when the interface language or the app's name changes. The on-disk names `Documents`, `Saved Games` and `Library/Application Support` are fixed English; Files, the dialogs and the breadcrumbs show them in the interface language, so a folder copied to a user with another language still works. An app that had data before OS 1.5.4 keeps `<data>/save` (nothing is moved); the choice is made when the app first starts on 1.5.4 and kept in `<data>/place.json`. Backups (`nxn_save_backup*`) work with either location and live in `Library/Backups/<app id>`. Clearing the app's data or uninstalling it removes only `Library/Application Support/<id>` and the caches: `Saved Games/<app>` and `Documents/<app>` stay, like on Windows. An older system answers `NXN_ERR_INVALID` for `NXN_DIR_DOCUMENTS` (and a stand-alone .nro too): check `nxn_capability_query(NXN_QUERY_DOCUMENTS)` once and fall back to `NXN_DIR_DATA`. Host-tested (`tests/test_appkeep.cpp`); not run on a console.
+- **Trace markers and counters (`nxn_sys.h`, `NXN_CAP2_TRACE` = capability bit 66, `NXN_QUERY_TRACE`, OS 1.5.4):** `nxn_trace_begin(name)` / `nxn_trace_end()` time a named span on the calling thread (nesting per thread, 8 levels timed), `nxn_counter_set(name, value)` keeps the last value of a named counter. Names are your own constants (at most 23 printable ASCII characters; they appear in the app log and the overlay), 32 span names and 16 counter names per app. The performance overlay (`perf.overlay`) shows the focused app's rows of the last second (`t name 120/s avg 0.31 max 1.9 ms`, `c name 7`); with `native.threadStats` the app log gets the same per 5 s with totals. No lock or allocation after a name's first use; a few ns when off and roughly 150 ns per begin/end pair on a busy Windows host build, plus the two clock reads (host measurement; not measured on a console). `native.trace` (default on, read at app start) off: the calls answer `NXN_ERR_UNSUPPORTED` after one branch. An older system or a stand-alone .nro also answers `NXN_ERR_UNSUPPORTED`: check `nxn_capability_query(NXN_QUERY_TRACE)` once, then call freely. Not run on a console.
 
 **Who owns the controller.** By default the input owner is `nxn_input`: `nxn_input_poll` reads the pads through libnx,
 maps the buttons to Nexvyn's bit order and adds the user's confirm / cancel buttons (`NXN_ACT_CONFIRM` / `NXN_ACT_CANCEL`,
@@ -753,9 +792,51 @@ starts the count again.
 
 For apps that should feel like part of Nexvyn OS. Each call is announced by an `nxn_caps` bit and answers `NXN_ERR_UNSUPPORTED` without it (a stand-alone `.nro`, an older system); an app that uses them says `"minNative": "1.2"`. Everything is add-only: apps built for 1.0 / 1.1 run unchanged. Sample: `sdk/native/examples/services12`.
 
-- **Window control** (`nxn_window.h`, `NXN_CAP_WINDOW_CTL`): `nxn_window_set_title(title, subtitle)` sets the title bar ("Game - Level 3", 200 bytes each, cut at a character boundary), `nxn_window_set_mode(NXN_WIN_NORMAL / MAXIMIZED / FULLSCREEN)` asks for a window mode (the answer is `NXN_EVENT_RESIZE`; maximize is ignored for a window that is not resizable), `nxn_window_set_modified(1)` shows the OS "edited" mark in the title and lists the app among those with unsaved work before Nexvyn OS quits, restarts or powers off (closing still posts `NXN_EVENT_QUIT`). The calls return at once; the OS main thread applies the newest values within a frame.
+- **Window control** (`nxn_window.h`, `NXN_CAP_WINDOW_CTL`): `nxn_window_set_title(title, subtitle)` sets the title bar ("Game - Level 3", 200 bytes each, cut at a character boundary), `nxn_window_set_mode(NXN_WIN_NORMAL / MAXIMIZED / FULLSCREEN)` asks for a window mode (the answer is `NXN_EVENT_RESIZE`; maximize is ignored for a window that is not resizable), `nxn_window_set_modified(1)` shows the OS "edited" mark in the title and lists the app among those with unsaved work before Nexvyn OS quits, restarts or powers off (closing still posts `NXN_EVENT_QUIT`). The calls return at once; the OS main thread applies the newest values within a frame. OS 1.5.4 adds `nxn_window_get_mode(&state)` (`NXN_CAP_WINDOW_MODE_GET`, bit 49): an `nxn_window_state` (`NXN_STRUCT_INIT`) gets the mode (`NXN_WIN_NORMAL`, `_MAXIMIZED`, `_FULLSCREEN`) and the content size in pixels, a snapshot the OS main thread updates every frame. Nexvyn OS already reopens each app's window in its last mode (setting `windowState.<id>`), so a port does not need its own file for that.
 - **Power and network state** (`nxn_power.h`, `NXN_CAP_POWER_STATE`): `nxn_power_get(&p)` copies the battery percent (-1 = unknown, e.g. an emulator), charging, docked and online flags that Nexvyn OS already keeps (no file, network or service call: cheap enough for every frame). `NXN_EVENT_POWER` (only apps with `"minNative": "1.2"` or later) arrives when one of them changed (battery by 1 percent or more), at most once a second, unread ones merge: read the state with `nxn_power_get`. A network change is the `online` flag. Use it to lower the load on a low battery or skip an online request while offline.
 - **OS dialogs** (`nxn_dialog.h`, `NXN_CAP_DIALOG`): `nxn_dialog(&params, &picked)` shows the OS alert / question with 1 to 4 buttons of your own (the first is the default, `cancel_button` is what Esc / B answers, `danger_button` is drawn as destructive; labels may be keys of the app's `lang/<code>.json`), `nxn_prompt(title, message, initial, out, cap)` a text field (`NXN_ERR_CANCELLED` when dismissed). Same look, theme, gamepad and touch handling as the OS apps. **Both wait for the user on the calling app thread** (like `nxn_pick`): the OS main thread keeps drawing, the window is not "not responding", and the wait ends with `NXN_ERR_NOT_READY` when the window closes. To keep the app running meanwhile (an emulator that keeps emulating), call them from a worker thread; to pause it, from the main thread. One dialog per app at a time (`NXN_ERR_BUSY`).
+
+## Open, launch and receive files (OS 1.5.4, `nxn_sys.h`)
+
+A windowed app can be the app that opens a file type, can open other apps, and can hand a path or a URL to the
+system. Check `NXN_QUERY_APP_OPEN` (`nxn_capability_query`, capability bit 65, `NXN_CAP2_APP_OPEN`) first. The three
+calls are kit functions over weak host imports: on Nexvyn OS 1.5.3 or older and in a stand-alone `.nro` they return
+`NXN_ERR_UNSUPPORTED`, so one build runs on every system.
+
+- **Receive files.** List the extensions in `app.json` `"fileTypes"` (for example `[".nes", ".sfc"]`): Files, Open
+  With and the desktop then offer the app for those files. The app opens with the full path (`"sdmc:/..."`) as its
+  launch argument. A port that reads `main(argc, argv)` gets it as `argv[1]` (`argc` is 2; 1 without an argument).
+  Any app can read it with `nxn_launch_arg_get(buf, cap)`: it returns the length (0 = none), `NXN_ERR_TOO_SMALL` when
+  `buf` is too small; a buffer of `NXN_LAUNCH_ARG_MAX + 1` (1025) bytes always fits.
+- **A file opened while the app runs.** One window per app: the OS does not start it again. The app gets
+  `NXN_EVENT_OPEN` (`minNative` 1.1 or later; unread ones merge, the newest argument wins) and reads the new
+  argument with `nxn_launch_arg_get`. An emulator loads the new ROM there.
+- **Open another app.** `nxn_app_launch(app_id, arg)` opens the app (or brings its window to the front with the new
+  argument). `NXN_ERR_NOT_FOUND` when no app has the id. An app that is not installed opens its App Market page.
+- **Open with the system.** `nxn_os_open(path_or_url)`: an `http://` / `https://` URL opens in the Browser, an
+  `nxv://` link opens its app, a folder opens in Files, a file in the app registered for its type (the user sees the
+  "no app" message when there is none: `NXN_ERR_NOT_FOUND`). A relative path is inside the app's data folder. Paths
+  the OS keeps private (the system folder, other apps' data, another user's Library) return `NXN_ERR_DENIED`, like
+  `sys.open` for a script app with the `files` permission. Other URL schemes return `NXN_ERR_INVALID`.
+- **Limits.** Every argument, path and URL is at most `NXN_LAUNCH_ARG_MAX` (1024) bytes (`NXN_ERR_LIMIT`) and holds no
+  control characters (`NXN_ERR_INVALID`). The OS passes it as one value, never through a shell. Both calls hand the
+  work to the OS main thread and wait a moment; call them from any app thread.
+
+```c
+char rom[NXN_LAUNCH_ARG_MAX + 1];
+if (nxn_capability_query(NXN_QUERY_APP_OPEN) == NXN_OK && nxn_launch_arg_get(rom, sizeof rom) > 0) load_rom(rom);
+/* frame loop */
+nxn_event e = NXN_STRUCT_INIT(nxn_event);
+while (nxn_event_poll(&e) > 0) {
+    if (e.type == NXN_EVENT_OPEN && nxn_launch_arg_get(rom, sizeof rom) > 0) load_rom(rom);
+    e.size = sizeof e;
+}
+nxn_os_open("https://example.org/help");  /* the Browser */
+```
+
+Emulator fixture (`tests/a1open_emulator.py`): a fixture app with `"fileTypes": [".nxt"]` opened with a path gets it as
+`argv[1]` and from `nxn_launch_arg_get`, a second open while it runs arrives as `NXN_EVENT_OPEN`, and the refusals return
+the codes above. The Files click itself was not driven in the emulator. Not run on a console yet.
 
 ## OS look and the app's own texts (Native 1.1, `nxn_ui.h`)
 
@@ -821,7 +902,7 @@ What changed for native apps, measured on a console (nothing here needs a code c
 
 - **Faster by default.** The GPU lock is held only while drawing, shaders compile without the lock, an unobstructed fullscreen native window bypasses desktop composition and still presents through the shell, and an unchanged frame is not presented again. Measured: a 3D scene demo 10 to 59 fps, an OpenGL showcase 10-16 to 60 fps, a GBA emulator at full speed, the frame handoff from app to system 15-24 ms to 0.1 ms, scene loading about 30 s to 0.6 s. Every one of these can be turned off with its setting (`native.gpuLazyLock`, `native.gpuUnlockedCompile`, `native.fullscreenDirect`, `compose.idleSkip`, `gfx.ngfxOpaqueNoDiscard`: `false`).
 - **Settings > Performance.** Official maximum clocks (`perf.official`, on by default) and a CPU boost while an app loads (`perf.loadBoost`) stay inside the console's official limits. While a heavy native app (emulator or game category, or one that keeps a core busy) is in front and the console is docked or on external power, `perf.autoBoost` (on by default) raises the CPU to 1785 MHz and memory to 1600 MHz and the GPU to the power source's cap; never on battery, and it backs off at the temperature limit. An optional overclock (`perf.mode`, off by default) asks once and needs a clear yes (`perf.consent`). Your app does not call any of this; it only sees the result.
-- **Frame pacing.** `native.frameAhead` (0 default, 1, 2) lets the swap return at once when the previous frame was already taken; it costs up to one frame of latency, so leave it at 0 for games unless you measured a gain. `gfx.dynamicRes` (`auto`, `on`, `off`) scales the render size towards `gfx.dynamicResFps` (60) between `gfx.dynamicResMin` (0.6) and the view's own `render_scale`; `auto` is on only for apps that target an SDK newer than 1.12. Keep your frame time under 16.6 ms and let the system pace the frame: do not busy-wait.
+- **Frame pacing.** `native.frameAhead` (0 default, 1, 2) lets the swap return at once when the previous frame was already taken; it costs up to one frame of latency, so leave it at 0 for games unless you measured a gain. With 0, `native.framePacingAuto` (default on) runs an app whose own work between swaps is above about 12.5 ms as frame-ahead 1 (back to 0 below about 9 ms): a frame that does not fit the display slot no longer waits for the next take and drops to 30 or 20 fps; its picture is not older than with the wait. The stats line says `frame ahead auto (N of F swaps ...)`; `false` turns it off. `gfx.dynamicRes` (`auto`, `on`, `off`) scales the render size towards `gfx.dynamicResFps` (60) between `gfx.dynamicResMin` (0.6) and the view's own `render_scale`; `auto` is on only for apps that target an SDK newer than 1.12. Keep your frame time under 16.6 ms and let the system pace the frame: do not busy-wait.
 - **Sound.** The kit's SDL2 now converts every sample format (U8, S8, S16, S32, F32; 11 025 to 48 000 Hz) and mixes more than two channels down to stereo correctly. If your game crackled, rebuild it with the current kit (`python sdk/native/sysroot/build.py sdl2-nexvyn`, then your build).
 - **Errors.** `NXN_ERR_TIMEOUT`, `NXN_ERR_BUSY`, `NXN_ERR_EXISTS` and `NXN_ERR_LIMIT` (-11 to -14) were added before the ABI freeze (`NXN_ERR_BUSY` and `NXN_ERR_LIMIT` are actively returned by later subsystems; see "Error codes" above). Treat any unknown negative result as a plain failure.
 - **Store pictures.** For a game, we recommend five Store screenshots from the best camera angles, taken with the system language set to English. This is advice, not a rule.
@@ -1193,6 +1274,7 @@ Global rules across all `<nexvyn/*.h>` headers (`nxn_base.h`):
 | `liveResize` | boolean | host policy | Windowed apps with `minNative` >= `"1.1"`: opts into or out of live resize delivery (subject to `native.liveResize`). |
 | `fullscreenPause` | boolean | `false` | Fullscreen apps: lets the shell pause desktop composition and free rebuildable caches while fullscreen and focused. |
 | `vulkan` | boolean | `false` | Declares a Vulkan-aware module for packer checks; does not activate Vulkan on its own (probe `nxn_vk_available()` at runtime). |
+| `fileTypes` | string[] | `[]` | OS 1.5.4: extensions (`".nes"`) the app opens from Files / Open With; the path arrives as `argv[1]`, `nxn_launch_arg_get` and `NXN_EVENT_OPEN` (window / fullscreen mode only; an exclusive `.nro` gets none). |
 | `window` | object | host default | `width`, `height`, `minWidth`, `minHeight`, `resizable` for windowed mode. |
 | `needs` / `provider` | array / object | omitted | Shared library dependencies (`"type": "lib"`) and Runtime Provider identity (`abi: 1`). |
 
@@ -1207,7 +1289,7 @@ See [the package format](NXVAPP_FORMAT.md) for the complete `app.json` specifica
 
 **Types, callbacks, and constants (`nxn_app.h`):**
 - `nxn_init_params` (1.0, sized): `size`, `flags` (`NXN_INIT_NO_CRASH_HANDLER = 1<<0`, `NXN_INIT_NO_RETURN = 1<<1`), `standalone_id`.
-- `nxn_caps` (1.0, sized; `gfx_apis`/`vk_max_*` appended in 1.2): `size`, `abi_gen`, `version_major`, `version_minor`, `features` (`NXN_CAP_*` bitmask), `gl_max_major`, `gl_max_minor`, `gles_max_major`, `gles_max_minor`, `gfx_apis` (`NXN_GFX_API_GL_CORE = 1<<0`, `NXN_GFX_API_GLES = 1<<1`, `NXN_GFX_API_VULKAN = 1<<2`), `vk_max_major`, `vk_max_minor`.
+- `nxn_caps` (1.0, sized; `gfx_apis`/`vk_max_*` appended in 1.2, `features2` in OS 1.5.4): `size`, `abi_gen`, `version_major`, `version_minor`, `features` (`NXN_CAP_*` bitmask, capability bits 0-63), `gl_max_major`, `gl_max_minor`, `gles_max_major`, `gles_max_minor`, `gfx_apis` (`NXN_GFX_API_GL_CORE = 1<<0`, `NXN_GFX_API_GLES = 1<<1`, `NXN_GFX_API_VULKAN = 1<<2`), `vk_max_major`, `vk_max_minor`, `features2` (`NXN_CAP2_*` bitmask, capability bits 64-127; 48-byte struct). An OS before 1.5.4 never writes `features2`, so it reads 0 there when the struct was set up with `NXN_STRUCT_INIT`; an app built with the 40-byte struct never sees it. `NXN_CAP2_CAPS_V2` (bit 64) says the system fills `features2`; `NXN_CAP2_APP_OPEN` (bit 65, OS 1.5.4) announces `nxn_app_launch`, `nxn_os_open`, `nxn_launch_arg_get` and `NXN_EVENT_OPEN`.
 - `nxn_info` (1.0, sized): `size`, `hosted`, `theme_dark`, `accent_rgb` (`0xRRGGBB`), `confirm_buttons`, `cancel_buttons`.
 - `nxn_return_reason` (1.0): `NXN_RETURN_NORMAL` (`0`), `NXN_RETURN_USER` (`1`), `NXN_RETURN_ERROR` (`2`), `NXN_RETURN_CRASH` (`3`, set by runtime only).
 - `nxn_info_key` (1.0): `NXN_INFO_APP_ID` (`0`), `NXN_INFO_APP_VERSION` (`1`), `NXN_INFO_OS_VERSION` (`2`), `NXN_INFO_SDK_VERSION` (`3`), `NXN_INFO_NATIVE_VERSION` (`4`), `NXN_INFO_LANGUAGE` (`5`), `NXN_INFO_USER_NAME` (`6`), `NXN_INFO_THEME` (`7`).
@@ -1307,10 +1389,12 @@ See [the package format](NXVAPP_FORMAT.md) for the complete `app.json` specifica
 
 Header-only helpers built on `nxn_caps_get` (requires no `minNative` bump).
 - **Enum `nxn_capability` (1.2):** `NXN_QUERY_JIT` (`1`), `NXN_QUERY_GUARD_PAGES` (`2`), `NXN_QUERY_FAULT_HANDLER` (`3`), `NXN_QUERY_THREAD_TLS` (`4`), `NXN_QUERY_GL_CORE` (`5`), `NXN_QUERY_GLES` (`6`), `NXN_QUERY_NEXGFX` (`7`), `NXN_QUERY_VULKAN` (`8`), `NXN_QUERY_VM_AUTO_COMMIT` (`9`, 1.4).
+- **Capability space v2 (OS 1.5.4):** `NXN_QUERY_BIT_BASE + n` (`0x100 + n`) names bit `n` of the 128-bit capability space (`features` for 0-63, `features2` for 64-127); `NXN_QUERY_CAP_BIT(n)` builds it. Each new capability gets a named constant in that range, first `NXN_QUERY_CAPS_V2` (`0x140`, `NXN_CAP2_CAPS_V2`), then `NXN_QUERY_APP_OPEN` (`0x141`, `NXN_CAP2_APP_OPEN`: open, launch and the launch argument). `NXN_QUERY_BIT_END` (`0x180`) is the first value past the space. Test by name: `nxn_capability_query(NXN_QUERY_CAPS_V2)` or `nxn_caps_has(&caps, NXN_QUERY_CAPS_V2)`, not by reading the words.
 
 | Inline helper (`nxn_caps.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
 |---|---|---|---|---|---|
-| `nxn_capability_query(capability)` | Queries whether a capability path is advertised (no hardware probe). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_SYSTEM` | 1.2 | None (uses `nxn_caps_get`) |
+| `nxn_capability_query(capability)` | Queries whether a capability path is advertised (no hardware probe); since OS 1.5.4 any `NXN_QUERY_*` name or `NXN_QUERY_CAP_BIT(n)`. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_SYSTEM` | 1.2 | None (uses `nxn_caps_get`) |
+| `nxn_caps_has(caps, capability)` | Tests one named capability (any bit 0-127) on a filled `nxn_caps`; never reads past `caps->size`. | Any thread | `1` or `0` (also for NULL or an unknown selector) | 1.5 (OS 1.5.4) | None |
 | `nxn_caps_has_gfx_api(caps, api_bit)` | Tests one `NXN_GFX_API_*` bit on a filled `nxn_caps`, falling back to `features` if `gfx_apis` is 0. | Any thread | `1` or `0` | 1.2 | None |
 | `nxn_caps_gfx_version(caps, api_bit, max_major, max_minor)` | Returns advertised max version for one `NXN_GFX_API_*` bit (zeroes outputs first). | Any thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID` | 1.2 | None |
 | `nxn_gfx_api_query(api_bit, max_major, max_minor)` | Combines `nxn_caps_get` and `nxn_caps_gfx_version`. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY` | 1.2 | None |
@@ -1356,7 +1440,7 @@ Header-only helpers built on `nxn_caps_get` (requires no `minNative` bump).
 
 ### event (nxn_event.h)
 
-- **Enum `nxn_event_type`:** `NXN_EVENT_NONE` (`0`), `NXN_EVENT_RESIZE` (`1`, 1.0: `width`, `height`, `docked`), `NXN_EVENT_QUIT` (`2`, 1.0), `NXN_EVENT_FOCUS` (`3`, 1.0: `focused`), `NXN_EVENT_DOCK` (`4`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_SUSPEND` (`5`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_RESUME` (`6`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_THEME` (`7`, 1.1: `NXN_CAP_UI_TOKENS`, `minNative` >= 1.1), `NXN_EVENT_MENU` (`8`, 1.1: `NXN_CAP_MENU`, `minNative` >= 1.1, never merged, `item_id`), `NXN_EVENT_POWER` (`9`, 1.2: `NXN_CAP_POWER_STATE`, `minNative` >= 1.2, <= 1/s, merged), `NXN_EVENT_LANGUAGE` (`10`, 1.2: `minNative` >= 1.1, merged).
+- **Enum `nxn_event_type`:** `NXN_EVENT_NONE` (`0`), `NXN_EVENT_RESIZE` (`1`, 1.0: `width`, `height`, `docked`), `NXN_EVENT_QUIT` (`2`, 1.0), `NXN_EVENT_FOCUS` (`3`, 1.0: `focused`), `NXN_EVENT_DOCK` (`4`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_SUSPEND` (`5`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_RESUME` (`6`, 1.1: `NXN_CAP_POWER_EVENTS`, `minNative` >= 1.1), `NXN_EVENT_THEME` (`7`, 1.1: `NXN_CAP_UI_TOKENS`, `minNative` >= 1.1), `NXN_EVENT_MENU` (`8`, 1.1: `NXN_CAP_MENU`, `minNative` >= 1.1, never merged, `item_id`), `NXN_EVENT_POWER` (`9`, 1.2: `NXN_CAP_POWER_STATE`, `minNative` >= 1.2, <= 1/s, merged), `NXN_EVENT_LANGUAGE` (`10`, 1.2: `minNative` >= 1.1, merged), `NXN_EVENT_OPEN` (`11`, OS 1.5.4: `NXN_QUERY_APP_OPEN`, `minNative` >= 1.1, merged; read the argument with `nxn_launch_arg_get`).
 - **Struct `nxn_event` (1.0, reset `.size` before EVERY poll):** `size`, `type`, `time_ns`, `width`, `height`, `docked`, `focused`, `item_id`, `reserved`.
 
 | Function (`nxn_event.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
@@ -1367,7 +1451,7 @@ Header-only helpers built on `nxn_caps_get` (requires no `minNative` bump).
 
 - **Large reads and writes (1.5.3):** newlib gives every `FILE` a 1 KiB buffer on the console, so a large `fread` / `fwrite` becomes one file-system request per KiB. The kit's whole-file helpers (`nxn_fs` read and write of a full file) now call `read()` / `write()` on the descriptor in requests of up to 1 MiB. In your own code, do the same for big blocks, or give the stream a large buffer with `setvbuf` right after `fopen`.
 
-- **Enum `nxn_dir` (1.0):** `NXN_DIR_DATA` (`0`, persistent rw), `NXN_DIR_CACHE` (`1`, clearable rw), `NXN_DIR_BUNDLE` (`2`, read-only package folder). Relative paths must not contain `".."`, leading `"/"`, or `"sdmc:"`.
+- **Enum `nxn_dir` (1.0):** `NXN_DIR_DATA` (`0`, persistent rw), `NXN_DIR_CACHE` (`1`, clearable rw), `NXN_DIR_BUNDLE` (`2`, read-only package folder), `NXN_DIR_DOCUMENTS` (`3`, OS 1.5.4, `NXN_CAP2_DOCUMENTS`: your own visible folder `Documents/<app name>`, see below). Relative paths must not contain `".."`, leading `"/"`, or `"sdmc:"`.
 
 | Function (`nxn_fs.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
 |---|---|---|---|---|---|
@@ -1567,7 +1651,7 @@ Header-only C99/C++ translation layer converting gamepad, touch gestures, mouse,
 | Function (`nxn_power.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
 |---|---|---|---|---|---|
 | `nxn_power_get(out)` | Copies cached battery, charging, docked, and online flags (cheap enough for every frame). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_POWER_STATE` |
-| `nxn_power_perf_hint(hint)` | Requests/releases official CPU loading boost for <= 20 s load window (`perf.loadBoost` and `perf.official` remain master switches; 60 s cooldown; auto-released on focus loss/suspend/quit; host-tested, console `NOT_RUN`). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.5 | Windowed (settings `perf.loadBoost` & `perf.official`) |
+| `nxn_power_perf_hint(hint)` | Requests/releases official CPU loading boost for <= 20 s load window (`perf.loadBoost` and `perf.official` remain master switches; 60 s cooldown; auto-released on focus loss/suspend/quit; host-tested, console `NOT_RUN`). OS 1.5.4: `NXN_PERF_CPU_HEAVY` selects the official CPU-heavy configuration (CPU 1224 MHz) while focused (`NXN_CAP_PERF_CPU_HEAVY`, real hardware only). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.5 | Windowed (settings `perf.loadBoost` & `perf.official`) |
 
 ### provider (nxn_provider.h)
 
@@ -1625,9 +1709,16 @@ Read-only block-cached file streaming (Native 1.2; `NXN_CAP_STREAM`, setting `na
 | `nxn_memory_budget_request(bytes)` | Advisory check whether `bytes` fits the cached snapshot (does not reserve). | Any app thread | `NXN_OK`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_MEMORY_BUDGET` |
 | `nxn_thread_start(params, out)` | Starts a crash-guarded worker thread (priority clamped, core 3 avoided). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NO_MEMORY`, `NXN_ERR_SYSTEM` | 1.0 | Always |
 | `nxn_thread_join(t)` | Joins and frees `t` on `NXN_OK` (`t` stays allocated on `NXN_ERR_SYSTEM` for retry). | Any app thread except `t` | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` | 1.0 | Always |
+| `nxn_cpu_worker_mask()` | Cores an app thread may be placed on (`0x6` inside Nexvyn OS: cores 1 and 2). | Any thread | `uint32_t` mask | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_AFFINITY` |
+| `nxn_thread_set_affinity(thread, mask)` | Restricts a thread (`NULL` = caller, pthreads too) to a non-empty subset of the worker mask. | Any app thread | `NXN_OK`, `NXN_ERR_DENIED`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_AFFINITY` |
+| `nxn_thread_set_priority(thread, cls)` | Moves a thread (`NULL` = caller) to `NXN_THREAD_CLASS_WORKER` (0x3B), `_APP` (0x2E) or `_AUDIO` (0x2D). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_SYSTEM` | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_CLASS` |
 | `nxn_thread_hint_request(cores, priority, granted)` | Public kit shim requesting advisory worker cores (`0..2`, `0` clears) and priority class; calls weak host import `nxn_thread_hint_host_request`. | Any app thread | `uint32_t` granted cores (`0..2`) | 1.2 | Windowed (returns `0` standalone/older host) |
 | `nxn_thread_hint_host_request(cores, priority, granted)` | Optional host import invoked by `nxn_thread_hint_request` (apps call `nxn_thread_hint_request`). | Any app thread | `uint32_t` granted cores (`0..2`) | 1.2 | Windowed |
 | `nxn_thread_cpu_ns()` | Calling thread CPU time in ns (19.2 MHz ticks; `0` if unsupported/emulator; console `NOT_RUN`). | Any app thread | `uint64_t` ns | 1.2 | Windowed (1.3 host export) |
+| `nxn_app_launch(app_id, arg)` | Kit function: opens an app by id with an optional argument (its open window gets `NXN_EVENT_OPEN`); calls weak host import `nxn_app_launch_host`. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_UNSUPPORTED` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` |
+| `nxn_os_open(path_or_url)` | Kit function: http(s) URL to the Browser, `nxv://` link, folder to Files, file to its app; private paths refused; calls `nxn_os_open_host`. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_DENIED`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_UNSUPPORTED` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` |
+| `nxn_launch_arg_get(buf, cap)` | Kit function: copies the launch argument (start or newest `NXN_EVENT_OPEN`); `cap` 0 returns the length; calls `nxn_launch_arg_get_host`. | Any app thread | length (`0` = none), `NXN_ERR_TOO_SMALL`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` |
+| `nxn_app_launch_host` / `nxn_os_open_host` / `nxn_launch_arg_get_host` | Host imports behind the three kit functions (apps call the kit functions). | Any app thread | as the kit function | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` |
 | `nxn_log(level, fmt, ...)` | Writes formatted log line (~500 bytes, truncated if longer) to the app log. | Any app thread | void | 1.0 | Always |
 | `nxn_log_write(level, message)` | Writes preformatted log message to the app log. | Any app thread | void | 1.0 | Always |
 | `nxn_perm_query(name, out)` | Queries state of `"network"` or `"notifications"` permission. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PERMISSIONS` |
@@ -1640,7 +1731,7 @@ Read-only block-cached file streaming (Native 1.2; `NXN_CAP_STREAM`, setting `na
 | `nxn_grant_get(index, path, cap)` | Enumerates remembered folder grants from `NXN_PICK_REMEMBER`. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
 | `nxn_grant_check(path, granted)` | Checks whether `path` lies inside a remembered granted folder. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
 | `nxn_grant_revoke(path)` | Revokes an exact remembered granted folder path. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_PICKER` |
-| `nxn_save_path(path, cap)` | Returns (and creates) per-user `<data>/save` directory path. | Any app thread | `NXN_OK`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
+| `nxn_save_path(path, cap)` | Returns (and creates) the per-user save folder: `<home>/Saved Games/<app folder>` for an app that is new on OS 1.5.4 or later, `<data>/save` for an app that had data before (decided once, kept in `<data>/place.json`, never changes). Opaque path: ask, do not build. | Any app thread | `NXN_OK`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
 | `nxn_save_backup(slot)` | Copies save directory to `Library/Backups/<app id>/<slot>` (`slot` 1..48 `[A-Za-z0-9._-]`). | Worker thread recommended | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
 | `nxn_save_restore(slot)` | Restores save directory from named backup slot safely. | Worker thread recommended | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_INVALID`, `NXN_ERR_IO`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
 | `nxn_save_backup_get(index, slot, cap)` | Lists sorted backup slot names. | Any app thread | `NXN_OK`, `NXN_ERR_NOT_FOUND`, `NXN_ERR_TOO_SMALL`, `NXN_ERR_UNSUPPORTED` | 1.1 | `NXN_CAP_SAVEDATA` |
@@ -1700,6 +1791,10 @@ Opt-in header for windowed `.nxvmod` sparse virtual memory, write-watch, auto-co
 | Function (`nxn_window.h`) | Purpose | Thread | Return codes | Ver | Capability / Grant |
 |---|---|---|---|---|---|
 | `nxn_window_set_title(title, subtitle)` | Sets window title and optional subtitle (applied asynchronously within a frame). | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_WINDOW_CTL` |
+| `nxn_window_get_mode(&state)` | Reads the window's mode and content size (a per-frame snapshot). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.5 (OS 1.5.4) | `NXN_CAP_WINDOW_MODE_GET` |
+| `nxn_fs_*` with `NXN_DIR_DOCUMENTS` | Same calls on `Documents/<app folder>`; created on first use; kept by clear data and uninstall. | Any app thread | as `nxn_fs_*`; `NXN_ERR_INVALID` on an older system | 1.5 (OS 1.5.4) | `NXN_CAP2_DOCUMENTS` |
+| `nxn_trace_begin(name)` / `nxn_trace_end()` | Opens / closes a named timing span on the calling thread (overlay rows, `native.threadStats` log). | Any app thread (end: the thread that began) | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.5 (OS 1.5.4) | `NXN_CAP2_TRACE` |
+| `nxn_counter_set(name, value)` | Sets a named counter shown in the overlay and the log. | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_LIMIT`, `NXN_ERR_NOT_READY`, `NXN_ERR_UNSUPPORTED` | 1.5 (OS 1.5.4) | `NXN_CAP2_TRACE` |
 | `nxn_window_set_mode(mode)` | Requests normal, maximized (ignored if non-resizable), or fullscreen mode (`NXN_EVENT_RESIZE` follows). | Any app thread | `NXN_OK`, `NXN_ERR_INVALID`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_WINDOW_CTL` |
 | `nxn_window_set_modified(modified)` | Toggles OS "unsaved/edited" indicator and quit/shutdown warning. | Any app thread | `NXN_OK`, `NXN_ERR_UNSUPPORTED` | 1.2 | `NXN_CAP_WINDOW_CTL` |
 

@@ -592,6 +592,8 @@ your drawing.
 | app data (kept) | relative paths in `fs.*`, `fs.dir("data")`, `store.get/set` (small values) | `nxn_fs_path` / `nxn_fs_write` / `nxn_fs_read` with `NXN_DIR_DATA` |
 | cache (may be cleared) | `fs.dir("cache")` | `NXN_DIR_CACHE` |
 | shipped files (read-only) | `"bundle:/..."` | `NXN_DIR_BUNDLE` |
+| files the app makes for the user (exports, screenshots, projects) | `fs.dir("documents")` etc. | `NXN_DIR_DOCUMENTS` (OS 1.5.4, `NXN_QUERY_DOCUMENTS`; else `NXN_DIR_DATA`): `Documents/<app name>`, kept when the data is cleared. The folder name is fixed (the default manifest name), also when the UI language changes, so a copied folder still works. |
+| saves | `fs.dir("data")` | `nxn_save_path`: `Saved Games/<app name>` for a new app on OS 1.5.4, the old data folder for an app that had data; ask for the path, never build it |
 | user's files | `ui.openFile`, `ui.saveFile`, `ui.chooseFolder` (SDK 1.11), `fs.dir("documents")` etc. | `nxn_pick`, `nxn_grant_*` (kept folders), `nxn_save_*` (save folder and backups) |
 | paths outside the above | need permission `files` | need permission `files` |
 

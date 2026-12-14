@@ -96,6 +96,24 @@ ssize_t pread64(int fd, void* buf, size_t count, off64_t offset);
 ssize_t pwrite64(int fd, const void* buf, size_t count, off64_t offset);
 off64_t lseek64(int fd, off64_t offset, int whence);
 
+/* CPU affinity (Nexvyn OS 1.5.4): newlib has no cpu_set_t on this target. The calls map to nxn_thread_set_affinity;
+ * only cores of nxn_cpu_worker_mask() (cores 1 and 2 inside Nexvyn OS) can be given, anything else fails with EINVAL.
+ * The get calls report that worker mask. An older system without the call: ENOSYS (the module still loads).
+ * NXC_NO_CPU_SET: the app brings its own definitions. */
+#if !defined(NXC_NO_CPU_SET) && !defined(CPU_SETSIZE)
+#define CPU_SETSIZE 64
+typedef struct { unsigned long __bits[CPU_SETSIZE / (8 * sizeof(unsigned long))]; } cpu_set_t;
+#define CPU_ZERO(set) ((set)->__bits[0] = 0UL)
+#define CPU_SET(cpu, set) ((void)((unsigned)(cpu) < CPU_SETSIZE ? ((set)->__bits[0] |= 1UL << (cpu)) : 0UL))
+#define CPU_CLR(cpu, set) ((void)((unsigned)(cpu) < CPU_SETSIZE ? ((set)->__bits[0] &= ~(1UL << (cpu))) : 0UL))
+#define CPU_ISSET(cpu, set) ((unsigned)(cpu) < CPU_SETSIZE && (((set)->__bits[0] >> (cpu)) & 1UL))
+#define CPU_COUNT(set) __builtin_popcountl((set)->__bits[0])
+int pthread_setaffinity_np(pthread_t thread, size_t size, const cpu_set_t* set);
+int pthread_getaffinity_np(pthread_t thread, size_t size, cpu_set_t* set);
+int sched_setaffinity(pid_t pid, size_t size, const cpu_set_t* set);
+int sched_getaffinity(pid_t pid, size_t size, cpu_set_t* set);
+#endif
+
 /* NXC_STRICT=1: calls that cannot work on this platform warn at compile time; NXC_STRICT=2: they are errors. */
 #if defined(NXC_STRICT) && NXC_STRICT
 #if NXC_STRICT >= 2

@@ -3,7 +3,7 @@
 Complete public symbol index for `<nexvyn/*.h>` (Native SDK `1.5`, frozen ABI `v1`).
 Every row maps a public function, header-only inline helper, capability macro, struct, enum, or callback typedef to its header, Native SDK version, requirement, and full documentation section in [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#native-c-api-reference).
 
-- **Count:** 459 public header declarations across 34 headers (`nxn_base.h` and `nexvyn_native.h` hold the base types, version macros and error codes; see the Error codes link below; internal double-underscore header helpers such as `nxn__struct_init` and `nxn_os__*` are omitted because they are private implementation details).
+- **Count:** 462 public header declarations across 34 headers (`nxn_base.h` and `nexvyn_native.h` hold the base types, version macros and error codes; see the Error codes link below; internal double-underscore header helpers such as `nxn__struct_init` and `nxn_os__*` are omitted because they are private implementation details).
 - **Error codes & manifest keys:** see [Error codes](../Guides/NATIVE_KIT.md#error-codes-nxn_result-nxn_baseh), [Native manifest keys](../Guides/NATIVE_KIT.md#native-manifest-keys-appjson), and [NXVAPP_FORMAT.md](../Guides/NXVAPP_FORMAT.md).
 - **Compatibility layer:** see [NATIVE_COMPAT.md](../Guides/NATIVE_COMPAT.md).
 
@@ -89,6 +89,12 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `NXN_CAP_VM_AUTO_COMMIT` | capability macro | `nxn_app.h` | 1.4 | `native.windowedFaultHandler` + `"fault"` grant | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `NXN_CAP_APP_BUSY` | capability macro | `nxn_app.h` | 1.5 | Capability bit (`nxn_caps.features`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `NXN_CAP_POWER_THERMAL` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.1) | Capability bit (`nxn_caps.features`), real hardware only | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP_THREAD_AFFINITY` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.4) | Capability bit (`nxn_caps.features`), bit 46 | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP_THREAD_CLASS` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.4) | Capability bit (`nxn_caps.features`), bit 47 | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP_PERF_CPU_HEAVY` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.4) | Capability bit (`nxn_caps.features`), bit 48, real hardware only | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP_WINDOW_MODE_GET` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.4) | Capability bit (`nxn_caps.features`), bit 49 | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP2_CAPS_V2` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.4) | Capability bit (`nxn_caps.features2`), bit 64 | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
+| `NXN_CAP2_APP_OPEN` | capability macro | `nxn_app.h` | 1.5 (OS 1.5.4) | Capability bit (`nxn_caps.features2`), bit 65 | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `nxn_init_params` | struct | `nxn_app.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `nxn_caps` | struct | `nxn_app.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
 | `nxn_info` | struct | `nxn_app.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#app-nxn_apph-nxn_app_apih) |
@@ -127,6 +133,8 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_caps_gfx_version` | inline helper | `nxn_caps.h` | 1.2 | Header-only (`nxn_caps_get`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#caps-nxn_capsh) |
 | `nxn_gfx_api_query` | inline helper | `nxn_caps.h` | 1.2 | Header-only (`nxn_caps_get`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#caps-nxn_capsh) |
 | `nxn_capability` | enum | `nxn_caps.h` | 1.2 | Header-only (`nxn_caps_get`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#caps-nxn_capsh) |
+| `nxn_caps_has` | inline helper | `nxn_caps.h` | 1.5 (OS 1.5.4) | Header-only (filled `nxn_caps`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#caps-nxn_capsh) |
+| `NXN_QUERY_CAP_BIT` | inline helper | `nxn_caps.h` | 1.5 (OS 1.5.4) | Header-only (`nxn_capability_query`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#caps-nxn_capsh) |
 | `nxn_cpu_info_get` | function (`NXN_API`) | `nxn_cpu.h` | 1.3 | Always (1.3 host) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#cpu-nxn_cpuh) |
 | `nxn_cpu_info` | struct | `nxn_cpu.h` | 1.3 | Always (1.3 host) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#cpu-nxn_cpuh) |
 | `nxn_dialog` | function (`NXN_API`) | `nxn_dialog.h` | 1.2 | `NXN_CAP_DIALOG` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#dialog-nxn_dialogh) |
@@ -382,7 +390,7 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_pi_ev_type` | enum | `nxn_port_input.h` | 1.2 | Header-only | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#port_input-nxn_port_inputh) |
 | `nxn_pi_bind_kind` | enum | `nxn_port_input.h` | 1.2 | Header-only | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#port_input-nxn_port_inputh) |
 | `nxn_power_get` | function (`NXN_API`) | `nxn_power.h` | 1.2 | `NXN_CAP_POWER_STATE` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#power-nxn_powerh) |
-| `nxn_power_perf_hint` | function (`NXN_API`) | `nxn_power.h` | 1.5 | Windowed (`perf.loadBoost` & `perf.official`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#power-nxn_powerh) |
+| `nxn_power_perf_hint` | function (`NXN_API`) | `nxn_power.h` | 1.5 | Windowed (`perf.loadBoost` & `perf.official`); `NXN_PERF_CPU_HEAVY` (OS 1.5.4): `NXN_CAP_PERF_CPU_HEAVY` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#power-nxn_powerh) |
 | `nxn_power` | struct | `nxn_power.h` | 1.2 | `NXN_CAP_POWER_STATE` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#power-nxn_powerh) |
 | `nxn_perf_hint` | enum | `nxn_power.h` | 1.5 | Windowed (`perf.loadBoost` & `perf.official`) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#power-nxn_powerh) |
 | `nxn_provider_info` | struct | `nxn_provider.h` | 1.2 | `runtime.providerLoader` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#provider-nxn_providerh) |
@@ -417,6 +425,10 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_clock_kind` | enum | `nxn_sys.h` | 1.5 (OS 1.5.1) | `NXN_CAP_POWER_THERMAL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_start` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_join` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_cpu_worker_mask` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_AFFINITY` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_thread_set_affinity` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_AFFINITY` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_thread_set_priority` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_CLASS` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_thread_class` | enum | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP_THREAD_CLASS` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_log` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_log_write` | function (`NXN_API`) | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_perm_query` | function (`NXN_API`) | `nxn_sys.h` | 1.1 | `NXN_CAP_PERMISSIONS` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
@@ -437,6 +449,13 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_thread_hint_host_request` | function (`NXN_API`) | `nxn_sys.h` | 1.2 | Windowed | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_cpu_ns` | function (`NXN_API`) | `nxn_sys.h` | 1.3 | Windowed | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_hint_request` | function | `nxn_sys.h` | 1.2 | Windowed | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_app_launch` | function | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` (kit function; `NXN_ERR_UNSUPPORTED` on an older OS) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_os_open` | function | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` (kit function; `NXN_ERR_UNSUPPORTED` on an older OS) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_launch_arg_get` | function | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` (kit function; `NXN_ERR_UNSUPPORTED` on an older OS) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_app_launch_host` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_launch_arg_get_host` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_os_open_host` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `NXN_LAUNCH_ARG_MAX` | macro | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_QUERY_APP_OPEN` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_memory_budget` | struct | `nxn_sys.h` | 1.2 | `NXN_CAP_MEMORY_BUDGET` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread` | struct | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_params` | struct | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
@@ -446,6 +465,9 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_pick_kind` | enum | `nxn_sys.h` | 1.1 | `NXN_CAP_PICKER` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_hint_priority` | enum | `nxn_sys.h` | 1.2 | Windowed | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_thread_fn` | callback typedef | `nxn_sys.h` | 1.0 | Always | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_counter_set` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP2_TRACE` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_trace_begin` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP2_TRACE` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
+| `nxn_trace_end` | function (`NXN_API`) | `nxn_sys.h` | 1.5 (OS 1.5.4) | `NXN_CAP2_TRACE` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#sys-nxn_sysh) |
 | `nxn_ui_tokens_get` | function (`NXN_API`) | `nxn_ui.h` | 1.1 | `NXN_CAP_UI_TOKENS` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#ui-nxn_uih) |
 | `nxn_ui_font_get` | function (`NXN_API`) | `nxn_ui.h` | 1.1 | `NXN_CAP_UI_TOKENS` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#ui-nxn_uih) |
 | `nxn_ui_icon_code` | function (`NXN_API`) | `nxn_ui.h` | 1.1 | `NXN_CAP_UI_TOKENS` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#ui-nxn_uih) |
@@ -470,5 +492,7 @@ Every row maps a public function, header-only inline helper, capability macro, s
 | `nxn_vm_range` | struct | `nxn_vm.h` | 1.4 | Windowed (`NXN_CAP_VM_AUTO_COMMIT` for auto-commit) | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#vm-nxn_vmh) |
 | `nxn_window_set_title` | function (`NXN_API`) | `nxn_window.h` | 1.2 | `NXN_CAP_WINDOW_CTL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#window-nxn_windowh) |
 | `nxn_window_set_mode` | function (`NXN_API`) | `nxn_window.h` | 1.2 | `NXN_CAP_WINDOW_CTL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#window-nxn_windowh) |
+| `nxn_window_get_mode` | function (`NXN_API`) | `nxn_window.h` | 1.5 (OS 1.5.4) | `NXN_CAP_WINDOW_MODE_GET` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#window-nxn_windowh) |
+| `nxn_window_state` | struct | `nxn_window.h` | 1.5 (OS 1.5.4) | `NXN_CAP_WINDOW_MODE_GET` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#window-nxn_windowh) |
 | `nxn_window_set_modified` | function (`NXN_API`) | `nxn_window.h` | 1.2 | `NXN_CAP_WINDOW_CTL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#window-nxn_windowh) |
 | `nxn_window_mode` | enum | `nxn_window.h` | 1.2 | `NXN_CAP_WINDOW_CTL` | [NATIVE_KIT.md](../Guides/NATIVE_KIT.md#window-nxn_windowh) |

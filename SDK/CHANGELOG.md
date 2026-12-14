@@ -5,7 +5,25 @@ where marked, from the headers and tools in this folder. Browser, App Market and
 the app SDK are left out; see the release notes for them. Current numbers: Nexvyn OS **1.5.1**, SDK **1.16**,
 Native SDK **1.5**, native ABI **v1** (`VERSION.json`). Older SDK history: [Guides/SDK_VERSIONS.md](Guides/SDK_VERSIONS.md).
 
-## 1.5.3 (Native SDK 1.5, candidate)
+## 1.5.4 (Native SDK 1.5, candidate)
+
+Host tests and OS build passed; nothing ran on a console yet. All additions are add-only on ABI v1 (capability bits 46 to 49, and bits 64 and 65 in the new `features2`); a module that imports a new function directly needs Nexvyn OS 1.5.4, so check the bit and keep `minNative` as before.
+
+- GL frame pacing (`native.framePacingAuto`, on by default): a GL app whose work per frame does not fit in the display slot runs one frame ahead instead of waiting for the desktop each swap, so it no longer falls to 30 or 20 fps. Nothing to change in the app.
+- Vulkan: zero-copy present is checked against a read-back copy before it is used (`native.vkZeroCopyVerify`); an app may open a GL display after its Vulkan device is gone (`native.vkGlAfterVulkan`). See `Guides/NATIVE_GRAPHICS.md`.
+- Compat `sysconf(_SC_NPROCESSORS_ONLN)` reports the cores app threads may use (3, or 2 with the `app` worker setting) instead of the process mask's 4; rebuild against the 1.5.4 compat layer.
+- `nxn_cpu_worker_mask` and `nxn_thread_set_affinity` (`nxn_sys.h`, `NXN_CAP_THREAD_AFFINITY` bit 46): place any app thread on cores 1 and 2; `NULL` is the calling thread, so pthreads and `std::thread` threads can place themselves. A mask with core 0 or 3 returns `NXN_ERR_DENIED`.
+- `nxn_thread_set_priority` and `nxn_thread_class` (`NXN_CAP_THREAD_CLASS` bit 47): worker (0x3B, time-sliced), app (0x2E), audio (0x2D); `nxn_thread_params` gets `class_given` / `thread_class` at its end.
+- Compat layer (rebuild to get it): `cpu_set_t`, `CPU_*`, `pthread_setaffinity_np`, `pthread_getaffinity_np`, `sched_setaffinity`, `sched_getaffinity` map to the calls above (weak imports: `ENOSYS` on an older system).
+- `nxn_power_perf_hint(NXN_PERF_CPU_HEAVY)` (`NXN_CAP_PERF_CPU_HEAVY` bit 48, real hardware only): the official CPU-heavy configuration (CPU 1224 MHz; GPU 691.2 docked / 230.4 handheld) while the app is focused. No overclock, no consent.
+- `nxn_window_get_mode` (`nxn_window.h`, `NXN_CAP_WINDOW_MODE_GET` bit 49): the window's mode and content size. The OS already reopens each window in its last mode.
+- `NXN_DIR_DOCUMENTS` (`nxn_fs.h`, `NXN_CAP2_DOCUMENTS` bit 67, `NXN_QUERY_DOCUMENTS`): your own visible folder `Documents/<app name>` for files the user makes (exports, screenshots, projects). `nxn_save_path` of an app that is new on 1.5.4 returns `Saved Games/<app name>` instead of the hidden data folder; an app that already had data keeps its old path (decided once, never moved). Settings stay in `NXN_DIR_DATA`. The folder name is the manifest's default name and never follows the language. Clear data and uninstall keep both folders. On an older system `NXN_DIR_DOCUMENTS` answers `NXN_ERR_INVALID`: query the capability, else use `NXN_DIR_DATA`.
+- Open, launch and receive files (`NXN_QUERY_APP_OPEN`, capability bit 65, `NXN_CAP2_APP_OPEN`): a windowed app's `app.json` `"fileTypes"` now count (Files and Open With offer the app); the file's path arrives as `argv[1]` and through `nxn_launch_arg_get`, and a file opened while the app runs as `NXN_EVENT_OPEN`. `nxn_app_launch(id, arg)` opens another app, `nxn_os_open(path_or_url)` opens a path, an `nxv://` link or an http(s) URL (the Browser) with the system; private paths return `NXN_ERR_DENIED`, texts are at most `NXN_LAUNCH_ARG_MAX` (1024) bytes. The three are kit functions over weak imports: `NXN_ERR_UNSUPPORTED` on an older OS, so no `minNative` change is needed. Rebuild against the 1.5.4 kit to get them.
+- `nxn_trace_begin`, `nxn_trace_end`, `nxn_counter_set` (`nxn_sys.h`, `NXN_CAP2_TRACE` bit 66): named timing spans and counters of your own code, shown as rows in the performance overlay and in the app log with `native.threadStats`. Setting `native.trace` (default on) turns them off.
+- Capability space v2: `nxn_caps` gets `features2` at its end (48 bytes; capability bits 64-127, `NXN_CAP2_*`) for the capabilities after bit 63. Test any capability by name with `nxn_capability_query(NXN_QUERY_...)` or the new `nxn_caps_has(&caps, NXN_QUERY_...)`; `NXN_QUERY_CAP_BIT(n)` reaches a raw bit. `NXN_CAP2_CAPS_V2` (bit 64) says the system fills `features2`; an older system leaves it 0, and an app built with the 40-byte struct is unaffected.
+- Crash reports: the kind comes from the ESR class (a trapped `cntvct_el0` read says "trapped system register access: CNTVCT_EL0"), and addresses in the app's `.nxvlib` libraries and JIT buffers read `lib:<file>+0x...` / `jit#<n>+0x...`. Read time with `cntpct_el0` / `armGetSystemTick`, never `cntvct_el0`.
+
+## 1.5.3 (Native SDK 1.5, published 2026-12-09)
 
 Host tests and OS build passed; nothing ran on a console yet. No ABI change.
 
@@ -16,7 +34,7 @@ Speed only; no new symbol, no ABI change, ABI v1 stays add-only. Rebuild an app 
 - Compat layer: `fopen` of a regular file in a full-screen app now sets a 64 KiB stdio buffer (read, `+`) or 32 KiB (`w`, `a`). A windowed app already got this from Nexvyn OS. `setvbuf` called by the app afterwards still wins.
 - Nexvyn OS side (no app change needed): a windowed app opening a file for write or append gets a 32 KiB buffer (was 1 KiB); `.nxvapp` install is faster (see the release notes).
 
-## 1.5.1 (Native SDK 1.5, candidate)
+## 1.5.1 (Native SDK 1.5, published 2026-12-08)
 
 Host tests, OS build and emulator runs passed; nothing ran on a console yet. All additions are add-only on ABI v1.
 

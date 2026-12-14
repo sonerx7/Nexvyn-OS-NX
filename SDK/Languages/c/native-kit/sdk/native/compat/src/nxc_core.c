@@ -217,6 +217,11 @@ long sysconf(int name) {
         case _SC_PAGESIZE: return (long)NXC_PAGE;
         case _SC_NPROCESSORS_CONF:
         case _SC_NPROCESSORS_ONLN: {
+            /* OS 1.5.4 and later set NXN_APP_CPUS at app start: the cores the app's pthreads may use under the
+             * owner's native.workerAffinity (free 3, app or pinned 2). Older hosts and standalone runs: the process
+             * mask, which may include core 3 (the system's). */
+            const char *cpus = getenv("NXN_APP_CPUS");
+            if (cpus && cpus[0] >= '1' && cpus[0] <= '4' && !cpus[1]) return (long)(cpus[0] - '0');
             u64 mask = info(InfoType_CoreMask);
             long n = 0;
             for (; mask; mask >>= 1) n += (long)(mask & 1);

@@ -17,6 +17,9 @@ Rules that hold for every item:
 - Check the capability bit first (`nxn_caps_get`, field `features`, `NXN_CAP_*`; or `nxn_capability_query` from
   `nxn_caps.h` for the JIT, guard, fault, TLS, GL, GLES, NexGFX, Vulkan and auto-commit queries). Keep a slower path
   for `NXN_ERR_UNSUPPORTED`.
+- Capabilities added from Nexvyn OS 1.5.4 on live in `features2` (`NXN_CAP2_*`, bits 64-127). Test them by name with
+  `nxn_capability_query(NXN_QUERY_...)` or `nxn_caps_has(&caps, NXN_QUERY_...)`; an older system answers
+  `NXN_ERR_UNSUPPORTED` (it never writes `features2`).
 - A stand-alone `.nro` returns `NXN_ERR_UNSUPPORTED` for most windowed-only calls.
 - Set `"minNative"` in `app.json` to the version of the newest call you use.
 - Headers are under `<nexvyn/...>`; `<nexvyn/nexvyn_native.h>` includes the common ones.
@@ -79,9 +82,11 @@ and the x17 rule: [Native VM, JIT and fault traps](NATIVE_VM_AND_FAULTS.md).
 | Threads | `nxn_sys.h` | `nxn_thread_start`, `nxn_thread_join` | not stated | not stated |
 | CPU info | `nxn_cpu.h` | `nxn_cpu_info_get` | add-on after ABI v1 | host; timing probes in the `thread_timing` example, console numbers not measured |
 | Thread hints | `nxn_sys.h` | `nxn_thread_hint_request` (`NXN_THREAD_HINT_NORMAL`, `NXN_THREAD_HINT_THROUGHPUT`) | not stated | not stated |
+| Thread placement and class (`NXN_CAP_THREAD_AFFINITY`, `NXN_CAP_THREAD_CLASS`) | `nxn_sys.h` | `nxn_cpu_worker_mask`, `nxn_thread_set_affinity`, `nxn_thread_set_priority` (`NXN_THREAD_CLASS_WORKER`, `_APP`, `_AUDIO`); compat `pthread_setaffinity_np`, `sched_setaffinity` | OS 1.5.4 | host; emulator run in the 1.5.4 notes; console `NOT_RUN` |
 | Thread CPU time | `nxn_sys.h` | `nxn_thread_cpu_ns` | N6 add-on | not stated; zero where the kernel does not report it |
 | Busy signal (`NXN_CAP_APP_BUSY`) | `nxn_app.h` | `nxn_app_busy` | Native 1.5 | host; console `NOT_RUN` |
 | Performance hint | `nxn_power.h` | `nxn_power_perf_hint` (`NXN_PERF_NORMAL`, `NXN_PERF_LOADING`) | Native 1.5 | host; console `NOT_RUN` (the guides disagree on emulator runs: treat as not run) |
+| CPU-heavy official profile (`NXN_CAP_PERF_CPU_HEAVY`) | `nxn_power.h` | `nxn_power_perf_hint(NXN_PERF_CPU_HEAVY)`: CPU 1224 MHz, lower GPU, no overclock | OS 1.5.4 | host; emulator: `NXN_ERR_UNSUPPORTED`; console `NOT_RUN` |
 | Power state (`NXN_CAP_POWER_STATE`) | `nxn_power.h` | `nxn_power_get`, `NXN_EVENT_POWER` | Native 1.2 | not stated |
 
 - `nxn_thread_start` starts a worker with a name that shows in crash records; core 3 belongs to the system.
@@ -135,8 +140,12 @@ if (nxn_memory_budget_get(&mb) == NXN_OK && mb.available_bytes < 2 * (uint64_t)c
 | Vulkan (`NXN_CAP_VULKAN`) | `nxn_vk.h` | `nxn_vk_available`, `nxn_vk_proc` | Native 1.2 | console: the canary example and a GPU load test passed; ports that use it are not confirmed |
 | NexGFX (`NXN_CAP_NEXGFX`) | `nexgfx_native.h` | `ngfx_*` | Native 1.1 | not stated |
 | Window control (`NXN_CAP_WINDOW_CTL`) and fullscreen | `nxn_window.h` | `nxn_window_set_title`, `nxn_window_set_mode` (`NXN_WIN_NORMAL`, `_MAXIMIZED`, `_FULLSCREEN`), `nxn_window_set_modified` | Native 1.2 | not stated |
+| Window mode read (`NXN_CAP_WINDOW_MODE_GET`) | `nxn_window.h` | `nxn_window_get_mode` (mode and content size) | OS 1.5.4 | host; emulator run in the 1.5.4 notes |
+| User-visible folders (`NXN_CAP2_DOCUMENTS`, bit 67, `NXN_QUERY_DOCUMENTS`) | `nxn_fs.h`, `nxn_sys.h` | `NXN_DIR_DOCUMENTS` in `nxn_fs_*` (`Documents/<app name>`); `nxn_save_path` returns `Saved Games/<app name>` for a new app | OS 1.5.4 | host test only; not run on a console |
+| Open, launch, receive files (`NXN_QUERY_APP_OPEN`, bit 65) | `nxn_sys.h`, `nxn_event.h`, `app.json` `fileTypes` | `nxn_app_launch`, `nxn_os_open`, `nxn_launch_arg_get`, `NXN_EVENT_OPEN`, `argv[1]` | OS 1.5.4 | host tests; emulator fixture in the 1.5.4 notes; not run on a console |
+| Trace markers and counters (`NXN_CAP2_TRACE`, bit 66) | `nxn_sys.h` | `nxn_trace_begin`, `nxn_trace_end`, `nxn_counter_set` | OS 1.5.4 | host test only; not run on a console |
 | Fullscreen pause | `app.json` | `"fullscreenPause": true` | not stated | about 18 MiB freed, measured in the emulator |
-| Events | `nxn_event.h` | `nxn_event_poll` (`NXN_EVENT_RESIZE`, `_QUIT`, `_FOCUS`, `_DOCK`, `_SUSPEND`, `_RESUME`, `_THEME`, `_MENU`, `_POWER`, `_LANGUAGE`) | Native 1.0 to 1.2 | not stated |
+| Events | `nxn_event.h` | `nxn_event_poll` (`NXN_EVENT_RESIZE`, `_QUIT`, `_FOCUS`, `_DOCK`, `_SUSPEND`, `_RESUME`, `_THEME`, `_MENU`, `_POWER`, `_LANGUAGE`, `_OPEN` from OS 1.5.4) | Native 1.0 to 1.2 | not stated |
 
 ```c
 nxn_display* d = NULL; uint32_t w = 0, h = 0;

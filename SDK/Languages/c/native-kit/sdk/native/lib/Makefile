@@ -27,7 +27,7 @@ CFLAGS  := -g -std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-format-truncat
 # implements the host imports. This archive carries the module identity, runtime support and kit shims.
 WIN_TARGET := $(HERE)libnexvyn_window.a
 WIN_OBJS   := $(BUILD)/win/nxwin_support.o $(BUILD)/win/nxwin_gles.o $(BUILD)/win/nxwin_glcore.o
-WIN_OBJS   += $(BUILD)/win/nxn_thread_hint.o
+WIN_OBJS   += $(BUILD)/win/nxn_thread_hint.o $(BUILD)/win/nxn_open.o
 ifeq ($(NEXVYN_LTO),1)
 # base_tools supplies gcc-ar. Fat objects also carry machine code for non-GCC links.
 CFLAGS += -flto=auto -ffat-lto-objects
@@ -60,6 +60,10 @@ $(WIN_CONFIG):
 	@touch $@
 
 $(BUILD)/win/nxn_thread_hint.o: $(HERE)src/nxn_thread_hint.c $(wildcard $(HERE)../include/nexvyn/*.h)
+	@mkdir -p $(BUILD)/win
+	$(CC) $(WIN_CFLAGS) -DNEXVYN_WINDOWED=1 -c $< -o $@
+
+$(BUILD)/win/nxn_open.o: $(HERE)src/nxn_open.c $(wildcard $(HERE)../include/nexvyn/*.h)
 	@mkdir -p $(BUILD)/win
 	$(CC) $(WIN_CFLAGS) -DNEXVYN_WINDOWED=1 -c $< -o $@
 

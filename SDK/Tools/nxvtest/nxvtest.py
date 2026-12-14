@@ -343,7 +343,7 @@ def install_into(slot, cfg, nro):
     return ids, os.path.join(sdroot, "switch", "NexvynOS.nro")
 
 
-# Emulator-only Vulkan switches, the same ones the OS team's own Vulkan runs use. Ryujinx cannot run the OS
+# Emulator-only Vulkan switches, the same ones the OS team's own Vulkan runs use. The test emulator cannot run the OS
 # Vulkan probe's fill/copy submit (the probe dies at step=fence/submit), so the probe uses an empty submit; the
 # OS ignores both flags on real hardware. "vulkan" must be the number 1: the OS ignores true.
 VULKAN_EMULATOR_SETTINGS = {"vulkan": 1, "vkProbeEmptySubmit": True, "vkVaSplitAssist": True}
