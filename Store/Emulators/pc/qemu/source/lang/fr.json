@@ -58,7 +58,8 @@
     "snapshots_no": "Les instantanés demandent une image de disque qcow2",
     "never": "Jamais",
     "none": "Aucun",
-    "snapshots_no_short": "Disque qcow2 requis"
+    "snapshots_no_short": "Disque qcow2 requis",
+    "direct_linux": "Linux, direct (sans menu)"
   },
   "welcome": {
     "title": "Bienvenue dans QEMU",
@@ -98,7 +99,26 @@
     "profile": "Profil prêt",
     "input": "Mode manette",
     "move_keys": "Touches de déplacement",
-    "input_hint": "Bureau : les sticks déplacent le pointeur et envoient les flèches, ZR et ZL cliquent. Jeu : les sticks et A, B, X, Y servent de joystick PC pour les jeux DOS. ZL + Moins change de mode pendant l'exécution."
+    "input_hint": "Bureau : les sticks déplacent le pointeur et envoient les flèches, ZR et ZL cliquent. Jeu : les sticks et A, B, X, Y servent de joystick PC pour les jeux DOS. ZL + Moins change de mode pendant l'exécution.",
+    "reset_defaults": "Réinitialiser",
+    "reset_done": "Les réglages de la machine sont revenus aux valeurs par défaut.",
+    "ram_high": "Plus de 1 Go : démarrez-la avec peu d'autres applis ouvertes.",
+    "controller": "Manette",
+    "network": "Réseau",
+    "net_on": "Accès Internet",
+    "nic": "Carte réseau",
+    "net_hint": "L'invité obtient son adresse par DHCP et va en ligne via la connexion de la console (réseau en mode utilisateur, autorisation réseau de l'appli requise). Le ping ne marche pas. Vide : le système résout les noms. Une adresse comme 1.1.1.1 y envoie les requêtes DNS de l'invité.",
+    "advanced": "Avancé",
+    "kernel": "Noyau Linux",
+    "initrd": "Disque RAM initial",
+    "append": "Ligne de commande du noyau",
+    "kernel_hint": "Le démarrage Linux direct saute le menu de démarrage. Un chemin de fichier, ou iso:<chemin> pour un fichier de l'image CD. Vide = démarrer depuis les lecteurs dans l'ordre de démarrage.",
+    "serial_log": "Journal du port série",
+    "serial_log_hint": "Écrit la sortie COM1 de l'invité dans logs/<machine>-serial.txt du dossier de données de l'appli, pour le dépannage.",
+    "disk_bus": "Bus du disque dur",
+    "perf_mode": "Mode performance",
+    "perf_mode_hint": "Demande au système son profil CPU intensif pendant que cette machine tourne : invité plus rapide, horloge GPU plus basse, batterie plus sollicitée. Désactivé par défaut.",
+    "dns": "Serveur DNS (vide = système)"
   },
   "os": {
     "generic": "PC",
@@ -231,7 +251,7 @@
     "tips_body": "QEMU fait tourner une machine par session : arrêter la machine ferme QEMU. Utilisez Éteindre dans le menu pour que l'invité s'arrête proprement. Le processeur est émulé, donc les systèmes de bureau modernes sont lents ; DOS, KolibriOS, FreeDOS et les petits Linux marchent le mieux.",
     "about": "À propos de QEMU",
     "known_issues": "Limites connues",
-    "known_issues_body": "Pas de réseau ni de carte son dans l'invité. Les instantanés exigent une image disque qcow2. QEMU exécute une machine par session : arrêter une machine ferme l'app ; rouvrez QEMU pour en démarrer une autre. Le processeur est émulé, les grands systèmes modernes sont donc lents.",
+    "known_issues_body": "Pas de carte son dans l'invité ; réseau seulement avec Accès Internet activé dans Modifier > Réseau. Les instantanés exigent une image disque qcow2. QEMU exécute une machine par session : arrêter une machine ferme l'app ; rouvrez QEMU pour en démarrer une autre. Le processeur est émulé, les grands systèmes modernes sont donc lents.",
     "controls_body": "Clavier : chaque touche va à l'invité. Alt+Entrée : plein écran. F12 : menu de la machine.\nSouris : déplace le pointeur de l'invité.\nManette : croix = flèches, stick gauche = pointeur, stick droit = molette, + = menu, ZL + + = plein écran.\nTactile : toucher = clic, glisser = déplacer le pointeur, deux doigts = clic droit.",
     "dpad_lstick": "D-pad / stick gauche",
     "r3_rstick": "R3 + stick droit",
@@ -281,7 +301,9 @@
     "reset_body": "Réinitialiser la machine maintenant ? Le travail non enregistré dans l'invité sera perdu.",
     "stop_body": "Arrêter la machine et fermer QEMU ? Le travail non enregistré dans l'invité sera perdu.",
     "reset_all_title": "Réinitialiser tous les réglages",
-    "reset_all_body": "Remettre tous les réglages par défaut, y compris les boutons de la manette ? Vos machines, leurs images disque et la langue ne changent pas."
+    "reset_all_body": "Remettre tous les réglages par défaut, y compris les boutons de la manette ? Vos machines, leurs images disque et la langue ne changent pas.",
+    "reset_vm_title": "Réinitialiser la machine",
+    "reset_vm_body": "Remettre les réglages de « {0} » aux valeurs de sa création (OS Market ou assistant) ? Le nom et les images disque et CD restent."
   },
   "game": {
     "updates": "{0} mises à jour d'écran/s",
@@ -303,7 +325,9 @@
     "disk_copy": "Le disque de démonstration n'a pas pu être copié dans le dossier de données de l'app. Libérez de l'espace sur la carte SD et réessayez.",
     "start_failed": "QEMU n'a pas pu démarrer cette machine. La raison donnée par QEMU s'affiche ci-dessous.",
     "restart_needed": "QEMU peut démarrer une machine par session de l'app. Fermez QEMU et rouvrez-le pour démarrer une machine.",
-    "disk_open_failed": "QEMU n'a pas pu ouvrir l'image disque en écriture (raison ci-dessous). Rouvrez QEMU : cette machine démarrera alors avec son disque en lecture seule, et les modifications faites dans la machine ne seront pas enregistrées."
+    "disk_open_failed": "QEMU n'a pas pu ouvrir l'image disque en écriture (raison ci-dessous). Rouvrez QEMU : cette machine démarrera alors avec son disque en lecture seule, et les modifications faites dans la machine ne seront pas enregistrées.",
+    "boot_file_missing": "Le noyau Linux ou le disque RAM de cette machine est introuvable. Vérifiez Modifier > Avancé et l'image CD.",
+    "not_enough_memory": "Pas assez de mémoire libre pour cette machine. Réduisez sa mémoire dans Modifier ou fermez d'autres applis."
   },
   "mb": {
     "machine": "Machine",
@@ -358,7 +382,9 @@
   "notice": {
     "disk_read_only": "Le disque est en lecture seule pour cette session : les modifications ne sont pas enregistrées.",
     "mode_desktop": "Manette : mode bureau (clavier et souris)",
-    "mode_game": "Manette : mode jeu (joystick)"
+    "mode_game": "Manette : mode jeu (joystick)",
+    "open_missing": "Le fichier ouvert est illisible.",
+    "open_while_running": "Arrêtez d'abord la machine en cours, puis rouvrez l'image."
   },
   "header": {
     "library": "Bibliothèque",
@@ -378,7 +404,7 @@
     "included": "Inclus, sans téléchargement",
     "licence": "Licence",
     "boot": "Temps de démarrage",
-    "boot_value": "environ {0} s",
+    "boot_value": "jusqu'à environ {0} s",
     "boot_unknown": "non mesuré",
     "expect": "Tourne comme un PC émulé : pas d'accélération 3D, vitesse d'un ancien PC.",
     "get": "Obtenir",
@@ -402,7 +428,18 @@
     "err_space": "Espace libre insuffisant sur la carte mémoire.",
     "err_checksum": "Le fichier téléchargé est corrompu (somme de contrôle incorrecte). Il a été supprimé ; réessayez.",
     "err_unpack": "L'archive n'a pas pu être décompressée.",
-    "err_io": "Un fichier n'a pas pu être écrit sur la carte mémoire."
+    "err_io": "Un fichier n'a pas pu être écrit sur la carte mémoire.",
+    "ram_badge": "RAM {0} Mo",
+    "heavy": "Lourd",
+    "fast": "Rapide",
+    "internet": "Internet",
+    "get_size": "Obtenir ({0})",
+    "no_room": "Il faut {0} libres sur la carte, {1} libres actuellement.",
+    "free": "Espace libre : {0}.",
+    "phase_prepare": "Préparation de la machine...",
+    "info": "Infos",
+    "homepage": "Site web",
+    "source": "Téléchargement"
   },
   "move": {
     "arrows": "Touches fléchées",
@@ -416,7 +453,7 @@
     "win9x": "Classe Windows 9x",
     "win9x_hint": "Pentium III, 128 Mo, vidéo Cirrus, souris",
     "linux": "Linux léger",
-    "linux_hint": "CPU 64 bits, 256 Mo, deux CPU, pointeur tablette",
+    "linux_hint": "CPU 64 bits, 512 Mo, un CPU, pointeur tablette",
     "hobby": "OS amateur",
     "hobby_hint": "CPU 64 bits, 128 Mo, un CPU, pointeur tablette",
     "game": "Lancer un jeu",
@@ -450,5 +487,15 @@
     "next": "Suivant",
     "create": "Créer",
     "created": "{0} a été créé"
+  },
+  "nic": {
+    "e1000": "Intel PRO/1000 (e1000)",
+    "rtl8139": "Realtek RTL8139",
+    "virtio": "virtio-net (le plus rapide, Linux)",
+    "ne2k": "NE2000 ISA (DOS)"
+  },
+  "disk_bus": {
+    "ide": "IDE (tout système)",
+    "virtio": "virtio-blk (plus rapide, Linux)"
   }
 }

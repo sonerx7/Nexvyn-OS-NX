@@ -1,9 +1,27 @@
 # QEMU (PC Emulator)
 
-QEMU 11.1.4 for Nexvyn OS 1.5.1: a PC system emulator built from the stable
+QEMU 11.1.4 for Nexvyn OS 1.5.1 and later (11.3.0): a PC system emulator built from the stable
 QEMU source with the Nexvyn platform patches. The app uses the x86_64 softmmu
 target, SeaBIOS and the TCG JIT (`grants: ["jit"]`). Its own window shows the
 guest; there is no SDL2 frontend.
+
+Release 11.3.0: real systems, direct Linux boot, guest network, settings.
+Linux in 11.2.0 waited at the CD's own boot menu (ISOLINUX timeouts, Alpine's
+prompt) while its quiet kernel showed nothing. Linux machines now boot the
+kernel and initrd straight out of the CD (`-kernel/-initrd/-append`, files
+read from the ISO 9660 image), with a short command line for an emulated CPU.
+The vCPU runs as a worker-class thread on a worker core (OS 1.5.4). Guests get
+user-mode networking (libslirp 4.9.8, `deps/libslirp`): DHCP, DNS, TCP and UDP.
+Market systems send DNS to 1.1.1.1 (Edit > Network; empty = the console's
+resolver). In the test environment a Linux guest got its address, resolved
+example.com and loaded http://example.com/; the console-resolver path got no
+answer there. Not yet proven on a console. The OS Market lists real systems in five tabs with a
+screenshot, size, memory and speed badge per card, an Info sheet with the
+licence, and a progress line (percent, speed, stage, Cancel). Edit shows every
+machine setting on one screen; Reset to defaults restores the market or wizard
+profile. Machines live in the app's Documents folder (OS 1.5.4) and images
+opened from Files start the New machine wizard. The text-only boot toys
+(MikeOS, bootOS, bootBASIC, TetrOS) left the market.
 
 Release 11.2.1: stick fixes found by the 11.2.0 test gaps. Desktop mode: a radial
 dead zone (0.15) and full deflection from 0.92, speed from 4 % (small tilt, a
@@ -63,8 +81,8 @@ Release 11.1.11: rebuilt for Nexvyn OS 1.5.3 with faster reads of big files
 - While a machine runs, the menu bar changes or ejects the CD and changes the
   floppy.
 
-No external BIOS is required. Guest networking and audio are off in this release
-(the app itself uses the network only for OS Market downloads). A
+No external BIOS is required. Guest networking is user-mode and experimental
+(on per machine, Edit > Network); audio is off in this release. A
 large PC OS boots slower than on a desktop.
 
 ## Controls

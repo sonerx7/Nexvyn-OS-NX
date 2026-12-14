@@ -58,7 +58,8 @@
     "snapshots_no": "Las instantáneas requieren una imagen de disco qcow2",
     "never": "Nunca",
     "none": "Ninguna",
-    "snapshots_no_short": "Requieren disco qcow2"
+    "snapshots_no_short": "Requieren disco qcow2",
+    "direct_linux": "Linux, directo (sin menú)"
   },
   "welcome": {
     "title": "Te damos la bienvenida a QEMU",
@@ -98,7 +99,26 @@
     "profile": "Perfil listo",
     "input": "Modo del mando",
     "move_keys": "Teclas de movimiento",
-    "input_hint": "Escritorio: los sticks mueven el puntero y envían flechas, ZR y ZL hacen clic. Juego: los sticks y A, B, X, Y actúan como joystick de PC para juegos de DOS. ZL + Menos cambia el modo mientras la máquina funciona."
+    "input_hint": "Escritorio: los sticks mueven el puntero y envían flechas, ZR y ZL hacen clic. Juego: los sticks y A, B, X, Y actúan como joystick de PC para juegos de DOS. ZL + Menos cambia el modo mientras la máquina funciona.",
+    "reset_defaults": "Restablecer",
+    "reset_done": "Los ajustes de la máquina vuelven a los valores por defecto.",
+    "ram_high": "Más de 1 GB: iníciala con pocas apps abiertas.",
+    "controller": "Mando",
+    "network": "Red",
+    "net_on": "Acceso a internet",
+    "nic": "Tarjeta de red",
+    "net_hint": "El invitado obtiene su dirección por DHCP y sale a internet por la conexión de la consola (red en modo usuario, necesita el permiso de red de la app). Ping no funciona. Vacío: el sistema resuelve los nombres. Una dirección como 1.1.1.1 envía allí las consultas DNS del invitado.",
+    "advanced": "Avanzado",
+    "kernel": "Kernel Linux",
+    "initrd": "Disco RAM inicial",
+    "append": "Línea de comandos del kernel",
+    "kernel_hint": "El arranque directo de Linux omite el menú de arranque. Una ruta de archivo, o iso:<ruta> para un archivo dentro de la imagen de CD. Vacío = arrancar desde las unidades en el orden de arranque.",
+    "serial_log": "Registro del puerto serie",
+    "serial_log_hint": "Escribe la salida COM1 del invitado en logs/<máquina>-serial.txt de la carpeta de datos de la app, para diagnosticar problemas.",
+    "disk_bus": "Bus del disco duro",
+    "perf_mode": "Modo rendimiento",
+    "perf_mode_hint": "Pide al sistema su perfil de CPU intensiva mientras esta máquina funciona: invitado más rápido, reloj de GPU más bajo y más consumo de batería. Desactivado por defecto.",
+    "dns": "Servidor DNS (vacío = sistema)"
   },
   "os": {
     "generic": "PC",
@@ -231,7 +251,7 @@
     "tips_body": "QEMU ejecuta una máquina por sesión: detener la máquina cierra QEMU. Usa Apagar en el menú para que el invitado se cierre bien. El procesador se emula, así que los sistemas de escritorio modernos van lentos; DOS, KolibriOS, FreeDOS y los Linux pequeños funcionan mejor.",
     "about": "Acerca de QEMU",
     "known_issues": "Límites conocidos",
-    "known_issues_body": "Sin red ni tarjeta de sonido en el invitado. Las instantáneas necesitan una imagen de disco qcow2. QEMU ejecuta una máquina por sesión: detener una máquina cierra la app; abre QEMU de nuevo para iniciar otra. El procesador se emula, así que los sistemas modernos grandes van lentos.",
+    "known_issues_body": "Sin tarjeta de sonido en el invitado; red solo con Acceso a internet activado en Editar > Red. Las instantáneas necesitan una imagen de disco qcow2. QEMU ejecuta una máquina por sesión: detener una máquina cierra la app; abre QEMU de nuevo para iniciar otra. El procesador se emula, así que los sistemas modernos grandes van lentos.",
     "controls_body": "Teclado: todas las teclas van al invitado. Alt+Enter: pantalla completa. F12: menú de la máquina.\nRatón: mueve el puntero del invitado.\nMando: cruceta = flechas, stick izquierdo = puntero, stick derecho = rueda, + = menú, ZL + + = pantalla completa.\nTáctil: tocar = clic, arrastrar = mover el puntero, dos dedos = clic derecho.",
     "dpad_lstick": "D-pad / stick izquierdo",
     "r3_rstick": "R3 + stick derecho",
@@ -281,7 +301,9 @@
     "reset_body": "¿Reiniciar la máquina ahora? Se pierde el trabajo no guardado del invitado.",
     "stop_body": "¿Detener la máquina y cerrar QEMU? Se pierde el trabajo no guardado del invitado.",
     "reset_all_title": "Restablecer todos los ajustes",
-    "reset_all_body": "¿Devolver todos los ajustes a sus valores predeterminados, incluidos los botones del mando? Tus máquinas, sus imágenes de disco y el idioma no cambian."
+    "reset_all_body": "¿Devolver todos los ajustes a sus valores predeterminados, incluidos los botones del mando? Tus máquinas, sus imágenes de disco y el idioma no cambian.",
+    "reset_vm_title": "Restablecer ajustes de la máquina",
+    "reset_vm_body": "¿Devolver los ajustes de \"{0}\" a los valores con que se creó (OS Market o asistente)? El nombre y las imágenes de disco y CD se mantienen."
   },
   "game": {
     "updates": "{0} actualizaciones de pantalla/s",
@@ -303,7 +325,9 @@
     "disk_copy": "No se pudo copiar el disco de demostración a la carpeta de datos de la app. Libera espacio en la tarjeta SD e inténtalo de nuevo.",
     "start_failed": "QEMU no pudo iniciar esta máquina. El motivo que da QEMU aparece abajo.",
     "restart_needed": "QEMU puede iniciar una máquina por sesión de la app. Cierra QEMU y ábrelo de nuevo para iniciar una máquina.",
-    "disk_open_failed": "QEMU no pudo abrir la imagen de disco para escritura (el motivo está abajo). Abre QEMU de nuevo: esta máquina arrancará con el disco en solo lectura y los cambios hechos en ella no se guardarán."
+    "disk_open_failed": "QEMU no pudo abrir la imagen de disco para escritura (el motivo está abajo). Abre QEMU de nuevo: esta máquina arrancará con el disco en solo lectura y los cambios hechos en ella no se guardarán.",
+    "boot_file_missing": "No se encontró el kernel Linux o el disco RAM de esta máquina. Revisa Editar > Avanzado y la imagen de CD.",
+    "not_enough_memory": "No hay memoria libre suficiente para esta máquina. Reduce su memoria en Editar o cierra otras apps."
   },
   "mb": {
     "machine": "Máquina",
@@ -358,7 +382,9 @@
   "notice": {
     "disk_read_only": "El disco es de solo lectura en esta sesión: los cambios no se guardan.",
     "mode_desktop": "Mando: modo escritorio (teclado y ratón)",
-    "mode_game": "Mando: modo juego (joystick)"
+    "mode_game": "Mando: modo juego (joystick)",
+    "open_missing": "No se puede leer el archivo abierto.",
+    "open_while_running": "Detén primero la máquina en marcha y vuelve a abrir la imagen."
   },
   "header": {
     "library": "Biblioteca",
@@ -378,7 +404,7 @@
     "included": "Incluido, sin descarga",
     "licence": "Licencia",
     "boot": "Tiempo de arranque",
-    "boot_value": "unos {0} s",
+    "boot_value": "hasta unos {0} s",
     "boot_unknown": "sin medir",
     "expect": "Funciona como PC emulado: sin aceleración 3D, velocidad de PC antiguo.",
     "get": "Obtener",
@@ -402,7 +428,18 @@
     "err_space": "No hay espacio suficiente en la tarjeta de memoria.",
     "err_checksum": "El archivo descargado está dañado (la suma de comprobación no coincide). Se eliminó; inténtalo de nuevo.",
     "err_unpack": "No se pudo descomprimir el archivo.",
-    "err_io": "No se pudo escribir un archivo en la tarjeta de memoria."
+    "err_io": "No se pudo escribir un archivo en la tarjeta de memoria.",
+    "ram_badge": "RAM {0} MB",
+    "heavy": "Pesado",
+    "fast": "Rápido",
+    "internet": "Internet",
+    "get_size": "Obtener ({0})",
+    "no_room": "Necesita {0} libres en la tarjeta; ahora hay {1}.",
+    "free": "Espacio libre: {0}.",
+    "phase_prepare": "Preparando la máquina...",
+    "info": "Info",
+    "homepage": "Sitio web",
+    "source": "Descarga"
   },
   "move": {
     "arrows": "Teclas de flecha",
@@ -416,7 +453,7 @@
     "win9x": "Clase Windows 9x",
     "win9x_hint": "Pentium III, 128 MB, vídeo Cirrus, ratón",
     "linux": "Linux ligero",
-    "linux_hint": "CPU de 64 bits, 256 MB, dos CPU, puntero tableta",
+    "linux_hint": "CPU de 64 bits, 512 MB, una CPU, puntero tableta",
     "hobby": "SO aficionado",
     "hobby_hint": "CPU de 64 bits, 128 MB, una CPU, puntero tableta",
     "game": "Iniciar juego",
@@ -450,5 +487,15 @@
     "next": "Siguiente",
     "create": "Crear",
     "created": "Se creó {0}"
+  },
+  "nic": {
+    "e1000": "Intel PRO/1000 (e1000)",
+    "rtl8139": "Realtek RTL8139",
+    "virtio": "virtio-net (el más rápido, Linux)",
+    "ne2k": "NE2000 ISA (DOS)"
+  },
+  "disk_bus": {
+    "ide": "IDE (cualquier sistema)",
+    "virtio": "virtio-blk (más rápido, Linux)"
   }
 }

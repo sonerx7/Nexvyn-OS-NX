@@ -11,16 +11,16 @@
         "zh": "QEMU（PC 模拟器）"
     },
     "description": {
-        "en": "QEMU 11.1.4 x86_64 PC emulator. Get free systems and games from the built-in OS Market or create machines from your own disk and CD images with a step-by-step wizard. Desktop and game controller modes, snapshots for qcow2 disks and the included KolibriOS demo.",
-        "tr": "QEMU 11.1.4 x86_64 PC emülatörü. Yerleşik OS Market'ten ücretsiz sistem ve oyunlar edinin ya da adım adım sihirbazla kendi disk ve CD imajlarınızdan makine oluşturun. Masaüstü ve oyun kumanda modları, qcow2 disklerde anlık görüntü ve paketteki KolibriOS demosu.",
-        "de": "QEMU 11.1.4 x86_64 PC-Emulator. Freie Systeme und Spiele aus dem eingebauten OS Market holen oder Maschinen mit einem Schritt-für-Schritt-Assistenten aus eigenen Disk- und CD-Images erstellen. Desktop- und Spiel-Controllermodus, Snapshots für qcow2-Disks und die enthaltene KolibriOS-Demo.",
-        "es": "Emulador de PC QEMU 11.1.4 x86_64. Consigue sistemas y juegos libres en el OS Market integrado o crea máquinas desde tus propias imágenes de disco y CD con un asistente paso a paso. Modos de mando escritorio y juego, instantáneas en discos qcow2 y la demo KolibriOS incluida.",
-        "fr": "Émulateur PC QEMU 11.1.4 x86_64. Obtenez des systèmes et jeux libres dans l'OS Market intégré ou créez des machines depuis vos images de disque et de CD avec un assistant pas à pas. Modes manette bureau et jeu, instantanés pour disques qcow2 et la démo KolibriOS incluse.",
-        "ja": "QEMU 11.1.4 x86_64 PC エミュレーター。内蔵の OS Market から無料のシステムやゲームを入手するか、ステップ形式のウィザードで手持ちのディスクや CD イメージからマシンを作成できます。デスクトップ／ゲームのコントローラーモード、qcow2 ディスクのスナップショット、同梱の KolibriOS デモ付き。",
-        "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 내장 OS Market에서 무료 시스템과 게임을 받거나 단계별 마법사로 내 디스크와 CD 이미지에서 머신을 만듭니다. 데스크톱/게임 컨트롤러 모드, qcow2 디스크 스냅숏, 포함된 KolibriOS 데모를 제공합니다.",
-        "zh": "QEMU 11.1.4 x86_64 PC 模拟器。从内置 OS Market 获取免费系统和游戏，或用分步向导从自己的磁盘和光盘镜像创建虚拟机。桌面与游戏手柄模式、qcow2 磁盘快照和内置的 KolibriOS 演示。"
+        "en": "QEMU 11.1.4 x86_64 PC emulator. Get real free systems from the built-in OS Market: Linux desktops, a browser system, DOS, hobby OSes and games, each with a ready profile, one tap to download and start. Linux starts straight from the CD without a boot menu, guests get an experimental network, and every machine's settings can be edited and reset to its defaults. Create machines from your own disk and CD images too.",
+        "tr": "QEMU 11.1.4 x86_64 PC emülatörü. Yerleşik OS Market'ten gerçek ücretsiz sistemler edinin: Linux masaüstleri, tarayıcılı bir sistem, DOS, hobi sistemleri ve oyunlar; her biri hazır bir profille, tek dokunuşla iner ve başlar. Linux önyükleme menüsü olmadan doğrudan CD'den açılır, konuk sistemlere deneysel ağ gelir ve her makinenin ayarları düzenlenip varsayılana döndürülebilir. Kendi disk ve CD imajlarınızdan da makine oluşturabilirsiniz.",
+        "de": "QEMU 11.1.4 x86_64 PC-Emulator. Echte freie Systeme aus dem eingebauten OS Market: Linux-Desktops, ein Browser-System, DOS, Hobby-Systeme und Spiele, jeweils mit fertigem Profil, mit einem Tipp geladen und gestartet. Linux startet ohne Bootmenü direkt von der CD, Gäste bekommen ein experimentelles Netzwerk, und die Einstellungen jeder Maschine lassen sich bearbeiten und auf ihre Standardwerte zurücksetzen. Maschinen aus eigenen Disk- und CD-Images gehen auch.",
+        "es": "Emulador de PC QEMU 11.1.4 x86_64. Consigue sistemas libres reales en el OS Market integrado: escritorios Linux, un sistema con navegador, DOS, SO aficionados y juegos, cada uno con un perfil listo, se descarga e inicia con un toque. Linux arranca directo del CD sin menú, los invitados tienen red experimental y los ajustes de cada máquina se pueden editar y restablecer. También puedes crear máquinas desde tus propias imágenes de disco y CD.",
+        "fr": "Émulateur PC QEMU 11.1.4 x86_64. De vrais systèmes libres dans l'OS Market intégré : bureaux Linux, un système avec navigateur, DOS, OS amateurs et jeux, chacun avec un profil prêt, téléchargé et lancé d'une touche. Linux démarre directement du CD sans menu, les invités ont un réseau expérimental et les réglages de chaque machine se modifient et se réinitialisent. Créez aussi des machines depuis vos propres images de disque et de CD.",
+        "ja": "QEMU 11.1.4 x86_64 PC エミュレーター。内蔵の OS Market から本物の無料システムを入手できます：Linux デスクトップ、ブラウザー付きのシステム、DOS、ホビー OS、ゲーム。どれも用意されたプロファイル付きで、ワンタップでダウンロードして起動します。Linux はブートメニューなしで CD から直接起動し、ゲストには試験的なネットワークが付き、各マシンの設定は編集も初期値へのリセットもできます。手持ちのディスクや CD イメージからもマシンを作れます。",
+        "ko": "QEMU 11.1.4 x86_64 PC 에뮬레이터. 내장 OS Market에서 실제 무료 시스템을 받으세요: Linux 데스크톱, 브라우저 시스템, DOS, 취미 OS와 게임이 준비된 프로필과 함께 한 번 탭으로 다운로드되고 시작됩니다. Linux는 부팅 메뉴 없이 CD에서 바로 시작하고, 게스트에는 실험적 네트워크가 있으며, 머신마다 설정을 편집하고 기본값으로 되돌릴 수 있습니다. 내 디스크와 CD 이미지로도 머신을 만들 수 있습니다.",
+        "zh": "QEMU 11.1.4 x86_64 PC 模拟器。从内置 OS Market 获取真正的免费系统：Linux 桌面、带浏览器的系统、DOS、爱好者系统和游戏，每个都有现成的配置，一键下载并启动。Linux 无需启动菜单直接从光盘启动，虚拟机带实验性网络，每台虚拟机的设置都可编辑并恢复默认。也可用自己的磁盘和光盘镜像创建虚拟机。"
     },
-    "version": "11.2.1",
+    "version": "11.3.0",
     "category": "games",
     "runtime": "native",
     "mode": "window",
@@ -50,5 +50,15 @@
     "loadingHint": true,
     "fullscreenPause": true,
     "allocator": "system",
-    "minOs": "1.5.1"
+    "minOs": "1.5.1",
+    "fileTypes": [
+        ".iso",
+        ".img",
+        ".ima",
+        ".qcow2",
+        ".raw",
+        ".fd",
+        ".flp",
+        ".vfd"
+    ]
 }

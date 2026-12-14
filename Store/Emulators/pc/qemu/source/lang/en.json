@@ -58,7 +58,8 @@
     "snapshots_no": "Snapshots need a qcow2 hard disk image",
     "never": "Never",
     "none": "None",
-    "snapshots_no_short": "Need a qcow2 disk"
+    "snapshots_no_short": "Need a qcow2 disk",
+    "direct_linux": "Linux, direct (no boot menu)"
   },
   "welcome": {
     "title": "Welcome to QEMU",
@@ -98,7 +99,26 @@
     "profile": "Ready profile",
     "input": "Controller mode",
     "move_keys": "Movement keys",
-    "input_hint": "Desktop: sticks move the pointer and send arrow keys, ZR and ZL click. Game: the sticks and A, B, X, Y act as a PC joystick for DOS games. ZL + Minus switches the mode while the machine runs."
+    "input_hint": "Desktop: sticks move the pointer and send arrow keys, ZR and ZL click. Game: the sticks and A, B, X, Y act as a PC joystick for DOS games. ZL + Minus switches the mode while the machine runs.",
+    "reset_defaults": "Reset to defaults",
+    "reset_done": "The machine's settings are back to its defaults.",
+    "ram_high": "More than 1 GB: start it with few other apps open.",
+    "controller": "Controller",
+    "network": "Network",
+    "net_on": "Internet access",
+    "nic": "Network card",
+    "net_hint": "The guest gets its address by DHCP and goes online through the console's connection (user-mode network, needs the app's network permission). Ping does not work. Empty: names are looked up by the system. A dotted address such as 1.1.1.1 sends the guest's DNS there instead.",
+    "advanced": "Advanced",
+    "kernel": "Linux kernel",
+    "initrd": "Initial RAM disk",
+    "append": "Kernel command line",
+    "kernel_hint": "Direct Linux boot skips the boot menu. A file path, or iso:<path> for a file inside the CD image. Empty = start from the drives in the boot order.",
+    "serial_log": "Serial port log",
+    "serial_log_hint": "Writes the guest's COM1 output to logs/<machine>-serial.txt in the app data folder, for troubleshooting.",
+    "disk_bus": "Hard disk bus",
+    "perf_mode": "Performance mode",
+    "perf_mode_hint": "Asks the system for its CPU-heavy profile while this machine runs: a faster guest, a lower GPU clock and more battery use. Off by default.",
+    "dns": "DNS server (empty = system)"
   },
   "os": {
     "generic": "PC",
@@ -231,7 +251,7 @@
     "tips_body": "QEMU runs one machine per session: stopping the machine closes QEMU. Use Power off in the menu so the guest can shut down cleanly. The processor is emulated, so modern desktop systems run slowly; DOS, KolibriOS, FreeDOS and small Linux systems work best.",
     "about": "About QEMU",
     "known_issues": "Known limits",
-    "known_issues_body": "No network and no sound card in the guest. Snapshots need a qcow2 disk image. QEMU runs one machine per session: stopping a machine closes the app; open QEMU again to start another one. The processor is emulated, so large modern systems run slowly.",
+    "known_issues_body": "No sound card in the guest; network only when Internet access is on in Edit > Network. Snapshots need a qcow2 disk image. QEMU runs one machine per session: stopping a machine closes the app; open QEMU again to start another one. The processor is emulated, so large modern systems run slowly.",
     "controls_body": "Keyboard: every key goes to the guest. Alt+Enter: full screen. F12: machine menu.\nMouse: moves the guest pointer.\nController: D-pad = arrow keys, left stick = pointer, right stick = wheel, + = menu, ZL + + = full screen.\nTouch: tap = click, drag = move the pointer, two fingers = right click.",
     "dpad_lstick": "D-pad / left stick",
     "r3_rstick": "R3 + right stick",
@@ -281,7 +301,9 @@
     "reset_body": "Restart the machine now? Unsaved work in the guest is lost.",
     "stop_body": "Stop the machine and close QEMU? Unsaved work in the guest is lost.",
     "reset_all_title": "Reset all settings",
-    "reset_all_body": "Put every setting back to its default, including the controller buttons? Your machines, their disk images and the language stay as they are."
+    "reset_all_body": "Put every setting back to its default, including the controller buttons? Your machines, their disk images and the language stay as they are.",
+    "reset_vm_title": "Reset machine settings",
+    "reset_vm_body": "Put the settings of \"{0}\" back to the values it was made with (OS Market or wizard profile)? Its name and its disk and CD images stay."
   },
   "game": {
     "updates": "{0} screen updates/s",
@@ -303,7 +325,9 @@
     "disk_copy": "The demo disk could not be copied to the app's data folder. Free some space on the SD card and try again.",
     "start_failed": "QEMU could not start this machine. The reason QEMU gave is shown below.",
     "restart_needed": "QEMU can start one machine per app session. Close QEMU and open it again to start a machine.",
-    "disk_open_failed": "QEMU could not open the disk image for writing (the reason is below). Open QEMU again: this machine will then start with its disk read-only, and changes made in the machine are not saved."
+    "disk_open_failed": "QEMU could not open the disk image for writing (the reason is below). Open QEMU again: this machine will then start with its disk read-only, and changes made in the machine are not saved.",
+    "boot_file_missing": "The Linux kernel or RAM disk of this machine was not found. Check Edit > Advanced and the CD image.",
+    "not_enough_memory": "Not enough free memory for this machine. Lower its memory in Edit or close other apps."
   },
   "mb": {
     "machine": "Machine",
@@ -358,7 +382,9 @@
   "notice": {
     "disk_read_only": "The disk is read-only for this session: changes are not saved.",
     "mode_desktop": "Controller: desktop mode (keyboard and mouse)",
-    "mode_game": "Controller: game mode (joystick)"
+    "mode_game": "Controller: game mode (joystick)",
+    "open_missing": "The opened file cannot be read.",
+    "open_while_running": "Stop the running machine first, then open the image again."
   },
   "header": {
     "library": "Library",
@@ -378,7 +404,7 @@
     "included": "Included, no download",
     "licence": "Licence",
     "boot": "Start-up time",
-    "boot_value": "about {0} s",
+    "boot_value": "up to about {0} s",
     "boot_unknown": "not measured",
     "expect": "Runs as an emulated PC: no 3D acceleration, older-PC speed.",
     "get": "Get",
@@ -402,7 +428,18 @@
     "err_space": "Not enough free space on the memory card.",
     "err_checksum": "The downloaded file is damaged (checksum mismatch). It was deleted; try again.",
     "err_unpack": "The archive could not be unpacked.",
-    "err_io": "A file could not be written to the memory card."
+    "err_io": "A file could not be written to the memory card.",
+    "ram_badge": "RAM {0} MB",
+    "heavy": "Heavy",
+    "fast": "Fast",
+    "internet": "Internet",
+    "get_size": "Get ({0})",
+    "no_room": "Needs {0} free on the card, {1} free now.",
+    "free": "Free space: {0}.",
+    "phase_prepare": "Preparing the machine...",
+    "info": "Info",
+    "homepage": "Website",
+    "source": "Download"
   },
   "move": {
     "arrows": "Arrow keys",
@@ -416,7 +453,7 @@
     "win9x": "Windows 9x-class",
     "win9x_hint": "Pentium III, 128 MB, Cirrus video, mouse",
     "linux": "Light Linux",
-    "linux_hint": "64-bit CPU, 256 MB, two CPUs, tablet pointer",
+    "linux_hint": "64-bit CPU, 512 MB, one CPU, tablet pointer",
     "hobby": "Hobby OS",
     "hobby_hint": "64-bit CPU, 128 MB, one CPU, tablet pointer",
     "game": "Boot game",
@@ -450,5 +487,15 @@
     "next": "Next",
     "create": "Create",
     "created": "{0} was created"
+  },
+  "nic": {
+    "e1000": "Intel PRO/1000 (e1000)",
+    "rtl8139": "Realtek RTL8139",
+    "virtio": "virtio-net (fastest, Linux)",
+    "ne2k": "NE2000 ISA (DOS)"
+  },
+  "disk_bus": {
+    "ide": "IDE (every system)",
+    "virtio": "virtio-blk (faster, Linux)"
   }
 }

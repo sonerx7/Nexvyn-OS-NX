@@ -58,7 +58,8 @@
     "snapshots_no": "Anlık görüntü için qcow2 sabit disk imajı gerekir",
     "never": "Hiç",
     "none": "Yok",
-    "snapshots_no_short": "qcow2 disk gerekir"
+    "snapshots_no_short": "qcow2 disk gerekir",
+    "direct_linux": "Linux, doğrudan (menüsüz)"
   },
   "welcome": {
     "title": "QEMU'ya hoş geldiniz",
@@ -98,7 +99,26 @@
     "profile": "Hazır profil",
     "input": "Kumanda modu",
     "move_keys": "Hareket tuşları",
-    "input_hint": "Masaüstü: çubuklar imleci oynatır ve ok tuşları gönderir, ZR ve ZL tıklar. Oyun: çubuklar ile A, B, X, Y DOS oyunları için PC joystick'i olur. ZL + Eksi, makine çalışırken modu değiştirir."
+    "input_hint": "Masaüstü: çubuklar imleci oynatır ve ok tuşları gönderir, ZR ve ZL tıklar. Oyun: çubuklar ile A, B, X, Y DOS oyunları için PC joystick'i olur. ZL + Eksi, makine çalışırken modu değiştirir.",
+    "reset_defaults": "Varsayılana dön",
+    "reset_done": "Makinenin ayarları varsayılana döndü.",
+    "ram_high": "1 GB üzeri: başka az uygulama açıkken başlatın.",
+    "controller": "Kumanda",
+    "network": "Ağ",
+    "net_on": "İnternet erişimi",
+    "nic": "Ağ kartı",
+    "net_hint": "Konuk adresini DHCP ile alır ve konsolun bağlantısıyla internete çıkar (kullanıcı kipi ağ, uygulamanın ağ izni gerekir). Ping çalışmaz. Boş: adları sistem çözer. 1.1.1.1 gibi bir adres yazılırsa konuğun DNS sorguları oraya gider.",
+    "advanced": "Gelişmiş",
+    "kernel": "Linux çekirdeği",
+    "initrd": "Başlangıç RAM diski",
+    "append": "Çekirdek komut satırı",
+    "kernel_hint": "Doğrudan Linux açılışı önyükleme menüsünü atlar. Bir dosya yolu ya da CD imajındaki dosya için iso:<yol>. Boş = açılış sırasındaki sürücülerden başlar.",
+    "serial_log": "Seri port günlüğü",
+    "serial_log_hint": "Konuğun COM1 çıktısını sorun gidermek için uygulama veri klasöründe logs/<makine>-serial.txt dosyasına yazar.",
+    "disk_bus": "Sabit disk veri yolu",
+    "perf_mode": "Performans modu",
+    "perf_mode_hint": "Bu makine çalışırken sistemden yoğun CPU profilini ister: konuk hızlanır, GPU saati düşer, pil daha çok harcanır. Varsayılan olarak kapalı.",
+    "dns": "DNS sunucusu (boş = sistem)"
   },
   "os": {
     "generic": "PC",
@@ -231,7 +251,7 @@
     "tips_body": "QEMU oturum başına bir makine çalıştırır: makineyi durdurmak QEMU'yu kapatır. Konuk sistemin düzgün kapanması için menüdeki Kapat'ı kullanın. İşlemci emüle edildiğinden modern masaüstü sistemler yavaş çalışır; DOS, KolibriOS, FreeDOS ve küçük Linux sistemleri en iyi sonucu verir.",
     "about": "QEMU hakkında",
     "known_issues": "Bilinen sınırlar",
-    "known_issues_body": "Konukta ağ ve ses kartı yok. Anlık görüntü için qcow2 disk imajı gerekir. QEMU her oturumda tek makine çalıştırır: makineyi durdurmak uygulamayı kapatır; başka bir makine için QEMU'yu yeniden açın. İşlemci öykünüldüğü için büyük, modern sistemler yavaş çalışır.",
+    "known_issues_body": "Konukta ses kartı yok; ağ yalnızca Düzenle > Ağ'da İnternet erişimi açıkken var. Anlık görüntü için qcow2 disk imajı gerekir. QEMU her oturumda tek makine çalıştırır: makineyi durdurmak uygulamayı kapatır; başka bir makine için QEMU'yu yeniden açın. İşlemci öykünüldüğü için büyük, modern sistemler yavaş çalışır.",
     "controls_body": "Klavye: her tuş konuğa gider. Alt+Enter: tam ekran. F12: makine menüsü.\nFare: konuk imlecini hareket ettirir.\nKumanda: yön tuşları = ok tuşları, sol çubuk = imleç, sağ çubuk = tekerlek, + = menü, ZL + + = tam ekran.\nDokunma: dokun = tıkla, sürükle = imleci taşı, iki parmak = sağ tık.",
     "dpad_lstick": "D-pad / sol çubuk",
     "r3_rstick": "R3 + sağ çubuk",
@@ -281,7 +301,9 @@
     "reset_body": "Makine şimdi yeniden başlatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur.",
     "stop_body": "Makine durdurulup QEMU kapatılsın mı? Konuk sistemdeki kaydedilmemiş işler kaybolur.",
     "reset_all_title": "Tüm ayarları sıfırla",
-    "reset_all_body": "Kumanda tuşları dahil tüm ayarlar varsayılana dönsün mü? Makineleriniz, disk imajları ve dil olduğu gibi kalır."
+    "reset_all_body": "Kumanda tuşları dahil tüm ayarlar varsayılana dönsün mü? Makineleriniz, disk imajları ve dil olduğu gibi kalır.",
+    "reset_vm_title": "Makine ayarlarını sıfırla",
+    "reset_vm_body": "\"{0}\" ayarları oluşturulduğu değerlere (OS Market ya da sihirbaz profili) dönsün mü? Adı, disk ve CD imajları değişmez."
   },
   "game": {
     "updates": "{0} ekran güncellemesi/sn",
@@ -303,7 +325,9 @@
     "disk_copy": "Demo diski uygulamanın veri klasörüne kopyalanamadı. SD kartta yer açıp yeniden deneyin.",
     "start_failed": "QEMU bu makineyi başlatamadı. QEMU'nun verdiği neden aşağıda.",
     "restart_needed": "QEMU uygulama her açıldığında bir makine başlatabilir. Bir makine başlatmak için QEMU'yu kapatıp yeniden açın.",
-    "disk_open_failed": "QEMU disk imajını yazmak için açamadı (neden aşağıda). QEMU'yu yeniden açın: bu makine diski salt okunur olarak başlar ve makinede yapılan değişiklikler kaydedilmez."
+    "disk_open_failed": "QEMU disk imajını yazmak için açamadı (neden aşağıda). QEMU'yu yeniden açın: bu makine diski salt okunur olarak başlar ve makinede yapılan değişiklikler kaydedilmez.",
+    "boot_file_missing": "Bu makinenin Linux çekirdeği ya da RAM diski bulunamadı. Düzenle > Gelişmiş ayarını ve CD imajını kontrol edin.",
+    "not_enough_memory": "Bu makine için yeterli boş bellek yok. Düzenle'den belleğini azaltın ya da başka uygulamaları kapatın."
   },
   "mb": {
     "machine": "Makine",
@@ -358,7 +382,9 @@
   "notice": {
     "disk_read_only": "Disk bu oturumda salt okunur: değişiklikler kaydedilmez.",
     "mode_desktop": "Kumanda: masaüstü modu (klavye ve fare)",
-    "mode_game": "Kumanda: oyun modu (joystick)"
+    "mode_game": "Kumanda: oyun modu (joystick)",
+    "open_missing": "Açılan dosya okunamıyor.",
+    "open_while_running": "Önce çalışan makineyi durdurun, sonra görüntüyü yeniden açın."
   },
   "header": {
     "library": "Kitaplık",
@@ -378,7 +404,7 @@
     "included": "Dahil, indirme yok",
     "licence": "Lisans",
     "boot": "Açılış süresi",
-    "boot_value": "yaklaşık {0} sn",
+    "boot_value": "en çok yaklaşık {0} sn",
     "boot_unknown": "ölçülmedi",
     "expect": "Emüle edilen PC olarak çalışır: 3D hızlandırma yok, eski PC hızı.",
     "get": "Edin",
@@ -402,7 +428,18 @@
     "err_space": "Hafıza kartında yeterli boş alan yok.",
     "err_checksum": "İndirilen dosya bozuk (sağlama toplamı uyuşmuyor). Silindi; tekrar deneyin.",
     "err_unpack": "Arşiv açılamadı.",
-    "err_io": "Hafıza kartına bir dosya yazılamadı."
+    "err_io": "Hafıza kartına bir dosya yazılamadı.",
+    "ram_badge": "RAM {0} MB",
+    "heavy": "Ağır",
+    "fast": "Hızlı",
+    "internet": "İnternet",
+    "get_size": "Edin ({0})",
+    "no_room": "Kartta {0} boş yer gerekir, şu an {1} boş.",
+    "free": "Boş alan: {0}.",
+    "phase_prepare": "Makine hazırlanıyor...",
+    "info": "Bilgi",
+    "homepage": "Web sitesi",
+    "source": "İndirme"
   },
   "move": {
     "arrows": "Ok tuşları",
@@ -416,7 +453,7 @@
     "win9x": "Windows 9x sınıfı",
     "win9x_hint": "Pentium III, 128 MB, Cirrus ekran kartı, fare",
     "linux": "Hafif Linux",
-    "linux_hint": "64 bit CPU, 256 MB, iki CPU, tablet imleci",
+    "linux_hint": "64 bit CPU, 512 MB, tek CPU, tablet imleci",
     "hobby": "Hobi OS",
     "hobby_hint": "64 bit CPU, 128 MB, tek CPU, tablet imleci",
     "game": "Oyun başlat",
@@ -450,5 +487,15 @@
     "next": "İleri",
     "create": "Oluştur",
     "created": "{0} oluşturuldu"
+  },
+  "nic": {
+    "e1000": "Intel PRO/1000 (e1000)",
+    "rtl8139": "Realtek RTL8139",
+    "virtio": "virtio-net (en hızlı, Linux)",
+    "ne2k": "NE2000 ISA (DOS)"
+  },
+  "disk_bus": {
+    "ide": "IDE (her sistem)",
+    "virtio": "virtio-blk (daha hızlı, Linux)"
   }
 }

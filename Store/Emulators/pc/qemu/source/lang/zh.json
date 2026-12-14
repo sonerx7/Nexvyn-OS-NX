@@ -58,7 +58,8 @@
     "snapshots_no": "快照需要 qcow2 磁盘镜像",
     "never": "从未",
     "none": "无",
-    "snapshots_no_short": "需要 qcow2 磁盘"
+    "snapshots_no_short": "需要 qcow2 磁盘",
+    "direct_linux": "Linux 直接启动（无菜单）"
   },
   "welcome": {
     "title": "欢迎使用 QEMU",
@@ -98,7 +99,26 @@
     "profile": "预设配置",
     "input": "手柄模式",
     "move_keys": "移动按键",
-    "input_hint": "桌面：摇杆移动指针并发送方向键，ZR 和 ZL 为点击。游戏：摇杆和 A、B、X、Y 作为 DOS 游戏的 PC 摇杆。机器运行时按 ZL + 减号切换模式。"
+    "input_hint": "桌面：摇杆移动指针并发送方向键，ZR 和 ZL 为点击。游戏：摇杆和 A、B、X、Y 作为 DOS 游戏的 PC 摇杆。机器运行时按 ZL + 减号切换模式。",
+    "reset_defaults": "恢复默认",
+    "reset_done": "虚拟机设置已恢复默认。",
+    "ram_high": "超过 1 GB：请在少开其他应用时启动。",
+    "controller": "手柄",
+    "network": "网络",
+    "net_on": "互联网访问",
+    "nic": "网卡",
+    "net_hint": "客户机通过 DHCP 获取地址，并经主机连接上网（用户模式网络，需要应用的网络权限）。ping 不可用。 留空时由系统解析域名。填写 1.1.1.1 这样的地址后，虚拟机的 DNS 查询会发往该地址。",
+    "advanced": "高级",
+    "kernel": "Linux 内核",
+    "initrd": "初始内存盘",
+    "append": "内核命令行",
+    "kernel_hint": "直接启动 Linux 会跳过引导菜单。填写文件路径，或用 iso:<路径> 指光盘镜像中的文件。留空 = 按启动顺序从驱动器启动。",
+    "serial_log": "串口日志",
+    "serial_log_hint": "将客户机 COM1 输出写入应用数据文件夹的 logs/<虚拟机>-serial.txt，便于排查问题。",
+    "disk_bus": "硬盘总线",
+    "perf_mode": "性能模式",
+    "perf_mode_hint": "在此虚拟机运行时向系统请求 CPU 密集配置：客户机更快、GPU 频率降低、更耗电。默认关闭。",
+    "dns": "DNS 服务器（留空 = 系统）"
   },
   "os": {
     "generic": "PC",
@@ -231,7 +251,7 @@
     "tips_body": "QEMU 每次运行一台虚拟机：停止虚拟机会关闭 QEMU。请使用菜单中的“关机”让客户系统正常关闭。处理器是模拟的，所以现代桌面系统会很慢；DOS、KolibriOS、FreeDOS 和小型 Linux 效果最好。",
     "about": "关于 QEMU",
     "known_issues": "已知限制",
-    "known_issues_body": "客户机没有网络和声卡。快照需要 qcow2 磁盘镜像。QEMU 每次会话只运行一台机器：停止机器会关闭应用；要启动另一台机器，请重新打开 QEMU。处理器是模拟的，所以大型现代系统运行较慢。",
+    "known_issues_body": "客户机没有声卡；仅在 编辑 > 网络 中开启互联网访问时才有网络。快照需要 qcow2 磁盘镜像。QEMU 每次会话只运行一台机器：停止机器会关闭应用；要启动另一台机器，请重新打开 QEMU。处理器是模拟的，所以大型现代系统运行较慢。",
     "controls_body": "键盘：所有按键都发送给客户机。Alt+Enter：全屏。F12：机器菜单。\n鼠标：移动客户机指针。\n手柄：方向键 = 箭头键，左摇杆 = 指针，右摇杆 = 滚轮，+ = 菜单，ZL + + = 全屏。\n触摸：轻点 = 单击，拖动 = 移动指针，双指 = 右键。",
     "dpad_lstick": "D-pad / 左摇杆",
     "r3_rstick": "R3 + 右摇杆",
@@ -281,7 +301,9 @@
     "reset_body": "现在重置虚拟机吗？客户系统中未保存的工作将丢失。",
     "stop_body": "停止虚拟机并关闭 QEMU 吗？客户系统中未保存的工作将丢失。",
     "reset_all_title": "重置所有设置",
-    "reset_all_body": "将所有设置（包括手柄按键）恢复为默认值？您的虚拟机、磁盘镜像和语言保持不变。"
+    "reset_all_body": "将所有设置（包括手柄按键）恢复为默认值？您的虚拟机、磁盘镜像和语言保持不变。",
+    "reset_vm_title": "重置虚拟机设置",
+    "reset_vm_body": "将“{0}”的设置恢复为创建时的值（OS Market 或向导配置）？名称及磁盘和光盘镜像保持不变。"
   },
   "game": {
     "updates": "每秒画面更新 {0} 次",
@@ -303,7 +325,9 @@
     "disk_copy": "无法将演示磁盘复制到应用的数据文件夹。请清理 SD 卡空间后重试。",
     "start_failed": "QEMU 无法启动这台机器。下方显示 QEMU 给出的原因。",
     "restart_needed": "每次打开应用，QEMU 只能启动一台机器。要启动机器，请关闭 QEMU 后重新打开。",
-    "disk_open_failed": "QEMU 无法以写入方式打开磁盘镜像（原因见下方）。请重新打开 QEMU：此虚拟机将以只读磁盘启动，机器中的更改不会保存。"
+    "disk_open_failed": "QEMU 无法以写入方式打开磁盘镜像（原因见下方）。请重新打开 QEMU：此虚拟机将以只读磁盘启动，机器中的更改不会保存。",
+    "boot_file_missing": "找不到此虚拟机的 Linux 内核或内存盘。请检查 编辑 > 高级 和光盘镜像。",
+    "not_enough_memory": "可用内存不足以运行此虚拟机。请在编辑中减少内存或关闭其他应用。"
   },
   "mb": {
     "machine": "机器",
@@ -358,7 +382,9 @@
   "notice": {
     "disk_read_only": "本次会话中磁盘为只读：更改不会保存。",
     "mode_desktop": "手柄：桌面模式（键盘和鼠标）",
-    "mode_game": "手柄：游戏模式（摇杆）"
+    "mode_game": "手柄：游戏模式（摇杆）",
+    "open_missing": "无法读取打开的文件。",
+    "open_while_running": "请先停止正在运行的虚拟机，再重新打开镜像。"
   },
   "header": {
     "library": "库",
@@ -378,7 +404,7 @@
     "included": "已内置，无需下载",
     "licence": "许可证",
     "boot": "启动时间",
-    "boot_value": "约 {0} 秒",
+    "boot_value": "最多约 {0} 秒",
     "boot_unknown": "未测量",
     "expect": "作为模拟 PC 运行：无 3D 加速，速度相当于旧电脑。",
     "get": "获取",
@@ -402,7 +428,18 @@
     "err_space": "存储卡可用空间不足。",
     "err_checksum": "下载的文件已损坏（校验和不符），已删除，请重试。",
     "err_unpack": "无法解压压缩包。",
-    "err_io": "无法向存储卡写入文件。"
+    "err_io": "无法向存储卡写入文件。",
+    "ram_badge": "内存 {0} MB",
+    "heavy": "较慢",
+    "fast": "快速",
+    "internet": "联网",
+    "get_size": "获取（{0}）",
+    "no_room": "需要卡上有 {0} 可用空间，当前 {1}。",
+    "free": "可用空间：{0}。",
+    "phase_prepare": "正在准备虚拟机...",
+    "info": "信息",
+    "homepage": "网站",
+    "source": "下载"
   },
   "move": {
     "arrows": "方向键",
@@ -416,7 +453,7 @@
     "win9x": "Windows 9x 级",
     "win9x_hint": "Pentium III，128 MB，Cirrus 显卡，鼠标",
     "linux": "轻量 Linux",
-    "linux_hint": "64 位 CPU，256 MB，双 CPU，平板指针",
+    "linux_hint": "64 位 CPU、512 MB、单 CPU、平板指针",
     "hobby": "业余系统",
     "hobby_hint": "64 位 CPU，128 MB，单 CPU，平板指针",
     "game": "启动游戏",
@@ -450,5 +487,15 @@
     "next": "下一步",
     "create": "创建",
     "created": "已创建 {0}"
+  },
+  "nic": {
+    "e1000": "Intel PRO/1000 (e1000)",
+    "rtl8139": "Realtek RTL8139",
+    "virtio": "virtio-net（最快，Linux）",
+    "ne2k": "NE2000 ISA (DOS)"
+  },
+  "disk_bus": {
+    "ide": "IDE（所有系统）",
+    "virtio": "virtio-blk（更快，Linux）"
   }
 }

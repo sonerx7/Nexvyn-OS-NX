@@ -51,20 +51,43 @@ Source: <https://git.kolibrios.org/KolibriOS/kolibrios>, commit `275c7e28`.
 written source offer. The image is a removable sample: delete `data/disk.img`
 or place your own bootable raw image at the app's data folder as `disk.img`.
 
-## OS Market (11.2.0)
+## OS Market (11.3.0)
 
 `data/market.json` is the OS Market catalog. Each entry names the system, its
 licence, the official download address and the SHA-256 the app checks after a
-download. The small images of the entries below are also packed unmodified in
-`data/market-cache/`, so they install without a network; their full licence
-texts are in `data/market-cache/LICENSES.txt`.
+download. The systems are downloaded by the user from their vendors; none of
+them is packed in this app except KolibriOS (the demo disk above) and Floppy
+Bird, packed unmodified in `data/market-cache/` with its licence text in
+`data/market-cache/LICENSES.txt`. The card pictures in `data/market-shots/`
+are screenshots of each system running in QEMU.
 
+* ReactOS 0.4.16 - GPL-2.0-or-later, <https://reactos.org>, download <https://sourceforge.net/projects/reactos/files/ReactOS/0.4.16/ReactOS-0.4.16-i386.zip/download>
+* NanoLinux 1.3 - GPL (per package), <https://sourceforge.net/projects/nanolinux/>, download <https://sourceforge.net/projects/nanolinux/files/nanolinux-1.3.iso/download>
+* Tiny Core Linux 16.2 - GPL-2.0, <https://www.tinycorelinux.net>, download <https://distro.ibiblio.org/tinycorelinux/16.x/x86/release/TinyCore-16.2.iso>
+* Tiny Core Plus 16.2 - GPL-2.0, <https://www.tinycorelinux.net>, download <https://distro.ibiblio.org/tinycorelinux/16.x/x86/release/CorePlus-16.2.iso>
+* Slax 15.0.1 (32-bit) - GPL (Slackware), <https://www.slax.org>, download <https://ftp.sh.cvut.cz/slax/Slax-15.x/slax-32bit-15.0.1.iso>
+* BionicPup32 19.03 - GPL (Puppy Linux), <https://puppylinux-woof-ce.github.io>, download <https://distro.ibiblio.org/puppylinux/puppy-upups/puppy-bionic/bionicpup32/BionicPup32-19.03-250402.iso>
+* Vanilla Dpup 10.0.106 retro - GPL (Puppy Linux, Debian), <https://vanilla-dpup.github.io>, download <https://github.com/vanilla-dpup/releases/releases/download/vanilladpup-x86-10.0.106/vanilladpup-10.0.106-retro.iso>
+* FossaPup64 9.5 - GPL (Puppy Linux), <https://puppylinux-woof-ce.github.io>, download <https://distro.ibiblio.org/puppylinux/puppy-fossa/fossapup64-9.5.iso>
+* Tiny Core Pure64 16.2 - GPL-2.0, <https://www.tinycorelinux.net>, download <https://distro.ibiblio.org/tinycorelinux/16.x/x86_64/release/TinyCorePure64-16.2.iso>
+* Slacko Puppy 6.3.2 - GPL (Puppy Linux), <https://puppylinux-woof-ce.github.io>, download <https://distro.ibiblio.org/puppylinux/puppy-slacko/puppy-slacko-6.3.2/32/slacko-6.3.2-uefi.iso>
+* Lucid Puppy 5.2.8.005 - GPL (Puppy Linux), <https://puppylinux-woof-ce.github.io>, download <https://distro.ibiblio.org/puppylinux/puppy-5/puppy-5.2.8/lupu-528.005.iso>
+* Tahrpup 6.0.5 noPAE - GPL (Puppy Linux), <https://puppylinux-woof-ce.github.io>, download <https://distro.ibiblio.org/puppylinux/puppy-upups/puppy-tahr/iso/tahrpup%20-6.0-CE/tahr-6.0.5_noPAE.iso>
+* Xenialpup 7.5 - GPL (Puppy Linux), <https://puppylinux-woof-ce.github.io>, download <https://distro.ibiblio.org/puppylinux/puppy-upups/puppy-xenial/32/xenialpup-7.5-uefi.iso>
+* SliTaz 4.0 - GPL-3.0, <https://www.slitaz.org>, download <https://mirror.slitaz.org/i486/4.0/iso/slitaz-4.0.iso>
+* Damn Small Linux 4.4.10 - GPL-2.0, <https://www.damnsmalllinux.org>, download <https://distro.ibiblio.org/damnsmall/current/dsl-4.4.10.iso>
+* SliTaz Firefox 5.1-rc1 - GPL-3.0, MPL-2.0 (Firefox), <https://www.slitaz.org>, download <https://mirror.slitaz.org/i486/cooking/iso/slitaz-5.1-rc1-firefox-i486.iso>
+* Austrumi 1.8.5 - GPL-2.0 (per package), <https://sourceforge.net/projects/austrumi/>, download <https://sourceforge.net/projects/austrumi/files/austrumi/austrumi-1.8.5/austrumi-1.8.5.iso/download>
+* SliTaz Rolling 5.0 core (2026-05-25) - GPL (per package), <https://www.slitaz.org>, download <https://mirror.slitaz.org/archives/rolling/slitaz-rolling-core.iso>
+* MenuetOS 0.86B (32-bit) - GPL-2.0, <https://menuetos.net>, download <https://sourceforge.net/projects/menuet/files/086/B/M32-086B.ZIP/download>
+* Floppy Bird 511ffa5 - MIT, <https://github.com/icebreaker/floppybird>
+* FreeDOS 1.4 Live - GPL-2.0 (mixed free licences), <https://www.freedos.org>, download <https://download.freedos.org/1.4/FD14-LiveCD.zip>
+* Shrine 5.05.1 - Unlicense (public domain), <https://github.com/minexew/Shrine>, download <https://github.com/minexew/Shrine/releases/download/v5.05.1/Shrine-v5051.iso>
+* TempleOS 5.03 - Public domain, <https://templeos.org>, download <https://templeos.org/Downloads/TempleOS.ISO>
+* HelenOS 0.14.1 - BSD-3-Clause (some GPL parts), <https://www.helenos.org>, download <https://www.helenos.org/releases/HelenOS-0.14.1-ia32.iso>
 * KolibriOS 0.7.7.0-9272 - GPL-2.0, <https://kolibrios.org>
-* MikeOS 4.7.0 - BSD-3-Clause (MikeOS License), <https://mikeos.sourceforge.net>, offline copy `data/market-cache/mikeos-4.7.0.zip`
-* bootOS e54fffe - BSD-2-Clause, <https://github.com/nanochess/bootOS>, offline copy `data/market-cache/osall.img`
-* bootBASIC b2eba2b - BSD-2-Clause, <https://github.com/nanochess/bootBASIC>, offline copy `data/market-cache/basic.img`
-* Floppy Bird 511ffa5 - MIT, <https://github.com/icebreaker/floppybird>, offline copy `data/market-cache/floppybird.img`
-* TetrOS 924f0d7 - MIT, <https://github.com/daniel-e/tetros>, offline copy `data/market-cache/tetros.img`
+* ToaruOS 2.3.2 - NCSA, <https://toaruos.org>, download <https://github.com/klange/toaruos/releases/download/v2.3.2/image.iso>
+* A2 (Bluebottle) Rev-6498 - BSD-style (ETH A2 licence), <https://github.com/btreut/a2>, download <https://sourceforge.net/projects/a2oberon/files/A2_Rev-6498_serial-trace.iso/download>
 
 ## libcurl, mbedTLS, CA certificates
 
@@ -76,6 +99,14 @@ texts are in `data/market-cache/LICENSES.txt`.
 * `data/cacert.pem` - the Mozilla CA certificate bundle as extracted by the curl
   project (<https://curl.se/docs/caextract.html>), MPL-2.0. Used to verify the
   download servers.
+
+## libslirp (11.3.0)
+
+* libslirp 4.9.8 - BSD-3-Clause style licence (with MIT-licensed parts),
+  Copyright (c) 1995,1996 Danny Gasparovski and the libslirp contributors,
+  <https://gitlab.freedesktop.org/slirp/libslirp>. User-mode networking for
+  the guest (Edit > Network). Built unmodified except for the DNS forwarder
+  address on Nexvyn OS (`patches/libslirp-nexvyn.patch`).
 
 ## QEMU logo
 
