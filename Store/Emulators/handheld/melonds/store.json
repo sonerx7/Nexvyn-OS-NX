@@ -12,7 +12,7 @@
     "touch"
   ],
   "players": "1",
-  "version": "0.2.8",
+  "version": "0.3.0",
   "minSdk": "1.16",
   "targetSdk": "1.16",
   "featured": false,
@@ -37,14 +37,14 @@
     "zh": "采用原生 melonDS 1.1 核心，带启动器、手柄导航、音频和存档状态。包含两个可再分发的自制游戏：Powder (2D) 和 BoxTest (3D 演示)。其他游戏请使用您合法拥有的 DS ROM。"
   },
   "changelog": {
-    "en": "0.2.8: Rebuilt for Nexvyn OS 1.5.3. Large files (ROMs, disk images) now read faster. Texts no longer use brand names.",
-    "tr": "0.2.8: Nexvyn OS 1.5.3 için yeniden derlendi. Büyük dosyalar (ROM, disk imajı) artık daha hızlı okunuyor. Metinlerde artık marka adı geçmiyor.",
-    "de": "0.2.8: Für Nexvyn OS 1.5.3 neu erstellt. Große Dateien (ROMs, Disk-Images) werden jetzt schneller gelesen. Die Texte enthalten keine Markennamen mehr.",
-    "es": "0.2.8: Recompilado para Nexvyn OS 1.5.3. Los archivos grandes (ROM, imágenes de disco) se leen más rápido. Los textos ya no usan nombres de marca.",
-    "fr": "0.2.8 : Recompilé pour Nexvyn OS 1.5.3. Les gros fichiers (ROM, images disque) se lisent plus vite. Les textes n'utilisent plus de noms de marque.",
-    "ja": "0.2.8: Nexvyn OS 1.5.3 向けに再ビルドしました。大きなファイル (ROM、ディスクイメージ) の読み込みが速くなりました。テキストからブランド名をなくしました。",
-    "ko": "0.2.8: Nexvyn OS 1.5.3용으로 다시 빌드했습니다. 큰 파일(ROM, 디스크 이미지) 읽기가 더 빨라졌습니다. 문구에서 브랜드명을 없앴습니다.",
-    "zh": "0.2.8：已针对 Nexvyn OS 1.5.3 重新构建。大文件（ROM、磁盘映像）读取更快。文字中不再使用品牌名称。"
+    "en": "0.3.0: Built for Nexvyn OS 1.5.4. DS ROMs (.nds, .dsi, .srl, .ids) open straight into the game from Files with Open With. Save states are written in the background, so the game no longer stops for about a second while saving. Fewer sound dropouts after a slow frame. The emulation runs in the system's worker thread class and shows its frame rate in the performance overlay.",
+    "tr": "0.3.0: Nexvyn OS 1.5.4 için derlendi. DS ROM'ları (.nds, .dsi, .srl, .ids) Dosyalar'dan Birlikte Aç ile doğrudan oyuna açılıyor. Kayıt durumları arka planda yazılıyor; oyun kayıt sırasında artık yaklaşık bir saniye durmuyor. Yavaş bir kareden sonraki ses kesintileri azaldı. Emülasyon sistemin işçi iş parçacığı sınıfında çalışıyor ve kare hızını performans katmanında gösteriyor.",
+    "de": "0.3.0: Für Nexvyn OS 1.5.4 erstellt. DS-ROMs (.nds, .dsi, .srl, .ids) öffnen über „Öffnen mit“ in Dateien direkt das Spiel. Spielstände werden im Hintergrund geschrieben, das Spiel hält beim Speichern nicht mehr etwa eine Sekunde an. Weniger Tonaussetzer nach einem langsamen Frame. Die Emulation läuft in der Worker-Thread-Klasse des Systems und zeigt ihre Bildrate im Leistungs-Overlay.",
+    "es": "0.3.0: Compilado para Nexvyn OS 1.5.4. Las ROM de DS (.nds, .dsi, .srl, .ids) se abren directamente en el juego desde Archivos con Abrir con. Los estados guardados se escriben en segundo plano: el juego ya no se detiene cerca de un segundo al guardar. Menos cortes de sonido tras un fotograma lento. La emulación corre en la clase de hilos worker del sistema y muestra sus FPS en la capa de rendimiento.",
+    "fr": "0.3.0 : Compilé pour Nexvyn OS 1.5.4. Les ROM DS (.nds, .dsi, .srl, .ids) s'ouvrent directement dans le jeu depuis Fichiers avec Ouvrir avec. Les sauvegardes d'état s'écrivent en arrière-plan : le jeu ne s'arrête plus environ une seconde pendant la sauvegarde. Moins de coupures de son après une image lente. L'émulation tourne dans la classe de threads worker du système et affiche sa fréquence d'images dans la couche de performances.",
+    "ja": "0.3.0: Nexvyn OS 1.5.4 向けにビルドしました。DS の ROM (.nds、.dsi、.srl、.ids) をファイルの「このアプリで開く」から直接ゲームとして開けます。セーブステートはバックグラウンドで書き込むため、保存中にゲームが約 1 秒止まらなくなりました。遅いフレームの後の音切れを減らしました。エミュレーションはシステムのワーカースレッドクラスで動き、フレームレートをパフォーマンスオーバーレイに表示します。",
+    "ko": "0.3.0: Nexvyn OS 1.5.4용으로 빌드했습니다. DS ROM(.nds, .dsi, .srl, .ids)을 파일의 '연결 프로그램'으로 바로 게임으로 엽니다. 세이브 스테이트를 백그라운드에서 기록해 저장 중 게임이 약 1초 멈추지 않습니다. 느린 프레임 뒤의 소리 끊김이 줄었습니다. 에뮬레이션은 시스템의 워커 스레드 클래스에서 실행되며 프레임 속도를 성능 오버레이에 표시합니다.",
+    "zh": "0.3.0：已针对 Nexvyn OS 1.5.4 构建。DS ROM（.nds、.dsi、.srl、.ids）可在“文件”中通过“打开方式”直接进入游戏。存档状态在后台写入，保存时游戏不再停顿约一秒。慢帧之后的声音中断更少。模拟运行在系统的 worker 线程类中，并在性能浮层中显示帧率。"
   },
   "permissions": [
     "files"

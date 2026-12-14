@@ -2,7 +2,7 @@
 
 A native DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as a windowed `.nxvapp`.
 
-**Version:** `0.2.8` — rebuilt for Nexvyn OS 1.5.3 (large files such as ROMs now read faster; texts are brand-free). From 0.2.7: the ARM JIT works and is on by default (NDS-03 fixed: an LDM that loads pc wrote its base register back after the mode switch; test env, BoxTest: ARM9 about 1.7 ms a frame against 5.0-5.4 ms with the interpreter; console speed not measured yet), the app falls back to the interpreter with a one-time notice when the system has no code memory left, and the touch pad's Start/Select sit under L/R, off the DS screens. Still included from 0.2.6: threaded software 3D, the Performance settings group, the 5 s perf log line, short menus with a State menu and slot pickers.
+**Version:** `0.3.0` — built for Nexvyn OS 1.5.4. DS ROMs (`.nds`, `.dsi`, `.srl`, `.ids`) open straight into the game from Files (Open With; argv / `NXN_EVENT_OPEN`). Save states are written in the background: the emulation thread only takes a memory snapshot (test env: 29-44 ms for the 19 MB state), a worker writes a temp file and renames it, and quitting waits for it. After a dry audio spell the stream refills a 2-4 frame cushion with a short fade-in. The main (emulation) thread, the software 3D thread and the state writer run in the worker thread class on cores 1-2; the guest frame rate goes to the performance overlay (`guest fps`). Software 3D stays the default: in the test env OpenGL drew correctly but was not faster (53-55 fps against 55-56, 3 ms more on the emulation thread); it stays in Settings and falls back to software when it cannot start. From 0.2.8: rebuilt for Nexvyn OS 1.5.3, ARM JIT on by default with interpreter fallback.
 
 
 ## Included
@@ -13,6 +13,7 @@ A native DS emulator for Nexvyn OS, built on the melonDS 1.1 core and shipped as
 - **BoxTest** (3D homebrew demo from the devkitPro examples), used as a 3D rendering check.
 - **Audio** through `nxn_audio` (48 kHz stereo push stream).
 - **Save states:** hold Start for 1.5 s to save, hold Select for 1.5 s to load.
+- **Open With:** Files offers melonDS for `.nds`, `.dsi`, `.srl` and `.ids`; the game starts at once (a running game stops first, with its auto state).
 - **Touch and gamepad input**, dual-screen compositing and a single GL context on the main thread.
 
 ## Bring your own games
