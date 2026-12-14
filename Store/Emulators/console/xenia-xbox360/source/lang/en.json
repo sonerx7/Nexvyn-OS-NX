@@ -23,6 +23,8 @@
   "gpu.vk_fallback": "Vulkan could not start (%s). This game runs with the CPU preview.",
   "gpu.vk_fail_quit": "Vulkan could not start (%s). Xenia closes now; the next game start uses the CPU preview.",
   "gpu.vk_auto_cpu": "Vulkan failed twice in a row, so the GPU backend is now the CPU preview. You can choose Vulkan again in Settings > Video.",
+  "gpu.preparing": "Preparing the GPU (building shaders)...",
+  "gpu.compiling": "Compiling shaders: %d",
   "tab.library": "Library",
   "tab.settings": "Settings",
   "tab.controls": "Controls",

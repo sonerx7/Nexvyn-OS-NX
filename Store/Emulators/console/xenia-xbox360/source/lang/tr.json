@@ -23,6 +23,8 @@
   "gpu.vk_fallback": "Vulkan başlatılamadı (%s). Bu oyun CPU önizlemesiyle çalışıyor.",
   "gpu.vk_fail_quit": "Vulkan başlatılamadı (%s). Xenia şimdi kapanıyor; bir sonraki oyun CPU önizlemesiyle başlar.",
   "gpu.vk_auto_cpu": "Vulkan arka arkaya iki kez başarısız oldu, bu yüzden GPU arka ucu artık CPU önizleme. Vulkan'ı Ayarlar > Görüntü altında yeniden seçebilirsiniz.",
+  "gpu.preparing": "GPU hazırlanıyor (shader'lar derleniyor)...",
+  "gpu.compiling": "Shader derleniyor: %d",
   "tab.library": "Kütüphane",
   "tab.settings": "Ayarlar",
   "tab.controls": "Kontroller",

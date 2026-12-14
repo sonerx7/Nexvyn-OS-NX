@@ -23,6 +23,8 @@
   "gpu.vk_fallback": "Vulkan n'a pas pu démarrer (%s). Ce jeu utilise l'aperçu CPU.",
   "gpu.vk_fail_quit": "Vulkan n'a pas pu démarrer (%s). Xenia se ferme maintenant ; le prochain jeu utilisera l'aperçu CPU.",
   "gpu.vk_auto_cpu": "Vulkan a échoué deux fois de suite, le backend GPU est donc maintenant l'aperçu CPU. Vous pouvez choisir à nouveau Vulkan dans Réglages > Vidéo.",
+  "gpu.preparing": "Préparation du GPU (création des shaders)...",
+  "gpu.compiling": "Compilation des shaders : %d",
   "tab.library": "Bibliothèque",
   "tab.settings": "Paramètres",
   "tab.controls": "Contrôles",

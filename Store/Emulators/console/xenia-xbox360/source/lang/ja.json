@@ -23,6 +23,8 @@
   "gpu.vk_fallback": "Vulkan を開始できませんでした（%s）。このゲームは CPU プレビューで動作します。",
   "gpu.vk_fail_quit": "Vulkan を開始できませんでした（%s）。Xenia を終了します。次のゲームは CPU プレビューで起動します。",
   "gpu.vk_auto_cpu": "Vulkan が 2 回続けて失敗したため、GPU バックエンドを CPU プレビューに切り替えました。設定 > ビデオで再び Vulkan を選べます。",
+  "gpu.preparing": "GPUを準備中（シェーダーを作成中）...",
+  "gpu.compiling": "シェーダーをコンパイル中: %d",
   "tab.library": "ライブラリ",
   "tab.settings": "設定",
   "tab.controls": "操作",

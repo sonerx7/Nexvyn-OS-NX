@@ -23,6 +23,8 @@
   "gpu.vk_fallback": "无法启动 Vulkan（%s）。此游戏使用 CPU 预览运行。",
   "gpu.vk_fail_quit": "无法启动 Vulkan（%s）。Xenia 现在关闭；下次启动游戏将使用 CPU 预览。",
   "gpu.vk_auto_cpu": "Vulkan 连续两次失败，GPU 后端现已改为 CPU 预览。你可以在设置 > 视频中重新选择 Vulkan。",
+  "gpu.preparing": "正在准备 GPU（构建着色器）...",
+  "gpu.compiling": "正在编译着色器：%d",
   "tab.library": "游戏库",
   "tab.settings": "设置",
   "tab.controls": "控制",
