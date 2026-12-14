@@ -1,4 +1,4 @@
-# DOSBox-X 1.1.6 (Nexvyn OS 1.5.3)
+# DOSBox-X 1.2.0 (Nexvyn OS 1.5.4)
 
 DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
 `grants: ["jit","fault"]`, `allocator: "system"`, `threadStackKiB: 1024`.
@@ -19,6 +19,7 @@ DOSBox-X 2026.12.01 for Nexvyn OS. Native SDK 1.5, `minOs: 1.5.1`,
   screen (the surface uses the screen's real pixels); on-screen touch controls (Settings > Controls, off by
   default); shorter menus with a save-state slot picker.
 - 1.1.6: rebuilt for Nexvyn OS 1.5.3; large files (disk images, game files) read in bigger blocks.
+- 1.2.0: built for Nexvyn OS 1.5.4; Files / Open With opens .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue and .zip straight into DOSBox-X (no launcher); the SDL audio thread runs in the audio class; the "guest fps" counter shows in the OS performance overlay. The emulated CPU, video and UI share the main (app-class) thread because it owns the display.
 - The test environment ignores page permissions, so these results are not console proof.
 
 ## Included

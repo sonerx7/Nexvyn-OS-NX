@@ -362,5 +362,7 @@
   "menu.slot_button": "Slot {0}",
   "menu.slot_button_empty": "Slot {0} (empty)",
   "menu.slot_empty_body": "Slot {0} has no save state yet.",
-  "menu.recent_more": "More in the library..."
+  "menu.recent_more": "More in the library...",
+  "launcher.err_open_title": "Cannot open the file",
+  "launcher.err_open_unsupported": "This file type cannot be opened:\n{0}\nDOSBox-X opens .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue and .zip files."
 }

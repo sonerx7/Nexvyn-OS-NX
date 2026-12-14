@@ -362,5 +362,7 @@
   "menu.slot_button": "スロット {0}",
   "menu.slot_button_empty": "スロット {0} (空き)",
   "menu.slot_empty_body": "スロット {0} にはまだステートがありません。",
-  "menu.recent_more": "ライブラリでさらに表示..."
+  "menu.recent_more": "ライブラリでさらに表示...",
+  "launcher.err_open_title": "ファイルを開けません",
+  "launcher.err_open_unsupported": "この種類のファイルは開けません:\n{0}\nDOSBox-X は .exe、.com、.bat、.img、.ima、.vhd、.iso、.cue、.zip を開けます。"
 }

@@ -362,5 +362,7 @@
   "menu.slot_button": "Ranura {0}",
   "menu.slot_button_empty": "Ranura {0} (vacía)",
   "menu.slot_empty_body": "La ranura {0} aún no tiene ningún estado guardado.",
-  "menu.recent_more": "Más en la biblioteca..."
+  "menu.recent_more": "Más en la biblioteca...",
+  "launcher.err_open_title": "No se puede abrir el archivo",
+  "launcher.err_open_unsupported": "Este tipo de archivo no se puede abrir:\n{0}\nDOSBox-X abre archivos .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue y .zip."
 }

@@ -362,5 +362,7 @@
   "menu.slot_button": "Emplacement {0}",
   "menu.slot_button_empty": "Emplacement {0} (vide)",
   "menu.slot_empty_body": "L'emplacement {0} ne contient pas encore de sauvegarde.",
-  "menu.recent_more": "Plus dans la bibliothèque..."
+  "menu.recent_more": "Plus dans la bibliothèque...",
+  "launcher.err_open_title": "Impossible d'ouvrir le fichier",
+  "launcher.err_open_unsupported": "Ce type de fichier ne peut pas être ouvert :\n{0}\nDOSBox-X ouvre les fichiers .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue et .zip."
 }

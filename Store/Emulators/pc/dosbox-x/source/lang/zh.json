@@ -362,5 +362,7 @@
   "menu.slot_button": "槽位 {0}",
   "menu.slot_button_empty": "槽位 {0}（空）",
   "menu.slot_empty_body": "槽位 {0} 还没有存档。",
-  "menu.recent_more": "在游戏库中查看更多..."
+  "menu.recent_more": "在游戏库中查看更多...",
+  "launcher.err_open_title": "无法打开文件",
+  "launcher.err_open_unsupported": "无法打开此类文件:\n{0}\nDOSBox-X 可打开 .exe、.com、.bat、.img、.ima、.vhd、.iso、.cue 和 .zip 文件。"
 }

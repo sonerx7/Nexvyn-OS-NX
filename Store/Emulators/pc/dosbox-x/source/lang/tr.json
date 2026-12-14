@@ -362,5 +362,7 @@
   "menu.slot_button": "Yuva {0}",
   "menu.slot_button_empty": "Yuva {0} (boş)",
   "menu.slot_empty_body": "Yuva {0} içinde henüz kayıt yok.",
-  "menu.recent_more": "Kitaplıkta daha fazlası..."
+  "menu.recent_more": "Kitaplıkta daha fazlası...",
+  "launcher.err_open_title": "Dosya açılamadı",
+  "launcher.err_open_unsupported": "Bu dosya türü açılamıyor:\n{0}\nDOSBox-X .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue ve .zip dosyalarını açar."
 }

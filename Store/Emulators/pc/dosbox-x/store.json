@@ -6,7 +6,7 @@
   "source": "https://github.com/joncampbell123/dosbox-x",
   "sourceUrl": "https://github.com/joncampbell123/dosbox-x",
   "author": "DOSBox-X contributors; Nexvyn port by sonerx7",
-  "version": "1.1.6",
+  "version": "1.2.0",
   "players": "1",
   "age": "everyone",
   "minSdk": "1.16",
@@ -56,13 +56,13 @@
   ],
   "minOs": "1.5.1",
   "changelog": {
-    "en": "1.1.6: Rebuilt for Nexvyn OS 1.5.3. Large files (ROMs, disk images) now read faster. Texts no longer use brand names.",
-    "tr": "1.1.6: Nexvyn OS 1.5.3 için yeniden derlendi. Büyük dosyalar (ROM, disk imajı) artık daha hızlı okunuyor. Metinlerde artık marka adı geçmiyor.",
-    "de": "1.1.6: Für Nexvyn OS 1.5.3 neu erstellt. Große Dateien (ROMs, Disk-Images) werden jetzt schneller gelesen. Die Texte enthalten keine Markennamen mehr.",
-    "es": "1.1.6: Recompilado para Nexvyn OS 1.5.3. Los archivos grandes (ROM, imágenes de disco) se leen más rápido. Los textos ya no usan nombres de marca.",
-    "fr": "1.1.6 : Recompilé pour Nexvyn OS 1.5.3. Les gros fichiers (ROM, images disque) se lisent plus vite. Les textes n'utilisent plus de noms de marque.",
-    "ja": "1.1.6: Nexvyn OS 1.5.3 向けに再ビルドしました。大きなファイル (ROM、ディスクイメージ) の読み込みが速くなりました。テキストからブランド名をなくしました。",
-    "ko": "1.1.6: Nexvyn OS 1.5.3용으로 다시 빌드했습니다. 큰 파일(ROM, 디스크 이미지) 읽기가 더 빨라졌습니다. 문구에서 브랜드명을 없앴습니다.",
-    "zh": "1.1.6：已针对 Nexvyn OS 1.5.3 重新构建。大文件（ROM、磁盘映像）读取更快。文字中不再使用品牌名称。"
+    "en": "1.2.0: Files can now open DOSBox-X: .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue and .zip start straight away, without the launcher. A file opened while a game runs restarts DOS with it. Audio runs in the audio thread class, and the performance overlay shows the guest fps. Built for Nexvyn OS 1.5.4.",
+    "tr": "1.2.0: Dosyalar artık DOSBox-X ile açılabilir: .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue ve .zip başlatıcı olmadan doğrudan başlar. Oyun çalışırken açılan dosya DOS'u o dosyayla yeniden başlatır. Ses, ses iş parçacığı sınıfında çalışır, performans göstergesi misafir fps değerini gösterir. Nexvyn OS 1.5.4 için derlendi.",
+    "de": "1.2.0: Dateien lassen sich jetzt mit DOSBox-X öffnen: .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue und .zip starten sofort, ohne den Launcher. Eine Datei, die während eines Spiels geöffnet wird, startet DOS damit neu. Audio läuft in der Audio-Thread-Klasse, die Leistungsanzeige zeigt die Gast-FPS. Für Nexvyn OS 1.5.4 erstellt.",
+    "es": "1.2.0: Ahora Archivos puede abrir DOSBox-X: .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue y .zip se inician directamente, sin el lanzador. Un archivo abierto mientras corre un juego reinicia DOS con él. El audio usa la clase de hilo de audio y la superposición de rendimiento muestra los fps del invitado. Compilado para Nexvyn OS 1.5.4.",
+    "fr": "1.2.0 : Les fichiers peuvent maintenant s'ouvrir avec DOSBox-X : .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue et .zip démarrent directement, sans le lanceur. Un fichier ouvert pendant une partie redémarre DOS avec lui. L'audio tourne dans la classe de thread audio et la superposition de performances affiche les fps invité. Compilé pour Nexvyn OS 1.5.4.",
+    "ja": "1.2.0: ファイルアプリから DOSBox-X で開けるようになりました。.exe、.com、.bat、.img、.ima、.vhd、.iso、.cue、.zip はランチャーを経由せず直接起動します。ゲーム実行中にファイルを開くと、そのファイルで DOS を再起動します。音声は音声スレッドクラスで動作し、パフォーマンス表示にゲスト fps が出ます。Nexvyn OS 1.5.4 向けにビルド。",
+    "ko": "1.2.0: 파일 앱에서 DOSBox-X로 열 수 있습니다. .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue, .zip 파일은 런처 없이 바로 시작합니다. 게임 실행 중 파일을 열면 그 파일로 DOS를 다시 시작합니다. 오디오는 오디오 스레드 클래스에서 실행되고 성능 오버레이에 게스트 fps가 표시됩니다. Nexvyn OS 1.5.4용으로 빌드했습니다.",
+    "zh": "1.2.0：现在可从“文件”用 DOSBox-X 打开：.exe、.com、.bat、.img、.ima、.vhd、.iso、.cue 和 .zip 会跳过启动器直接运行。游戏运行时打开文件会用该文件重新启动 DOS。音频使用音频线程类，性能叠加层显示来宾 fps。已针对 Nexvyn OS 1.5.4 构建。"
   }
 }

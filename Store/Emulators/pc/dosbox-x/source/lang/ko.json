@@ -362,5 +362,7 @@
   "menu.slot_button": "슬롯 {0}",
   "menu.slot_button_empty": "슬롯 {0} (비어 있음)",
   "menu.slot_empty_body": "슬롯 {0}에는 아직 저장된 상태가 없습니다.",
-  "menu.recent_more": "라이브러리에서 더 보기..."
+  "menu.recent_more": "라이브러리에서 더 보기...",
+  "launcher.err_open_title": "파일을 열 수 없습니다",
+  "launcher.err_open_unsupported": "이 파일 형식은 열 수 없습니다:\n{0}\nDOSBox-X는 .exe, .com, .bat, .img, .ima, .vhd, .iso, .cue, .zip 파일을 엽니다."
 }

@@ -362,5 +362,7 @@
   "menu.slot_button": "Platz {0}",
   "menu.slot_button_empty": "Platz {0} (leer)",
   "menu.slot_empty_body": "Platz {0} hat noch keinen Spielstand.",
-  "menu.recent_more": "Mehr in der Bibliothek..."
+  "menu.recent_more": "Mehr in der Bibliothek...",
+  "launcher.err_open_title": "Datei kann nicht geöffnet werden",
+  "launcher.err_open_unsupported": "Dieser Dateityp kann nicht geöffnet werden:\n{0}\nDOSBox-X öffnet .exe-, .com-, .bat-, .img-, .ima-, .vhd-, .iso-, .cue- und .zip-Dateien."
 }
