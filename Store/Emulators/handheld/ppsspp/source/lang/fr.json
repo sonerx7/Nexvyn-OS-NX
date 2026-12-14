@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab (clavier) / un bouton attribué",
   "help.hk_quickmenu_keys": "R3 / F1 / touchez le bouton ...",
   "inp.analog_title": "Sticks et retour",
-  "inp.rstick_dpad": "Croix directionnelle"
+  "inp.rstick_dpad": "Croix directionnelle",
+  "err.open_type": "PPSSPP ne peut pas ouvrir ce type de fichier. Utilisez ISO, CSO, CHD, PBP, ELF ou PRX.",
+  "err.open_missing": "Le fichier est introuvable."
 }

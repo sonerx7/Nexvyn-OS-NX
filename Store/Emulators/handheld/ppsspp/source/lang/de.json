@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab (Tastatur) / eine belegte Taste",
   "help.hk_quickmenu_keys": "R3 / F1 / ...-Schaltfläche antippen",
   "inp.analog_title": "Sticks & Rückmeldung",
-  "inp.rstick_dpad": "Steuerkreuz"
+  "inp.rstick_dpad": "Steuerkreuz",
+  "err.open_type": "PPSSPP kann diesen Dateityp nicht öffnen. Verwenden Sie ISO, CSO, CHD, PBP, ELF oder PRX.",
+  "err.open_missing": "Die Datei wurde nicht gefunden."
 }

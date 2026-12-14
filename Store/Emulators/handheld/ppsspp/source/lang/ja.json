@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab（キーボード）／割り当てたボタン",
   "help.hk_quickmenu_keys": "R3 / F1 / ... ボタンをタッチ",
   "inp.analog_title": "スティックと振動",
-  "inp.rstick_dpad": "十字キー"
+  "inp.rstick_dpad": "十字キー",
+  "err.open_type": "このファイル形式は PPSSPP で開けません。ISO、CSO、CHD、PBP、ELF、PRX を使ってください。",
+  "err.open_missing": "ファイルが見つかりません。"
 }

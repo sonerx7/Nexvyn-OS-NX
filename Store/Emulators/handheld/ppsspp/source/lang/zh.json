@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab（键盘）/ 你分配的按键",
   "help.hk_quickmenu_keys": "R3 / F1 / 触摸 ... 按钮",
   "inp.analog_title": "摇杆与反馈",
-  "inp.rstick_dpad": "十字键"
+  "inp.rstick_dpad": "十字键",
+  "err.open_type": "PPSSPP 无法打开此文件类型。请使用 ISO、CSO、CHD、PBP、ELF 或 PRX。",
+  "err.open_missing": "找不到该文件。"
 }

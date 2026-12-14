@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab (klavye) / atadığın bir tuş",
   "help.hk_quickmenu_keys": "R3 / F1 / ... düğmesine dokun",
   "inp.analog_title": "Çubuklar ve geri bildirim",
-  "inp.rstick_dpad": "Yön tuşları"
+  "inp.rstick_dpad": "Yön tuşları",
+  "err.open_type": "Bu dosya türü PPSSPP ile açılamaz. ISO, CSO, CHD, PBP, ELF veya PRX kullanın.",
+  "err.open_missing": "Dosya bulunamadı."
 }

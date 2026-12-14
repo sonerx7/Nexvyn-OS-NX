@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab (teclado) / un botón asignado",
   "help.hk_quickmenu_keys": "R3 / F1 / toca el botón ...",
   "inp.analog_title": "Sticks y vibración",
-  "inp.rstick_dpad": "Cruceta"
+  "inp.rstick_dpad": "Cruceta",
+  "err.open_type": "PPSSPP no puede abrir este tipo de archivo. Usa ISO, CSO, CHD, PBP, ELF o PRX.",
+  "err.open_missing": "No se encontró el archivo."
 }

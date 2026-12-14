@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab (키보드) / 직접 할당한 버튼",
   "help.hk_quickmenu_keys": "R3 / F1 / ... 버튼 터치",
   "inp.analog_title": "스틱 및 피드백",
-  "inp.rstick_dpad": "방향 버튼"
+  "inp.rstick_dpad": "방향 버튼",
+  "err.open_type": "PPSSPP에서 열 수 없는 파일 형식입니다. ISO, CSO, CHD, PBP, ELF, PRX를 사용하세요.",
+  "err.open_missing": "파일을 찾을 수 없습니다."
 }

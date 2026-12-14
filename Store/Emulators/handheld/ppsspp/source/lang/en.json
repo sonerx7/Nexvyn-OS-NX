@@ -324,5 +324,7 @@
   "help.hk_ff_keys": "Tab (keyboard) / a button you map",
   "help.hk_quickmenu_keys": "R3 / F1 / touch the ... button",
   "inp.analog_title": "Sticks & feedback",
-  "inp.rstick_dpad": "D-Pad"
+  "inp.rstick_dpad": "D-Pad",
+  "err.open_type": "This file type cannot be opened by PPSSPP. Use ISO, CSO, CHD, PBP, ELF or PRX.",
+  "err.open_missing": "The file could not be found."
 }

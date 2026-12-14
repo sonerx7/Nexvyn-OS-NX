@@ -10221,13 +10221,13 @@
         "ko": "PPSSPP는 ARM64 JIT, 멀티스레드 OpenGL/GLES3, 자동 ISO/PBP 커버 아트, 8개 언어 및 28개 이상의 설정을 지원하는 Switch용 Nexvyn OS 1.4.4 PSP 에뮬레이터입니다. Port by sonerx7.\n• 안전한 런처 종료, 내장 게임 올바른 복사, 24MB ARM64 JIT 사전 예약, 로딩 후 일반 전원 모드, 전체 USB 키보드 매핑, 호환 인터프리터 모드.\nNexvyn OS 1.5.1 필요.",
         "zh": "PPSSPP 将支持 ARM64 JIT、多线程 OpenGL/GLES3、自动提取 ISO/PBP 封面、完整 8 种语言及 28+ 项精细设置的 PSP 模拟器带到 Switch 的 Nexvyn OS 1.4.4。Port by sonerx7。\n• 安全销毁启动器、正确复制内置游戏、预留 24 MB ARM64 JIT、加载后普通功耗模式、完整 USB 键盘映射和兼容解释器模式。\n需要 Nexvyn OS 1.5.1。"
       },
-      "version": "0.6.6",
+      "version": "0.7.0",
       "author": "",
       "category": "games",
       "icon": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/icon.png",
       "download": "https://raw.githubusercontent.com/sonerx7/Nexvyn-OS-NX/main/Store/Emulators/handheld/ppsspp/ppsspp.nxvapp",
-      "size": 38142239,
-      "sha256": "09f341cc91ca84814e818f14b41819426f9dd820c8332c2b14266b227fec985f",
+      "size": 38147656,
+      "sha256": "d80815f0a322cfe817e104cad549710f17f4259cd430cb870de68fb6bef69be6",
       "minSdk": "1.16",
       "permissions": [
         "network"
@@ -10257,14 +10257,14 @@
         "zh": "PSP 模拟器"
       },
       "changelog": {
-        "en": "0.6.6: Rebuilt for Nexvyn OS 1.5.3. Large files (ROMs, disk images) now read faster. Texts no longer use brand names.",
-        "tr": "0.6.6: Nexvyn OS 1.5.3 için yeniden derlendi. Büyük dosyalar (ROM, disk imajı) artık daha hızlı okunuyor. Metinlerde artık marka adı geçmiyor.",
-        "de": "0.6.6: Für Nexvyn OS 1.5.3 neu erstellt. Große Dateien (ROMs, Disk-Images) werden jetzt schneller gelesen. Die Texte enthalten keine Markennamen mehr.",
-        "es": "0.6.6: Recompilado para Nexvyn OS 1.5.3. Los archivos grandes (ROM, imágenes de disco) se leen más rápido. Los textos ya no usan nombres de marca.",
-        "fr": "0.6.6 : Recompilé pour Nexvyn OS 1.5.3. Les gros fichiers (ROM, images disque) se lisent plus vite. Les textes n'utilisent plus de noms de marque.",
-        "ja": "0.6.6: Nexvyn OS 1.5.3 向けに再ビルドしました。大きなファイル (ROM、ディスクイメージ) の読み込みが速くなりました。テキストからブランド名をなくしました。",
-        "ko": "0.6.6: Nexvyn OS 1.5.3용으로 다시 빌드했습니다. 큰 파일(ROM, 디스크 이미지) 읽기가 더 빨라졌습니다. 문구에서 브랜드명을 없앴습니다.",
-        "zh": "0.6.6：已针对 Nexvyn OS 1.5.3 重新构建。大文件（ROM、磁盘映像）读取更快。文字中不再使用品牌名称。"
+        "en": "0.7.0: Built for Nexvyn OS 1.5.4. Open a game from Files with Open With (.iso, .cso, .chd, .pbp, .elf, .prx) and it starts right away. Emulation threads now run in the worker class, and the performance overlay shows guest fps.",
+        "tr": "0.7.0: Nexvyn OS 1.5.4 için derlendi. Dosyalar'dan Birlikte Aç ile bir oyunu (.iso, .cso, .chd, .pbp, .elf, .prx) açınca doğrudan başlar. Emülasyon iş parçacıkları artık çalışan sınıfında; performans göstergesi konuk fps değerini gösterir.",
+        "de": "0.7.0: Für Nexvyn OS 1.5.4 erstellt. Ein Spiel aus Dateien mit „Öffnen mit“ (.iso, .cso, .chd, .pbp, .elf, .prx) starten sofort. Emulations-Threads laufen jetzt in der Worker-Klasse; die Leistungsanzeige zeigt die Gast-FPS.",
+        "es": "0.7.0: Compilado para Nexvyn OS 1.5.4. Abre un juego desde Archivos con Abrir con (.iso, .cso, .chd, .pbp, .elf, .prx) y arranca de inmediato. Los hilos de emulación ahora usan la clase worker y la superposición de rendimiento muestra los fps del invitado.",
+        "fr": "0.7.0 : Compilé pour Nexvyn OS 1.5.4. Ouvrez un jeu depuis Fichiers avec Ouvrir avec (.iso, .cso, .chd, .pbp, .elf, .prx) et il démarre aussitôt. Les threads d'émulation passent en classe worker et la surimpression de performances affiche les fps invité.",
+        "ja": "0.7.0: Nexvyn OS 1.5.4 向けにビルドしました。ファイルアプリの「このアプリで開く」でゲーム (.iso, .cso, .chd, .pbp, .elf, .prx) をすぐ起動できます。エミュレーションスレッドはワーカークラスで動作し、パフォーマンス表示にゲストの fps が出ます。",
+        "ko": "0.7.0: Nexvyn OS 1.5.4용으로 빌드했습니다. 파일 앱의 '연결 프로그램'으로 게임(.iso, .cso, .chd, .pbp, .elf, .prx)을 열면 바로 시작됩니다. 에뮬레이션 스레드가 워커 클래스로 실행되고 성능 표시에 게스트 fps가 나옵니다.",
+        "zh": "0.7.0：已针对 Nexvyn OS 1.5.4 构建。在文件中用“打开方式”打开游戏（.iso、.cso、.chd、.pbp、.elf、.prx）即可直接开始。模拟线程现在使用工作线程类，性能叠加层会显示游戏 fps。"
       },
       "minOs": "1.5.1",
       "minNative": "1.5",
@@ -10279,8 +10279,12 @@
       ],
       "players": "1",
       "added": "2026-11-23",
-      "updated": "2026-12-10",
+      "updated": "2026-12-14",
       "history": [
+        {
+          "version": "0.7.0",
+          "date": "2026-12-14"
+        },
         {
           "version": "0.6.6",
           "date": "2026-12-10"
